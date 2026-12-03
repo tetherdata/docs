@@ -25,7 +25,7 @@ What you see depends on your account:
 | Most accounts (new order screens) | **Report production**, **Import orders**, **New order** |
 | Older accounts | **Create Draft Transaction** |
 
-Buttons only show if you can create transactions. **Report production** also needs permission to receive and fulfill orders. See [Creating orders](/transactions/creating) and [Report production](/transactions/report-production).
+**New order** and **Import orders** need permission to edit orders (`orders:edit`). **Report production** needs permission to create or edit orders, and to receive and fulfill them (`orders:receive` and `orders:fulfill`). See [Creating orders](/transactions/creating) and [Report production](/transactions/report-production).
 
 ### View tabs
 
@@ -35,7 +35,7 @@ Buttons only show if you can create transactions. **Report production** also nee
 | **Drafts** | Orders saved with **Save draft** and not yet applied. | Accounts with the new order screens |
 | **Case files** | Groups of orders filed together. See below. | Accounts with the new order screens |
 | **Receiving** | Open lines waiting for stock, to receive against. See [Receiving](/transactions/receiving). | Users who can receive orders |
-| **Line Items** | One row per order line: SKU, quantity, source, destination, dates. | Everyone |
+| **Line Items** | One row per order line: SKU, quantity, source, destination, dates, status. | Everyone |
 | **Timeline** | Quantities arriving (or leaving) over time, by location or by SKU. | Everyone |
 
 Your organization can hide **Drafts**, **Case files** or **Receiving**. Users who can receive but not create orders see only the **Receiving** tab.
@@ -57,6 +57,12 @@ Other filters:
 - Dates: **Start date**, **Completion date**, **Promised arrival**, **Closed**.
 
 Columns include **Name**, **Reference**, **Internal notes**, **Type**, **Status**, **Source**, **Destination**, **Value** and **Created by**. On accounts with the new order screens you also get **Lines**, **Ordered**, **Received** and **On order**.
+
+## What's the difference between Status and Order status on Line Items?
+
+**Where:** Transactions → **Line Items** tab.
+
+On accounts with the new order screens, **Status** is the line's own: **On order**, **In transit**, **Part received**, **Received** or **Closed**. **Order status** is the whole order's, such as **In Progress**. A line can be **Received** while its order is still **In Progress**. Older accounts have one **Status** column, the order's.
 
 ## Where do I receive a shipment?
 
