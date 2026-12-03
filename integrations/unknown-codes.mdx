@@ -1,0 +1,77 @@
+---
+title: "Unknown codes"
+description: "Why are some sales or stock records missing from Tether? Where: Settings → Integrations → Unknown codes. Codes from Shopify, your ERP or your 3PL that match no SKU, location, channel or supplier in Tether: link a code to an existing SKU, create it, or dismiss it, and see which records it is holding back."
+---
+
+# Unknown codes
+
+When a connected system sends a code that matches nothing in Tether, the records that carry it are held back. **Unknown codes** lists every such code across all your integrations, so you can fix them in one place.
+
+<Note>
+You need the `entity_gaps:read` permission to see the page, and `entity_gaps:write` to link, create or dismiss codes. If **Unknown codes** isn't in your Settings, or rows have no actions menu, an admin can check who has these permissions.
+</Note>
+
+## Why are some sales or stock records missing from Tether?
+
+Where: **Settings → Integrations → Unknown codes**.
+
+They may carry a code Tether doesn't know, for example a Shopify product whose SKU code isn't in Tether. Search for it with **Search by code**, or filter by **What it names** (SKU, Location, Channel, Supplier) or **Source** (the integration).
+
+- **Records held** shows how many records are waiting on the code. Click the row to see them, with their **Reference** (such as an order number).
+- **First seen** and **Last seen** show when the code arrived.
+
+If the code isn't listed, open the sync run instead: see [Sync history](/integrations/sync-sessions#which-skus-didnt-map-in-the-last-sync).
+
+## How do I link a code from Shopify or my 3PL to a SKU?
+
+Where: **Settings → Integrations → Unknown codes** → a row's **⋯** menu → **Link to existing**.
+
+Use this when the product is already in Tether under another code.
+
+1. Click **⋯** on the row, then **Link to existing**.
+2. Choose the SKU and click **Link**.
+
+Locations and suppliers work the same way. Channels have no **Link to existing**: create the channel, or ask Tether support to map the code to an existing one. If Tether says the code is already linked to another SKU, the message names that SKU; check which one is right.
+
+## How do I create a SKU from an unknown code?
+
+Where: **Settings → Integrations → Unknown codes** → a row's **⋯** menu → **Create**.
+
+Use this when the product, location, channel or supplier isn't in Tether yet. For a SKU, enter a **Name**, **SKU Group** and **SKU type** (a component also needs a **Unit**), then click **Create**. For a channel, choose a **Channel type**.
+
+**Create** isn't offered when the code names an archived SKU, or when **Identifier** is **Item id**. Use **Link to existing** for those.
+
+## What happens to held records after I link or create a code?
+
+Where: **Settings → Integrations → Unknown codes**.
+
+- **Sales:** Tether asks the connected system again for the orders or sales that were waiting, where that system allows it. You don't need to run a sync.
+- **Stock counts:** they come in with the next inventory sync.
+
+If records are still missing after the next sync, email help@tetherdata.io with the code.
+
+## What happens if I dismiss a code?
+
+Where: **Settings → Integrations → Unknown codes** → a row's **⋯** menu → **Dismiss**.
+
+The code stops being listed. Records it was holding stay held, and nothing is created. Dismiss codes you never want in Tether, such as a gift card or a test product. To dismiss several, tick them and click **Dismiss selected**.
+
+The page has no list of dismissed codes. If you dismissed one by mistake, add the code on the SKU's **External IDs** tab (**Products → SKUs → the SKU**).
+
+## Why does it say Archived SKU?
+
+Where: **Settings → Integrations → Unknown codes** → **Note** column.
+
+The code belongs to a SKU that is archived in Tether, so its sales are held back. Unarchive the SKU, or use **Link to existing** to point the code at the SKU that replaced it.
+
+## What does "Not checked" mean?
+
+Where: **Settings → Integrations → Unknown codes** → **Not checked**, under the list.
+
+Tether couldn't look these codes up just now, so it doesn't know whether they are still unknown. Click **Retry** in the message above the list.
+
+## What does "Change waiting on its order" mean?
+
+Where: **Settings → Integrations → Unknown codes** → **What it names** column.
+
+A change to an order, such as a shipment, arrived before the order itself. There is nothing to link. If it stays listed, a help icon beside it says why, when Tether knows the reason.

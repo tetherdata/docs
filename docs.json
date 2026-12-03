@@ -143,6 +143,7 @@
               "integrations/setup",
               "integrations/supported-services",
               "integrations/sync-sessions",
+              "integrations/unknown-codes",
               "integrations/troubleshooting",
               "integrations/data-mapping"
             ]
@@ -150,7 +151,8 @@
           {
             "group": "Custom Views",
             "pages": [
-              "custom-views/overview"
+              "custom-views/overview",
+              "custom-views/triggers"
             ]
           },
           {

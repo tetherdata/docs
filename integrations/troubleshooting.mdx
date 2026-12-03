@@ -1,6 +1,6 @@
 ---
 title: "Integration troubleshooting"
-description: "My integration says Degraded or Failed, the sync failed with an authentication error, SKUs didn't map, or a Shopify fulfillment event failed — what do I do? Where: Settings → Integrations → Data Ingestion → an integration. Fix credentials in the Credentials card, add a SKU's external ID, re-verify webhooks, retry a backfill, and Replay Event or Resolve in the Event Log. Covers Shopify, NetSuite, SAP Business One, ShipBob, Snowflake, TrackStar, BigQuery and Redshift."
+description: "My integration says Degraded or Failed, the sync failed with an authentication error, SKUs didn't map, or a Shopify fulfillment event failed — what do I do? Where: Settings → Integrations → Data Ingestion → an integration. Fix credentials in the Credentials card, fix unmapped SKUs in Unknown codes, re-verify webhooks, retry a backfill, and Replay Event or Resolve in the Event Log. Covers Shopify, NetSuite, SAP Business One, ShipBob, Snowflake, TrackStar, BigQuery and Redshift."
 ---
 
 # Integration troubleshooting
@@ -43,31 +43,34 @@ You don't need to delete and recreate the integration. For each service's fields
 
 ## Unmapped SKUs
 
-Where: **Settings → Integrations → Data Ingestion → an integration → Executions → a run** → "Unmapped SKUs Found".
+Where: **Settings → Integrations → Unknown codes**.
 
 The source sent product codes Tether doesn't recognize, so those lines didn't save. Common causes: a new product not yet in Tether, or a code that differs between the two systems.
 
-<Steps>
-  <Step title="Get the list">
-    On the run, click **Show SKU Errors**, then **Download CSV** for every unmapped code and how many orders it affects.
-  </Step>
-  <Step title="Add the SKU, or link the code">
-    If the product is new, create the SKU. If it exists under another code, open the SKU (**Products → SKUs → the SKU**), go to the **External IDs** tab, enter the system in **Type** (for example `shopify`) and the code in **Value**, and click **Add**. You need catalog write permission.
-  </Step>
-  <Step title="Re-run">
-    Click **Sync Now** and check the new run. If orders from earlier runs are still missing their lines, ask Tether support to re-read them.
-  </Step>
-</Steps>
+1. Find the code on [Unknown codes](/integrations/unknown-codes) and click **⋯** on its row.
+2. If the product is in Tether under another code, choose **Link to existing**. If it's new, choose **Create**. If you don't want it in Tether, choose **Dismiss**.
+
+Tether then re-reads the sales that were waiting on the code, where the connected system allows it. Stock counts come in with the next inventory sync. You need the `entity_gaps:read` permission to see the page and `entity_gaps:write` to fix codes.
 
 <Note>
-If your organization uses the older SKU pages, a SKU's **External IDs** card is read-only — send the list to Tether support to map. Unmapped SKUs on Shopify **Fulfillment** events are mapped under **Settings → Inventory & Forecast → Fulfillment Mappings**.
+Unmapped SKUs on Shopify **Fulfillment** events are mapped under **Settings → Inventory & Forecast → Fulfillment Mappings**.
 </Note>
+
+## Fix an unmapped SKU without Unknown codes
+
+Where: **Products → SKUs → the SKU → External IDs**.
+
+Use this if you can't open **Unknown codes** or the code isn't listed there.
+
+1. To get the codes from one sync, open the run (**Settings → Integrations → Data Ingestion → an integration → Executions → a run**), click **Show SKU Errors**, then **Download CSV**.
+2. If the product is new, create the SKU. If it exists under another code, open the SKU's **External IDs** tab, enter the system in **Type** (for example `shopify`) and the code in **Value**, and click **Add**. You need catalog write permission.
+3. Tether re-reads the sales that were waiting on that code, where the connected system allows it. If lines are still missing after the next sync, ask Tether support to re-read them.
 
 ## Unmapped channels
 
-Where: **Sync Execution → Show Channel Errors**.
+Where: **Settings → Integrations → Unknown codes** → filter **What it names** to Channel.
 
-The source named a sales channel Tether has no match for. Download the list with **Download CSV**. Either create the channel (see [Managing channels](/channels/managing)) or ask Tether support to map the source's channel to an existing one — channel assignment is part of the connection's [rule set](/integrations/data-mapping).
+The source named a sales channel Tether has no match for. Click **⋯ → Create** to add the channel, or **Dismiss** to stop listing it. To map the code to a channel you already have, ask Tether support: channel assignment is part of the connection's [rule set](/integrations/data-mapping).
 
 ## Why didn't anything sync?
 
@@ -120,7 +123,7 @@ Orders waiting to be sent to a warehouse — **Held by Tether** — are covered 
 
 ## When to contact support
 
-Send Tether support:
+Email help@tetherdata.io with:
 
 - The integration name and service
 - The run's time (from **Executions**) and its error

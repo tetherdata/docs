@@ -1,0 +1,53 @@
+---
+title: "Custom view triggers"
+description: "What does a custom view do on its own? Where: Inventory → Custom views → a view → Expand header → Triggers. See a view's scheduled work, check whether last night's run worked, run it now, enable or disable a trigger, and approve one that says Needs approval."
+sidebarTitle: "Triggers"
+---
+
+# Custom view triggers
+
+A trigger is work a custom view does by itself, on a schedule or when someone runs it, for example sending a report every morning.
+
+<Note>
+The **Triggers** tab shows only if the view has triggers and you have the `triggers:read` permission. Running one needs `triggers:run`; enabling or disabling one needs `triggers:write`. An admin can check who has these.
+</Note>
+
+## What does this view do on its own?
+
+Where: **Inventory → Custom views → a view → Expand header → Triggers**.
+
+The view opens with its header folded. Click **Expand header** (the down arrow at the top right) to see the tabs, then **Triggers**. Each row shows when the trigger runs, its **Status**, **Last run** and **Next run**.
+
+## Did last night's run work?
+
+Where: **a custom view → Triggers → a trigger → Recent runs**.
+
+Click the trigger's name. **Recent runs** lists each run as **Succeeded**, **Failed**, **Skipped** or **Cancelled**, with the reason if it failed. Click a run to see what it read and changed.
+
+## Run a trigger now
+
+Where: **a custom view → Triggers → Run now**.
+
+**Run now** shows once the trigger is enabled. It makes real changes. To test without changing anything, choose **Try a draft…**: it lists the changes the trigger would make and sends none of them.
+
+## Enable a trigger or change its schedule
+
+Where: **a custom view → Triggers → Enable…**.
+
+1. Click **Enable…** and check the permissions the trigger will be granted. You must hold each one yourself.
+2. Fill in its settings. To run it at another time, tick **Use another schedule**.
+3. Click **Enable**.
+
+To change an enabled trigger, click **⋯ → Edit arguments and schedule…**.
+
+## Why does a trigger say Needs approval?
+
+Where: **a custom view → Triggers → Review…**.
+
+A new version of the view needs permissions the trigger wasn't granted. Until someone approves them, anything the trigger does that needs them is refused. Click **Review…**, check the new permissions and click **Approve and save**.
+
+## How do I stop a trigger?
+
+Where: **a custom view → Triggers → ⋯ → Disable…**.
+
+Its schedule stops and a run waiting to start is cancelled. Its settings are kept, so you can enable it again.

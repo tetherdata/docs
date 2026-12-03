@@ -24,11 +24,9 @@ These have no screen in the app. Ask the agent.
 | Record supplier payments and the bills they settle | "We paid Acme $12,400 on Friday for invoices 881 and 882." |
 | Find billing mismatches between purchase orders, receipts and bills (three-way match) | "Which POs were billed for more than we received?" |
 | Break a case or kit back into its components | "Break 20 cases of GIFT-BOX back into units at the Reno warehouse." |
-| Reverse a production report filed with the wrong lot or quantity | "Reverse yesterday's production report on run 554." |
 | Write points into a time series (a hand count, a price that never reached your ERP) | "Record that we paid $4.10 per unit for BOTTLE-12 in October." |
 | Test a policy change without touching the live plan, then compare plans | "What happens to the plan if we turn off the 30-day MOQ policy for Acme?" |
 | Compare two plans, or see the plan as it was on a past date | "What changed between last week's plan and today's?" |
-| Check where lot balances and inventory disagree, or trace a lot | "Does inventory reconcile with the lot ledger in Dallas?" / "Where did lot L-2207 go?" |
 | Load a forecast workbook with a saved import template | "Load this forecast file." (attach the file) |
 | Set a SKU up like an existing one | "Set up the new SKUs like TEE-BLK-M." |
 | Run a setup audit before a plan run | "Is anything in our setup going to stop the plan from producing purchases?" |
@@ -38,19 +36,38 @@ These have no screen in the app. Ask the agent.
 Some jobs depend on features your organization has turned on — lot tracking, Shipments, Receiving (the movement ledger), and supplier bills. If the agent says it can't do one, ask Tether to turn the feature on.
 </Note>
 
+## Can the agent use our custom view's numbers?
+
+Where: **New chat** in the sidebar, or the [Claude or Grok connector](/agent/connect-claude-or-grok).
+
+Yes, if the view was built to share them. Name the view in your question: "What does our buying planner say to order this week?" The agent can also run a view's actions, after you approve them. You need the `custom_views:read` permission. It doesn't work in Slack or in scheduled standing reports.
+
+## Can the agent load our production plan?
+
+Where: **New chat** in the sidebar.
+
+Yes. Attach or paste the plan with each site, SKU, period and quantity, and ask: "Load this production plan for January." The agent shows which runs it would add, change or remove. Once you approve, they count as committed supply in the Supply Plan. You need the `planning:read` and `planning:write` permissions.
+
+## Can the agent cancel order lines?
+
+Where: **New chat** in the sidebar.
+
+Yes, for sales orders: "Cancel the 12 units still owed on order SO-1042, the warehouse is out." It cancels only what hasn't shipped, and needs a reason. For purchase, production and transfer orders, ask it to close the order instead.
+
 ## Everything the agent can do, by area
 
 | Area | What it can do | Example request |
 |------|----------------|-----------------|
 | **Forecasts** | Summaries, forecast vs actuals, accuracy, versions, consensus, model assignment; edit, scale, copy, shift, seed seasonally, wind down or delete forecasts | "Raise the June forecast for TEE-BLK by 15%." |
 | **Sales history** | Sales summaries and rows, sales by destination, history series totals, ranges and as-of values; write series points | "What did we sell on Amazon last quarter by SKU?" |
-| **Inventory** | On-hand, value, snapshot, changes, projection, alerts, inventory settings; adjust inventory | "What's our on-hand value by warehouse?" |
-| **Supply Plan and engine** | Plan versions and totals, recommendations (accept, reject with a reason), check a quantity against MOQ and pack size, next committed inbound, start an engine run, compare plans | "Why is there no purchase recommendation for MUG-12?" |
+| **Inventory** | On-hand, value, snapshot, changes, projection, inventory settings; adjust inventory | "What's our on-hand value by warehouse?" |
+| **Supply Plan and engine** | Plan versions and totals, recommendations (accept, take back an accepted one, reject with a reason), load a production plan as committed runs and list them, how full each capacity limit is, output against plan, production runs short of material, check a quantity against MOQ and pack size, next committed inbound, start an engine run, compare plans | "Why is there no purchase recommendation for MUG-12?" |
 | **Policies** | Which policies govern a SKU or location, a SKU's full setup, create / update / simulate / delete policies, production assignment, BOM ranking | "Which policies apply to TEE-BLK-M in Dallas?" |
-| **Orders** | Purchase, sales, transfer and production orders; open POs; receive deliveries, report production, ship; attach documents; import purchase orders; supplier bills and payments; CI/PL container loads | "Receive 480 units on PO-1042 line 2." |
+| **Orders** | Purchase, sales, transfer and production orders; open POs; receive deliveries, report production and reverse a report, ship; cancel what sales orders still owe; find an order by its current or earlier number; list shipments and change where one ships to; set how purchase orders are grouped; correct a posted date or received quantity; list production orders that will stop counting in the plan; match the stock ledger to on-hand; attach documents; import purchase orders and past receipts; supplier bills and payments; CI/PL container loads | "Receive 480 units on PO-1042 line 2." |
 | **Products** | Create, update, import and archive SKUs; SKU groups; attributes; BOMs | "Create these 40 SKUs from the attached sheet." |
 | **Supply network** | Warehouses, suppliers, supplier capabilities, channels and their availability and prices, flow lanes, lead times, production lines | "Set the lead time from Acme to Dallas to 45 days." |
-| **Lots** | Lots, balances, allocations, lot settings, reallocation, reconciliation, tracing | "Which lots of SAUCE-8 expire this month?" |
+| **Lots** | Lots, balances, allocations, lot settings, reallocation, reconciliation, tracing; import past lot shipments; record open lot picks as shipped | "Which lots of SAUCE-8 expire this month?" |
 | **Standing reports** | Create, run, change and retire recurring reports | "Stop my Monday stockout report." |
-| **Setup and integrations** | Setup audit, register an integration, run a sync | "Run the Shopify sync now." |
+| **Setup and integrations** | Setup audit, list integrations, register an integration, run a sync | "Run the Shopify sync now." |
+| **Custom views** | Read the figures in your organization's [custom views](/custom-views/overview) and run their actions, where the view offers them | "What does our buying planner say to order this week?" |
 | **Session tools** | Read and build files (CSV, Excel, PDF, images), make a download, remember facts, plan multi-step work, search past sessions and these help docs | "Turn this into an Excel file I can download." |

@@ -13,7 +13,7 @@ Where: **Inventory → Custom views** (`/custom-views`).
 
 - The **Custom views** page lists every view in your organization with its name, comments and version. Search with **Search views**.
 - A view can also be placed in any sidebar section — for example your **Policy exceptions** view may sit under **Supply Chain**. Look there, or press **Cmd+K** and type its name.
-- A view shows in the sidebar only once it has a live version.
+- A view shows in the sidebar only once it has a live version, and that version has a page.
 
 <Note>
 You need custom views read permission (`custom_views:read`). Without it the page shows "not found". If the page says "Custom views aren't set up for this organization", ask Tether.
@@ -25,10 +25,37 @@ Only if that view was built to allow it. Some views let you change values or tak
 
 If you see "This view has changed since it was shown. Reload the page to use it.", reload and try again.
 
+## Comment on a custom view
+
+Where: **Inventory → Custom views → a view → Comments**.
+
+Click **Comments** at the top right of the view to read or add comments.
+
+## Where are a custom view's settings and tabs?
+
+Where: **Inventory → Custom views → a view → Expand header**.
+
+A view opens with its header folded. Click **Expand header** (the down arrow at the top right) to see **Settings** and the **View**, **Triggers** and **Develop** tabs. You see only the ones your permissions allow. For work a view does on a schedule, see [Triggers](/custom-views/triggers).
+
+## Check a change before everyone sees it, or go back to an earlier version
+
+Where: **Inventory → Custom views → a view → Expand header → Develop**. You need custom views write permission (`custom_views:write`).
+
+- **Check a change:** under **Staging**, click **Open**. Only editors see it, and nothing it does is saved to your data. Click **Publish staging** to make it live for everyone.
+- **Go back:** under **Versions**, click **⋯ → Restore this version**. Click **Changes** first to see what changed in a version.
+
+If there is no **Staging** section, the view publishes changes straight away. An admin or the view's creator can change that under **Settings → Publishing**.
+
 ## Archived views
 
 People with custom views write permission (`custom_views:write`) can click **Show archived views** on the **Custom views** page to see retired views.
 
 ## How do I get a custom view built or changed?
 
-Ask Tether. Send the sheet or report you use today and what you want it to show. Tether builds the view, and editors choose where it appears in the sidebar with **Show in nav**.
+Ask Tether. Send the sheet or report you use today and what you want it to show. Tether builds the view.
+
+## Choose where a custom view appears in the sidebar
+
+Where: **Inventory → Custom views → a view → Expand header → Settings → Show in nav**.
+
+Pick a sidebar section. It applies to everyone in your organization. You need custom views write permission (`custom_views:write`).
