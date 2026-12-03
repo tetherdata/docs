@@ -5,7 +5,7 @@ description: "Which systems can Tether connect to? Where: Settings → Integrati
 
 # Supported services
 
-Tether connects directly to the 19 services on this page. Each section lists what the service syncs into Tether (its **capabilities**, or data types) and the credential fields you fill in when you create the integration, using the labels you see on screen.
+Tether connects directly to the 18 services on this page. Each section lists what the service syncs into Tether (its **capabilities**, or data types) and the credential fields you fill in when you create the integration, using the labels you see on screen.
 
 To connect one, go to **Settings → Integrations → Data Ingestion** and click **New Integration**. See [Integration setup](/integrations/setup) for the steps.
 
@@ -25,7 +25,6 @@ A service's capabilities are what it *can* sync. Each integration turns on only 
 | [Apparel Magic](#apparel-magic) | Apparel ERP | Products, Sales Orders, Purchase Orders, Warehouse Inventory |
 | [Brewman](#brewman) | Brewery WMS | Sales Orders |
 | [Snowflake](#snowflake) | Data warehouse | Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders, Bills of Materials, Item Sources, Baselines, History Series |
-| [Snowflake (Fullwell)](#snowflake-fullwell) | Data warehouse (Amazon shared view) | Sales History |
 | [Google BigQuery](#google-bigquery) | Data warehouse | Sales History, Products, Channels, Pricing, Pending Sales, Sales Forecast, Forecast Versions, History Series |
 | [Amazon Redshift](#amazon-redshift) | Data warehouse | Sales Orders, History Series |
 | [TrackStar](#trackstar) | Hub for many 3PLs and WMSs | Warehouse Inventory, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments |
@@ -42,7 +41,7 @@ A service's capabilities are what it *can* sync. Each integration turns on only 
 Tether has **no direct connection** to these systems today:
 
 - **Cin7**
-- **Amazon Seller Central / Amazon SP-API** — Amazon data can reach Tether through [Snowflake (Fullwell)](#snowflake-fullwell) or a [TrackStar](#trackstar) connector such as Fulfillment by Amazon (`fba`).
+- **Amazon Seller Central / Amazon SP-API** — Amazon data can reach Tether through a data warehouse such as [Snowflake](#snowflake), or through a [TrackStar](#trackstar) connector such as Fulfillment by Amazon (`fba`).
 - **TikTok Shop**
 - **QuickBooks**
 - **Xero**
@@ -166,20 +165,6 @@ Where: **Settings → Integrations → Data Ingestion → New Integration → Sn
 | **Table Prefix** | *Optional.* Prefix of the tables Tether reads, for example `TETHER__` |
 | **Sales Start Date** | *Optional.* For example `2025-01-01` |
 | **Units Per Pallet Column** / **Pallet Unit Column** | *Optional.* Columns holding pallet pack figures |
-
-## Snowflake (Fullwell)
-
-Where: **Settings → Integrations → Data Ingestion → New Integration → Snowflake (Fullwell)**.
-
-**Syncs:** Sales History, from a Pattern-managed Amazon shared view in Snowflake.
-
-| Field | Notes |
-|-------|-------|
-| **Account** | Snowflake account |
-| **Username** / **Password** | A Snowflake user |
-| **Database** / **Schema** / **Role** / **Warehouse** | Where the shared view lives |
-| **Sales View Name** | *Optional* |
-| **Sales Start Date** | *Optional* |
 
 ## Google BigQuery
 
