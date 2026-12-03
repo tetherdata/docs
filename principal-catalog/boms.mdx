@@ -5,7 +5,7 @@ description: "Build and maintain bills of materials — components, outputs, and
 
 # BOMs
 
-A bill of materials (BOM) defines how a SKU is produced: the components it consumes, the outputs it yields, and what each output is to the bill: its main product, a co-product or a by-product. Manage BOMs at `/principal/boms` in the **Principal Catalog** section.
+A bill of materials (BOM) defines how a SKU is produced: the components it consumes, the outputs it yields, and what each output is to the bill: its main product, a co-product or a by-product. Manage BOMs under **Products → BOMs** (`/principal/boms`).
 
 <Note>
 Your organization may use a different name for BOMs. Administrators can rename catalog terms in **Settings** → **Terminology**. See [Terminology](/administration/terminology).
@@ -27,7 +27,7 @@ Status is only where the BOM is in its life. Production rules decide whether the
 
 Each row also shows:
 
-- **On**: where the BOM is on. It reads **On at True Spice** (on at one site), **On at N of M** (on at some of the SKU's sites), **On everywhere** (on at every one of several sites) or **Off**. A **Draft** BOM reads **Draft**. Click it to pick the sites the BOM runs at (see [Picking a BOM's sites](#picking-a-boms-sites)).
+- **On**: where the BOM is on. It reads **On at Northside Foods** (on at one site), **On at N of M** (on at some of the SKU's sites), **On everywhere** (on at every one of several sites) or **Off**. A **Draft** BOM reads **Draft**. Click it to pick the sites the BOM runs at (see [Picking a BOM's sites](#picking-a-boms-sites)).
 - **Plan runs it at**: the sites where this is the BOM the plan uses for the SKU, by the site's ranking or, with no ranking, the oldest BOM that is on there.
 
 - **Search** by BOM name, notes, or the code or name of a SKU the BOM produces.
@@ -117,9 +117,9 @@ A SKU can have several BOMs, for example one per co-packer. Whether a BOM runs a
 
 | Level | The rule | Example |
 |-------|----------|---------|
-| One BOM at one site | Names the SKU, the site (or a line there), and the BOM | "FG0373 · True Spice · TS BOM → yes" turns on only the TS BOM at True Spice |
-| One BOM everywhere | Names the SKU and the BOM, and no site | "FG0373 · IB BOM → yes" turns on the IB BOM at every production site |
-| The whole SKU at a site | Names the SKU and the site, and no BOM | "FG0373 · Mamata → yes" turns on every BOM of FG0373 at Mamata |
+| One BOM at one site | Names the SKU, the site (or a line there), and the BOM | "SKU100 · Northside Foods · Northside BOM → yes" turns on only the Northside BOM at Northside Foods |
+| One BOM everywhere | Names the SKU and the BOM, and no site | "SKU100 · Harbor BOM → yes" turns on the Harbor BOM at every production site |
+| The whole SKU at a site | Names the SKU and the site, and no BOM | "SKU100 · Riverbend → yes" turns on every BOM of SKU100 at Riverbend |
 
 **No rule means off.** A BOM no enabled production rule covers is not planned at that site. There are no "no" rules: switching something off disables the rule that switches it on.
 
@@ -143,7 +143,7 @@ Whether a SKU is made is held by its own rules, not by its SKU groups. If the ru
 
 **Every switch shows a preview first.** It lists the rules it will add, disable, or split, and for each site the BOM it runs now and the BOM it will run afterwards, or that the site will stop making the SKU. Nothing changes until you confirm. If the rules change between the preview and your confirmation, you're asked to preview again.
 
-For example, Mamata makes FG0373 under "FG0373 · Mamata → yes" and ranks TS first, then IB. Switching IB off at Mamata previews: "Mamata: still runs TS. IB off here. IB still on at IB Foods." Confirming replaces the Mamata rule with "FG0373 · Mamata · TS → yes" and "FG0373 · Mamata · Evo → yes".
+For example, Riverbend makes SKU100 under "SKU100 · Riverbend → yes" and ranks Northside first, then Harbor. Switching Harbor off at Riverbend previews: "Riverbend: still runs Northside. Harbor off here. Harbor still on at Harbor Foods." Confirming replaces the Riverbend rule with "SKU100 · Riverbend · Northside → yes" and "SKU100 · Riverbend · Eco → yes".
 
 A switch is refused, and nothing changes, when:
 
@@ -163,7 +163,7 @@ Every switch on the pages previews and asks you to confirm before anything is wr
 | SKU's **Production** tab, **Assigned** | One per site or line | Switches the whole SKU on or off there |
 | BOM page, **Overview** → **Where it runs** | One per site | Switches this BOM on or off at that site |
 
-The confirmation shows **What the plan does after**, each site whose BOM changes, for example "Mamata: IB → TS" or "stops making it", and **Production rules written**: each rule it disables (−) and adds (+), and why. When the rule to change is shared with a SKU group, the confirmation also shows **Shared rules converted**, in the words of the example above, and counts the other SKUs' new rules in one line. **Confirm** applies exactly what the preview showed. If it's refused, the confirmation says why and **Confirm** stays off.
+The confirmation shows **What the plan does after**, each site whose BOM changes, for example "Riverbend: Harbor → Northside" or "stops making it", and **Production rules written**: each rule it disables (−) and adds (+), and why. When the rule to change is shared with a SKU group, the confirmation also shows **Shared rules converted**, in the words of the example above, and counts the other SKUs' new rules in one line. **Confirm** applies exactly what the preview showed. If it's refused, the confirmation says why and **Confirm** stays off.
 
 #### Picking a BOM's sites
 
@@ -173,7 +173,7 @@ Clicking a BOM's **On** cell, on the BOM list or on a SKU's **BOM** tab, opens i
 - **One row per site** that makes the SKU or could, with the BOM's switch there, its place in the site's ranking (**#1**, **#2**), **Plan runs** if it's the BOM the plan uses there, and why it's off (for example **Off here**).
 - **Add a site…** lists the SKU's other production sites. Picking one switches the BOM on there.
 
-For example, FG0001's AMAZON PKG BOM is off and True Spice makes FG0001 with the Honduras BOM. Opening AMAZON PKG's picker and switching it on at True Spice previews "True Spice: Honduras → AMAZON PKG" before anything is written.
+For example, SKU200's Small Pack BOM is off and Northside Foods makes SKU200 with the Dark Roast BOM. Opening Small Pack's picker and switching it on at Northside Foods previews "Northside Foods: Dark Roast → Small Pack" before anything is written.
 
 In the picker, use the arrows beside a site to move the BOM up or down that site's ranking. The confirmation shows the new order and which BOM the site would run under it. Confirming writes the site's BOM ranking (a `set_bom_preference` policy for that site and SKU), changing the site's own ranking in place if it has one. The ranking names the BOMs on at the site and any it already ranked; a BOM that is off there and unranked stays out of it unless you move it. If the site's ranking policy is turned off or holds other rules, the confirmation says so and nothing is written. A site that says **No ranking: the plan uses the oldest** has several BOMs on and none ranked.
 
@@ -189,11 +189,11 @@ A BOM's status is where it is in its life. It never switches a BOM on or off.
 | **Active** | Planned wherever an enabled production rule covers it. |
 | **Archived** | Kept as history; its components and outputs can't change. Archiving disables every production rule that names the BOM and removes it from every site's ranking. Making it Active again does not turn those rules back on: enable the ones you want. |
 
-To change a BOM's status, click its status on the BOM list, on the BOM's page, or in a SKU's **BOM** tab under **Made by**, and pick **Draft**, **Active** or **Archived**. Draft and Active save straight away. Archiving asks you to confirm first, because it switches the BOM off everywhere. For example, a new revision FG0001-BOM3-REV5 arrives as **Draft**: pick **Active** to make it plannable, then switch it on at the sites that should run it (see [Picking a BOM's sites](#picking-a-boms-sites)). You need permission to edit the catalog to change a status; without it the status is shown but can't be clicked.
+To change a BOM's status, click its status on the BOM list, on the BOM's page, or in a SKU's **BOM** tab under **Made by**, and pick **Draft**, **Active** or **Archived**. Draft and Active save straight away. Archiving asks you to confirm first, because it switches the BOM off everywhere. For example, a new revision SKU200-BOM3-REV5 arrives as **Draft**: pick **Active** to make it plannable, then switch it on at the sites that should run it (see [Picking a BOM's sites](#picking-a-boms-sites)). You need permission to edit the catalog to change a status; without it the status is shown but can't be clicked.
 
 ### New revisions from a connected system
 
-When your BOMs come from a connected system such as NetSuite, a formula change there is a new revision of the BOM, for example **FG0373-BOM1-REV2** after **FG0373-BOM1-REV1**. Each sync keeps every revision's components in step with the source and changes nothing else.
+When your BOMs come from a connected system such as NetSuite, a formula change there is a new revision of the BOM, for example **SKU100-BOM1-REV2** after **SKU100-BOM1-REV1**. Each sync keeps every revision's components in step with the source and changes nothing else.
 
 - **A new revision arrives as a Draft BOM** on the SKU it makes, named for the revision. It has no production rules and no place in any site's ranking, so it runs nowhere.
 - **The previous revision is untouched.** It keeps its status and its rules, and keeps running wherever it ran.
