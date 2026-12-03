@@ -1,6 +1,6 @@
 ---
 title: Bulk actions
-description: "Every place Tether lets you change many things at once. Answers: Can I update many inventory counts at once? How do I mark many orders as shipped? Can I import orders from a CSV or spreadsheet? How do I create many SKUs at once? Where: Inventory → Edit quantities / Upload Inventory, Sales → Orders → Mark shipped, the agent for spreadsheets of purchase orders."
+description: "Every place Tether lets you change many things at once. Answers: Can I update many inventory counts at once? How do I mark many orders as shipped? How do I cancel several lines on a sales order? Can I import orders from a CSV or spreadsheet? How do I create many SKUs at once? Where: Inventory → Edit quantities / Upload Inventory, Sales → Orders → Mark shipped, the agent for spreadsheets of purchase orders."
 ---
 
 # Bulk actions
@@ -22,6 +22,14 @@ See [Inventory adjustments](/inventory/adjustments).
 **Where:** **Sales** → **Orders** → tick the orders → **Mark shipped**.
 
 Tick the Shopify orders you've shipped in the order list. A bar appears beneath the list with **Mark shipped (*n*)**. Give one reason for all of them and confirm. Tether answers each order on its own and lists any it couldn't mark, with why. A single order also has its own **Mark shipped** button.
+
+## How do I cancel several lines on a sales order?
+
+**Where:** **Sales** → **Orders** → open an order → tick lines in the **Lines** table → **Cancel lines (*n*)**.
+
+This cancels what the ticked lines still owe; units already shipped stay shipped. Say **Why**, then confirm. It can't be undone, and nothing changes in the store or system the order came from. To cancel everything the order still owes, use **Cancel Order** on the same page. If the order can't be cancelled, Tether says why.
+
+Cancelling by line is for organizations using the movement ledger, and needs `sales_orders:write` or `admin:access`. See [Sales orders](/sales/orders).
 
 ## Can I import orders from a CSV or spreadsheet?
 

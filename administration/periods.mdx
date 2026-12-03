@@ -20,7 +20,7 @@ The page has three tabs:
 | **Configuration** | The **Enable Custom Time Periods** switch, the current mapping and its periods, and **Display Preferences** (how period and fiscal-year labels look) |
 | **Mappings** | Your uploaded **Period Mappings**, and **Upload New Mapping** |
 
-Uploading and switching need an Admin-level role; others can view the page.
+Uploading and switching need `periods:write`; others can view the page.
 
 ## How do I set up a 4-4-5 fiscal calendar?
 
@@ -59,4 +59,4 @@ Follow the steps above. To change your calendar later, upload a new mapping the 
 
 ## Why can't I see Period Management?
 
-Your role doesn't include it. Ask an Admin.
+It needs `settings:period-management:access`. An Admin can check who has it.
