@@ -17,7 +17,7 @@ A service's capabilities are what it *can* sync. Each integration turns on only 
 
 | Service | Kind of system | What it syncs |
 |---------|----------------|---------------|
-| [Shopify](#shopify) | E-commerce store | Sales Orders, Products, Warehouse Inventory, Fulfillment |
+| [Shopify](#shopify) | E-commerce store | Sales Orders, Products, Warehouse Inventory, Fulfillment, Pricing. Sends back: Shipment Fulfillment, Store Stock, Item Cost |
 | [NetSuite](#netsuite) | ERP | Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders |
 | [SAP Business One](#sap-business-one) | ERP | Products, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments |
 | [Acumatica](#acumatica) | ERP | Products, Sales Orders, Sales History, Warehouse Inventory |
@@ -27,7 +27,7 @@ A service's capabilities are what it *can* sync. Each integration turns on only 
 | [Snowflake](#snowflake) | Data warehouse | Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders, Bills of Materials, Item Sources, Baselines, History Series |
 | [Google BigQuery](#google-bigquery) | Data warehouse | Sales History, Products, Channels, Pricing, Pending Sales, Sales Forecast, Forecast Versions, History Series |
 | [Amazon Redshift](#amazon-redshift) | Data warehouse | Sales Orders, History Series |
-| [TrackStar](#trackstar) | Hub for many 3PLs and WMSs | Warehouse Inventory, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments |
+| [TrackStar](#trackstar) | Hub for many 3PLs and WMSs | Warehouse Inventory, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments, Kit Builds. Sends back: Shipment Fulfillment, Store Stock |
 | [ShipBob](#shipbob) | 3PL / fulfillment network | Warehouse Inventory, Inbound Shipments |
 | [UNIS](#unis) | 3PL (WISE WMS) | Warehouse Inventory, Inbound Shipments |
 | [Floship](#floship) | 3PL | Warehouse Inventory |
@@ -52,7 +52,11 @@ If your data lives in one of these, it can still reach Tether through another co
 
 Where: **Settings → Integrations → Data Ingestion → New Integration → Shopify**.
 
-**Syncs:** Sales Orders, Products, Warehouse Inventory, and Fulfillment. Fulfillment is delivered by Shopify webhooks as orders are created, fulfilled, cancelled or refunded, so it needs no schedule; Sales Orders and Fulfillment can't both be on for one integration. A Shopify Fulfillment integration can also use **Inventory write-back** to publish a Tether warehouse's sellable stock as the store's Shopify availability.
+**Syncs:** Sales Orders, Products, Warehouse Inventory, Fulfillment and Pricing. Fulfillment is delivered by Shopify webhooks as orders are created, fulfilled, cancelled or refunded, so it needs no schedule; Sales Orders and Fulfillment can't both be on for one integration. A Shopify Fulfillment integration can also use **Inventory write-back** to publish a Tether warehouse's sellable stock as the store's Shopify availability.
+
+**Pricing** reads each variant's price into Tether as the SKU's Sales price on the channel the store's orders go to. The integration must feed exactly one channel.
+
+**Sends back to Shopify:** Shipment Fulfillment (shipments, as Shopify fulfillments), Store Stock (how much of each SKU the store may sell) and Item Cost (each SKU's Standard cost, as the item's cost in Shopify). These start switched off.
 
 | Field | Notes |
 |-------|-------|
@@ -95,6 +99,7 @@ Where: **Settings → Integrations → Data Ingestion → New Integration → SA
 | **Sales: First Read Changed Since (YYYY-MM-DD)** | *Optional* |
 | **Sales: Invoices Dated From (YYYY-MM-DD)** | *Optional* |
 | **Sales: Customers Read Elsewhere (BP codes, comma-separated)** | *Optional.* Business partner codes, for example `C1003, C1034` |
+| **Sales: Read Open Sales Orders** | *Optional.* `true` also reads sales orders that are still open in SAP. Off unless you choose `true` |
 
 ## Acumatica
 
@@ -198,7 +203,10 @@ Where: **Settings → Integrations → Data Ingestion → New Integration → Am
 
 Where: **Settings → Integrations → Data Ingestion → New Integration → TrackStar**.
 
-**Syncs:** Warehouse Inventory, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments. TrackStar is a hub that connects to many 3PLs, warehouse management systems and carts, so it is how Tether reads most 3PLs that aren't on this page.
+**Syncs:** Warehouse Inventory, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments and Kit Builds. TrackStar is a hub that connects to many 3PLs, warehouse management systems and carts, so it is how Tether reads most 3PLs that aren't on this page.
+
+- **Kit Builds** (kits the warehouse built, with the components used) works only when the TrackStar connector is Extensiv 3PL Central. It starts switched off.
+- Tether can also send **Shipment Fulfillment** and **Store Stock** back through some TrackStar connections. Both start switched off.
 
 | Field | Notes |
 |-------|-------|
@@ -290,3 +298,4 @@ Where: **Settings → Integrations → Data Ingestion → New Integration → SP
 | Field | Notes |
 |-------|-------|
 | **Client ID** / **Client Secret** | Your SPS Commerce Transaction API credentials |
+| **Purchase order folder** | The mailbox folder your retailers' purchase orders arrive in, for example `out/PO/` |

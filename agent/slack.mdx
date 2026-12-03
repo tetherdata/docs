@@ -7,6 +7,10 @@ description: "Can I ask Tether questions from Slack? Where: Settings → Agent �
 
 Once your Slack workspace is connected, anyone in it can ask the agent questions — inventory, open POs, recommendations, forecasts, sales — without opening Tether.
 
+<Warning>
+Anyone who can message the bot can read your inventory, orders, forecasts and sales, even without a Tether login. The bot answers with its own read-only access, not each person's permissions.
+</Warning>
+
 ## How do I connect our Slack workspace?
 
 Where: **Settings → Agent → Agent Settings → Slack → Connect Slack**.
@@ -37,8 +41,6 @@ If it shows **Disconnected in Slack on** a date, the app was removed in Slack; c
 ## Can the Slack bot change data?
 
 No. In Slack the agent is read-only: it reads products, locations, inventory, open POs and orders, recommendations, forecasts, sales history and plans. It doesn't make changes, create files or save memories. Asked to change something, it tells you to do it in the Tether web app.
-
-People don't need a Tether login to ask in Slack — the bot uses its own read-only access, not each person's permissions.
 
 ## Limits
 

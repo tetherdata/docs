@@ -71,8 +71,10 @@ Each integration syncs one or more data types. How each arrives:
 | **Baselines** | Baseline forecasts for demand models | Schedule |
 | **History Series** | Dated figures (for example prices or counts) | Schedule; set up by Tether |
 | **Fulfillment** | Order created, fulfilled, cancelled and refunded events | Webhook (Shopify) |
-| **Shipment Fulfillment** | Shipments Tether sends back to the source as fulfillments | Outbound; turned on by Tether |
+| **Kit Builds** | Kits a warehouse built, with the components each build used | Schedule; starts switched off |
+| **Shipment Fulfillment** | Shipments Tether sends back to the source as fulfillments | Outbound; starts switched off. Turn it on with **Enabled** on its [capability card](#capability-cards) |
 | **Store Stock** | How much of each SKU the store may sell | Outbound; turned on by Tether |
+| **Item Cost** | Each SKU's Standard cost, written to the store as the item's cost | Outbound; turned on by Tether |
 
 On the dashboard and capability cards, data types and delivery can show as raw codes, for example `sales_orders (cron_pull)` or `fulfillment (webhook_push_direct)`.
 

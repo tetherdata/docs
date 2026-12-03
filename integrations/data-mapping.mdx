@@ -1,6 +1,6 @@
 ---
 title: "How Tether reads your data (data mapping)"
-description: "Why did an order land in this channel or warehouse? How Tether interprets what an integration sends — each connection has a rule set Tether configures that decides the channel, the shipping warehouse, which SKU a line matches and how inventory is counted. Changes go through Tether support. Unmapped SKUs and channels show on the sync's Execution Detail."
+description: "Why did an order land in this channel or warehouse? How Tether interprets what an integration sends — each connection has a rule set Tether configures that decides the channel, the shipping warehouse, which SKU a line matches and how inventory is counted. Changes go through Tether support. Codes that match nothing in Tether are listed on Settings → Integrations → Unknown codes."
 ---
 
 # How Tether reads your data (data mapping)
@@ -32,6 +32,8 @@ Yes, through Tether support. The rule sets are configured by Tether staff for ea
 
 ## Where do records that didn't match show up?
 
-Where: **Settings → Integrations → Data Ingestion → an integration → Executions → a run**.
+Where: **Settings → Integrations → Unknown codes**.
 
-When a record names a SKU or channel Tether doesn't know, the run's **Execution Detail** flags it as an unmapped SKU or unmapped channel, with the orders it affects and a CSV download. See [Sync history](/integrations/sync-sessions) and [Integration troubleshooting](/integrations/troubleshooting#unmapped-skus).
+[Unknown codes](/integrations/unknown-codes) lists every code that matches nothing in Tether, across all your integrations, and lets you link, create or dismiss each one.
+
+To check one sync, go to **Settings → Integrations → Data Ingestion → an integration → Executions → a run**. When a record names a SKU or channel Tether doesn't know, the run's **Execution Detail** flags it as an unmapped SKU or unmapped channel, with the orders it affects and a CSV download. See [Sync history](/integrations/sync-sessions) and [Integration troubleshooting](/integrations/troubleshooting#unmapped-skus).
