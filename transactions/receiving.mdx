@@ -8,7 +8,7 @@ description: "Where: Transactions → Receiving tab, or an order → Report a re
 Receiving records goods arriving at a location against an open purchase order, transfer or production run. Each receipt adds stock at the location where it arrived, and the order's **Received** and **Open** quantities update.
 
 <Info>
-  Receiving is on accounts with the new order screens. You need permission to receive orders. Warehouse staff with only receiving access open Transactions straight on the **Receiving** tab and see nothing else. If you don't see **Receiving**, ask your admin or Tether.
+  Receiving is on accounts with the new order screens. If you can receive orders (`orders:receive`) but can't create or edit them, Transactions opens on the **Receiving** tab and shows nothing else. If you don't see **Receiving**, ask your admin or Tether.
 </Info>
 
 ## How do I receive a purchase order?
@@ -55,7 +55,7 @@ For lot-tracked SKUs, each receipt needs at least one lot row:
 - **Lot code**
 - **Expiration date** (Tether doesn't suggest one)
 - **Supplier lot code**, if the supplier has its own
-- **Lot quantity**: split the delivery across several lots by adding rows. Use **Remove lot row** to delete one.
+- **Quantity**: split the delivery across several lots by adding rows. Use **Remove lot row** to delete one.
 
 The lot then appears on the Lots page with the order it came from.
 
@@ -76,6 +76,12 @@ Other warnings you may see:
 - The source would go negative (for transfers). You can still post.
 - The date is far in the past. Confirm it, then post again.
 - Someone else reported against the line while you were counting. Check their receipt first.
+
+## How do I lower a received quantity that's too high?
+
+**Where:** the in-app agent chat. There's no button for this.
+
+If a purchase or production line shows more received than really arrived, and the location's stock is already right, ask the agent, for example: "PO 1234 shows 120 received of SKU100, but only 100 arrived. Stock is right. Correct the received quantity." The agent shows the change and asks you to confirm. The line's received quantity drops and stock stays the same. You need `orders:receive`. It doesn't work on lot-tracked lines. If the stock is wrong too, [adjust inventory](/inventory/adjustments) instead.
 
 ## How do I receive a container or shipment?
 

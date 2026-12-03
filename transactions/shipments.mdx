@@ -1,6 +1,6 @@
 ---
 title: Shipments
-description: "Where: Transactions → Shipments. Put PO lines on a container or other shipment, split a line across two shipments, move or take lines off, track a container's milestones, add freight and duty costs to landed cost, receive a shipment, and load a factory packing list (CI/PL) with the agent."
+description: "Where: Transactions → Shipments. Put PO lines on a container or other shipment, split a line across two shipments, move or take lines off, track a container's milestones, send a container to another warehouse (Change ship-to), see warehouse receipts that weren't posted, add freight and duty costs to landed cost, receive a shipment, and load a factory packing list (CI/PL) with the agent."
 ---
 
 # Shipments
@@ -16,7 +16,7 @@ A shipment is a container, LCL booking, air shipment or truck that carries lines
 **Where:** Transactions → Shipments.
 
 Switch between **Shipments** (one row per shipment) and **Lines** (one row per order line on a shipment).
-- **Shipments** columns: **Shipment**, **CI number**, **Mode**, **Status**, **Costs**, **Load date**, **Leaves**, **Delivery**, **Orders**, **Lines**, **CBM**, **Notes**.
+- **Shipments** columns: **Shipment**, **CI number**, **Mode**, **Status**, **Ship to**, **Costs**, **Load date**, **Leaves**, **Delivery**, **Orders**, **Lines**, **CBM**, **Notes**. **Ship to** reads **Mixed** when lines still to arrive go to more than one warehouse.
 - **Lines** columns include **PO**, SKU, **Cartons**, **CBM**, **Shipment**, **Line ETA**, **Destination**, **Final destination** and **Ready date**.
 
 Search with **Search by number or CI**. If Settings → Shipments → **Search by SKU only** is on, the box searches by SKU instead.
@@ -38,7 +38,8 @@ Search with **Search by number or CI**. If Settings → Shipments → **Search b
 From the shipment:
 1. Open the shipment and click **Add lines**.
 2. Optionally narrow by **Bound for** (destination).
-3. Enter the quantity to load for each open line (columns **Order**, **Destination**, **Final destination**, **Ready**, **Open**, **Cartons**), and add them.
+3. Enter the quantity to load for each open line (columns **Order**, **Destination**, **Final destination**, **Ready**, **Open**, **Cartons**), and click **Stage N lines**.
+4. Click **Save load**. Nothing is loaded until you do.
 
 From the order:
 1. On the order's **Lines** tab, click **Put on shipment** on a line.
@@ -52,8 +53,30 @@ Loading less than the line's open quantity splits the line. The rest stays open 
 
 Enter **Quantity to split off**, choose whether it **Comes off this shipment** or **Goes on a new shipment** (and the **Mode of the new shipment**), and confirm. Other line actions:
 - **Move**: pick another shipment for the line.
-- **Take off**: removes the line from the shipment. It stays open on its order.
+- **Take off**: removes the line from the shipment when you click **Save load**. It stays open on its order.
 - **Final destination**: where the goods go after the first destination. It defaults to **Same as destination**.
+
+## How do I send a container to another warehouse?
+
+**Where:** Transactions → Shipments → the shipment → **Change ship-to**.
+
+1. Open the shipment and click **Change ship-to**.
+2. Pick the new warehouse. Tether lists which lines move and which stay.
+3. Click **Change ship-to** to confirm.
+
+Every line that moves now arrives at the new warehouse, so receiving and on-order quantities follow. Each order records the change. A PO you already printed doesn't change, so reprint it if the supplier needs the new address.
+
+You need permission to edit orders (`orders:edit`). The button only shows while something is still to arrive. If it's greyed out, save or cancel your unsaved load changes first.
+
+## Why do some lines stay when I change ship-to?
+
+**Where:** the shipment → **Change ship-to** → the preview.
+
+The preview gives the reason under each line that stays:
+- Everything on it has arrived, or it was closed.
+- Part of it has arrived. Split what's still to come onto its own line, then change the ship-to again.
+- The supplier has already billed it.
+- Its goods have been dispatched, or go on from its destination.
 
 ## How do I track a container?
 
@@ -87,6 +110,38 @@ If Settings → **Shipments** → **Orders follow shipment status** is on, order
 3. Set **Receive at**, any **Lots**, and **Arrived on**, then post.
 
 Single lines can also be received from Transactions → **Receiving**. See [Receiving](/transactions/receiving).
+
+## The warehouse received my PO. Why does it still show open?
+
+**Where:** Transactions → Shipments → **Receipts not posted**.
+
+If your warehouse sends its receipts to Tether, some can be kept off the order. **Receipts not posted** lists them. Search by receipt, SKU or the number the receipt named. The columns include:
+- **Receipt**: the warehouse's own number for it.
+- **Counted**: the units the warehouse counted.
+- **It named**: the PO or container number on the receipt.
+- **Why not posted**: see the next section.
+- **Still posted**: units this receipt added earlier that still count as received.
+
+You can't change anything on this page. If the receipt isn't listed, record it yourself in [Receiving](/transactions/receiving) or ask Tether to check the warehouse's feed.
+
+## What does "Why not posted" mean on a receipt, and how do I fix it?
+
+**Where:** Transactions → Shipments → **Receipts not posted** → **Why not posted**.
+
+| Why not posted | What to do |
+|---|---|
+| **SAP owns receipts on this order** | Receive it in SAP. Tether takes the receipt from there. |
+| **Not linked to this order** | The receipt's PO number doesn't name the order. Correct the number at the warehouse, or ask Tether to link it. |
+| **Its PO# is the number of more than one SAP document** | Ask Tether which order it should go on. |
+| **Its PO# is the number of more than one open order** | Work out which order it belongs to and record it there in [Receiving](/transactions/receiving). |
+| **Another source counted this line** | Nothing. The goods are already counted from another system. |
+| **Its order is one Tether shows completed** | Check what that order already received, so the goods aren't counted twice. |
+
+## What are receipt holds on a shipment?
+
+**Where:** the shipment → **Lines** → **Receipt holds**.
+
+The **Receipt holds** column only shows when a line has one. It marks a difference between what was counted and what was expected, for example **24 over · held** or **40 short · held**. Once settled, it reads **released**.
 
 ## Can the agent load a factory packing list onto containers?
 

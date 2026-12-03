@@ -9,7 +9,7 @@ You create purchase orders, transfers, production orders and sales orders from t
 - **New order** (with **Import orders** and **Report production**): most accounts. Opens the order editor described below.
 - **Create Draft Transaction**: older accounts that haven't moved to the new order screens. See [Older accounts: Create Draft Transaction](#older-accounts-create-draft-transaction).
 
-You need permission to create transactions. If you see neither button, ask your admin.
+**New order** and **Import orders** need permission to edit orders (`orders:edit`). If you see neither button, ask your admin.
 
 ## How do I create a purchase order?
 
@@ -18,12 +18,24 @@ You need permission to create transactions. If you see neither button, ask your 
 1. Go to **Transactions** and click **New order**. The **Create order** page opens.
 2. In **Kind**, choose **Buy — purchase**. If your org has its own order types, the field is called **Type**: pick a type such as "PO · Purchase".
 3. Choose the **Supplier** and **Default destination** (the location that receives the goods).
-4. Optionally fill **PO number** (leave it blank and Tether assigns one), **Incoterms**, **Order date** and **Expected arrival**.
+4. Optionally fill **PO number** (leave it blank and Tether assigns one), **Incoterms**, **Order date** and **Expected arrival** (see [arrival dates](#why-does-the-order-say-first-stop-arrival)).
 5. Under **Items**, click **Add line** for each SKU. Enter **Ordered** quantity, **Unit**, **Unit price** and **Currency**. A line can have its own **Destination** and **Final destination** if it goes somewhere other than the default.
 6. Add freight, duty or other charges under **Other costs** if you know them.
 7. Click **Preview & apply**. Check the changes, then click **Apply · N changes**. Nothing is saved until you apply.
 
 Or click **Save draft** to finish later.
+
+## Why does the order say First-stop arrival?
+
+**Where:** Transactions → **New order** or **Edit order** → the arrival date.
+
+The date reads **Expected arrival** on most orders. When a line has a **Final destination** past its **Destination**, it reads **First-stop arrival** instead: the day the goods reach the first destination. After you save, the order page also shows **Expected arrival**, the day they reach the final one, which Tether works out.
+
+## Can Tether fill in arrival dates from lead times?
+
+**Where:** Settings → Supply planning → **Plan approval** → **Arrival dates on new orders**. You need `planning:configure`.
+
+Yes. Turn on **Fill arrival dates from lead times** (off by default). Each line of a new purchase order then arrives on the order date plus the supplier's lead time. A date you type is never changed, and existing orders keep their dates.
 
 ## How do I create a transfer between warehouses?
 

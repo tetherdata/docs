@@ -1,6 +1,6 @@
 ---
 title: The order page
-description: "Where: Transactions → click an order. The order page tabs (Overview, Lines, Activity, Documents, Terms); edit quantities on the Lines tab; Edit order; download the PO PDF to send your supplier; close an order short, cancel, write off; reopen; archive and restore; correct the supplier; see the history of changes."
+description: "Where: Transactions → click an order. The order page tabs (Overview, Lines, Activity, Documents, Terms); edit quantities on the Lines tab; Edit order; download the PO PDF to send your supplier; close an order short, cancel, write off; reopen; archive and restore; correct the supplier or a received or shipped date; see the history of changes."
 ---
 
 # The order page
@@ -20,8 +20,8 @@ Header buttons:
 
 | Tab | What it shows |
 |---|---|
-| **Overview** | Header fields: **Reference**, **Type**, **Status**, **Source**, **Destination**, **Ordered date**, **Expected arrival**, **Incoterms**, **Ship to**, **Internal notes**, **Instructions** and more. Also the **Case file** card. |
-| **Lines** | Each line with **Ordered**, **Shipped**, **Received**, **Open** and **% received**, plus dates, lot and destination. |
+| **Overview** | Header fields: **Reference**, **Type**, **Status**, **Source**, **Destination**, **Ordered date**, **Expected arrival**, **Incoterms**, **Ship to**, **Internal notes**, **Instructions** and more. Also **Posted dates** and the **Case file** card. |
+| **Lines** | Each line with **Ordered**, **Shipped**, **Received**, **Open** and **% received**, plus dates, lot, destination and the line's own **Status** (**On order**, **In transit**, **Part received**, **Received**, or how it was closed). Finished production lines have **View run**. |
 | **Activity** | Everything recorded on the order, with a **Show** filter. |
 | **Documents** | The order's paperwork (PO PDF and others) to view or export. |
 | **Terms** | Purchase orders: **Payment terms**, **Receipt tolerance**, **Confirm by** and the due schedule. |
@@ -42,6 +42,30 @@ On the Lines tab:
 - Switch between **Line list** and **Size run** (if your PO template uses size runs). **Export** downloads the size run as **CSV** or **Excel (.xlsx)**.
 - Use **Search lines** to find a SKU.
 - **% received** can go above 100% when more arrived than was ordered.
+
+## Why are there two arrival dates on an order?
+
+**Where:** order page → **Overview** and **Lines** tabs.
+
+Most orders have one date, **Expected arrival**, which you can edit. When a line goes on past its first destination to a **Final destination**, the order shows two:
+- **First-stop arrival**: when the goods reach the first destination. This is the date you edit.
+- **Expected arrival**: when they reach the final destination. Tether works it out, so you can't edit it.
+
+## How do I correct the date an order was received or shipped?
+
+**Where:** order page → **Overview** → **Posted dates** → **Correct date**.
+
+1. Under **Posted dates**, find the receipt or shipment and click **Correct date**.
+2. Set **When it actually happened**. Tether shows what will move.
+3. Answer **Why is it being corrected?** and confirm with **Correct received date** or **Correct ship date**.
+
+Tether moves the stock movements to the new day and keeps the originals in the history. You need `inventory:adjust`, plus `orders:receive` for a receipt or `orders:fulfill` for a shipment. Archived orders can't be corrected. For a production run, see [Report production](/transactions/report-production#how-do-i-correct-the-date-of-a-production-report).
+
+## What did the warehouse ship on my transfer?
+
+**Where:** a transfer's order page → **Overview** → **Shipped by the warehouse**.
+
+This card only shows when the warehouse the transfer leaves reports its shipments to Tether. Click **Show the N lines** to see each line's **Reported** and **Shipped** quantity. A badge such as **2 not shipped** means the warehouse reported lines that Tether didn't ship on the transfer. **Not shipped because** gives the reason, and those lines moved no stock.
 
 ## How do I download the PO PDF to send to my supplier?
 
@@ -82,7 +106,7 @@ Click **⋯** → **Reopen order**. The order goes back to open, and its remaini
 
 **Where:** order page → **⋯** → **Archive…** / **Restore**, or the **⋯** menu on the Transactions list.
 
-Archiving takes an order off the working list without changing inventory. You can restore it any time. If units are still expected, the button reads **Stop expecting them (cancel), then archive**. Use **Delete** (Transactions list row menu) only for orders nothing has been posted against.
+Archiving takes an order off the working list without changing inventory. You can restore it any time. If units are still expected, the button reads **Stop expecting them (cancel), then archive**. Use **Delete** (Transactions list row menu) only for orders nothing has been posted against. Archiving, restoring and deleting need `orders:delete`. Without it, the list's row menu doesn't offer them.
 
 ## How do I correct the supplier on a PO?
 

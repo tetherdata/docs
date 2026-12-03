@@ -59,7 +59,6 @@
               "demand-forecasting/editing",
               "demand-forecasting/model-assignment",
               "demand-forecasting/edit-log",
-              "demand-forecasting/sales-history",
               "demand-forecasting/comparison",
               "demand-forecasting/admin",
               "demand-forecasting/algorithms"
@@ -108,7 +107,8 @@
           {
             "group": "Sales",
             "pages": [
-              "sales/orders"
+              "sales/orders",
+              "demand-forecasting/sales-history"
             ]
           },
           {

@@ -1,6 +1,6 @@
 ---
 title: Sales orders
-description: "Where: Sales → Orders. Find, filter and search sales orders; see why an order is Held by Tether; mark orders shipped; print a pick list; add a note; resend an order; refund; create a manual sales order; Settings → Sales orders (Build by, Automatic lots, Printing reserves lots)."
+description: "Where: Sales → Orders. Find, filter and search sales orders; see why an order is Held by Tether; mark orders shipped; print a pick list; add a note; resend an order; cancel an order or some of its lines; correct a ship date; refund; create a manual sales order; Settings → Sales orders (Build by, Automatic lots, Printing reserves lots)."
 ---
 
 # Sales orders
@@ -40,7 +40,15 @@ Type into **Search orders...**. Search matches:
 - the order's ID in the source system, or any number another system holds for it, such as the customer PO
 - from 3 characters up, the ship-to name, the customer name and the channel name
 
-To see customer details as columns, turn on the hidden columns **Customer**, **Tracking**, **Customer PO** and **Invoice number** from the table settings.
+To see customer details as columns, turn on the hidden columns **Customer**, **Customer email**, **Customer phone**, **Tracking**, **Customer PO** and **Invoice number** from the table settings.
+
+## How do I export the items that are held?
+
+**Where:** Sales → Orders → **Status** = **Held by Tether** → table settings.
+
+1. Filter **Status** to **Held by Tether**.
+2. In the table settings, turn on the columns **Held item**, **SKU** and **Held qty**.
+3. Export the list. It has one row per held item.
 
 ## Why is this order Held by Tether?
 
@@ -92,7 +100,30 @@ Use this for orders that already left on a label printed outside Tether. Tether 
 
 **Where:** Sales → Orders → the order → **Print pick list**.
 
-Open the order and click **Print pick list**. The pick list shows case sizes, and the **Build by** date if your org sets one. If you track lots and **Automatic lots** is on, it prints each line's lots and best-by dates. You need access to products for the button to work.
+Open the order and click **Print pick list**. The pick list shows case sizes, and the **Build by** date if your org sets one. If you track lots, it prints lots too: with **Automatic lots** on, the lots each line will take; with it off, the lots each line already holds. Weights print if your pick list [template](/administration/document-templates) includes them. You need access to products for the button to work.
+
+## How do I cancel an order or some of its lines?
+
+**Where:** Sales → Orders → the order → **Cancel Order**, or tick lines → **Cancel lines (N)**.
+
+1. Open the order. To cancel everything still to ship, click **Cancel Order**. To cancel some lines, tick them and click **Cancel lines (N)**.
+2. Read what will happen, fill in **Why** (required), and confirm. You can't undo it.
+
+The units go back to sellable stock, and Tether tells any warehouse it already sent them to. Units that already shipped stay shipped. This works on orders from your store as well as manual ones, but it doesn't change the order in your store. Cancel it there yourself if you need to.
+
+If **Cancel Order** is greyed out, hover over it for the reason, for example that another party ships the order. If it's missing, the order has nothing left to ship, you don't have permission to change sales orders, or you're on an older account, where only manual orders can be cancelled.
+
+## How do I correct a sales order's ship date?
+
+**Where:** Sales → Orders → the order → **Order Date** card → **Correct**, next to the shipped date.
+
+Click **Correct**, set **When it actually happened**, give a reason and confirm. If the order shipped on more than one day, pick the shipment first. You need `inventory:adjust` and `orders:fulfill`.
+
+## Where can I see which warehouses an order was sent to?
+
+**Where:** Sales → Orders → the order → **Routing history**.
+
+**Routing history** lists each time the order was sent, held, rejected or cancelled: **Date**, **What happened**, **Location**, **Reference**, **Items** and **Reason**. It only shows once there's something to list.
 
 ## Where do I add a note to an order?
 
@@ -118,7 +149,7 @@ After you create it, a manual order has extra buttons:
 - **Fulfill** records the shipment.
 - **Assign to** *warehouse* sends it to a connected warehouse.
 - **Refund** is for fulfilled orders. Tick **Restock** per line to put units back.
-- **Cancel Order**, **Edit Order** and **Delete**: Edit and Delete only work before you submit.
+- **Edit Order** and **Delete** only work before you submit.
 
 ## Sales order settings
 
