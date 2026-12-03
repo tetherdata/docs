@@ -5,7 +5,7 @@ description: "Which systems can Tether connect to? Where: Settings → Integrati
 
 # Supported services
 
-Tether connects directly to the 18 services on this page. Each section lists what the service syncs into Tether (its **capabilities**, or data types) and the credential fields you fill in when you create the integration, using the labels you see on screen.
+Tether connects directly to the 20 services on this page. Each section lists what the service syncs into Tether (its **capabilities**, or data types) and the credential fields you fill in when you create the integration, using the labels you see on screen.
 
 To connect one, go to **Settings → Integrations → Data Ingestion** and click **New Integration**. See [Integration setup](/integrations/setup) for the steps.
 
@@ -23,6 +23,8 @@ A service's capabilities are what it *can* sync. Each integration turns on only 
 | [Acumatica](#acumatica) | ERP | Products, Sales Orders, Sales History, Warehouse Inventory |
 | [Fishbowl](#fishbowl) | Inventory / ERP | Sales History, Warehouse Inventory |
 | [Apparel Magic](#apparel-magic) | Apparel ERP | Products, Sales Orders, Purchase Orders, Warehouse Inventory |
+| [VibeIQ](#vibeiq) | Product lifecycle (PLM) system | Products |
+| [Airtable](#airtable) | Spreadsheet database | Products |
 | [Brewman](#brewman) | Brewery WMS | Sales Orders |
 | [Snowflake](#snowflake) | Data warehouse | Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders, Bills of Materials, Item Sources, Baselines, History Series |
 | [Google BigQuery](#google-bigquery) | Data warehouse | Sales History, Products, Channels, Pricing, Pending Sales, Sales Forecast, Forecast Versions, History Series |
@@ -140,6 +142,30 @@ Where: **Settings → Integrations → Data Ingestion → New Integration → Ap
 | **Company URL** | Your Apparel Magic company address |
 | **API Token** | From Apparel Magic |
 | **Days of invoices each run reads** | *Optional.* For example `45` |
+
+## VibeIQ
+
+Where: **Settings → Integrations → Data Ingestion → New Integration → VibeIQ**.
+
+**Syncs:** Products. Tether only reads from VibeIQ.
+
+| Field | Notes |
+|-------|-------|
+| **VibeIQ organization** | Your VibeIQ organization name, for example `northside-prod` |
+| **App key** | From VibeIQ |
+| **API Base URL** | *Optional* |
+
+## Airtable
+
+Where: **Settings → Integrations → Data Ingestion → New Integration → Airtable**.
+
+**Syncs:** Products, read from one Airtable table. Tether only reads from Airtable.
+
+| Field | Notes |
+|-------|-------|
+| **Personal access token (read-only)** | Starts `pat`. It needs the `data.records:read` and `schema.bases:read` scopes |
+| **Base ID** | Starts `app` |
+| **Table (ID or name)** | The table that holds your products |
 
 ## Brewman
 
