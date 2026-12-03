@@ -18,6 +18,15 @@ So every how-to section must make sense on its own, starting with where it is in
 - If a feature is only on for some orgs (a feature flag, or the newer catalog and locations model), say so: "If you don't see **Lots**, ask Tether to turn on lot tracking."
 - Orgs can rename some terms in **Settings → Terminology** (for example SKU Group, Location). Write the default term.
 
+## What belongs on this site
+
+This site is public and is the same for every customer. How Tether works for one customer lives in that customer's own doc, which the agent reads alongside these pages.
+
+- **True for every customer:** write it here.
+- **Depends on a setting or a feature being on:** write each case here, and say how a reader can tell which one they have.
+- **True for one customer only** (a screen or connection built for them, their process): leave it out. It goes in that customer's doc, which names the page here that it adds to.
+- **Names:** never name a customer, or use a customer's SKU codes, sites, suppliers or order numbers. Make up the examples (`SKU100`, Northside Foods). This covers commit messages and pull request text too: this repository is public.
+
 ## Page structure
 
 1. **Frontmatter:**
@@ -53,6 +62,8 @@ Use the term the app shows today. When a page replaces an older term, mention th
 | Turning down a recommendation | **reject** (with a reason) | dismiss, snooze |
 | Sales order status: Tether hasn't sent it to the warehouse yet | **Held by Tether** (a Status filter on Sales → Orders) | on hold |
 | Checking in arrived goods | **Receiving** | |
+| Alerts and reports waiting for a person | **Inbox** | notifications |
+| Codes a connection sent that match nothing in Tether | **Unknown codes** | unmapped codes |
 | Scheduled agent reports | **Standing reports** | |
 | Stock Keeping Unit | **SKU** (uppercase) | Sku, sku |
 | Running out of stock | **stockout** | stock-out |
@@ -68,6 +79,7 @@ Use the term the app shows today. When a page replaces an older term, mention th
 | Section | Path prefix | App area |
 |---|---|---|
 | Getting started | `/` | Home, quickstart, sidebar map, roles |
+| Inbox | `/inbox/` | Inbox: alerts and reports that need you |
 | Agent | `/agent/` | Agent: Chat Sessions, Standing reports, agent settings, connectors |
 | Demand | `/demand-forecasting/` | Demand: dashboard, Comparison, Season Plan, Edit Log, Admin |
 | Marketing & Promotions | `/marketing-promotions/` | Drivers, Promotions, Price Calendar |
@@ -95,4 +107,4 @@ Use the term the app shows today. When a page replaces an older term, mention th
 
 ## Keeping the docs current
 
-Each week's release notes (`release.src.md` in the tether repo) list the shipped features. Each feature names its docs page, the old wording that page replaces, and a few questions users will ask. One docs PR per week follows from that list. It's done when each of those questions, searched on the docs site, returns the right page in the top three results.
+Each week's release notes list the shipped features. Each feature names its docs page, the old wording that page replaces, and a few questions users will ask. One docs PR per week follows from that list. It's done when each of those questions, searched on the docs site, returns the right page in the top three results.
