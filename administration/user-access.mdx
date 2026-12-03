@@ -6,7 +6,7 @@ description: "Invite teammates, change roles and remove people. Answers: How do 
 
 # Members and invitations
 
-Admins manage who belongs to your organization in **Settings** → **Access** → **Members**. The page has two tabs: **Members** (people who have joined) and **Invitations** (people you've invited who haven't joined yet). Older versions of these docs called this the "User Access card"; there is no such card.
+Manage who belongs to your organization in **Settings** → **Access** → **Members**. The page has two tabs: **Members** (people who have joined) and **Invitations** (people you've invited who haven't joined yet). Older versions of these docs called this the "User Access card"; there is no such card.
 
 ## How do I invite a new user?
 
@@ -17,7 +17,7 @@ Admins manage who belongs to your organization in **Settings** → **Access** �
     Go to **Settings** → **Members** and click the **Invitations** tab.
   </Step>
   <Step title="Click Invite User">
-    In the **Invite User** dialog, enter their **Email** and pick a **Role**: **Admin**, **Sales Rep** or **Receiving**. See [User roles & permissions](/roles-permissions) for what each can do.
+    In the **Invite User** dialog, enter their **Email** and pick a **Role**: **Admin**, **Sales Rep** or **Receiving**. See [User roles & permissions](/roles-permissions) for who each is for.
   </Step>
   <Step title="Choose how to send it">
     Leave **Send email** on to email them the invitation. Turn it off to get an invitation link instead: the **Invitation Created** dialog shows the URL with a copy button, so you can send it yourself.
@@ -67,4 +67,4 @@ Channel access rules decide which channels a sales rep can see. See [How do I re
 
 ## Why can't I see Members?
 
-The **Members** entry only shows for roles that can read the member list, usually Admins. If you can see members but there's no **Invite User** button, no **Remove** action, or roles can't be clicked, your role can view members but not change them.
+The **Members** entry only shows if you can read the member list (`members:read`). Each change has its own permission: **Invite User** needs `invitations:write`, **Remove** needs `members:remove`, and changing roles needs `members:update_roles`. An Admin can check who has them.

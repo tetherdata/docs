@@ -1,6 +1,6 @@
 ---
 title: Introduction
-description: "What Tether does and how it's organized: products, locations, inventory, demand, supply planning, orders, shipments, the agent, and roles. Answers: What can Tether do? What's the difference between Products and Catalog? What roles are there in Tether?"
+description: "What Tether does and how it's organized: products, locations, inventory, demand, supply planning, orders, shipments, the agent, and roles. Answers: What can Tether do? What happened to Collections and the old Catalog? What roles are there in Tether?"
 ---
 
 # Welcome to Tether
@@ -33,6 +33,9 @@ Tether is a supply chain planning platform for brands. It brings your products, 
   <Card title="Agent" icon="message" href="/agent/chat">
     Ask questions about your data, record changes with your approval, and get standing reports on a schedule.
   </Card>
+  <Card title="Inbox" icon="inbox" href="/inbox/overview">
+    Alerts and reports sent to you, with a count of the ones that need you.
+  </Card>
   <Card title="Reports" icon="chart-pie" href="/analytics/metrics">
     The Overview board, standing reports, custom views, forecast accuracy and exports.
   </Card>
@@ -40,23 +43,20 @@ Tether is a supply chain planning platform for brands. It brings your products, 
 
 For the full list of pages, see [Navigation & interface](/navigation).
 
-## What's the difference between Products and Catalog?
+## What happened to Collections and the old Catalog?
 
-**Where:** the **Products** or **Catalog** section of the left sidebar.
+**Where:** the **Products** section of the left sidebar.
 
-They are two versions of Tether's product catalog. Your sidebar shows one of them:
+The old **Catalog** is now **Products**. Collections are now **SKU Groups**, and dimensions are now **Attributes**. See [Products](/principal-catalog/overview).
 
-- **Products** (SKUs, SKU Groups, BOMs, Attributes) is the current catalog, used by most organizations. It feeds supply planning directly. Docs: [Products](/principal-catalog/overview).
-- **Catalog** (Collections, SKUs) is the older catalog, still used by some older organizations. Its **Collections** and **Dimensions** correspond to SKU groups and attributes in Products. Docs: [SKUs (Catalog)](/product-catalog/skus/overview).
-
-The same split applies to places: organizations on **Locations** manage warehouses, suppliers and channels in **Supply Chain** → **Locations**; older organizations use **Inventory** → **Warehouses** and **Suppliers**, and **Sales** → **Sales Channels**.
+Warehouses, suppliers and sales channels are moving to **Supply Chain** → **Locations**. Until your organization moves, you'll find them under **Inventory** → **Warehouses** and **Suppliers**, and **Sales** → **Sales Channels**.
 
 ## Key terms
 
 | Term | Meaning |
 |------|---------|
 | **SKU** | One sellable or stockable item, such as a T-shirt in one size and color |
-| **SKU group** | A family of related SKUs, such as a style (called a Collection in the older Catalog) |
+| **SKU group** | A family of related SKUs, such as a style (formerly a collection) |
 | **BOM** | Bill of materials: the components that make a SKU |
 | **Location** | Any place in your network: warehouse, supplier, factory or sales channel |
 | **Policy** | A planning rule on a location or SKU, such as safety stock or MOQ |
@@ -65,6 +65,7 @@ The same split applies to places: organizations on **Locations** manage warehous
 | **Sales order** | A customer order, under **Sales** → **Orders** |
 | **Shipment** | Goods in transit for one or more orders |
 | **Lot** | A batch of stock with its own lot code and dates |
+| **Inbox** | Alerts and reports waiting for you |
 | **Supply Plan** | The plan of orders you've committed to (formerly "Execution plan") |
 
 Your organization may use its own words for some of these; see [Terminology](/administration/terminology).
@@ -75,9 +76,9 @@ Your organization may use its own words for some of these; see [Terminology](/ad
 
 | Role | For |
 |------|-----|
-| **Admin** | People who run Tether for your team: planning, inventory, orders, settings, inviting people |
-| **Sales Rep** | Sales teams: sales history, forecasts and channels, optionally limited to certain channels |
-| **Receiving** | Warehouse staff who record what arrives |
+| **Admin** | People who run Tether for your team: planners, operations and inventory managers |
+| **Sales Rep** | Sales and account teams, optionally limited to certain channels |
+| **Receiving** | Warehouse staff who check in deliveries |
 | **Tether Admin** | Tether's support staff |
 
-See [User roles & permissions](/roles-permissions). New here? Start with the [Quickstart](/quickstart).
+What each role can open depends on its permissions. See [User roles & permissions](/roles-permissions). New here? Start with the [Quickstart](/quickstart).

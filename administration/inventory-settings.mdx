@@ -14,7 +14,7 @@ description: "Safety stock, replenishment cadence, SKU-to-warehouse assignments,
 You won't see it when:
 
 - **Your organization uses Locations.** Once locations, suppliers and channels have all moved to **Supply Chain** → **Locations**, the only tab left would be **Fulfillment Mappings**, so the whole entry is hidden. Set things up on locations and in **Supply Chain** → **Policies** instead (see the table below).
-- **Your role can't open it.** Ask an Admin.
+- **You don't have permission.** It needs `settings:inventory-forecast:access`. An Admin can check who has it.
 
 | Tab | Shown until your organization moves… | Where it lives afterwards |
 |-----|--------------------------------------|---------------------------|
@@ -59,7 +59,7 @@ Fulfillment mappings say which warehouse ships each channel's orders. Set a defa
 
 **Where:** **Settings** → **Forecasting** → **Inventory & Forecast** → **Channel Availability**.
 
-A grid of SKUs against channels. Turn a SKU on or off for a channel. Sales Reps can usually edit this tab.
+A grid of SKUs against channels. Turn a SKU on or off for a channel. Editing needs `channels:write`.
 
 ## Where do I set channel prices?
 

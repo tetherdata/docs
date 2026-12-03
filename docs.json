@@ -23,6 +23,12 @@
             ]
           },
           {
+            "group": "Inbox",
+            "pages": [
+              "inbox/overview"
+            ]
+          },
+          {
             "group": "Product Catalog",
             "pages": [
               {

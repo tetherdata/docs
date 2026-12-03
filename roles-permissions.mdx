@@ -1,6 +1,6 @@
 ---
 title: User roles & permissions
-description: "The roles in Tether (Admin, Sales Rep, Receiving, Tether Admin) and what each can do. Answers: What can the Receiving role do? Why can't I see the Approvals tab? Why don't I see Settings? How do I restrict a sales rep to certain channels? Where: Settings → Access → Members (roles) and Settings → Access → Channel Access."
+description: "The roles in Tether (Admin, Sales Rep, Receiving, Tether Admin), who each is for, and the permissions that show a page or tab. Answers: What can the Receiving role do? Why can't I see the Approvals tab? Why don't I see Settings? Why do I only see the Receiving tab? How do I restrict a sales rep to certain channels? Where: Settings → Access → Members (roles) and Settings → Access → Channel Access."
 ---
 
 # User roles & permissions
@@ -11,42 +11,43 @@ Each person in your organization has one or more roles. A role is a bundle of pe
 
 **Where:** **Settings** → **Access** → **Members**, in the **Role** column.
 
-| Role | Who it's for | What it can do |
-|------|--------------|----------------|
-| **Admin** | Planners, operations and inventory managers, whoever runs Tether for your team | Works across the app: products, inventory, demand, supply planning, orders, integrations, and most of Settings, including inviting people and changing roles. |
-| **Sales Rep** | Sales and account teams | Sales-focused access: sales history, demand forecasts and channel information. Can be limited to certain channels with [channel access rules](#how-do-i-restrict-a-sales-rep-to-certain-channels). |
-| **Receiving** | Warehouse staff who check in deliveries | Receives inbound orders and little else. See [What can the Receiving role do?](#what-can-the-receiving-role-do) |
-| **Tether Admin** | Tether's own support staff | Everything an Admin can do, plus internal setup pages. You can't invite someone as Tether Admin. |
+| Role | Who it's for |
+|------|--------------|
+| **Admin** | Planners, operations and inventory managers, whoever runs Tether for your team |
+| **Sales Rep** | Sales and account teams. Can be limited to certain channels with [channel access rules](#how-do-i-restrict-a-sales-rep-to-certain-channels). |
+| **Receiving** | Warehouse staff who check in deliveries |
+| **Tether Admin** | Tether's own support staff. You can't invite someone as Tether Admin. |
 
-You can invite people as **Admin**, **Sales Rep** or **Receiving**. A person can hold more than one role. The exact permissions in each role are managed by Tether; if a role needs to see something it can't, ask Tether.
+You can invite people as **Admin**, **Sales Rep** or **Receiving**. A person can hold more than one role. These pages name the permission a screen needs, such as `orders:receive`. An Admin can check who has it. Tether manages which permissions each role holds, so ask Tether if a role needs one it doesn't have.
 
 ## What can the Receiving role do?
 
-**Where:** **Transactions** → **Transactions**.
+**Where:** **Settings** → **Access** → **Members**, in the **Role** column.
 
-The Receiving role is a locked-down role for people who record what physically arrives. It can:
+The **Receiving** role is for people who record what arrives. What it can open depends on the permissions it holds. To post a receipt on the **Receiving** tab, a person needs `orders:receive`. An Admin can check who has it.
 
-- Open an inbound order (such as a purchase order) and set its line items.
-- Enter the quantities received and complete the receipt.
+## Why do I only see the Receiving tab?
 
-It can't delete or archive orders, change costs or add cost items, adjust inventory directly, or act on the supply plan.
+**Where:** **Transactions** → **Transactions** → **Receiving** tab.
 
-On organizations that record stock movements in Tether's movement ledger, the **Transactions** page has a **Receiving** tab. Someone who can receive but can't create orders opens straight onto **Receiving** and sees only that tab, without the order list, **Import orders** or **New order**.
+You can receive orders (`orders:receive`) but can't create or edit them (`transactions:write`), so **Transactions** opens on **Receiving** without the order list, **Import orders** or **New order**. If you need the order list, ask an Admin to check your permissions.
+
+The **Receiving** tab exists only on organizations that record stock movements in Tether's movement ledger, and an organization can hide it. Without the tab, you see the order list instead.
 
 ## Why can't I see the Approvals tab?
 
 **Where:** **Inventory** → **Dashboard** → **Approvals** tab.
 
-Tabs on the inventory page depend on what your role can do:
+Tabs on the inventory page depend on your permissions:
 
 | Tab | Shown when you can… |
 |-----|---------------------|
-| **Inventory**, **History** | read inventory |
-| **Counts** | count stock, and your organization uses the movement ledger |
-| **Approvals** | approve inventory adjustments. Approvers' own changes apply immediately. |
-| **My requests** | propose inventory adjustments that wait for an approver |
+| **Inventory**, **History** | read inventory (`inventory:read`) |
+| **Counts** | count stock (`inventory:adjust`, `inventory:approve` or `inventory:write`), and your organization uses the movement ledger |
+| **Approvals** | approve inventory adjustments (`inventory:approve`). Approvers' own changes apply immediately. |
+| **My requests** | propose inventory adjustments that wait for an approver (`inventory:adjust`) |
 
-If you need to approve adjustments, ask an Admin to give you a role that includes approval, or ask Tether.
+If you need to approve adjustments, an Admin can check who has `inventory:approve`.
 
 ### The stock-counting view
 
@@ -66,7 +67,7 @@ Your role, your organization's enabled features, and your organization's sidebar
 
 **Where:** **Settings** → **Access** → **Members** → **Members** tab → the person's **Role** cell.
 
-Admins click the role to open **Edit roles**, tick or untick roles under **Assignable roles**, and click **Save**. Changing your own roles asks you to confirm first, and Tether won't let you remove the last Admin. See [Members and invitations](/administration/user-access) for inviting and removing people.
+Click the role to open **Edit roles**, tick or untick roles under **Assignable roles**, and click **Save**. You need `members:update_roles`. Changing your own roles asks you to confirm first, and Tether won't let you remove the last Admin. See [Members and invitations](/administration/user-access) for inviting and removing people.
 
 ## How do I restrict a sales rep to certain channels?
 

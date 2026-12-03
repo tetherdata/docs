@@ -1,7 +1,7 @@
 ---
 title: Exporting data
 sidebarTitle: Exports
-description: "Download tables and orders as CSV, Excel or PDF. Answers: Where is the export button? How do I export inventory to Excel? Can I download a PO as a PDF? Where: a table's Table Settings → Export CSV; the command palette's 'Export table to CSV'; an order's Export PDF or Documents tab."
+description: "Download tables and orders as CSV, Excel or PDF. Answers: Where is the export button? How do I export inventory to Excel? Can I download a PO as a PDF? Can I export held items with the customer's email? Where: a table's Table Settings → Export CSV; the command palette's 'Export table to CSV'; an order's Export PDF or Documents tab."
 ---
 
 # Exporting data
@@ -43,13 +43,23 @@ Depending on your organization, an order page offers one of these:
 - **Export PDF** at the top of the line items, with **By SKU** or **By Collection** layouts. **Export CSV** next to it downloads the line items.
 - A **Documents** tab listing the order's documents (such as the purchase order). Click a document's download button and pick **PDF** or **CSV**, or click **View** to preview it.
 
-If your organization has more than one template for that kind of document, the menu also lets you pick the **Template**; the default is marked "(default)". What appears on the PDF (fields, columns, your logo and addresses) is set by an Admin in **Settings** → **General** → **Documents**. See [How do I change what's on our PO PDF?](/administration/settings-reference#how-do-i-change-whats-on-our-po-pdf)
+If your organization has more than one template for that kind of document, the menu also lets you pick the **Template**; the default is marked "(default)". What appears on the PDF (fields, columns, your logo and addresses) is set in **Settings** → **General** → **Documents**. See [How do I change what's on our PO PDF?](/administration/settings-reference#how-do-i-change-whats-on-our-po-pdf)
 
 ## Can I export an order's size run to Excel?
 
 **Where:** open the order → **Lines** tab → **Export**.
 
 On orders with a **Lines** tab, **Export** offers **CSV** or **Excel (.xlsx)**. It exports saved values only: if you have unsaved line edits, save them first. If you've searched the lines, only matching rows are exported.
+
+## Can I export held items with the customer's email?
+
+**Where:** **Sales** → **Orders** → **Table Settings**.
+
+1. Set the **Status** filter to **Held by Tether**.
+2. In **Table Settings**, show the columns **Held item**, **Held qty**, **Customer email** and **Customer phone**. They're hidden until you turn them on.
+3. Click **Export CSV**.
+
+With **Held item** showing, the file has one row per held item instead of one per order.
 
 ## Other exports
 
@@ -62,4 +72,4 @@ On orders with a **Lines** tab, **Export** offers **CSV** or **Excel (.xlsx)**. 
 
 ## Can I export through the agent or an API?
 
-The agent can read and summarize data for you in chat; ask it, for example, "List SKUs with under 2 weeks of cover". For automated exports into your own systems, an Admin can create an API key in **Settings** → **Integrations** → **API Keys**, or connect BigQuery if Tether has set it up for you.
+The agent can read and summarize data for you in chat; ask it, for example, "List SKUs with under 2 weeks of cover". For automated exports into your own systems, create an API key (needs `api_keys:manage`) in **Settings** → **Integrations** → **API Keys**, or connect BigQuery if Tether has set it up for you.

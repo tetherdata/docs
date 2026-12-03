@@ -30,7 +30,7 @@ The **Accuracy / vs Actuals** tab compares forecasts with what actually sold. It
 
 **Where:** ask the agent, or a custom view.
 
-Tether has no built-in inventory-turns or fill-rate screen. Ask the agent, for example "What were inventory turns by SKU group last quarter?", and it calculates from your sales and inventory history. If your team needs it every week, ask the agent to make it a standing report, or ask Tether about a custom view.
+Tether has no built-in inventory-turns or fill-rate screen. Ask the agent, and give it the formula, for example "For each SKU group, what were units sold divided by average units on hand last quarter?" Ask it to check that your inventory history covers the whole period, or the answer will be off. If your team needs it every week, ask the agent to make it a standing report, or ask Tether about a custom view.
 
 For days of cover and run-out dates, see [Coverage and run-out](/inventory/coverage-and-runout).
 
@@ -38,8 +38,8 @@ For days of cover and run-out dates, see [Coverage and run-out](/inventory/cover
 
 **Where:** go to `/metrics` in your browser (for example `app.tetherdata.io/metrics`). It isn't in the sidebar or search.
 
-**Metrics Explorer** lists stored metric values (such as sales units, revenue and average price) by date. Choose a **Metric**, **Channel**, SKU group, **SKU**, **Start Date** and **End Date**. Cards show **Total Value**, **Data Points** and **Edited Values** (manual adjustments), and a table lists each value. Pick a date range first; until you do, it says "Please select a date range to view metrics". It needs metrics access; if you're sent to an access-denied page, ask an Admin.
+**Metrics Explorer** lists stored metric values (such as sales units, revenue and average price) by date. Choose a **Metric**, **Channel**, SKU group, **SKU**, **Start Date** and **End Date**. Cards show **Total Value**, **Data Points** and **Edited Values** (manual adjustments), and a table lists each value. Pick a date range first; until you do, it says "Please select a date range to view metrics". It needs `metrics:access`; if you're sent to an access-denied page, an Admin can check who has it.
 
 ## Finance
 
-If your organization has the **Finance** section turned on, it is a preview with sample data. To record supplier bills and payments for real, see [Supplier invoices and payments](/finance/overview).
+If your organization has the **Finance** section turned on, it is a preview with sample data. To record supplier bills and payments for real (only if turned on for your organization), see [Supplier invoices and payments](/finance/overview).
