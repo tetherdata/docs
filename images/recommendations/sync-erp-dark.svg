@@ -1,0 +1,77 @@
+<svg viewBox="0 0 1040 574" width="1040" height="574" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sending a placed order to your ERP and reading it back" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<style>
+.rfy-bg{fill:var(--bg,#0f1115)}
+.rfy-bx{fill:var(--card,#171a20);stroke:var(--line,#3a3d45);stroke-width:1.2}
+.rfy-st{fill:var(--card,#171a20);stroke:var(--acc,#7fc2a8);stroke-width:2}
+.rfy-ok{fill:var(--accbg,#1b2a25);stroke:var(--acc,#7fc2a8);stroke-width:2}
+.rfy-pt{fill:var(--partbg,#2b2416);stroke:var(--part,#e0a64a);stroke-width:1.6;stroke-dasharray:5 3}
+.rfy-bd{fill:var(--badbg,#2e1c19);stroke:var(--bad,#ef8a76);stroke-width:1.6}
+.rfy-sb{fill:var(--sandbg,#211f3a);stroke:var(--sand,#a9a3ff);stroke-width:1.6}
+.rfy-t{fill:var(--fg,#ecebe6);font-size:12.5px}
+.rfy-tb{fill:var(--fg,#ecebe6);font-size:14px;font-weight:650}
+.rfy-m{fill:var(--mut,#a3a19a);font-size:11.5px}
+.rfy-n{fill:var(--acc,#7fc2a8);font-size:22px;font-weight:800}
+.rfy-al{fill:var(--mut,#a3a19a);font-size:11.5px;font-weight:600}
+.rfy-bl{fill:var(--bad,#ef8a76);font-size:11.5px;font-weight:650}
+.rfy-pl{fill:var(--part,#e0a64a);font-size:11.5px;font-weight:650}
+.rfy-sl{fill:var(--sand,#a9a3ff);font-size:11.5px;font-weight:650}
+.rfy-ar{stroke:var(--mut,#a3a19a);stroke-width:1.6;fill:none;marker-end:url(#rfy-a)}
+.rfy-arb{stroke:var(--bad,#ef8a76);stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#rfy-ab)}
+.rfy-arp{stroke:var(--part,#e0a64a);stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#rfy-ap)}
+</style>
+<defs>
+<marker id="rfy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut,#a3a19a)"/></marker>
+<marker id="rfy-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--bad,#ef8a76)"/></marker>
+<marker id="rfy-ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--part,#e0a64a)"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="574" rx="12" class="rfy-bg"/>
+<text x="24" y="42" class="rfy-tb">In Tether</text>
+<text x="540" y="42" class="rfy-tb">In your ERP</text>
+<rect x="24" y="70" width="218" height="150" rx="10" class="rfy-ok"/>
+<text x="36" y="100" class="rfy-n">1</text>
+<text x="62" y="97" class="rfy-tb">Placed order</text>
+<text x="38" y="122" class="rfy-t">In Tether, with its</text>
+<text x="38" y="141" class="rfy-t">own order number.</text>
+<rect x="282" y="70" width="218" height="150" rx="10" class="rfy-st"/>
+<text x="294" y="100" class="rfy-n">2</text>
+<text x="320" y="97" class="rfy-tb">Sent</text>
+<text x="296" y="122" class="rfy-t">Within a minute, to the</text>
+<text x="296" y="141" class="rfy-t">account set up for that</text>
+<text x="296" y="160" class="rfy-t">order type.</text>
+<path d="M244,145.0 L278,145.0" class="rfy-ar"/>
+<rect x="540" y="70" width="218" height="150" rx="10" class="rfy-st"/>
+<text x="552" y="100" class="rfy-n">3</text>
+<text x="578" y="97" class="rfy-tb">Your ERP creates it</text>
+<text x="554" y="122" class="rfy-t">The order gets its</text>
+<text x="554" y="141" class="rfy-t">document number there,</text>
+<text x="554" y="160" class="rfy-t">e.g. PO1234.</text>
+<path d="M502,145.0 L536,145.0" class="rfy-ar"/>
+<rect x="798" y="70" width="218" height="150" rx="10" class="rfy-ok"/>
+<text x="810" y="100" class="rfy-n">4</text>
+<text x="836" y="97" class="rfy-tb">Read back</text>
+<text x="812" y="122" class="rfy-t">Tether reads the order</text>
+<text x="812" y="141" class="rfy-t">back and keeps the</text>
+<text x="812" y="160" class="rfy-t">number: the plan shows</text>
+<text x="812" y="179" class="rfy-t">PO1234.</text>
+<path d="M760,145.0 L794,145.0" class="rfy-ar"/>
+<rect x="252" y="290" width="248" height="160" rx="10" class="rfy-pt"/>
+<text x="266" y="317" class="rfy-tb">Held: nothing sent yet</text>
+<text x="266" y="342" class="rfy-t">Something isn&#x27;t set up in</text>
+<text x="266" y="361" class="rfy-t">your ERP yet: an item, site,</text>
+<text x="266" y="380" class="rfy-t">supplier, unit, price or a</text>
+<text x="266" y="399" class="rfy-t">required field. Fix it,</text>
+<text x="266" y="418" class="rfy-t">then press Send now.</text>
+<path d="M391.0,222 L391.0,286" class="rfy-arp"/>
+<rect x="550" y="290" width="248" height="140" rx="10" class="rfy-bd"/>
+<text x="564" y="317" class="rfy-tb">Refused</text>
+<text x="564" y="342" class="rfy-t">Your ERP&#x27;s own message shows</text>
+<text x="564" y="361" class="rfy-t">on the order. Fix the</text>
+<text x="564" y="380" class="rfy-t">cause, then press Resend.</text>
+<path d="M669.0,222 L669.0,286" class="rfy-arb"/>
+<rect x="24" y="469" width="12" height="12" rx="3" class="rfy-ok"/>
+<text x="44" y="480" class="rfy-t">Live: a real order in your live account.</text>
+<rect x="24" y="491" width="12" height="12" rx="3" class="rfy-sb"/>
+<text x="44" y="502" class="rfy-t">Sandbox: a test copy in your test account. Your live books don&#x27;t change.</text>
+<text x="24" y="532" class="rfy-m">Sending again, or changing the order in Tether, updates the same order there; it never makes a second one.</text>
+<text x="24" y="550" class="rfy-m">If goods were already received against it there, the change is held for you to make in your ERP.</text>
+</svg>
