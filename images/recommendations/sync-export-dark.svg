@@ -1,0 +1,50 @@
+<svg viewBox="0 0 1040 300" width="1040" height="300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Getting a placed order into your system without a direct connection" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<style>
+.rxy-bg{fill:var(--bg,#0f1115)}
+.rxy-bx{fill:var(--card,#171a20);stroke:var(--line,#3a3d45);stroke-width:1.2}
+.rxy-st{fill:var(--card,#171a20);stroke:var(--acc,#7fc2a8);stroke-width:2}
+.rxy-ok{fill:var(--accbg,#1b2a25);stroke:var(--acc,#7fc2a8);stroke-width:2}
+.rxy-pt{fill:var(--partbg,#2b2416);stroke:var(--part,#e0a64a);stroke-width:1.6;stroke-dasharray:5 3}
+.rxy-bd{fill:var(--badbg,#2e1c19);stroke:var(--bad,#ef8a76);stroke-width:1.6}
+.rxy-sb{fill:var(--sandbg,#211f3a);stroke:var(--sand,#a9a3ff);stroke-width:1.6}
+.rxy-t{fill:var(--fg,#ecebe6);font-size:12.5px}
+.rxy-tb{fill:var(--fg,#ecebe6);font-size:14px;font-weight:650}
+.rxy-m{fill:var(--mut,#a3a19a);font-size:11.5px}
+.rxy-n{fill:var(--acc,#7fc2a8);font-size:22px;font-weight:800}
+.rxy-al{fill:var(--mut,#a3a19a);font-size:11.5px;font-weight:600}
+.rxy-bl{fill:var(--bad,#ef8a76);font-size:11.5px;font-weight:650}
+.rxy-pl{fill:var(--part,#e0a64a);font-size:11.5px;font-weight:650}
+.rxy-sl{fill:var(--sand,#a9a3ff);font-size:11.5px;font-weight:650}
+.rxy-ar{stroke:var(--mut,#a3a19a);stroke-width:1.6;fill:none;marker-end:url(#rxy-a)}
+.rxy-arb{stroke:var(--bad,#ef8a76);stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#rxy-ab)}
+.rxy-arp{stroke:var(--part,#e0a64a);stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#rxy-ap)}
+</style>
+<defs>
+<marker id="rxy-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut,#a3a19a)"/></marker>
+<marker id="rxy-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--bad,#ef8a76)"/></marker>
+<marker id="rxy-ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--part,#e0a64a)"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="300" rx="12" class="rxy-bg"/>
+<rect x="24" y="70" width="304" height="150" rx="10" class="rxy-ok"/>
+<text x="36" y="100" class="rxy-n">1</text>
+<text x="62" y="97" class="rxy-tb">Placed order</text>
+<text x="38" y="122" class="rxy-t">In Tether, with its</text>
+<text x="38" y="141" class="rxy-t">own order number.</text>
+<rect x="368" y="70" width="304" height="150" rx="10" class="rxy-st"/>
+<text x="380" y="100" class="rxy-n">2</text>
+<text x="406" y="97" class="rxy-tb">Download</text>
+<text x="382" y="122" class="rxy-t">Export PDF in your order</text>
+<text x="382" y="141" class="rxy-t">layout, or the plan as</text>
+<text x="382" y="160" class="rxy-t">a CSV (one per supplier).</text>
+<path d="M330,145.0 L364,145.0" class="rxy-ar"/>
+<rect x="712" y="70" width="304" height="150" rx="10" class="rxy-st"/>
+<text x="724" y="100" class="rxy-n">3</text>
+<text x="750" y="97" class="rxy-tb">You key it in</text>
+<text x="726" y="122" class="rxy-t">Enter the order in your</text>
+<text x="726" y="141" class="rxy-t">own system, or send the</text>
+<text x="726" y="160" class="rxy-t">PDF to your supplier.</text>
+<path d="M674,145.0 L708,145.0" class="rxy-ar"/>
+<text x="24" y="44" class="rxy-tb">In Tether</text>
+<text x="368" y="44" class="rxy-tb">Outside Tether</text>
+<text x="24" y="270" class="rxy-m">Tether doesn&#x27;t write to your system. The order stays in Tether, so your plan counts it.</text>
+</svg>

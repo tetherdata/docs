@@ -1,0 +1,104 @@
+<svg viewBox="0 0 1476 596" width="1476" height="596" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Order stages: from recommendation to a placed order" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+<style>
+.rfs-bg{fill:var(--bg,#0f1115)}
+.rfs-bx{fill:var(--card,#171a20);stroke:var(--line,#3a3d45);stroke-width:1.2}
+.rfs-st{fill:var(--card,#171a20);stroke:var(--acc,#7fc2a8);stroke-width:2}
+.rfs-ok{fill:var(--accbg,#1b2a25);stroke:var(--acc,#7fc2a8);stroke-width:2}
+.rfs-pt{fill:var(--partbg,#2b2416);stroke:var(--part,#e0a64a);stroke-width:1.6;stroke-dasharray:5 3}
+.rfs-bd{fill:var(--badbg,#2e1c19);stroke:var(--bad,#ef8a76);stroke-width:1.6}
+.rfs-sb{fill:var(--sandbg,#211f3a);stroke:var(--sand,#a9a3ff);stroke-width:1.6}
+.rfs-t{fill:var(--fg,#ecebe6);font-size:12.5px}
+.rfs-tb{fill:var(--fg,#ecebe6);font-size:14px;font-weight:650}
+.rfs-m{fill:var(--mut,#a3a19a);font-size:11.5px}
+.rfs-n{fill:var(--acc,#7fc2a8);font-size:22px;font-weight:800}
+.rfs-al{fill:var(--mut,#a3a19a);font-size:11.5px;font-weight:600}
+.rfs-bl{fill:var(--bad,#ef8a76);font-size:11.5px;font-weight:650}
+.rfs-pl{fill:var(--part,#e0a64a);font-size:11.5px;font-weight:650}
+.rfs-sl{fill:var(--sand,#a9a3ff);font-size:11.5px;font-weight:650}
+.rfs-ar{stroke:var(--mut,#a3a19a);stroke-width:1.6;fill:none;marker-end:url(#rfs-a)}
+.rfs-arb{stroke:var(--bad,#ef8a76);stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#rfs-ab)}
+.rfs-arp{stroke:var(--part,#e0a64a);stroke-width:1.6;fill:none;stroke-dasharray:6 4;marker-end:url(#rfs-ap)}
+</style>
+<defs>
+<marker id="rfs-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--mut,#a3a19a)"/></marker>
+<marker id="rfs-ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--bad,#ef8a76)"/></marker>
+<marker id="rfs-ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="var(--part,#e0a64a)"/></marker>
+</defs>
+<rect x="0" y="0" width="1476" height="596" rx="12" class="rfs-bg"/>
+<rect x="24" y="96" width="236" height="134" rx="10" class="rfs-st"/>
+<text x="36" y="126" class="rfs-n">1</text>
+<text x="62" y="123" class="rfs-tb">Recommendation</text>
+<text x="38" y="148" class="rfs-t">Tether suggests a purchase,</text>
+<text x="38" y="167" class="rfs-t">production run or transfer.</text>
+<rect x="322" y="96" width="236" height="134" rx="10" class="rfs-st"/>
+<text x="334" y="126" class="rfs-n">2</text>
+<text x="360" y="123" class="rfs-tb">Accepted</text>
+<text x="336" y="148" class="rfs-t">As is, or changed first:</text>
+<text x="336" y="167" class="rfs-t">quantity, dates, supplier,</text>
+<text x="336" y="186" class="rfs-t">site. It joins your</text>
+<text x="336" y="205" class="rfs-t">committed plan.</text>
+<path d="M262,163.0 L318,163.0" class="rfs-ar"/>
+<text x="291.0" y="154.0" text-anchor="middle" class="rfs-al">Accept</text>
+<rect x="620" y="96" width="236" height="134" rx="10" class="rfs-st"/>
+<text x="632" y="126" class="rfs-n">3</text>
+<text x="658" y="123" class="rfs-tb">Approved</text>
+<text x="634" y="148" class="rfs-t">Someone with approval</text>
+<text x="634" y="167" class="rfs-t">rights signs it off, for</text>
+<text x="634" y="186" class="rfs-t">order types that need it.</text>
+<path d="M560,163.0 L616,163.0" class="rfs-ar"/>
+<text x="589.0" y="154.0" text-anchor="middle" class="rfs-al">Approve</text>
+<rect x="918" y="96" width="236" height="134" rx="10" class="rfs-ok"/>
+<text x="930" y="126" class="rfs-n">4</text>
+<text x="956" y="123" class="rfs-tb">Placed order</text>
+<text x="932" y="148" class="rfs-t">Place order creates the</text>
+<text x="932" y="167" class="rfs-t">purchase, transfer or</text>
+<text x="932" y="186" class="rfs-t">work order in Tether.</text>
+<path d="M858,163.0 L914,163.0" class="rfs-ar"/>
+<text x="887.0" y="154.0" text-anchor="middle" class="rfs-al">Place</text>
+<rect x="1216" y="96" width="236" height="134" rx="10" class="rfs-ok"/>
+<text x="1228" y="126" class="rfs-n">5</text>
+<text x="1254" y="123" class="rfs-tb">Live in your ERP</text>
+<text x="1230" y="148" class="rfs-t">Tether sends the order</text>
+<text x="1230" y="167" class="rfs-t">and shows the document</text>
+<text x="1230" y="186" class="rfs-t">number it gets there.</text>
+<path d="M1156,163.0 L1212,163.0" class="rfs-ar"/>
+<text x="1185.0" y="154.0" text-anchor="middle" class="rfs-al">Sent</text>
+<path d="M738.0,94 C738.0,40 142.0,40 142.0,90" class="rfs-arp"/>
+<text x="440.0" y="46" text-anchor="middle" class="rfs-pl">Un-accept (before placing): back to recommendations</text>
+<rect x="24" y="330" width="236" height="192" rx="10" class="rfs-bd"/>
+<text x="38" y="357" class="rfs-tb">Rejected</text>
+<text x="38" y="382" class="rfs-t">Pick a reason, add a note:</text>
+<text x="38" y="402" class="rfs-t">Not this time: hidden 7 days*</text>
+<text x="38" y="421" class="rfs-t">Done another way: hidden 7 days*</text>
+<text x="38" y="440" class="rfs-t">Never: until lifted</text>
+<text x="38" y="463" class="rfs-bl">Wrong number, cost or date:</text>
+<text x="38" y="480" class="rfs-bl">stays listed, under review</text>
+<text x="38" y="512" class="rfs-m">* or the days your account sets</text>
+<path d="M74,232 L74,326" class="rfs-arb"/>
+<text x="82" y="285.0" text-anchor="start" class="rfs-bl">Reject</text>
+<rect x="620" y="330" width="236" height="170" rx="10" class="rfs-pt"/>
+<text x="634" y="357" class="rfs-tb">Remove an approved line</text>
+<text x="634" y="382" class="rfs-t">Request removal. An</text>
+<text x="634" y="401" class="rfs-t">approver approves it</text>
+<text x="634" y="420" class="rfs-t">(lines come out) or</text>
+<text x="634" y="439" class="rfs-t">refuses it (lines stay).</text>
+<path d="M698.0,232 L698.0,326" class="rfs-arp"/>
+<rect x="918" y="330" width="236" height="170" rx="10" class="rfs-pt"/>
+<text x="932" y="357" class="rfs-tb">Change or cancel</text>
+<text x="932" y="382" class="rfs-t">Change or cancel the</text>
+<text x="932" y="401" class="rfs-t">order in Tether. A copy</text>
+<text x="932" y="420" class="rfs-t">sent to your ERP is updated</text>
+<text x="932" y="439" class="rfs-t">to match.</text>
+<path d="M996.0,232 L996.0,326" class="rfs-arp"/>
+<rect x="1216" y="330" width="236" height="170" rx="10" class="rfs-pt"/>
+<text x="1230" y="357" class="rfs-tb">Production month</text>
+<text x="1230" y="382" class="rfs-t">Add runs to a placed</text>
+<text x="1230" y="401" class="rfs-t">month, then place it</text>
+<text x="1230" y="420" class="rfs-t">again: they go on the</text>
+<text x="1230" y="439" class="rfs-t">month&#x27;s open order.</text>
+<path d="M1124,232 L1124,294 L1256,294 L1256,326" class="rfs-arp"/>
+<path d="M1412,328 L1412,262 L1084,262 L1084,236" class="rfs-arp"/>
+<text x="1404" y="256" text-anchor="end" class="rfs-pl">place again</text>
+<text x="24" y="558" class="rfs-m">Only the steps your account uses appear: approval, sending to your ERP and production</text>
+<text x="24" y="576" class="rfs-m">months are each set per order type.</text>
+</svg>

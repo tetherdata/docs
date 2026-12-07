@@ -1,13 +1,34 @@
 ---
 title: Recommendations
-description: The lifecycle of a solver recommendation — from suggestion to committed supply
+description: Accept, change or reject what Tether suggests, follow a placed order to your ERP, and see how your reasons are used
 ---
 
 # Recommendations
 
-Every solve produces recommendations — suggested purchases, production runs, and transfers. Recommendations aren't a separate destination: they appear as rows in each planning page's **List** tab, overlaid alongside your committed plan and in-progress supply, and as detail drawers you can act on directly.
+Every solve produces recommendations: suggested purchases, production runs and transfers. You decide each one. Accept it as is, change it first, or reject it with a reason. Accepted lines join your committed plan, and placing them creates a real order that Tether can send to your ERP.
+
+This page follows one recommendation from suggestion to live order, shows where a placed order went, and explains what Tether does with the reasons you give.
+
+## From recommendation to order
+
+<Frame caption="The stages a recommendation can go through. Your account shows only the steps it uses.">
+  <img className="block dark:hidden" src="/images/recommendations/order-stages-light.svg" alt="A recommendation is accepted (as is or changed) or rejected with a reason; accepted lines may need approval, then are placed as an order and sent to your ERP. Un-accept, removal requests, changes after placing and production months branch off." />
+  <img className="hidden dark:block" src="/images/recommendations/order-stages-dark.svg" alt="A recommendation is accepted (as is or changed) or rejected with a reason; accepted lines may need approval, then are placed as an order and sent to your ERP. Un-accept, removal requests, changes after placing and production months branch off." />
+</Frame>
+
+| Stage | What it means | What you can do next |
+|-------|---------------|----------------------|
+| **Recommendation** | A suggestion from the latest solve | **Accept**, **Modify**, or **Reject** |
+| **Accepted** | The lines are in your committed plan, and the next solve plans around them | **Place order**, **Un-accept**, or approve it if your account needs approval |
+| **Approved** | Someone with approval rights signed it off | **Place order**, or **Request removal** |
+| **Placed order** | A real purchase, transfer or work order exists in Tether | Change or cancel it, or add to it in a production month |
+| **Live in your ERP** | Tether sent the order to your ERP and shows the number it got there | Follow its status from the plan |
+
+Approval and sending to your ERP are each set up per order type. If your account doesn't use them, those stages don't appear.
 
 ## Where recommendations appear
+
+Recommendations aren't a separate destination. They appear as rows in each planning page's **List** tab, alongside your committed plan and in-progress supply, and in detail drawers you can act on directly.
 
 ### List rows
 
@@ -15,85 +36,202 @@ In the **List** tab on [Transfers](/supply-planning/transfers), [Production](/su
 
 | Badge | Meaning |
 |-------|---------|
-| **rec** (bot icon) | An uncommitted solver suggestion |
+| **rec** (bot icon) | An uncommitted recommendation |
 | **committed** (lock icon) | A movement you've accepted into the execution plan |
-| **in progress** (lock icon, muted) | Real supply already in motion — an open PO, in-flight transfer, or running production |
-| **receipt** (package icon) | A lane move whose origin is a supplier — goods arriving inbound against a purchase, not stock you ship |
+| **in progress** (lock icon, muted) | Real supply already in motion: an open PO, in-flight transfer, or running production |
+| **receipt** (package icon) | A lane move whose origin is a supplier: goods arriving against a purchase, not stock you ship |
 
-Rows show urgency, type, SKU, location, period, quantity, and dollar value, and the list can be sorted by any of these. In-progress rows also show their backing transaction reference (the open PO or transfer-order number) when known.
+Rows show urgency, type, SKU, location, period, quantity, and dollar value, and you can sort by any of these. In-progress rows also show their transaction reference (the open PO or transfer order number) when known.
 
-### Row actions
+Row actions depend on the badge:
 
-Actions depend on the row's badge:
-
-- **rec** rows: **Accept** and **Dismiss**
+- **rec** rows: **Accept** and **Reject**
 - **committed** rows: **Edit** and **Order**
 - **in progress** rows: **Inspect**
 
-Clicking a row opens its drawer for full detail.
+### The recommendation drawer
 
-## The recommendation drawer
+Click a row to open its drawer. It shows a fact grid, the reasoning behind the recommendation, related policy chips, and detail such as coverage impact, materials and supplier context. The footer offers **Reject**, **Modify** and **Accept**. **Open full page** takes you to the recommendation on its full planning page.
 
-Opening a recommendation shows a right-side drawer with a fact grid, the solver's rationale, related policy chips, domain detail (coverage impact, materials, supplier context), and a footer with three actions:
+### Review views
 
-- **Accept** — commit the recommendation to the execution plan. The solver respects it on the next solve.
-- **Modify** — open the movement editor to change quantity or dates before committing.
-- **Reject** — decline the recommendation.
+Your team may also review recommendations in a custom view built for your account, with one table per order type. These views offer the same decisions (accept, change, dismiss with a reason, approve, place), plus a **CSV** button to download the table.
 
-A **Open full page** link deep-links to the recommendation on its full domain page.
+## Accept a recommendation
 
-## Dismissing recommendations
+### Accept as is
 
-Dismissing is a set-aside, not a deletion. When you dismiss a recommendation, a toast confirms:
+Click **Accept** on the row or in the drawer. The lines join your [execution plan](/supply-planning/execution-plan) as committed supply, and the next solve plans around them.
 
-> **Dismissed** — Removed from queue for 14 days.
+If the same SKU already has lines waiting in your plan, the button changes to **Accept anyway** or **Replace the pending lines and accept**, so you choose whether to add to them or replace them.
 
-The recommendation is hidden from the queue for 14 days, after which it returns if the solver still suggests it.
+### Accept with changes
 
-### Finding and restoring dismissals
+If the recommendation is right in direction but not in detail, click **Modify** before you accept. You can change:
 
-On List tabs that support dismissal, a **Queue ⇄ Dismissed** switch sits next to the search box. The **Dismissed** position shows a count of set-aside recommendations, and each dismissed row offers a **Restore** button that returns it to the queue immediately (confirmed with a "Restored — Returned to queue." toast).
+- the quantity on each line, or remove a line
+- the order dates, prices and terms
+- the supplier, or the receiving site
+- a production run's week or its bill of materials
+- added lines, for purchases and transfers
+
+In a review view, a changed quantity needs a reason. Type it in **Your reason** next to the line. Until every changed line has one, the view shows "Say why the lines changed before accepting." Tether saves the reason with the accepted lines, so anyone looking at the plan later can see why they differ from the recommendation.
 
 <Tip>
-  The Dismissed view is the only place to find a dismissal when you've forgotten which SKU it was for. If it's empty, the view says so: "Nothing dismissed. Recommendations you dismiss appear here for 14 days."
+  A short, specific reason is the most useful: "supplier minimum is 2 pallets" or "promo moved to March" tells the next reader far more than "adjusted".
 </Tip>
 
-## Accepted recommendations: committed supply
+## Reject a recommendation
 
-Accepting a recommendation turns it into committed supply on the [Execution plan](/supply-planning/execution-plan). The drawer for a committed movement shows a **Committed** badge in its header, and the footer changes:
+Click **Reject** on the row or in the drawer. Tether asks **Why?** because the reason decides what happens next. Pick one reason, and optionally add a note in **Note (optional)**, for example "bought from the broker".
 
-- **Place order** — flip an accepted purchase into a real ERP order. Once ordered, the header badge becomes a **PO** mark showing the PO number when known.
-- **Un-accept** — remove the acceptance. The recommendation returns to the queue.
+| Reason | What happens |
+|--------|--------------|
+| **Not this time** | The line stays listed as rejected, with your name and note. Tether stops suggesting it, and the same SKU at the same site from any source or week, for 7 days. Pick a date in **Ask again on** to choose a different day. |
+| **Done another way** | The need was met some other way. Hidden for the same length of time as **Not this time**. |
+| **Never** | Hidden from now on, until someone with approval rights lifts it from the **Never list**. Under **Never, for:** you choose where it applies, for example from this supplier or into this receiving site. |
+| **Wrong number** | Nothing is hidden. The line stays on the list, marked under review, so the quantity can be looked at. The button reads **Flag**. |
+| **Wrong cost** | Same as **Wrong number**, for the cost. |
+| **Wrong date** | Same as **Wrong number**, for the date. |
 
-Committed rows in the List offer **Order** as a row action too — converting the commitment to a real transaction via a confirmation dialog.
+Your account's administrator can change the default hide length under **Settings** → **Plan approval** → **Ask again after (days)**.
+
+A message confirms what happened: **Rejected** with the date it asks again, **Rejected for good** for a Never, or **Flagged** for a wrong number, cost or date. Every message except the one for Never offers **Undo**.
+
+If you only want the line out of the way, **Just remove it** removes it without a reason. It comes back after 14 days if the solve still suggests it.
+
+In a review view, the same reasons are under **Dismiss…** (Never appears as **Never here**), with a **Note** field for what planning should know.
+
+### Find and restore rejected lines
+
+On List tabs, a **Queue | Dismissed** switch sits next to the search box. **Dismissed** shows how many lines are set aside, each with the date it asks again. Click **Restore** to return a line to the queue straight away.
+
+To bring back something you marked **Never**, ask someone with approval rights to open the **Never list** and click **Lift**.
+
+## Approve, place and undo
+
+### Approval
+
+If your account requires approval for an order type, accepted lines wait for someone with approval rights. They click **Approve**, or **Approve & create PO** (**Approve & create order** for other types) where approval also places the order. On the Purchases and MRP pages, a **Review staged (N)** button shows how many purchase lines still wait, and opens the [Execution plan](/supply-planning/execution-plan) review.
+
+In a review view, an approver can also click **Send back**, which returns the lines for review.
+
+### Place the order
+
+On a committed line, click **Place order** in the drawer or **Order** on the row. Tether creates the purchase order, transfer order or work order. In a review view, **Place order** first shows how many lines it will place; click **Confirm** to go ahead.
+
+### Undo before placing
+
+- **Un-accept** takes accepted lines back out of the plan, and the recommendation returns to the queue.
+- On an approved line, **Request removal** asks an approver to take it out. They click **Approve removal** (the lines come out) or **Refuse removal** (the lines stay).
+
+Un-accept works only before placing. On a placed order, Tether asks you to cancel the order first.
+
+### After placing
+
+- **Change or cancel the order** in Tether, like any other order. If Tether already sent it to your ERP, the copy there is updated to match (see below).
+- **Production months:** where production is planned by month, you can add runs to a month you already placed and place it again. The new lines go on that month's open order. In the plan, a run that lands on an ordered run offers **Add to work order** and shows how the line changes.
+
+## Where a placed order goes
+
+Each placed order goes to one of three places, set per order type:
+
+| Destination | What it means |
+|-------------|---------------|
+| **Your ERP (live)** | Tether writes the order to your ERP. It's a real order in your books. |
+| **Your ERP sandbox** | Tether writes the order to your ERP's test account. Use it to try the flow; your live books don't change. |
+| **Tether only** | Nothing is sent. You download the order and enter it in your own system. |
+
+In a review view, the **Goes to** column says where each order goes, for example "NetSuite sandbox · queued" or "Tether only". The **Order no.** column shows the number it got there.
+
+### Sending to your ERP
+
+<Frame caption="How a placed order reaches your ERP, and what happens if it's held or refused.">
+  <img className="block dark:hidden" src="/images/recommendations/sync-erp-light.svg" alt="A placed order is sent to your ERP within a minute; your ERP gives it a document number; Tether reads it back and shows the number. A hold stops it before sending; a refusal shows your ERP's message." />
+  <img className="hidden dark:block" src="/images/recommendations/sync-erp-dark.svg" alt="A placed order is sent to your ERP within a minute; your ERP gives it a document number; Tether reads it back and shows the number. A hold stops it before sending; a refusal shows your ERP's message." />
+</Frame>
+
+<Steps>
+  <Step title="Place the order">
+    Tether creates the order with its own order number.
+  </Step>
+  <Step title="Tether sends it">
+    Within about a minute, Tether sends the order to the account set up for that order type.
+  </Step>
+  <Step title="Your ERP creates it">
+    The order gets its document number there.
+  </Step>
+  <Step title="Tether reads it back">
+    Tether reads the order back and keeps that number with its own order. The plan and the order window show it, for example "NetSuite PO3135", linked to the order in your ERP where possible. Your next sync recognizes the order instead of creating a second copy.
+  </Step>
+</Steps>
+
+Sending is safe to repeat. Sending again, or changing or cancelling the order in Tether, updates the same order in your ERP; it never creates a second one. If goods were already received against a line there, or the order was closed there, the change is held for you to make in your ERP.
+
+Orders placed before sending was switched on for their order type stay in Tether only.
+
+### Held and refused orders
+
+| Status | What it means | What to do |
+|--------|---------------|------------|
+| **Sending to …** / **Not yet sent to …** | On its way, or waiting for the next send | Nothing |
+| **Held before …** | Tether didn't send it because something isn't set up in your ERP yet. The reason follows, for example "the supplier is not set up there", "an item or location has more than one code there", "a line's price cannot be written there" or "the order is missing a field it requires". | Fix the cause, then click **Send now** |
+| **Refused by …** | Your ERP received the order and said no. Its own message follows; expand it to see the full response. | Fix the cause, then click **Resend** |
+
+**Send now** and **Resend** appear for people allowed to send orders.
+
+### Without an ERP connection
+
+<Frame caption="When orders stay in Tether only, you download them and enter them yourself.">
+  <img className="block dark:hidden" src="/images/recommendations/sync-export-light.svg" alt="A placed order in Tether is downloaded as a PDF or CSV and keyed into your own system." />
+  <img className="hidden dark:block" src="/images/recommendations/sync-export-dark.svg" alt="A placed order in Tether is downloaded as a PDF or CSV and keyed into your own system." />
+</Frame>
+
+- On an order, click **Export PDF** to download it in your order layout. Choose a layout with **Template**.
+- On the [Execution plan](/supply-planning/execution-plan), click **Export plan CSV**, or **Export one CSV per supplier** for purchases.
+
+The order stays in Tether, so your plan keeps counting it.
+
+## How your feedback is used
+
+The reason and note you give are saved with the rejection, and an edit reason is saved with the accepted lines. When you open an order in the execution plan, its earlier rejections show with the reason, note, who and when, so your team sees what was decided before.
+
+| What you gave | How Tether uses it |
+|---------------|--------------------|
+| **Not this time**, **Done another way** | The solve leaves the line out until it asks again. |
+| **Never** | The solve leaves it out until someone lifts it from the **Never list**. For production, the solve won't plan new production there while it's in place. |
+| **Wrong number**, **Wrong cost**, **Wrong date** | The line stays listed, marked under review. Flags are collected for the Tether team, grouped by the rule that made the recommendation, so the cause can be looked at. A flag doesn't change the next recommendation on its own. |
+| Note and edit reason | Saved with the decision, so the next reader of the line or the plan sees why. |
+
+<Note>
+  Tether doesn't yet tell you on the recommendation when a flag led to a change in how recommendations are made. Ask your Tether contact about any flag you'd like followed up.
+</Note>
 
 ## Stale recommendations
 
-When you edit a committed movement after the last solve, the solver's old recommendation for that same movement predates your edit. Those resurfaced rows are hidden from the List until the next solve — the committed layer and recomputed projections already reflect your edit, so showing the outdated suggestion would only mislead.
-
-## The approval flow: Review staged
-
-Organizations with the approval flow enabled see a **Review staged (N)** button on the Purchases and MRP pages, where N counts purchase lines still pending review. Clicking it routes to the [Execution plan](/supply-planning/execution-plan) review surface where a reviewer signs off staged buys.
-
-Without the approval flow, staged movements convert directly and the button doesn't appear.
+When you edit a committed movement after the last solve, the old recommendation for that same movement predates your edit. Those rows are hidden from the List until the next solve. The committed plan and recomputed projections already reflect your edit, so showing the outdated suggestion would only mislead.
 
 ## Best practices
 
 <AccordionGroup>
-  <Accordion title="Read the rationale before accepting">
-    Each drawer carries the solver's rationale and the policies that shaped the recommendation. Understanding *why* the solver suggests a buy or transfer catches data problems (a wrong lead time, an outdated policy) before they become real orders.
+  <Accordion title="Read the reasoning before accepting">
+    Each drawer shows why Tether suggests the order and which policies shaped it. Reading it catches data problems, such as a wrong lead time or an outdated policy, before they become real orders.
   </Accordion>
 
-  <Accordion title="Modify instead of reject-and-recreate">
-    If a recommendation is directionally right but the quantity or timing is off, use **Modify**. You keep the solver's context and coverage analysis instead of authoring a movement from scratch.
+  <Accordion title="Change instead of reject-and-recreate">
+    If a recommendation is right in direction but the quantity or timing is off, use **Modify**. You keep its context and coverage analysis, and your reason explains the difference.
   </Accordion>
 
-  <Accordion title="Dismiss, don't ignore">
-    A recommendation you don't plan to act on should be dismissed so your queue stays actionable. It's reversible — restore it any time from the Dismissed view, and it returns on its own in 14 days if the solver still sees the need.
+  <Accordion title="Pick the reason that matches what you want next">
+    **Not this time** brings the line back in 7 days. **Never** keeps it away until it's lifted. A wrong number, cost or date is a flag: the line stays, and the flag is what gets looked at. Choosing the right one keeps your queue clean and your feedback useful.
   </Accordion>
 
-  <Accordion title="Un-accept rather than deleting when plans change">
-    If you accepted something you no longer want, **Un-accept** returns the recommendation to the queue cleanly. The solver stops respecting the commitment on its next run.
+  <Accordion title="Try the flow in your sandbox first">
+    If your account sends orders to an ERP sandbox, place a few test orders and check them there before sending to your live account.
+  </Accordion>
+
+  <Accordion title="Clear holds promptly">
+    A held order hasn't reached your ERP. Fix the item, supplier or field the hold names, then click **Send now**, so the order doesn't sit unsent.
   </Accordion>
 </AccordionGroup>
 
@@ -101,25 +239,28 @@ Without the approval flow, staged movements convert directly and the button does
 
 | Issue | Cause | Solution |
 |-------|-------|----------|
-| A recommendation disappeared from the List | It was dismissed, or an edit after the last solve made it stale | Check the **Dismissed** view; stale rows return refreshed at the next solve |
-| Accept seems to do nothing | The row moved from the rec band to the committed band | Switch the lens or check the [Execution plan](/supply-planning/execution-plan) — it now shows as committed |
-| No Accept/Dismiss buttons on a row | The row is committed or in-progress, not a recommendation | Only **rec**-badged rows carry Accept/Dismiss; committed rows offer Edit/Order |
-| No **Review staged** button | Your organization doesn't run the approval flow | Staged movements convert directly without a review step |
-| **Place order** missing from a committed drawer | Ordering from the drawer applies to purchases | Use the **Order** action on the row or the Execution plan for transfers and production |
+| A recommendation disappeared from the List | It was rejected, or an edit after the last solve made it stale | Check the **Dismissed** view; stale rows come back refreshed at the next solve |
+| A line marked **Never** doesn't come back | A Never has no end date | Ask someone with approval rights to **Lift** it on the **Never list** |
+| **Accept** stays disabled in a review view | A changed line has no reason | Fill in **Your reason** for every changed line |
+| **Un-accept** won't take a line back | The order is already placed | Cancel the order first, then un-accept |
+| An order shows **Held before …** | Something on the order isn't set up in your ERP yet | Fix what the hold names, then click **Send now** |
+| An order shows **Refused by …** | Your ERP rejected it | Read its message, fix the cause, then click **Resend** |
+| An order has no ERP number | It goes to Tether only, or it was placed before sending was switched on | Check **Goes to** in your review view; download it with **Export PDF** if needed |
+| No **Review staged** button | Your account doesn't require approval for purchases | Accepted lines go straight to ordering |
 
 ## Next Steps
 
 <CardGroup cols={2}>
   <Card title="Execution plan" icon="list-check" href="/supply-planning/execution-plan">
-    Review and edit everything you've committed
+    Review, approve and place everything you've committed
   </Card>
   <Card title="Coverage" icon="chart-bar" href="/supply-planning/coverage">
     Read the before/after coverage impact in each drawer
   </Card>
-  <Card title="Transfers" icon="right-left" href="/supply-planning/transfers">
-    Work transfer recommendations by node and lane
-  </Card>
   <Card title="Transactions" icon="file-invoice" href="/transactions/overview">
-    Where placed orders become real ERP transactions
+    Work with placed orders, export PDFs and resend
+  </Card>
+  <Card title="Integration troubleshooting" icon="plug" href="/integrations/troubleshooting">
+    Fix the item, supplier and site setup behind a held order
   </Card>
 </CardGroup>
