@@ -1,61 +1,140 @@
 ---
 title: "Custom views"
-description: "Where are our custom views, can I edit values in one, and how do I get one built? Where: Inventory → Custom views (or the sidebar section your organization placed a view in). Custom views are pages Tether builds for your organization — a planner, an exceptions list, a report from your own sheet. Needs custom views read permission."
+description: "Find your organization's custom views on Inventory → Custom views, in a sidebar section, at their own address or in place of an app page. Open a view's header, comment on it, check a change in staging, restore a version, and get a view built."
+keywords: ["custom view", "plugin", "where are our custom views", "buying planner", "policy exceptions view", "view header", "standard page", "page looks different from the docs", "staging", "restore a version"]
+nav_path: "Inventory → Custom views"
+applies_to: "permission:custom_views:read"
+last_verified: 2026-12-10
 ---
 
 # Custom views
 
-A custom view is a page built for your organization — for example a policy-exceptions list, a buying planner, or a report that replaces a spreadsheet you used to keep. Tether builds them; they show your live Tether data.
+A custom view is a page built for your organization, for example a policy-exceptions list, a buying planner, or a report that replaces a spreadsheet you used to keep. Tether builds them, and they show your live Tether data. You find them all on **Inventory → Custom views**.
 
-## Where are our custom views?
+Your organization may show this page under another name.
 
-Where: **Inventory → Custom views** (`/custom-views`).
+## What you can do with custom views
+
+- [Find your organization's custom views](#find-your-organizations-custom-views)
+- [Recognize a custom view shown in place of an app page](#recognize-a-custom-view-shown-in-place-of-an-app-page)
+- [Open a custom view's header, settings and tabs](#open-a-custom-views-header-settings-and-tabs)
+- [Comment on a custom view](#comment-on-a-custom-view)
+- [Change values in a custom view](#change-values-in-a-custom-view)
+- [Check a custom view change before everyone sees it](#check-a-custom-view-change-before-everyone-sees-it)
+- [Restore an earlier version of a custom view](#restore-an-earlier-version-of-a-custom-view)
+- [See archived custom views](#see-archived-custom-views)
+- [Get a custom view built or changed](#get-a-custom-view-built-or-changed)
+
+A view's settings are on [Custom view settings](/custom-views/settings), the work a view does on a schedule is on [Custom view triggers](/custom-views/triggers), and what plugins use is on [Plugin fuel](/custom-views/plugin-fuel).
+
+## Find your organization's custom views
+
+**Inventory → Custom views.** You need the `custom_views:read` permission. Without it, **Custom views** isn't in the sidebar and a view's address shows "not found".
 
 - The **Custom views** page lists every view in your organization with its name, comments and version. Search with **Search views**.
-- A view can also be placed in any sidebar section — for example your **Policy exceptions** view may sit under **Supply Chain**. Look there, or press **Cmd+K** and type its name.
+- A view can also be placed in any sidebar section. For example, a **Policy exceptions** view may sit under **Supply Chain**. Press **Cmd+K** and type the view's name to find it wherever it is.
+- A view can have an address of its own, such as `/custom-views/buying-planner`, that you can bookmark and share.
 - A view shows in the sidebar only once it has a live version, and that version has a page.
+- If the page says "Custom views aren't set up for this organization", ask Tether.
 
-<Note>
-You need custom views read permission (`custom_views:read`). Without it the page shows "not found". If the page says "Custom views aren't set up for this organization", ask Tether.
-</Note>
+## Recognize a custom view shown in place of an app page
 
-## Can I edit values in a custom view?
+**Any sidebar page, for example Supply Chain → Purchase.** Tether can set your organization's navigation so a custom view opens in place of one of the app's pages, at that page's own address. The sidebar, **Cmd+K**, links and bookmarks then open the view.
 
-Only if that view was built to allow it. Some views let you change values or take actions; each view's own buttons say how. Any change runs with **your** permissions, so you can't change something in a view that you couldn't change elsewhere in Tether.
+- If a page looks different from these docs, it may be a custom view standing in for the app's page. Ask your administrator, or ask the agent.
+- If you can administer custom views (`custom_views:admin`), click **Show view header**, then **Standard page**, to open the app's own page. Adding `?standard_page=1` to the page's address does the same.
+- If the view can't be shown (it was archived, has no live version, or fails to load), the app's own page shows instead, with a notice.
 
-If you see "This view has changed since it was shown. Reload the page to use it.", reload and try again.
+## Open a custom view's header, settings and tabs
+
+**Inventory → Custom views → a view → Show view header.** Most views show only their title, like any other page of the app. Readers see the title and the view, and nothing else.
+
+<Steps>
+  <Step title="Show the header">
+    If you can edit the view (`custom_views:write`) or administer it (`custom_views:admin`), click **Show view header** at the top right. Readers don't see this link.
+  </Step>
+  <Step title="Expand it">
+    The header opens folded. Click **Expand header** (the down arrow at the top right).
+  </Step>
+  <Step title="Pick what you need">
+    **Settings** opens [Custom view settings](/custom-views/settings). The **View**, **Triggers** and **Develop** tabs show according to your permissions.
+  </Step>
+</Steps>
+
+You finish on the view's full header. A view's editor can show the full header to everyone by turning off **Show only the page title** in [Custom view settings](/custom-views/settings#show-a-custom-views-full-header-to-everyone).
 
 ## Comment on a custom view
 
-Where: **Inventory → Custom views → a view → Comments**.
+**Inventory → Custom views → a view → Comments.** **Comments** shows at the top right only on a view that shows its full header, and only on the **View** tab. On a view that shows only its title, comments aren't shown.
 
-Click **Comments** at the top right of the view to read or add comments.
+To comment on a view that shows only its title, ask an editor to turn off **Show only the page title** in [Custom view settings](/custom-views/settings#show-a-custom-views-full-header-to-everyone).
 
-## Where are a custom view's settings and tabs?
+## Change values in a custom view
 
-Where: **Inventory → Custom views → a view → Expand header**.
+**Inventory → Custom views → a view.** You can change values only if the view was built to allow it. Some views let you change values or take actions, and each view's own buttons say how.
 
-A view opens with its header folded. Click **Expand header** (the down arrow at the top right) to see **Settings** and the **View**, **Triggers** and **Develop** tabs. You see only the ones your permissions allow. For work a view does on a schedule, see [Triggers](/custom-views/triggers).
+- A change runs with **your** permissions. You can't change something in a view that you couldn't change elsewhere in Tether.
+- If you see "This view has changed since it was shown. Reload the page to use it.", reload the page and try again.
 
-## Check a change before everyone sees it, or go back to an earlier version
+## Check a custom view change before everyone sees it
 
-Where: **Inventory → Custom views → a view → Expand header → Develop**. You need custom views write permission (`custom_views:write`).
+**Inventory → Custom views → a view → Show view header → Expand header → Develop → Staging.** You need `custom_views:write`.
 
-- **Check a change:** under **Staging**, click **Open**. Only editors see it, and nothing it does is saved to your data. Click **Publish staging** to make it live for everyone.
-- **Go back:** under **Versions**, click **⋯ → Restore this version**. Click **Changes** first to see what changed in a version.
+<Steps>
+  <Step title="Open staging">
+    Under **Staging**, click **Open**. Only editors see the staged version, and nothing it does is saved to your data.
+  </Step>
+  <Step title="Publish it">
+    Click **Publish staging** to make it live for everyone.
+  </Step>
+</Steps>
 
-If there is no **Staging** section, the view publishes changes straight away. An admin or the view's creator can change that under **Settings → Publishing**.
+If there is no **Staging** section, the view publishes changes straight away. An editor can change that under **Settings → Publishing**. See [Custom view settings](/custom-views/settings#choose-how-custom-view-changes-are-published).
 
-## Archived views
+## Restore an earlier version of a custom view
 
-People with custom views write permission (`custom_views:write`) can click **Show archived views** on the **Custom views** page to see retired views.
+**Inventory → Custom views → a view → Show view header → Expand header → Develop → Versions.** You need `custom_views:write`.
 
-## How do I get a custom view built or changed?
+Click **Changes** on a version to see what changed in it. Then click **⋯ → Restore this version**. The restored version is live for everyone.
 
-Ask Tether. Send the sheet or report you use today and what you want it to show. Tether builds the view.
+## See archived custom views
 
-## Choose where a custom view appears in the sidebar
+**Inventory → Custom views → Show archived views.** You need `custom_views:write`. Archived views leave the list and the sidebar. Their code, versions and comments are kept, and an editor can restore them.
 
-Where: **Inventory → Custom views → a view → Expand header → Settings → Show in nav**.
+## Get a custom view built or changed
 
-Pick a sidebar section. It applies to everyone in your organization. You need custom views write permission (`custom_views:write`).
+**No menu path: ask Tether.** Send Tether the sheet or report you use today and what you want the view to show. Tether builds the view and places it in your sidebar.
+
+## What custom views don't do
+
+- A custom view can't show or change anything you don't have permission to see or change elsewhere in Tether.
+- Custom views don't run in Slack. The agent in [Slack](/agent/slack) can't read a view's figures.
+- You can't build a custom view yourself from a screen in the app. Ask Tether.
+- Readers can't open a view's header, settings or tabs. Only editors and admins see **Show view header**.
+
+## Troubleshoot custom views
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Custom views** in the **Inventory** sidebar section | You don't have `custom_views:read` | Ask your administrator for the permission |
+| "Custom views aren't set up for this organization" | Your organization has no custom views yet | Ask Tether |
+| No **Comments**, **Settings** or tabs on a view | The view shows only its title | Editors and admins click **Show view header** |
+| A page doesn't match these docs | A custom view stands in for that page | Admins click **Show view header → Standard page** |
+| "This view has changed since it was shown. Reload the page to use it." | A new version went live while the page was open | Reload the page |
+
+## Related to custom views
+
+<CardGroup cols={2}>
+  <Card title="Custom view settings" icon="sliders" href="/custom-views/settings">
+    Address, publishing, the plugin's permissions, agent use, sidebar placement
+  </Card>
+  <Card title="Custom view triggers" icon="clock" href="/custom-views/triggers">
+    Work a view does on a schedule
+  </Card>
+  <Card title="Plugin fuel" icon="gas-pump" href="/custom-views/plugin-fuel">
+    What your organization's plugins used this month
+  </Card>
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    Ask the agent about a view's figures
+  </Card>
+</CardGroup>

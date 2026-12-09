@@ -1,15 +1,29 @@
 ---
 title: "Sync history (executions)"
-description: "Where can I see why last night's sync failed, or which SKUs didn't map? Where: Settings → Integrations → Data Ingestion → an integration → Executions → a run (Sync Execution). Every sync run (also called a sync session) with its status, records, failed and skipped items, unmapped SKUs and channels with a Download CSV, and pack figures held for review."
+description: "Find out why last night's sync failed and which SKUs didn't map: every integration sync run (execution) on Settings → Integrations → Data Ingestion → an integration → Executions, with failed and skipped items, unmapped SKUs and channels, a CSV download, and pack figures held for review."
+keywords: ["sync failed", "sync session", "execution", "why did last night's sync fail", "unmapped SKUs", "sync history", "download unmapped SKUs", "held for review", "how often does it sync"]
+nav_path: "Settings → Integrations → Data Ingestion → an integration → Executions"
+applies_to: "permission:settings:ingestion:access"
+last_verified: 2026-12-10
 ---
 
 # Sync history (executions)
 
-Every time an integration syncs, Tether records a run — the app calls it an **execution** (you may also hear "sync session"). Each run shows what was fetched, what saved, and what failed and why.
+Every time an integration syncs, Tether records a run — the app calls it an **execution** (you may also hear "sync session"). Each run shows what was fetched, what saved, and what failed and why. Runs are listed on **Settings → Integrations → Data Ingestion → an integration → Executions**.
 
-## Where can I see why last night's sync failed?
+Your organization may show this page under another name.
 
-Where: **Settings → Integrations → Data Ingestion → an integration → Executions**.
+## What you can do with sync history
+
+- [Find out why last night's sync failed](#find-out-why-last-nights-sync-failed)
+- [See which SKUs didn't map in a sync](#see-which-skus-didnt-map-in-a-sync)
+- [Download a sync's unmapped SKUs](#download-a-syncs-unmapped-skus)
+- [Review pack figures held on a products sync](#review-pack-figures-held-on-a-products-sync)
+- [See how often an integration syncs](#see-how-often-an-integration-syncs)
+
+## Find out why last night's sync failed
+
+**Settings → Integrations → Data Ingestion → an integration → Executions.**
 
 <Steps>
   <Step title="Open the integration">
@@ -26,12 +40,12 @@ Where: **Settings → Integrations → Data Ingestion → an integration → Exe
 A run's status is completed, failed, running or cancelled. A completed run whose failed items are at least as many as its successful items is shown as **failed**.
 
 <Note>
-Only scheduled capabilities create runs here. Shopify **Fulfillment** arrives by webhook, so its events are in the integration's **Event Log**, not in Executions. See [Integration setup](/integrations/setup#fulfillment-warehouse-settings-and-event-log).
+Only scheduled capabilities create runs here. Shopify **Fulfillment** arrives by webhook, so its events are in the integration's **Event Log**, not in Executions. See [Integration setup](/integrations/setup#set-up-fulfillment-warehouses-and-read-the-fulfillment-event-log).
 </Note>
 
-## What's on a run (Sync Execution)
+## Sync Execution page reference
 
-Where: **Settings → Integrations → Data Ingestion → an integration → Executions → a run**.
+**Settings → Integrations → Data Ingestion → an integration → Executions → a run.**
 
 The header shows status, **Duration**, **Fetched** time, the data type, **Total**, and the success / failed / skipped counts.
 
@@ -50,9 +64,9 @@ Item statuses:
 
 Filter with **All**, **Failed**, **Partial** and **Skipped**, search by external ID or error, filter by data type, or click **Export CSV** to download the items.
 
-## Which SKUs didn't map in the last sync?
+## See which SKUs didn't map in a sync
 
-Where: **Settings → Integrations → Data Ingestion → an integration → Executions → a run**.
+**Settings → Integrations → Data Ingestion → an integration → Executions → a run.**
 
 When records name SKUs or channels Tether doesn't recognize, a red banner at the top of **Sync Items** reads, for example, "3 Unmapped SKUs Found". It shows the most common ones with how many orders each affects.
 
@@ -61,22 +75,55 @@ When records name SKUs or channels Tether doesn't recognize, a red banner at the
 
 To see unmatched codes from every run and fix them, go to **Settings → Integrations → [Unknown codes](/integrations/unknown-codes)**.
 
-## How do I download the unmapped SKUs?
+## Download a sync's unmapped SKUs
 
-Where: **Sync Execution → Show SKU Errors → All Unmapped SKUs → Download CSV**.
+**Settings → Integrations → Data Ingestion → an integration → Executions → a run → Show SKU Errors → All Unmapped SKUs → Download CSV.**
 
 The CSV has two columns, `SKU` and `Affected Orders`. **Copy All SKUs** copies the list instead. Channels work the same way from **Show Channel Errors**.
 
-## Pack figures on product runs
+## Review pack figures held on a products sync
 
-Where: **Sync Execution** of a Products run → top of **Sync Items**.
+**Settings → Integrations → Data Ingestion → an integration → Executions → a Products run → Sync Items.**
 
 When a products run reads pack sizes (for example units per pallet), it reports per pack unit: "Pallet figures: N added, N changed, N unchanged, N held for review". Figures **Held for review** are listed with the SKU, pack unit, units per pack and the reason Tether held them back instead of saving. Send the list to Tether support if a held figure is correct.
 
-## How often does a sync run?
+## See how often an integration syncs
 
-Where: **Settings → Integrations → Data Ingestion → an integration** → the schedule bar under the header.
+**Settings → Integrations → Data Ingestion → an integration → the schedule bar under the header.**
 
 Scheduled capabilities run on the integration's cron schedule; the bar shows the **Last** and **Next** sync times. Each run reads what's new or changed since the last one. Click **Sync Now** to run one immediately.
 
 A full re-read from the beginning (**Reset Sync**) is a Tether staff action — ask Tether support.
+
+## What sync history doesn't do
+
+- Sync history doesn't list Shopify **Fulfillment** events. They arrive by webhook and are on the integration's **Event Log**; see [Integration setup](/integrations/setup#set-up-fulfillment-warehouses-and-read-the-fulfillment-event-log).
+- It shows only the latest 50 runs for an integration.
+- You can't re-run one past run from it. **Sync Now** runs a new sync, and a full re-read (**Reset Sync**) is a Tether staff action.
+- You can't fix unmapped codes from a run. Fix them on [Unknown codes](/integrations/unknown-codes).
+
+## Troubleshoot sync history
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A completed run shows **failed** | It had at least as many failed items as successful ones | Open the run and read the **Error** column |
+| An **Execution Error** card | The run itself failed, often on credentials | See [Integration troubleshooting](/integrations/troubleshooting#fix-an-integration-authentication-failed-error) |
+| "3 Unmapped SKUs Found" | Records named SKUs Tether doesn't know | Fix them on [Unknown codes](/integrations/unknown-codes) |
+| A run has a **Dry Run** badge and saved nothing | **Dry Run** is on for the integration | Turn **Dry Run** off on the integration's page |
+
+## Related to sync history
+
+<CardGroup cols={2}>
+  <Card title="Integration setup" icon="plug" href="/integrations/setup">
+    Create an integration and update its credentials
+  </Card>
+  <Card title="Unknown codes" icon="circle-question" href="/integrations/unknown-codes">
+    Fix codes that match nothing in Tether
+  </Card>
+  <Card title="Integration troubleshooting" icon="wrench" href="/integrations/troubleshooting">
+    Fix a failed or degraded integration
+  </Card>
+  <Card title="Data mapping" icon="diagram-project" href="/integrations/data-mapping">
+    How Tether reads what a connection sends
+  </Card>
+</CardGroup>

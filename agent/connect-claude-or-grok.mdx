@@ -1,21 +1,28 @@
 ---
 title: "Connect Claude or Grok"
-description: "How do I connect Tether to Claude or Grok? Does Tether work with ChatGPT? Do I need an API key? Where: Settings → Integrations → MCP (OAuth Connector: copy the MCP server URL, add a custom connector, sign in with your Tether login) and Settings → Integrations → API Keys (Create key) for programmatic access from Claude Code, Cursor or scripts."
+description: "Use Tether from Claude or Grok with Tether's MCP connector on Settings → Integrations → MCP, signing in with your Tether login. Create an API key on Settings → Integrations → API Keys for Claude Code, Cursor or scripts. Tether doesn't work with ChatGPT."
+keywords: ["MCP", "connect claude", "connect grok", "chatgpt", "custom connector", "API key", "claude code", "cursor", "OAuth connector", "MCP server URL"]
+nav_path: "Settings → Integrations → MCP"
+applies_to: "permission:api_keys:manage"
+last_verified: 2026-12-10
 ---
 
 # Connect Claude or Grok
 
-You can use Tether from Claude or Grok through Tether's MCP connector. The assistant gets the same tools as the in-app agent, limited to what your own Tether permissions allow.
+You can use Tether from Claude or Grok through Tether's MCP connector. The assistant gets the same tools as the in-app agent, limited to what your own Tether permissions allow. The connector is set up from **Settings → Integrations → MCP** (`/settings/integrations/mcp`).
 
-Where: **Settings → Integrations → MCP** (`/settings/integrations/mcp`).
+Your organization may show this page under another name.
 
-<Note>
-The **MCP** and **API Keys** entries show in Settings only if you have API-key management permission (`api_keys:manage`). If you don't see them, ask your administrator.
-</Note>
+## What you can do with Claude, Grok and API keys
 
-## How do I connect Tether to Claude?
+- [Connect Tether to Claude](#connect-tether-to-claude)
+- [Connect Tether to Grok](#connect-tether-to-grok)
+- [Create a Tether API key](#create-a-tether-api-key)
+- [Rotate or revoke a Tether API key](#rotate-or-revoke-a-tether-api-key)
 
-Where: **Settings → Integrations → MCP → OAuth Connector → Claude**.
+## Connect Tether to Claude
+
+**Settings → Integrations → MCP → OAuth Connector → Claude.** You need the `api_keys:manage` permission to see **MCP** in Settings.
 
 <Steps>
   <Step title="Copy the server URL">
@@ -25,15 +32,15 @@ Where: **Settings → Integrations → MCP → OAuth Connector → Claude**.
     In Claude's connector settings, add a custom connector with that URL.
   </Step>
   <Step title="Sign in">
-    Sign in with your Tether login.
+    Sign in with your Tether login. Claude can then use Tether's tools as you.
   </Step>
 </Steps>
 
-On Claude Team and Enterprise plans, an owner adds the connector first; members then connect to it.
+On Claude Team and Enterprise plans, an owner adds the connector first, and members then connect to it. You don't need an API key: the connector signs in with your Tether login (OAuth).
 
-## How do I connect Tether to Grok?
+## Connect Tether to Grok
 
-Where: **Settings → Integrations → MCP → OAuth Connector → Grok**.
+**Settings → Integrations → MCP → OAuth Connector → Grok.** You need `api_keys:manage` to see **MCP** in Settings.
 
 <Steps>
   <Step title="Copy the server URL">
@@ -43,37 +50,71 @@ Where: **Settings → Integrations → MCP → OAuth Connector → Grok**.
     At grok.com/connectors, add a custom connector with that URL.
   </Step>
   <Step title="Sign in">
-    Sign in with your Tether login.
+    Sign in with your Tether login. Grok can then use Tether's tools as you.
   </Step>
 </Steps>
 
-On Grok Business and Enterprise, a team admin adds the connector first; members then connect to it.
+On Grok Business and Enterprise, a team admin adds the connector first, and members then connect to it.
 
-## Does Tether work with ChatGPT?
+## Create a Tether API key
 
-No. Tether's connector works with Claude and Grok only.
-
-## Do I need an API key for the Claude connector?
-
-No. The Claude and Grok connectors sign in with your Tether login (OAuth). API keys are for tools and scripts that call Tether directly.
-
-## What works over the connector?
-
-- The same tools as the in-app agent, acting as you — your permissions apply.
-- Changes are previewed first (a dry run) and applied only when you confirm.
-- A few in-app features aren't available: saving [memories](/agent/memory) and creating or changing [standing reports](/agent/standing-reports).
-
-## How do I create an API key?
-
-Where: **Settings → Integrations → API Keys → Create key**.
+**Settings → Integrations → API Keys → Create key.** You need `api_keys:manage`. API keys are for tools and scripts that call Tether directly, such as Claude Code, Cursor or curl.
 
 <Steps>
   <Step title="Create it">
-    Click **Create key**, enter a **Name** (up to 100 characters) and **Valid for (days)** (1–730, default 365), then click **Generate key**.
+    Click **Create key**, enter a **Name** (up to 100 characters) and **Valid for (days)** (1 to 730, default 365), then click **Generate key**.
   </Step>
   <Step title="Copy it now">
     The key is shown once. Copy it, or copy a quick-start setup for **Claude Code**, **Cursor** or **curl**. **Done** unlocks after you copy.
   </Step>
 </Steps>
 
-A key carries its owner's permissions in one organization; there are no separate scopes. The **Active** and **Revoked** tabs list your keys with **Rotate** and **Revoke** actions. **Revoke all** asks you to type `revoke` to confirm.
+The key appears on the **Active** tab. A key carries its owner's permissions in one organization; there are no separate scopes.
+
+## Rotate or revoke a Tether API key
+
+**Settings → Integrations → API Keys → Active.** You need `api_keys:manage`.
+
+- **Rotate** replaces a key with a new one.
+- **Revoke** stops a key working. It moves to the **Revoked** tab.
+- **Revoke all** stops every key. Type `revoke` to confirm.
+
+## Tether connector reference: what works over it
+
+**Claude or Grok, connected to Tether.**
+
+- The same tools as the in-app agent, acting as you, with your permissions.
+- Changes are previewed first (a dry run) and applied only when you confirm.
+
+## What the Claude and Grok connector doesn't do
+
+- **Tether doesn't work with ChatGPT.** The connector works with Claude and Grok only.
+- It can't save [memories](/agent/memory), or create or change [standing reports](/agent/standing-reports). Do those in the in-app agent.
+- It can't do anything your own Tether permissions don't allow.
+- An API key has no scopes of its own. It can do everything its owner can.
+
+## Troubleshoot the Claude and Grok connector
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **MCP** or **API Keys** in Settings | You don't have `api_keys:manage` | Ask your administrator |
+| Claude or Grok can't add the connector | On team plans, an owner or admin adds it first | Ask your Claude or Grok admin to add it |
+| **Done** is disabled after generating a key | You haven't copied the key yet | Copy the key or a quick-start setup |
+| A script stops working | Its API key expired or was revoked | Create a new key |
+
+## Related to the Claude and Grok connector
+
+<CardGroup cols={2}>
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    The tools the connector gives Claude or Grok
+  </Card>
+  <Card title="AI agent chat" icon="comments" href="/agent/chat">
+    The in-app agent
+  </Card>
+  <Card title="Use the agent in Slack" icon="slack" href="/agent/slack">
+    Ask the agent from Slack
+  </Card>
+  <Card title="Integration setup" icon="plug" href="/integrations/setup">
+    Connect your store, ERP or 3PL
+  </Card>
+</CardGroup>

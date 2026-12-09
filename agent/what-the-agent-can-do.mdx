@@ -1,21 +1,34 @@
 ---
 title: "What the agent can do"
-description: "What can the Tether agent do? Every area the agent can read and change — forecasts, sales history, inventory, the Supply Plan, policies, orders, products, locations, lots, standing reports and integrations — with an example request for each, which jobs have no screen in the app and can only be done by asking the agent, and which ones need your approval."
+description: "Every area the Tether agent can read and change, with an example request for each: forecasts, sales, inventory, the Supply Plan, policies, orders, products, locations, lots, standing reports, integrations and custom views. Also the jobs only the agent can do, and what needs your approval."
+keywords: ["what can the agent do", "can the agent", "agent tools", "agent capabilities", "jobs only the agent can do", "record a supplier invoice", "load a production plan", "three-way match", "register an integration"]
+nav_path: "Sidebar → New chat"
+applies_to: "permission:agent:read"
+last_verified: 2026-12-10
 ---
 
 # What the agent can do
 
-The agent can read nearly everything in Tether and make many of the same changes you make on screens. Some jobs exist **only** through the agent — they have no screen. This page lists what it can do by area, with a request you can type.
+The agent can read nearly everything in Tether and make many of the same changes you make on screens. Some jobs exist **only** through the agent, with no screen in the app. This page lists what it can do by area, with a request you can type.
 
-Ask in chat (**New chat** in the sidebar, or press **Cmd+K**, type your request and choose **Ask Tether Agent**). Over [Slack](/agent/slack) the agent only reads; over the [Claude or Grok connector](/agent/connect-claude-or-grok) it can't save memories or standing reports. The agent may go by another name in your organization — see [Agent settings](/agent/settings).
+Ask in chat: **New chat** in the sidebar, or press **Cmd+K**, type your request and choose **Ask Tether Agent**. Your organization may have renamed the agent; see [Agent settings](/agent/settings#rename-the-agent).
 
-## Does the agent change data without asking?
+## What you can ask the agent to do
 
-No. Anything that changes data is shown to you first as an **Approval Required** card with a preview of what will change. Nothing is written until you click **Approve** (or **Approve with edits**). Reading and answering questions needs no approval. The agent also can only do what your own permissions allow. See [AI agent chat](/agent/chat#does-the-agent-change-data-without-asking).
+- [Know when the agent asks before changing data](#know-when-the-agent-asks-before-changing-data)
+- [Jobs you can only do by asking the agent](#jobs-you-can-only-do-by-asking-the-agent)
+- [Ask the agent about a custom view's figures](#ask-the-agent-about-a-custom-views-figures)
+- [Load a production plan with the agent](#load-a-production-plan-with-the-agent)
+- [Cancel sales order lines with the agent](#cancel-sales-order-lines-with-the-agent)
+- [What the agent can do, by area](#what-the-agent-can-do-by-area)
+
+## Know when the agent asks before changing data
+
+**Sidebar → New chat → Approval Required card.** The agent never changes data without asking. Anything that changes data is shown to you first as an **Approval Required** card with a preview of what will change. Nothing is written until you click **Approve** (or **Approve with edits**). Reading and answering questions needs no approval. The agent also can only do what your own permissions allow. See [AI agent chat](/agent/chat#approve-or-reject-the-agents-changes).
 
 ## Jobs you can only do by asking the agent
 
-These have no screen in the app. Ask the agent.
+**Sidebar → New chat.** These jobs have no screen in the app. Ask the agent.
 
 | Job | Example request |
 |-----|-----------------|
@@ -32,29 +45,23 @@ These have no screen in the app. Ask the agent.
 | Run a setup audit before a plan run | "Is anything in our setup going to stop the plan from producing purchases?" |
 | Save a recurring report | "Every Monday at 8am, send me the SKUs that will stock out in the next 30 days." See [Standing reports](/agent/standing-reports). |
 
-<Note>
-Some jobs depend on features your organization has turned on — lot tracking, Shipments, Receiving (the movement ledger), and supplier bills. If the agent says it can't do one, ask Tether to turn the feature on.
-</Note>
+## Ask the agent about a custom view's figures
 
-## Can the agent use our custom view's numbers?
+**Sidebar → New chat**, or the [Claude or Grok connector](/agent/connect-claude-or-grok). You need the `custom_views:read` permission.
 
-Where: **New chat** in the sidebar, or the [Claude or Grok connector](/agent/connect-claude-or-grok).
+The agent can read a [custom view](/custom-views/overview)'s figures if the view was built to share them, and if your admin hasn't turned off the agent's use of that plugin or tool in the view's **Settings → Agent use** (see [Custom view settings](/custom-views/settings#turn-the-agents-use-of-a-plugin-on-or-off)). Name the view in your question: "What does our buying planner say to order this week?" The agent can also run a view's actions, after you approve them.
 
-Yes, if the view was built to share them. Name the view in your question: "What does our buying planner say to order this week?" The agent can also run a view's actions, after you approve them. You need the `custom_views:read` permission. It doesn't work in Slack or in scheduled standing reports.
+## Load a production plan with the agent
 
-## Can the agent load our production plan?
+**Sidebar → New chat.** Attach or paste the plan with each site, SKU, period and quantity, and ask: "Load this production plan for January." The agent shows which runs it would add, change or remove. Once you approve, they count as committed supply in the Supply Plan. You need the `planning:read` and `planning:write` permissions.
 
-Where: **New chat** in the sidebar.
+## Cancel sales order lines with the agent
 
-Yes. Attach or paste the plan with each site, SKU, period and quantity, and ask: "Load this production plan for January." The agent shows which runs it would add, change or remove. Once you approve, they count as committed supply in the Supply Plan. You need the `planning:read` and `planning:write` permissions.
+**Sidebar → New chat.** The agent can cancel what a sales order still owes: "Cancel the 12 units still owed on order SO-1042, the warehouse is out." It cancels only what hasn't shipped, and needs a reason. For purchase, production and transfer orders, ask it to close the order instead.
 
-## Can the agent cancel order lines?
+## What the agent can do, by area
 
-Where: **New chat** in the sidebar.
-
-Yes, for sales orders: "Cancel the 12 units still owed on order SO-1042, the warehouse is out." It cancels only what hasn't shipped, and needs a reason. For purchase, production and transfer orders, ask it to close the order instead.
-
-## Everything the agent can do, by area
+**Sidebar → New chat.** Some jobs depend on features your organization has turned on, such as lot tracking, Shipments, Receiving and supplier bills. If the agent says it can't do one, ask Tether to turn the feature on.
 
 | Area | What it can do | Example request |
 |------|----------------|-----------------|
@@ -68,6 +75,40 @@ Yes, for sales orders: "Cancel the 12 units still owed on order SO-1042, the war
 | **Supply network** | Warehouses, suppliers, supplier capabilities, channels and their availability and prices, flow lanes, lead times, production lines | "Set the lead time from Acme to Dallas to 45 days." |
 | **Lots** | Lots, balances, allocations, lot settings, reallocation, reconciliation, tracing; import past lot shipments; record open lot picks as shipped | "Which lots of SAUCE-8 expire this month?" |
 | **Standing reports** | Create, run, change and retire recurring reports | "Stop my Monday stockout report." |
-| **Setup and integrations** | Setup audit, list integrations, register an integration, run a sync | "Run the Shopify sync now." |
-| **Custom views** | Read the figures in your organization's [custom views](/custom-views/overview) and run their actions, where the view offers them | "What does our buying planner say to order this week?" |
+| **Setup and integrations** | Setup audit, list integrations, run a sync; register a Shopify, NetSuite, Snowflake, BigQuery, Redshift, TrackStar, Brewman, Acumatica or Apparel Magic integration (set up other services in **Settings → Integrations → Data Ingestion → New Integration**) | "Run the Shopify sync now." |
+| **Custom views** | Read the figures in your organization's [custom views](/custom-views/overview) and run their actions, where the view offers them and your admin allows the agent's use of it | "What does our buying planner say to order this week?" |
 | **Session tools** | Read and build files (CSV, Excel, PDF, images), make a download, remember facts, plan multi-step work, search past sessions and these help docs | "Turn this into an Excel file I can download." |
+
+## What the agent doesn't do
+
+- The agent doesn't change data without your approval, except saving memories when your organization chose **Save without asking**.
+- It can't do anything your own permissions don't allow.
+- In [Slack](/agent/slack) it only reads. Over the [Claude or Grok connector](/agent/connect-claude-or-grok) it can't save memories or standing reports.
+- It can't register integrations for services outside the nine listed in the table. Set those up in **Settings → Integrations → Data Ingestion → New Integration**; see [Supported services](/integrations/supported-services).
+- It can't use a custom view's tools that the view's author or your admin turned off.
+
+## Troubleshoot what the agent can do
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "I can't do that" for lots, shipments, receiving or bills | The feature isn't turned on for your organization | Ask Tether to turn it on |
+| The agent can't read a custom view | The view doesn't share its figures, or agent use is off for it | Ask your admin to check **Settings → Agent use** on the view |
+| The agent won't register a service | That service isn't one the agent can register | Use **Settings → Integrations → Data Ingestion → New Integration** |
+| A change doesn't happen | It's waiting on the **Approval Required** card | Approve it in the chat or the session's **Decisions** tab |
+
+## Related to what the agent can do
+
+<CardGroup cols={2}>
+  <Card title="AI agent chat" icon="comments" href="/agent/chat">
+    Start a chat and approve changes
+  </Card>
+  <Card title="Standing reports" icon="calendar" href="/agent/standing-reports">
+    Reports the agent runs on a schedule
+  </Card>
+  <Card title="Custom view settings" icon="sliders" href="/custom-views/settings">
+    Agent use of a plugin
+  </Card>
+  <Card title="Supported services" icon="plug" href="/integrations/supported-services">
+    Every service Tether connects to
+  </Card>
+</CardGroup>

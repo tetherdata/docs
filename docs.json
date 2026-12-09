@@ -149,10 +149,12 @@
             ]
           },
           {
-            "group": "Custom Views",
+            "group": "Custom views",
             "pages": [
               "custom-views/overview",
-              "custom-views/triggers"
+              "custom-views/settings",
+              "custom-views/triggers",
+              "custom-views/plugin-fuel"
             ]
           },
           {

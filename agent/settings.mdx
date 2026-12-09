@@ -1,43 +1,58 @@
 ---
 title: "Agent settings"
-description: "Can we rename the agent, give every chat our price list, or control whether it saves memories? Where: Settings → Agent → Agent Settings (agent name, Saving memories, Slack) and Settings → Agent → Agent Files (Upload File). Who can change agent settings."
+description: "Rename the agent, choose whether it saves memories, connect Slack, and give every chat a reference file such as a price list. Settings → Agent → Agent Settings and Settings → Agent → Agent Files, and who can change them."
+keywords: ["rename the agent", "agent name", "agent files", "upload a price list for the agent", "agent settings", "saving memories", "connect slack", "agent templates"]
+nav_path: "Settings → Agent → Agent Settings"
+applies_to: "permission:settings:agent:access"
+last_verified: 2026-12-10
 ---
 
 # Agent settings
 
-Settings for the agent live in the **Agent** group of Settings: **Agent Settings** and **Agent Files**.
+Settings for the agent live in the **Agent** group of Settings: **Settings → Agent → Agent Settings** (name, Saving memories, Slack) and **Settings → Agent → Agent Files** (reference files every chat can read).
 
-## Who can change agent settings?
+Your organization may show this page under another name.
 
-You need the **Agent Settings** page permission (`settings:agent:access`) to open the page and organization write permission (`organization:write`) to change it. **Agent Files** has its own page permission (`settings:agent-files:access`); uploading also needs organization write. Connecting Slack needs Slack-install permission (`slack:install`).
+## What you can do in agent settings
 
-## Can we rename the agent?
+- [Rename the agent](#rename-the-agent)
+- [Choose whether the agent saves memories](#choose-whether-the-agent-saves-memories)
+- [Connect Slack to the agent](#connect-slack-to-the-agent)
+- [Give every agent chat a reference file](#give-every-agent-chat-a-reference-file)
 
-Where: **Settings → Agent → Agent Settings → Name**.
+## Agent settings reference: who can change them
 
-Yes. Type a name (up to 40 characters) and save. The new name shows everywhere — in the chat, "…is thinking...", and **Ask …** in the command palette — for your whole organization. Clear the field to go back to **Tether Agent**. You can also ask the agent to rename itself.
+**Settings → Agent.**
 
-## Saving memories
+| Setting | Open the page | Change it |
+|---|---|---|
+| **Agent Settings** | `settings:agent:access` | `organization:write` |
+| **Agent Files** | `settings:agent-files:access` | `organization:write` to upload or delete |
+| **Slack** (on Agent Settings) | `settings:agent:access` | `slack:install` |
 
-Where: **Settings → Agent → Agent Settings → Saving memories**.
+## Rename the agent
 
-Choose **Off** (default), **Ask first** or **Save without asking**. See [Memory](/agent/memory#how-do-i-stop-the-agent-saving-memories-on-its-own).
+**Settings → Agent → Agent Settings → Name.** You need `organization:write`.
 
-## Slack
+Type a name of up to 40 characters and save. The new name shows everywhere for your whole organization: in the chat, in "…is thinking...", and in **Ask …** in the command palette. Clear the field to go back to **Tether Agent**. You can also ask the agent to rename itself.
 
-Where: **Settings → Agent → Agent Settings → Slack**.
+## Choose whether the agent saves memories
 
-Connect a Slack workspace so people can ask the agent questions there. See [Use the agent in Slack](/agent/slack).
+**Settings → Agent → Agent Settings → Saving memories.** You need `organization:write`.
 
-## Agent Files
+Choose **Off** (the default), **Ask first** or **Save without asking**. Each choice is explained in [Agent memory](/agent/memory#stop-the-agent-saving-memories-on-its-own).
 
-Where: **Settings → Agent → Agent Files**.
+## Connect Slack to the agent
 
-Reference files every agent session can read — a product catalog, a price list, a routing guide.
+**Settings → Agent → Agent Settings → Slack.** You need `slack:install`.
 
-## How do I give the agent our price list so every chat can use it?
+Connect a Slack workspace so people can ask the agent questions there. The steps are in [Use the agent in Slack](/agent/slack#connect-your-slack-workspace).
 
-Where: **Settings → Agent → Agent Files → Upload File**.
+## Give every agent chat a reference file
+
+**Settings → Agent → Agent Files → Upload File.** You need `organization:write`.
+
+Agent Files are reference files every agent session can read, such as a product catalog, a price list or a routing guide.
 
 <Steps>
   <Step title="Open Agent Files">
@@ -47,8 +62,39 @@ Where: **Settings → Agent → Agent Files → Upload File**.
     Click **Upload File** and pick the file.
   </Step>
   <Step title="Use it">
-    In any chat, ask about it ("Use our price list to check PO-1042's costs").
+    In any chat, ask about it: "Use our price list to check PO-1042's costs."
   </Step>
 </Steps>
 
-Deleting a file (**Delete File?**) removes it from every session. To give a file to one chat only, attach it in that chat instead.
+Deleting a file (**Delete File?**) removes it from every session.
+
+## What agent settings don't do
+
+- Agent settings don't change what the agent may do. The agent acts with the permissions of the person asking.
+- Agent Files aren't for one chat. To give a file to one chat only, attach it in that chat with the paperclip.
+- There are no agent or session templates. Use [memories](/agent/memory), Agent Files or [standing reports](/agent/standing-reports) instead.
+
+## Troubleshoot agent settings
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Agent Settings** or **Agent Files** in Settings | You don't have the page permission | Ask your administrator |
+| You can open the page but can't save | You don't have `organization:write` | Ask your administrator |
+| No **Connect Slack** button | You don't have `slack:install` | Ask your administrator |
+
+## Related to agent settings
+
+<CardGroup cols={2}>
+  <Card title="Agent memory" icon="brain" href="/agent/memory">
+    Facts the agent recalls in every chat
+  </Card>
+  <Card title="Use the agent in Slack" icon="slack" href="/agent/slack">
+    Ask the agent from Slack
+  </Card>
+  <Card title="AI agent chat" icon="comments" href="/agent/chat">
+    Start a chat and approve changes
+  </Card>
+  <Card title="Connect Claude or Grok" icon="plug" href="/agent/connect-claude-or-grok">
+    Use Tether from Claude or Grok
+  </Card>
+</CardGroup>

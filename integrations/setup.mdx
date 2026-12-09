@@ -1,13 +1,19 @@
 ---
 title: "Integration setup"
-description: "Where do I set up an integration (Shopify, NetSuite, a 3PL)? Where: Settings → Integrations → Data Ingestion. Create an integration with New Integration, pick its capabilities and schedule, update expired credentials in the Credentials card, run a sync now with Sync Now, turn on Dry Run, and read capability health (Healthy / Degraded / Failed), backfills, webhook subscriptions, inventory write-back and fulfillment warehouse settings."
+description: "Set up an integration (Shopify, NetSuite, a 3PL) on Settings → Integrations → Data Ingestion: create it with New Integration, run a sync now, update expired credentials, and read capability health, backfills, webhooks, inventory write-back and fulfillment warehouse settings."
+keywords: ["set up an integration", "connect shopify", "connect netsuite", "new integration", "data ingestion", "sync now", "dry run", "expired token", "update credentials", "healthy degraded failed", "where are integrations"]
+nav_path: "Settings → Integrations → Data Ingestion"
+applies_to: "permission:settings:ingestion:access"
+last_verified: 2026-12-10
 ---
 
 # Integration setup
 
 Integrations connect Tether to the systems you already run — your store, ERP, 3PL, data warehouse — and sync orders, inventory, products and more on a schedule.
 
-Where: **Settings → Integrations → Data Ingestion** (`/settings/integrations/ingestion`). There is no **Integrations** item in the main sidebar; old `/integrations` links open this page.
+Integrations are on **Settings → Integrations → Data Ingestion** (`/settings/integrations/ingestion`). There is no **Integrations** item in the main sidebar.
+
+Your organization may show this page under another name.
 
 <Note>
 You need the **Data Ingestion** settings permission (`settings:ingestion:access`) to see the page. If it isn't in your Settings, ask your administrator.
@@ -15,9 +21,18 @@ You need the **Data Ingestion** settings permission (`settings:ingestion:access`
 
 For the list of services Tether connects to, what each syncs and its credential fields, see [Supported services](/integrations/supported-services).
 
-## Where do I set up our Shopify (or NetSuite, ShipBob…) integration?
+## What you can do in integration setup
 
-Where: **Settings → Integrations → Data Ingestion → New Integration**.
+- [Set up an integration (Shopify, NetSuite, ShipBob…)](#set-up-an-integration-shopify-netsuite-shipbob)
+- [Check whether Tether connects to your system](#check-whether-tether-connects-to-your-system)
+- [Integration health: Healthy, Degraded and Failed](#integration-health-healthy-degraded-and-failed)
+- [Run an integration sync now](#run-an-integration-sync-now)
+- [Update an integration's expired token or password](#update-an-integrations-expired-token-or-password)
+- [Set up fulfillment warehouses and read the fulfillment event log](#set-up-fulfillment-warehouses-and-read-the-fulfillment-event-log)
+
+## Set up an integration (Shopify, NetSuite, ShipBob…)
+
+**Settings → Integrations → Data Ingestion → New Integration.**
 
 <Steps>
   <Step title="Open Data Ingestion">
@@ -44,13 +59,13 @@ Where: **Settings → Integrations → Data Ingestion → New Integration**.
 Turn on **Dry Run** on the new integration's page before its first sync if you want to check what it brings in without saving anything.
 </Tip>
 
-## Does Tether integrate with ShipBob, SAP Business One, Cin7…?
+## Check whether Tether connects to your system
 
-Tether connects directly to 20 services, including ShipBob, SAP Business One, NetSuite, Shopify, Snowflake and TrackStar (which reaches many other 3PLs). It does not connect directly to Cin7, Amazon Seller Central, TikTok Shop, QuickBooks or Xero. See [Supported services](/integrations/supported-services).
+**Settings → Integrations → Data Ingestion → New Integration → External Service.** Tether connects directly to 20 services, including ShipBob, SAP Business One, NetSuite, Shopify, Snowflake and TrackStar (which reaches many other 3PLs). It does not connect directly to Cin7, Amazon Seller Central, TikTok Shop, QuickBooks or Xero. See [Supported services](/integrations/supported-services).
 
-## Data types (capabilities)
+## Integration data types (capabilities) reference
 
-Each integration syncs one or more data types. How each arrives:
+**Settings → Integrations → Data Ingestion → New Integration → Capabilities.** Each integration syncs one or more data types. How each arrives:
 
 | Data type | What it brings in | How it arrives |
 |-----------|-------------------|----------------|
@@ -72,21 +87,21 @@ Each integration syncs one or more data types. How each arrives:
 | **History Series** | Dated figures (for example prices or counts) | Schedule; set up by Tether |
 | **Fulfillment** | Order created, fulfilled, cancelled and refunded events | Webhook (Shopify) |
 | **Kit Builds** | Kits a warehouse built, with the components each build used | Schedule; starts switched off |
-| **Shipment Fulfillment** | Shipments Tether sends back to the source as fulfillments | Outbound; starts switched off. Turn it on with **Enabled** on its [capability card](#capability-cards) |
+| **Shipment Fulfillment** | Shipments Tether sends back to the source as fulfillments | Outbound; starts switched off. Turn it on with **Enabled** on its [capability card](#integration-capability-cards-reference) |
 | **Store Stock** | How much of each SKU the store may sell | Outbound; turned on by Tether |
 | **Item Cost** | Each SKU's Standard cost, written to the store as the item's cost | Outbound; turned on by Tether |
 
 On the dashboard and capability cards, data types and delivery can show as raw codes, for example `sales_orders (cron_pull)` or `fulfillment (webhook_push_direct)`.
 
-## The Data Ingestion dashboard
+## Data Ingestion dashboard reference
 
-Where: **Settings → Integrations → Data Ingestion**.
+**Settings → Integrations → Data Ingestion.**
 
 Each row is one integration, with columns **Name**, **Service**, **Enabled** (a switch), **Capabilities** (each with a health dot), **Recent activity** (fulfillment events and errors in the last 24 hours), **Next Sync** and **Last Sync**. Click a row to open the integration.
 
-## What do Healthy, Degraded and Failed mean?
+## Integration health: Healthy, Degraded and Failed
 
-Where: **Settings → Integrations → Data Ingestion** → the dot beside each capability (and on its card on the integration's page).
+**Settings → Integrations → Data Ingestion → the dot beside each capability (and on its card on the integration's page).**
 
 | Health | Scheduled capability | Webhook capability (Fulfillment) |
 |--------|----------------------|----------------------------------|
@@ -94,19 +109,19 @@ Where: **Settings → Integrations → Data Ingestion** → the dot beside each 
 | **Degraded** | The latest run failed or is more than 24 hours old, but not three bad runs in a row | No webhook arrived in the last 24 hours |
 | **Failed** | The last three runs were all bad — failed, or refused at least as many records as they accepted | A webhook subscription is missing or not registered |
 
-Outbound capabilities always show Healthy. For what to do, see [Troubleshooting](/integrations/troubleshooting#my-integration-says-degraded-or-failed).
+Outbound capabilities always show Healthy. For what to do, see [Troubleshooting](/integrations/troubleshooting#fix-an-integration-that-says-degraded-or-failed).
 
-## How do I run a sync right now?
+## Run an integration sync now
 
-Where: **Settings → Integrations → Data Ingestion → an integration → Sync Now**.
+**Settings → Integrations → Data Ingestion → an integration → Sync Now.**
 
 Click **Sync Now** at the top of the integration's page. It is disabled while the integration is turned off — switch **Enabled** on first. The run appears under **Executions** on the same page; see [Sync history](/integrations/sync-sessions).
 
 You can also ask the agent: "Run the Shopify sync now."
 
-## The integration page
+## Integration page reference
 
-Where: **Settings → Integrations → Data Ingestion → an integration**.
+**Settings → Integrations → Data Ingestion → an integration.**
 
 The header holds:
 
@@ -120,9 +135,9 @@ The header holds:
 
 Under the header, a bar shows the schedule and the **Last** and **Next** sync times. Below it, in order: a card per capability, **Credentials**, **Warehouse Configuration** and **Event Log** (Fulfillment only), and **Executions**.
 
-## Capability cards
+## Integration capability cards reference
 
-Where: **Settings → Integrations → Data Ingestion → an integration** → a capability card.
+**Settings → Integrations → Data Ingestion → an integration → a capability card.**
 
 Each card has its own **Enabled** switch, a delivery badge, its health, and **Events (24h)**, **Errors (24h)** and **Unresolved errors**. Fulfillment cards add:
 
@@ -130,9 +145,9 @@ Each card has its own **Enabled** switch, a delivery badge, its health, and **Ev
 - **Webhook subscriptions** — the topics Shopify sends, each registered (green), missing (amber) or failed (red), and the **Last signal** time. Click **Re-verify subscriptions** to check and repair them.
 - **Inventory write-back** (Shopify) — when **Enabled**, publishes a Tether **Source warehouse**'s sellable stock as the store's Shopify availability. **Push now** republishes it immediately.
 
-## How do I update an expired token or password?
+## Update an integration's expired token or password
 
-Where: **Settings → Integrations → Data Ingestion → an integration → Credentials**.
+**Settings → Integrations → Data Ingestion → an integration → Credentials.**
 
 <Steps>
   <Step title="Open the Credentials card">
@@ -148,9 +163,9 @@ Where: **Settings → Integrations → Data Ingestion → an integration → Cre
 
 You don't need to delete and recreate the integration.
 
-## Fulfillment warehouse settings and event log
+## Set up fulfillment warehouses and read the fulfillment event log
 
-Where: **Settings → Integrations → Data Ingestion → a Fulfillment integration → Warehouse Configuration** and **Event Log**.
+**Settings → Integrations → Data Ingestion → a Fulfillment integration → Warehouse Configuration and Event Log.**
 
 **Warehouse Configuration** sets, per warehouse, how fulfillment events are handled:
 
@@ -162,12 +177,46 @@ Where: **Settings → Integrations → Data Ingestion → a Fulfillment integrat
 
 **Processing Delay (s)** waits before an event is processed. Click a row's edit button to change it.
 
-The **Event Log** lists every fulfillment event (Order Created, Fulfilled, Cancelled, Refund, Updated, Draft Reservation) with its status: Success, Failed, Pending, Skipped, Replayed, Resolved or Superseded. Filter by date range, event type, status or warehouse, or search by order number. Click **Details** on a failed or skipped event to **Replay Event** or **Resolve** it — see [Troubleshooting](/integrations/troubleshooting#can-i-replay-a-failed-shopify-fulfillment-event).
+The **Event Log** lists every fulfillment event (Order Created, Fulfilled, Cancelled, Refund, Updated, Draft Reservation) with its status: Success, Failed, Pending, Skipped, Replayed, Resolved or Superseded. Filter by date range, event type, status or warehouse, or search by order number. Click **Details** on a failed or skipped event to **Replay Event** or **Resolve** it — see [Troubleshooting](/integrations/troubleshooting#replay-a-failed-shopify-fulfillment-event).
 
-## Sending orders to a warehouse
+## Send orders to a warehouse or 3PL
 
-Sending orders out to a 3PL or WMS, and orders held before they're sent, are covered in [Order sending](/integrations/order-sending).
+**Settings → Integrations → Data Ingestion → an integration.** Sending orders out to a 3PL or WMS, and orders held before they're sent, are covered in [Order sending](/integrations/order-sending).
 
-## How Tether interprets the data
+## How Tether interprets integration data
 
-What each record means in Tether — channel, shipping warehouse, which SKU — is decided by a rule set Tether configures per connection. See [Data mapping](/integrations/data-mapping).
+**Settings → Integrations → Data Ingestion → an integration.** What each record means in Tether — channel, shipping warehouse, which SKU — is decided by a rule set Tether configures per connection. See [Data mapping](/integrations/data-mapping).
+
+## What integration setup doesn't do
+
+- You can't change how a connection's records are read (its channel, warehouse or SKU rules) from this page. Tether sets the connection's rule set with you; see [Data mapping](/integrations/data-mapping).
+- You can't run **Reset Sync** yourself. It's a Tether staff action; email help@tetherdata.io.
+- **Reset Fulfillment** doesn't adjust inventory.
+- Tether doesn't connect directly to Cin7, Amazon Seller Central, TikTok Shop, QuickBooks or Xero. See [Supported services](/integrations/supported-services#systems-tether-doesnt-connect-to-directly).
+- Stored credentials are never shown again. To change one, enter the new value.
+
+## Troubleshoot integration setup
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Data Ingestion** in Settings | You don't have `settings:ingestion:access` | Ask your administrator |
+| **Sync Now** is disabled | The integration is turned off | Switch **Enabled** on first |
+| A capability box is locked | It can't be on with another capability, such as **Sales Orders** with **Fulfillment** | Create a second integration for the other capability |
+| A capability shows **Degraded** or **Failed** | Its runs failed or stopped | See [Integration troubleshooting](/integrations/troubleshooting#fix-an-integration-that-says-degraded-or-failed) |
+
+## Related to integration setup
+
+<CardGroup cols={2}>
+  <Card title="Supported services" icon="plug" href="/integrations/supported-services">
+    Every service Tether connects to and its credential fields
+  </Card>
+  <Card title="Sync history" icon="clock-rotate-left" href="/integrations/sync-sessions">
+    Read each sync run
+  </Card>
+  <Card title="Unknown codes" icon="circle-question" href="/integrations/unknown-codes">
+    Fix codes that match nothing in Tether
+  </Card>
+  <Card title="Integration troubleshooting" icon="wrench" href="/integrations/troubleshooting">
+    Fix a failed or degraded integration
+  </Card>
+</CardGroup>

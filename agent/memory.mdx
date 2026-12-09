@@ -1,63 +1,108 @@
 ---
 title: "Agent memory"
-description: "How do I make the agent remember a fact, stop it saving memories on its own, or fix an old fact it keeps using? Where: Agent → Chat Sessions → Manage Memories, and Settings → Agent → Agent Settings → Saving memories (Off / Ask first / Save without asking). Covers organization vs your memories, Add memory, Always on and its budget, and agent-saved memories."
+description: "Make the agent remember a fact, pin a memory as Always on, choose whether the agent saves memories on its own (Off, Ask first, Save without asking), and fix an old fact it keeps using. Agent → Chat Sessions → Manage Memories."
+keywords: ["remember", "agent memory", "make the agent remember our default warehouse", "always on", "saving memories", "agent keeps using an old fact", "forget", "organization memories"]
+nav_path: "Agent → Chat Sessions → Manage Memories"
+applies_to: "permission:agent:read"
+last_verified: 2026-12-10
 ---
 
 # Agent memory
 
-Memories are facts the agent recalls in every conversation — a default warehouse, a naming rule, who approves POs.
+Memories are facts the agent recalls in every conversation, such as a default warehouse, a naming rule, or who approves POs. They're on **Agent → Chat Sessions → Manage Memories** (`/agentic/sessions/memory`). Older links to `/agentic/memory` open the same page.
 
-Where: **Agent → Chat Sessions → Manage Memories** (`/agentic/sessions/memory`). Older links to `/agentic/memory` redirect here.
+Your organization may show this page under another name.
 
-## Organization memories and your memories
+## What you can do with agent memory
+
+- [Make the agent remember something](#make-the-agent-remember-something)
+- [Keep an agent memory always on](#keep-an-agent-memory-always-on)
+- [Stop the agent saving memories on its own](#stop-the-agent-saving-memories-on-its-own)
+- [Fix an old fact the agent keeps using](#fix-an-old-fact-the-agent-keeps-using)
+
+## Agent memory reference: organization and your memories
+
+**Agent → Chat Sessions → Manage Memories.**
 
 | Section | Who sees it | Who can edit |
 |---------|-------------|--------------|
-| **Organization memories** | Everyone in your organization | People with the organization-memory permission (`agent_memory:write`) |
+| **Organization memories** | Everyone in your organization | People with the `agent_memory:write` permission |
 | **Your memories** | Only you | You |
 
-## How do I make the agent remember something?
+## Make the agent remember something
 
-Where: **Manage Memories → Add memory**.
+**Agent → Chat Sessions → Manage Memories → Add memory.**
 
 <Steps>
   <Step title="Add it">
     In **Organization memories** or **Your memories**, click **Add memory**.
   </Step>
   <Step title="Fill it in">
-    Enter a **Label** (up to 120 characters, for example "Default warehouse") and a **Value** (up to 1,000 characters, for example "Reno — ship everything from here unless told otherwise").
+    Enter a **Label** (up to 120 characters, for example "Default warehouse") and a **Value** (up to 1,000 characters, for example "Reno: ship everything from here unless told otherwise").
   </Step>
   <Step title="Save">
     Save it. Every new conversation can use it.
   </Step>
 </Steps>
 
-You can also just tell the agent "Remember that…". What happens next depends on your organization's **Saving memories** setting (below).
+You can also tell the agent "Remember that…". Whether it saves the memory then depends on your organization's **Saving memories** setting in **Settings → Agent → Agent Settings**: see [Stop the agent saving memories on its own](#stop-the-agent-saving-memories-on-its-own).
 
-## What does "Always on" mean on a memory?
+## Keep an agent memory always on
 
-Pin a memory as **Always on** and it's sent to the agent in full on every request, so it never has to look it up. Other memories are looked up when relevant.
+**Agent → Chat Sessions → Manage Memories → a memory → Always on.** Pin a memory as **Always on** and it's sent to the agent in full on every request, so it never has to look it up. Other memories are looked up when relevant.
 
-Always-on memories share a budget, shown as **Always-on budget** — used / total characters. If you're over budget, unpin or shorten some. Each section also has a maximum number of memories; delete one to add another.
+- Always-on memories share a budget, shown as **Always-on budget**: used / total characters. If you're over budget, unpin or shorten some.
+- Each section also has a maximum number of memories. Delete one to add another.
 
-## How do I stop the agent saving memories on its own?
+## Stop the agent saving memories on its own
 
-Where: **Settings → Agent → Agent Settings → Saving memories**.
+**Settings → Agent → Agent Settings → Saving memories.** Changing it needs the `organization:write` permission.
 
 | Setting | What the agent does |
 |---------|---------------------|
 | **Off** (default) | Reads memories but never saves one |
 | **Ask first** | Proposes a memory as an approval card; nothing is saved until someone approves it |
-| **Save without asking** | Saves memories itself, but still asks if one looks like an existing memory. Organization memories still need the permission |
+| **Save without asking** | Saves memories itself, but still asks if one looks like an existing memory. Organization memories still need `agent_memory:write` |
 
-Changing it needs organization write permission. It can take up to five minutes to reach open conversations.
+A change can take up to five minutes to reach open conversations. A memory the agent saved shows an **Agent-saved** badge ("Saved by the agent; not yet edited by a person"). The badge clears once someone edits it.
 
-A memory the agent saved shows an **Agent-saved** badge ("Saved by the agent; not yet edited by a person"). The badge clears once someone edits it.
+## Fix an old fact the agent keeps using
 
-## Why does the agent keep using an old fact?
+**Agent → Chat Sessions → Manage Memories.** A memory still holds the old value.
 
-A memory still holds the old value. Open **Manage Memories**, find it (check both sections, and **Always on** ones first), then edit or delete it. Deleting asks **Delete this memory?** to confirm.
+1. Find it. Check both sections, and **Always on** memories first.
+2. Edit it, or delete it. Deleting asks **Delete this memory?** to confirm.
 
-<Note>
-Saving memories works only in the in-app agent, not over the [Claude or Grok connector](/agent/connect-claude-or-grok) or [Slack](/agent/slack).
-</Note>
+New conversations use the corrected memory.
+
+## What agent memory doesn't do
+
+- The agent doesn't save memories over the [Claude or Grok connector](/agent/connect-claude-or-grok) or in [Slack](/agent/slack). Only the in-app agent saves them.
+- With **Saving memories** set to **Off**, the agent never saves a memory, even when you ask it to. Add the memory yourself with **Add memory**.
+- Memories aren't files. To give every chat a document such as a price list, upload it to [Agent Files](/agent/settings#give-every-agent-chat-a-reference-file).
+
+## Troubleshoot agent memory
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The agent says it can't remember something | **Saving memories** is **Off** | Add it with **Add memory**, or ask an admin to change **Saving memories** |
+| You can't edit **Organization memories** | You don't have `agent_memory:write` | Ask your administrator |
+| You can't pin another memory as **Always on** | The **Always-on budget** is full | Unpin or shorten another always-on memory |
+| A changed setting hasn't taken effect | Open conversations pick it up within five minutes | Wait, or start a new chat |
+
+## Related to agent memory
+
+<CardGroup cols={2}>
+  <Card title="AI agent chat" icon="comments" href="/agent/chat">
+    Start a chat and approve changes
+  </Card>
+  <Card title="Agent settings" icon="gear" href="/agent/settings">
+    Saving memories and Agent Files
+  </Card>
+  <Card title="Standing reports" icon="calendar" href="/agent/standing-reports">
+    Reports the agent runs on a schedule
+  </Card>
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    Every area the agent can read and change
+  </Card>
+</CardGroup>

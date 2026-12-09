@@ -1,0 +1,144 @@
+---
+title: "Custom view settings"
+description: "Change a custom view's settings: its address, how changes are published, who holds the plugin's own permissions, which of its tools the agent may use, where it shows in the sidebar, whether readers see only its title, recording runs, and archiving."
+keywords: ["view settings", "plugin settings", "plugin permissions", "agent use of this plugin", "turn off the agent for a plugin", "show only the page title", "view address", "show in nav", "record every run", "recorded runs", "archive a view", "staging required"]
+nav_path: "Inventory → Custom views → a view → Show view header → Settings"
+applies_to: "permission:custom_views:write"
+last_verified: 2026-12-10
+---
+
+# Custom view settings
+
+A custom view's settings control its address, publishing, the plugin's own permissions, the agent's use of it, and where it shows. They open in a **View settings** panel beside the view, from **Inventory → Custom views → a view → Show view header → Settings**.
+
+Your organization may show this page under another name.
+
+## What you can do in custom view settings
+
+- [Open a custom view's settings](#open-a-custom-views-settings)
+- [Change a custom view's address](#change-a-custom-views-address)
+- [Choose how custom view changes are published](#choose-how-custom-view-changes-are-published)
+- [Grant a plugin's own permissions](#grant-a-plugins-own-permissions)
+- [Turn the agent's use of a plugin on or off](#turn-the-agents-use-of-a-plugin-on-or-off)
+- [Choose where a custom view shows in the sidebar](#choose-where-a-custom-view-shows-in-the-sidebar)
+- [Show a custom view's full header to everyone](#show-a-custom-views-full-header-to-everyone)
+- [Record every run of an installed plugin](#record-every-run-of-an-installed-plugin)
+- [Archive a custom view](#archive-a-custom-view)
+
+## Open a custom view's settings
+
+**Inventory → Custom views → a view → Show view header → Settings.** You need `custom_views:write` to edit a view, or `custom_views:admin` to administer it.
+
+<Steps>
+  <Step title="Show the header">
+    On the view, click **Show view header** at the top right. A view that already shows its full header has no such link; go to the next step.
+  </Step>
+  <Step title="Open Settings">
+    Click **Settings**. The **View settings** panel opens beside the view.
+  </Step>
+</Steps>
+
+Editors see every setting. An admin who can't edit the view sees only the plugin's **Permissions** and **Agent use**, plus the placement and archive settings on a plugin installed from outside your organization. **Address** and **Publishing** save with their own buttons. The other settings apply as soon as you change them.
+
+## Change a custom view's address
+
+**Inventory → Custom views → a view → Show view header → Settings → Address.** You need `custom_views:write`.
+
+Type the part after `/custom-views/`, using lowercase letters, digits and dashes, and click **Save address**. Links with the old address stop working. The view then opens at its new address for everyone.
+
+## Choose how custom view changes are published
+
+**Inventory → Custom views → a view → Show view header → Settings → Publishing.** You need `custom_views:write`.
+
+| Choice | What happens |
+|---|---|
+| **Main only** | A change goes live as soon as it's pushed. There is no **Staging** section. |
+| **Staging available** | A change can go live straight away, or be built in staging to check first. |
+| **Staging required** | Every change goes to staging, and a person publishes it with **Publish staging**. |
+
+The choice applies from the next change. To check and publish a staged change, see [Custom views](/custom-views/overview#check-a-custom-view-change-before-everyone-sees-it).
+
+## Grant a plugin's own permissions
+
+**Inventory → Custom views → a view → Show view header → Settings → Permissions.** Editors and admins see it. Only an admin (`custom_views:admin`) can change it.
+
+Some plugins declare permissions of their own, for example who may approve a buying plan in the view. **Permissions** lists each one with the people who hold it.
+
+- To grant one, pick a person in **+ Add member**.
+- To take one away, click the **×** beside the person. The toast offers **Undo** for a few seconds.
+- A change applies the next time that person uses the view. A trigger someone enabled keeps the permissions it was granted until it's enabled again.
+
+The section isn't shown for a plugin that declares no permissions.
+
+## Turn the agent's use of a plugin on or off
+
+**Inventory → Custom views → a view → Show view header → Settings → Agent use.** Editors and admins see it. Only an admin (`custom_views:admin`) can change it.
+
+A plugin can offer the agent tools: **Reads** (figures the agent can look up) and **Changes** (actions the agent can propose, which you approve).
+
+- Turn off **Let the agent use this plugin** to stop the agent using any of its tools.
+- With it on, turn each tool under **Reads** and **Changes** on or off. The line under the switch reads, for example, "3 of 4 on".
+- "N not offered to agents by the plugin's author" counts tools the plugin keeps away from the agent. You can't turn those on.
+- The change applies to everyone in your organization. Turning it off offers **Undo** for a few seconds.
+
+## Choose where a custom view shows in the sidebar
+
+**Inventory → Custom views → a view → Show view header → Settings → Show in nav.** You need `custom_views:write`.
+
+Pick a sidebar section, or **Not in nav**. The choice applies to everyone in your organization. A view shows in the sidebar once it has a live version, and a plugin with no page can't be placed in the sidebar.
+
+To have a view open in place of one of the app's pages, ask Tether. Tether sets that in your organization's navigation.
+
+## Show a custom view's full header to everyone
+
+**Inventory → Custom views → a view → Show view header → Settings → Show only the page title.** You need `custom_views:write`.
+
+With **Show only the page title** on, which is the default, readers see the title and the view, like any page of the app, with no version, run time, tabs, comments or settings. Turn it off to show the full header, including **Comments**, to everyone. Editors still reach the header from **Show view header** while it's on.
+
+## Record every run of an installed plugin
+
+**Inventory → Custom views → a view → Show view header → Settings → Recording.** This shows only for a plugin installed from outside your organization, to an admin (`custom_views:admin`) who can't edit it.
+
+- Turn on **Record every run** to store each run with every call it made. Runs that fail are always stored.
+- **Recorded runs** lists the most recent 100 stored runs. Click **Inspect output** to see what a run returned, or **Export fixture** to download it for the plugin's developer.
+
+Stored runs can contain your organization's data, so only admins can see them.
+
+## Archive a custom view
+
+**Inventory → Custom views → a view → Show view header → Settings → Archive view….** You need `custom_views:write`, or `custom_views:admin` for a plugin installed from outside your organization.
+
+Click **Archive view…** and confirm. The view leaves the list and the sidebar for everyone. Its code, versions and comments are kept, and it can be restored from **Inventory → Custom views → Show archived views**.
+
+## What custom view settings don't do
+
+- Settings don't change what the view shows. To change a view's content, ask Tether.
+- **Agent use** doesn't give the agent more access than the person asking has. The agent still acts with that person's permissions.
+- **Permissions** lists only the plugin's own permissions. Tether permissions such as `custom_views:read` are set by role. Ask Tether which role includes one.
+- You can't place a view in place of an app page from these settings. Tether sets that in your organization's navigation.
+
+## Troubleshoot custom view settings
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Settings** button on a view | The view shows only its title, or you can't edit or administer it | Click **Show view header**; if there is no such link, ask for `custom_views:write` |
+| "Only admins can change who holds these." | You can edit the view but don't administer it | Ask someone with `custom_views:admin` |
+| No **Agent use** section | The plugin offers the agent no tools | Nothing to change |
+| An address is refused | It isn't lowercase letters, digits and dashes, or another view has it | The message under **Address** says why; pick another |
+
+## Related to custom view settings
+
+<CardGroup cols={2}>
+  <Card title="Custom views" icon="table-columns" href="/custom-views/overview">
+    Find a view, comment on it, staging and versions
+  </Card>
+  <Card title="Custom view triggers" icon="clock" href="/custom-views/triggers">
+    Work a view does on a schedule
+  </Card>
+  <Card title="Plugin fuel" icon="gas-pump" href="/custom-views/plugin-fuel">
+    What your organization's plugins used this month
+  </Card>
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    The agent and custom views
+  </Card>
+</CardGroup>
