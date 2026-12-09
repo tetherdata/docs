@@ -1,0 +1,77 @@
+---
+title: Supplier bills and payments
+sidebarTitle: Supplier bills & payments
+description: "Record supplier bills (invoices) and payments against purchase orders by asking the agent, and find what doesn't match between what you ordered, received and were billed (the three-way match)."
+keywords: ["supplier invoice", "record a bill", "vendor bill", "accounts payable", "pay a supplier", "record payment", "deposit", "three-way match", "invoice discrepancies", "price variance", "received not invoiced", "GRNI", "landed cost"]
+nav_path: "New chat"
+applies_to: "flag:txv2-model-early"
+last_verified: 2026-12-10
+---
+
+# Supplier bills and payments
+
+If your organization has supplier bills turned on, you record supplier bills and payments in Tether by asking the agent. Tether then matches each bill against the purchase order and what you received (a three-way match), and tells you what doesn't line up. If the agent says it can't record a bill, supplier bills aren't turned on for your organization; ask Tether.
+
+## What you can do with supplier bills and payments
+
+- [Record a supplier bill with the agent](#record-a-supplier-bill-with-the-agent)
+- [Record a payment to a supplier with the agent](#record-a-payment-to-a-supplier-with-the-agent)
+- [Find supplier bill discrepancies (three-way match)](#find-supplier-bill-discrepancies-three-way-match)
+
+## Record a supplier bill with the agent
+
+**New chat (top of the sidebar).** Only if your organization has supplier bills turned on.
+
+<Steps>
+  <Step title="Tell the agent about the bill">
+    For example: "Record invoice INV-2207 from Northside Foods for PO 1042: 500 units of SKU100 at $4.10, plus $180 freight." You can attach the invoice file to the chat.
+  </Step>
+  <Step title="Check the preview">
+    The agent shows a preview of every bill and line before saving: which order line each charge applies to, the quantity billed, and any freight or duty charge, which goes to that shipment's landed cost.
+  </Step>
+  <Step title="Approve">
+    Approve the preview to record it. The agent reports each bill's total and open balance, and warns you if the bill looks like a duplicate of an earlier one.
+  </Step>
+</Steps>
+
+## Record a payment to a supplier with the agent
+
+**New chat (top of the sidebar).** Only if your organization has supplier bills turned on.
+
+Tell the agent what you paid and what it covers, for example "We paid Northside Foods $2,230 on 12 Nov for INV-2207." A payment can settle several bills from the same supplier in the same currency, or be a deposit on a purchase order. Anything it doesn't settle is held on account.
+
+On a purchase order's own page you can also record a payment without the agent: open the order's **Terms and payments** tab and use **Record payment** or **Match a payment** on its **Payments** card, which shows **Order value**, **Paid** and **Balance due**.
+
+## Find supplier bill discrepancies (three-way match)
+
+**New chat (top of the sidebar)** → ask "Which supplier invoices don't match?" Only if your organization has supplier bills turned on.
+
+The agent lists each purchase order line that doesn't match:
+
+- **Quantity variance**: billed more than received.
+- **Price variance**: billed at a different unit price.
+- **Invoiced, not received** and **received, not invoiced**.
+- **Currency mismatch**.
+
+It also flags bills with a problem of their own (a suspected duplicate, an amount not allocated to any line, a freight or duty charge on no shipment), and totals goods received but not invoiced per supplier. Ask for a date, such as "as of 31 October", to see the match as it stood at month end. You can narrow it to one supplier or one order.
+
+## What supplier bills and payments don't do
+
+- Recording a payment doesn't move money or connect to your bank. It records that you paid.
+- Supplier bills cover purchase orders only, not sales orders or customer invoices.
+- Tether has no bills page in the sidebar. You record bills and review the three-way match through the agent.
+
+## Troubleshoot supplier bills and payments
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| The agent says it can't record a bill | Supplier bills aren't turned on for your organization | Ask Tether to turn them on. |
+| The agent warns that a bill looks like a duplicate | The bill matches one already recorded | Check the earlier bill before approving. |
+| A payment won't settle a bill | The payment and the bill are from different suppliers or in different currencies | Record the payment against the right supplier's bill, in the bill's currency. |
+
+## Related to supplier bills and payments
+
+- [Transactions overview](/transactions/overview): purchase orders and their tabs.
+- [Order detail view](/transactions/detail-view): a purchase order's page.
+- [Agent chat](/agent/chat): how to ask the agent and approve its changes.
+- [Receiving](/transactions/receiving): record what arrived, which the three-way match compares against.

@@ -1,69 +1,91 @@
 ---
 title: Bulk actions
-description: "Every place Tether lets you change many things at once. Answers: Can I update many inventory counts at once? How do I mark many orders as shipped? How do I cancel several lines on a sales order? Can I import orders from a CSV or spreadsheet? How do I create many SKUs at once? Where: Inventory → Edit quantities / Upload Inventory, Sales → Orders → Mark shipped, the agent for spreadsheets of purchase orders."
+description: "Every place Tether lets you change many things at once: inventory counts, marking sales orders shipped, cancelling sales order lines, importing purchase orders from a spreadsheet, creating many SKUs, assigning lots and editing order lines."
+keywords: ["bulk edit", "bulk update", "update many at once", "mass update", "import orders", "import CSV", "import spreadsheet", "mark shipped", "cancel lines", "bulk create SKUs", "upload inventory", "edit quantities", "assign lots"]
+nav_path: "n/a"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Bulk actions
 
 Tether has no single bulk-edit mode. Each page that supports changing many things at once has its own control, listed here.
 
-## Can I update many inventory counts at once?
+## What you can do with Tether bulk actions
 
-**Where:** **Inventory** → **Dashboard** → **Inventory** tab → **Table Settings** → **Edit quantities**, or **Upload Inventory**.
+- [Update many inventory counts at once](#update-many-inventory-counts-at-once)
+- [Mark many sales orders as shipped](#mark-many-sales-orders-as-shipped)
+- [Cancel several lines on a sales order](#cancel-several-lines-on-a-sales-order)
+- [Import purchase orders from a spreadsheet](#import-purchase-orders-from-a-spreadsheet)
+- [Edit many order lines at once](#edit-many-order-lines-at-once)
+- [Create many SKUs at once](#create-many-skus-at-once)
+- [Assign lots to many stock positions at once](#assign-lots-to-many-stock-positions-at-once)
+
+## Update many inventory counts at once
+
+**Inventory → Dashboard → Inventory → Table Settings → Edit quantities**, or **Upload Inventory**.
 
 - **Edit quantities**: turn it on in **Table Settings**, type counts into the **On Hand** column for as many rows as you need, and submit them together. If your organization uses adjustment approval, they go to an approver; approvers' own changes apply at once.
-- **Upload Inventory**: the button at the top of the page opens **Upload Inventory Data**. Upload a CSV (there's a template to download), give a **Reason for Upload**, and Tether applies the quantities. This button is hidden for roles that can't change stock directly and for the stock-counting view.
-- **Counts** tab: run a physical count across many SKUs and post it in one go (organizations using the movement ledger).
+- **Upload Inventory**: the button at the top of the page opens **Upload Inventory Data**. Upload a CSV (there's a template to download), give a **Reason for Upload**, and Tether applies the quantities. The button is hidden for roles that can't change stock directly, and in the stock-counting view.
+- **Counts** tab: run a physical count across many SKUs and post it in one go, on organizations using the movement ledger.
 
 See [Inventory adjustments](/inventory/adjustments).
 
-## How do I mark many orders as shipped?
+## Mark many sales orders as shipped
 
-**Where:** **Sales** → **Orders** → tick the orders → **Mark shipped**.
+**Sales → Orders → tick the orders → Mark shipped.**
 
-Tick the Shopify orders you've shipped in the order list. A bar appears beneath the list with **Mark shipped (*n*)**. Give one reason for all of them and confirm. Tether answers each order on its own and lists any it couldn't mark, with why. A single order also has its own **Mark shipped** button.
+Tick the Shopify orders you've shipped in the order list. A bar appears under the list with **Mark shipped (*n*)**. Give one reason for all of them and confirm. Tether answers each order on its own and lists any it couldn't mark, with why. A single order also has its own **Mark shipped** button.
 
-## How do I cancel several lines on a sales order?
+## Cancel several lines on a sales order
 
-**Where:** **Sales** → **Orders** → open an order → tick lines in the **Lines** table → **Cancel lines (*n*)**.
+**Sales → Orders → an order → tick lines in the Lines table → Cancel lines (*n*).** Only on organizations using the movement ledger, and needs `sales_orders:write` or `admin:access`.
 
-This cancels what the ticked lines still owe; units already shipped stay shipped. Say **Why**, then confirm. It can't be undone, and nothing changes in the store or system the order came from. To cancel everything the order still owes, use **Cancel Order** on the same page. If the order can't be cancelled, Tether says why.
+This cancels what the ticked lines still owe; units already shipped stay shipped. Say **Why**, then confirm. It can't be undone, and nothing changes in the store or system the order came from. To cancel everything the order still owes, use **Cancel Order** on the same page. If the order can't be cancelled, Tether says why. See [Sales orders](/sales/orders).
 
-Cancelling by line is for organizations using the movement ledger, and needs `sales_orders:write` or `admin:access`. See [Sales orders](/sales/orders).
+## Import purchase orders from a spreadsheet
 
-## Can I import orders from a CSV or spreadsheet?
+**New chat (top of the sidebar) → attach the spreadsheet → ask the agent to import it.**
 
-**Where:** **New chat** → attach the spreadsheet → ask the agent to import it.
+Attach a spreadsheet of purchase orders and ask, for example, "Import these POs". The agent reads every row, groups lines by the PO-number column, asks which statuses or warehouses to include if that's unclear, and shows a preview of which POs are ready, already imported, or failing (with the reason) before anything is saved.
 
-For a spreadsheet of purchase orders, attach it in agent chat and ask, for example, "Import these POs". The agent reads every row, groups lines by the PO-number column, asks which statuses or warehouses to include if that's unclear, and shows you a preview of which POs are ready, already imported, or failing (with the reason) before anything is saved.
+## Edit many order lines at once
 
-**Transactions** → **Import orders** is a different tool: it takes a single order document in JSON format (as produced by an integration) and previews the change before you apply it. It's available on organizations using the movement ledger.
+**Transactions → an order → Lines.**
 
-## Can I edit many order lines at once?
+Edit as many lines as you like. Unsaved changes are counted on the **Lines** tab's badge, and you save them together.
 
-**Where:** open an order → **Lines** tab.
+## Create many SKUs at once
 
-Edit as many lines as you like. Unsaved changes are counted on the **Lines** tab badge, and you save them together.
-
-## How do I create many SKUs at once?
-
-**Where:** **Products** → **SKU Groups** → a SKU group → **Bulk Create SKUs**.
+**Products → SKU Groups → a SKU group → Bulk Create SKUs.**
 
 Creates every variant of the group (for example, every size and color) in one step. You can also ask the agent to create SKUs from a spreadsheet.
 
-## Lots
+## Assign lots to many stock positions at once
 
-**Where:** **Inventory** → **Lots**.
+**Inventory → Lots.** Only if your organization has lot tracking turned on.
 
 - **Assign lots (*n*)**: assigns lots to all stock that has no lot yet, in one dialog.
 - **Reallocate lot**: moves a lot's quantities across positions in one step.
 
-## Many safety stock or replenishment values at once
+## What Tether bulk actions don't do
 
-**Where:** **Settings** → **Forecasting** → **Inventory & Forecast** → **Replenishment Settings** (older organizations).
+- Tether has no bulk-edit mode that works on every table. Use the control listed for each page.
+- **Transactions → Import orders** doesn't take a spreadsheet. It takes a single order document in JSON format, as an integration produces, and previews the change before you apply it. For a spreadsheet, ask the agent.
+- Cancelling sales order lines doesn't change the order in the store or system it came from.
 
-Select rows and apply one value with the bulk fields. On organizations using Locations, set a policy once on a location or SKU group instead. See [Inventory & Forecast settings](/administration/inventory-settings).
+## Troubleshoot Tether bulk actions
 
-## Download many rows
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| No **Upload Inventory** button | Your role can't change stock directly, or you're in the stock-counting view | Use **Edit quantities** or the **Counts** tab, or ask an Admin. |
+| No **Cancel lines** button on a sales order | Your organization doesn't use the movement ledger, or you lack `sales_orders:write` | Ask Tether. |
+| **Mark shipped** skipped some orders | Tether answers each order on its own | Read the list of orders it couldn't mark, with the reason for each. |
+| The agent's import preview shows a PO as failing | The reason is on the row | Fix the spreadsheet row and attach it again. |
 
-Every table exports what it shows with **Table Settings** → **Export CSV**. See [Exporting data](/tips/exports).
+## Related to Tether bulk actions
+
+- [Exporting data](/tips/exports): download many rows at once.
+- [Inventory adjustments](/inventory/adjustments): how count changes are approved.
+- [Sales orders](/sales/orders): the sales order list and its actions.
+- [Agent chat](/agent/chat): attach files and approve the agent's changes.

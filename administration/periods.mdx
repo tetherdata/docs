@@ -1,32 +1,27 @@
 ---
 title: Period management (fiscal calendars)
 sidebarTitle: Period management
-description: "Use your own fiscal periods, such as a 4-4-5 calendar, by uploading a period mapping CSV. Answers: How do I set up a 4-4-5 fiscal calendar? How do I upload our fiscal periods? Where do I change period settings? Where: Settings → Forecasting → Period Management (tabs Overview, Configuration, Mappings)."
+description: "Use your own fiscal periods, such as a 4-4-5 calendar, by uploading a period mapping CSV in Settings → Forecasting → Period Management and turning on custom time periods."
+keywords: ["fiscal calendar", "4-4-5", "4-5-4", "13 periods", "fiscal year", "fiscal periods", "custom periods", "period mapping", "upload periods", "week start", "fiscal year start"]
+nav_path: "Settings → Forecasting → Period Management"
+applies_to: "permission:settings:period-management:access"
+last_verified: 2026-12-10
 ---
 
 # Period management (fiscal calendars)
 
-By default Tether groups dates into calendar weeks and months. If your business reports in its own fiscal periods, such as a 4-4-5 calendar, upload a period mapping and turn on custom time periods. Tether then labels and groups dates by your periods.
+By default Tether groups dates into calendar weeks and months. If your business reports in its own fiscal periods, such as a 4-4-5 calendar, upload a period mapping in **Settings → Forecasting → Period Management** and turn on custom time periods. Tether then labels and groups dates by your periods.
 
-## Where do I change period settings?
+## What you can do in Period Management
 
-**Where:** **Settings** → **Forecasting** → **Period Management**.
+- [Set up a 4-4-5 fiscal calendar in Period Management](#set-up-a-4-4-5-fiscal-calendar-in-period-management)
+- [Replace your fiscal periods in Period Management](#replace-your-fiscal-periods-in-period-management)
 
-The page has three tabs:
+## Set up a 4-4-5 fiscal calendar in Period Management
 
-| Tab | What it shows |
-|-----|---------------|
-| **Overview** | **System Status**: whether **Custom Time Aggregation** is on, the **Active Mapping**, its **Total Days**, **Date Range** and number of **Periods**. **Quick Actions**: **Upload New Period Mapping**, **Refresh Data**. |
-| **Configuration** | The **Enable Custom Time Periods** switch, the current mapping and its periods, and **Display Preferences** (how period and fiscal-year labels look) |
-| **Mappings** | Your uploaded **Period Mappings**, and **Upload New Mapping** |
+**Settings → Forecasting → Period Management → Mappings → Upload New Mapping.** Uploading and switching need `periods:write`.
 
-Uploading and switching need `periods:write`; others can view the page.
-
-## How do I set up a 4-4-5 fiscal calendar?
-
-**Where:** **Settings** → **Forecasting** → **Period Management** → **Mappings** → **Upload New Mapping**.
-
-There is no fiscal-year-start or week-start setting. Instead you give Tether a file that says which fiscal period every date belongs to, so any calendar works: 4-4-5, 4-5-4, 13 periods, or a fiscal year starting in any month.
+You give Tether a file that says which fiscal period every date belongs to, so any calendar works: 4-4-5, 4-5-4, 13 periods, or a fiscal year starting in any month.
 
 <Steps>
   <Step title="Build the CSV">
@@ -44,19 +39,43 @@ There is no fiscal-year-start or week-start setting. Instead you give Tether a f
     On the **Mappings** tab, click **Upload New Mapping**. In **Upload Period Mapping**, choose the file. Tether checks it and lists any errors by row, such as a missing column or a date not in YYYY-MM-DD form.
   </Step>
   <Step title="Turn it on">
-    On the **Configuration** tab, turn on **Enable Custom Time Periods**. The switch only works once a mapping has been uploaded.
+    On the **Configuration** tab, turn on **Enable Custom Time Periods**. The switch works only once a mapping has been uploaded.
   </Step>
   <Step title="Check it">
-    On **Overview**, **System Status** should show the mapping as active with the date range and number of periods you expect.
+    On the **Overview** tab, **System Status** shows the mapping as active, with the date range and number of periods you expect.
   </Step>
 </Steps>
 
-## How do I upload our fiscal periods?
+## Replace your fiscal periods in Period Management
 
-**Where:** **Settings** → **Forecasting** → **Period Management** → **Mappings** → **Upload New Mapping** (or **Overview** → **Upload New Period Mapping**).
+**Settings → Forecasting → Period Management → Mappings → Upload New Mapping** (or **Overview → Upload New Period Mapping**). Upload a new CSV in the same format as a 4-4-5 calendar's, then check **Overview → System Status** shows it as the **Active Mapping**.
 
-Follow the steps above. To change your calendar later, upload a new mapping the same way.
+## Period Management reference: tabs
 
-## Why can't I see Period Management?
+**Settings → Forecasting → Period Management.** Others can view the page; uploading and switching need `periods:write`.
 
-It needs `settings:period-management:access`. Ask Tether which role includes it.
+| Tab | What it shows |
+|-----|---------------|
+| **Overview** | **System Status**: whether **Custom Time Aggregation** is on, the **Active Mapping**, its **Total Days**, **Date Range** and number of **Periods**. **Quick Actions**: **Upload New Period Mapping**, **Refresh Data**. |
+| **Configuration** | The **Enable Custom Time Periods** switch, the current mapping and its periods, and **Display Preferences** (how period and fiscal-year labels look) |
+| **Mappings** | Your uploaded **Period Mappings**, and **Upload New Mapping** |
+
+## What Period Management doesn't do
+
+- Period Management has no fiscal-year-start or week-start setting. The uploaded CSV defines every period.
+- It doesn't build the calendar for you. You upload a row for every date.
+
+## Troubleshoot Period Management
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| **Period Management** isn't in Settings | You lack `settings:period-management:access` | Ask Tether which role includes it. |
+| **Enable Custom Time Periods** won't turn on | No mapping has been uploaded | Upload one on the **Mappings** tab first. |
+| The upload lists errors by row | A column is missing, or a date isn't YYYY-MM-DD | Fix those rows and upload again. |
+
+## Related to Period Management
+
+- [Settings reference](/administration/settings-reference): every Settings entry.
+- [Demand dashboard](/demand-forecasting/dashboard): where periods group the forecast.
+- [Forecast comparison](/demand-forecasting/comparison): compare forecasts by period.
+- [Exporting data](/tips/exports): download tables by period.

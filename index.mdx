@@ -1,15 +1,19 @@
 ---
 title: Introduction
-description: "What Tether does and how it's organized: products, locations, inventory, demand, supply planning, orders, shipments, the agent, and roles. Answers: What can Tether do? What happened to Collections and the old Catalog? What roles are there in Tether?"
+description: "What Tether does and how it's organized: products, locations, inventory, demand, supply planning, orders, the agent, the Inbox and reports, with the roles people hold."
+keywords: ["what is tether", "what can tether do", "getting started", "introduction", "help", "roles", "key terms", "glossary"]
+nav_path: "n/a"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Welcome to Tether
 
-Tether is a supply chain planning platform for brands. It brings your products, stock, demand and orders into one place, plans what to buy, make and move, and turns the plan into orders. You can work in the app or ask Tether's agent in plain words.
+Tether is a supply chain planning app for brands. It brings your products, stock, demand and orders into one place, plans what to buy, make and move, and turns the plan into orders. You can work in the app's left sidebar or ask Tether's agent in plain words.
 
-## What can Tether do?
+## What you can do in Tether
 
-**Where:** each area below is a section of the left sidebar.
+**Sidebar.** Each area is a section of the left sidebar.
 
 <CardGroup cols={2}>
   <Card title="Products" icon="layer-group" href="/principal-catalog/overview">
@@ -19,13 +23,13 @@ Tether is a supply chain planning platform for brands. It brings your products, 
     Warehouses, suppliers, factories and sales channels as one network, with policies (safety stock, lead times, MOQs) set on them.
   </Card>
   <Card title="Inventory" icon="warehouse" href="/inventory/dashboard">
-    Stock by SKU and location, history of every change, physical counts, adjustments with approval, and lots.
+    Stock by SKU and location, the history of every change, physical counts, adjustments with approval, and lots.
   </Card>
   <Card title="Demand" icon="chart-line" href="/demand-forecasting/dashboard">
     Forecasts you can adjust, forecast comparison and accuracy, sales history, and promotions.
   </Card>
   <Card title="Supply planning" icon="truck" href="/supply-planning/overview">
-    Transfer, production and purchase recommendations from Tether's planner, and the Supply Plan you commit to.
+    Transfer, production and purchase recommendations, and the Supply Plan you commit to.
   </Card>
   <Card title="Orders" icon="file-lines" href="/transactions/overview">
     Purchase, transfer and production orders (under Transactions), sales orders (under Sales → Orders), receiving, and shipments.
@@ -39,40 +43,35 @@ Tether is a supply chain planning platform for brands. It brings your products, 
   <Card title="Reports" icon="chart-pie" href="/analytics/metrics">
     The Overview board, standing reports, custom views, forecast accuracy and exports.
   </Card>
+  <Card title="Settings" icon="gear" href="/administration/settings-reference">
+    Every Settings entry, what it does, and which permission it needs.
+  </Card>
 </CardGroup>
 
 For the full list of pages, see [Navigation & interface](/navigation).
 
-## What happened to Collections and the old Catalog?
+## Tether key terms
 
-**Where:** the **Products** section of the left sidebar.
-
-The old **Catalog** is now **Products**. Collections are now **SKU Groups**, and dimensions are now **Attributes**. See [Products](/principal-catalog/overview).
-
-Warehouses, suppliers and sales channels are moving to **Supply Chain** → **Locations**. Until your organization moves, you'll find them under **Inventory** → **Warehouses** and **Suppliers**, and **Sales** → **Sales Channels**.
-
-## Key terms
+**Sidebar.** These words appear across the app. Your organization may use its own words for some of them; see [Terminology](/administration/terminology).
 
 | Term | Meaning |
 |------|---------|
 | **SKU** | One sellable or stockable item, such as a T-shirt in one size and color |
-| **SKU group** | A family of related SKUs, such as a style (formerly a collection) |
+| **SKU group** | A family of related SKUs, such as a style |
 | **BOM** | Bill of materials: the components that make a SKU |
 | **Location** | Any place in your network: warehouse, supplier, factory or sales channel |
 | **Policy** | A planning rule on a location or SKU, such as safety stock or MOQ |
 | **Channel** | Where you sell (Shopify, Amazon, wholesale) |
 | **Transaction** | An order that moves stock: purchase, transfer or production |
-| **Sales order** | A customer order, under **Sales** → **Orders** |
+| **Sales order** | A customer order, under **Sales → Orders** |
 | **Shipment** | Goods in transit for one or more orders |
 | **Lot** | A batch of stock with its own lot code and dates |
 | **Inbox** | Alerts and reports waiting for you |
 | **Supply Plan** | The plan of orders you've committed to (formerly "Execution plan") |
 
-Your organization may use its own words for some of these; see [Terminology](/administration/terminology).
+## Tether roles
 
-## What roles are there in Tether?
-
-**Where:** **Settings** → **Access** → **Members**, in the **Role** column.
+**Settings → Access → Members**, in the **Role** column.
 
 | Role | For |
 |------|-----|
@@ -82,3 +81,19 @@ Your organization may use its own words for some of these; see [Terminology](/ad
 | **Tether Admin** | Tether's support staff |
 
 What each role can open depends on its permissions. See [User roles & permissions](/roles-permissions). New here? Start with the [Quickstart](/quickstart).
+
+## What Tether doesn't do
+
+- Tether doesn't take payments or move money. It records supplier bills and payments you've made, if your organization has supplier bills turned on.
+- Tether doesn't run your online store or your warehouse. It reads orders and stock from them through [integrations](/integrations/setup), and sends orders back where your organization has that set up.
+
+## Get help with Tether
+
+Ask the agent: click **New chat** at the top of the sidebar. For help from a person, email help@tetherdata.io.
+
+## Related to getting started with Tether
+
+- [Quickstart](/quickstart): your first session in Tether.
+- [Navigation & interface](/navigation): where every page is.
+- [User roles & permissions](/roles-permissions): who can see what.
+- [Inbox](/inbox/overview): alerts and reports that need you.

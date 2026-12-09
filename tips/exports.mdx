@@ -1,16 +1,28 @@
 ---
 title: Exporting data
 sidebarTitle: Exports
-description: "Download tables and orders as CSV, Excel or PDF. Answers: Where is the export button? How do I export inventory to Excel? Can I download a PO as a PDF? Can I export held items with the customer's email? Where: a table's Table Settings → Export CSV; the command palette's 'Export table to CSV'; an order's Export PDF or Documents tab."
+description: "Download tables and orders from Tether as CSV, Excel or PDF: a table's Table Settings → Export CSV, the command palette's Export table to CSV, an order's Documents tab, and an order's size run."
+keywords: ["export", "download", "CSV", "Excel", "xlsx", "PDF", "export to excel", "download PO", "export inventory", "export button", "held items", "customer email export"]
+nav_path: "Table Settings → Export CSV"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Exporting data
 
-Tether exports what you see. A table export downloads the rows as the table currently shows them, with your filters applied. There are no separate export screens, scope pickers or field pickers.
+Tether exports what you see. A table export downloads the rows as the table currently shows them, with your filters applied. Exports start from a table's **Table Settings**, the command palette, or an order's page.
 
-## Where is the export button?
+## What you can do with Tether exports
 
-**Where:** the **Table Settings** button above a table → **Export CSV**.
+- [Export a Tether table to CSV](#export-a-tether-table-to-csv)
+- [Export inventory to Excel](#export-inventory-to-excel)
+- [Download a purchase order as a PDF](#download-a-purchase-order-as-a-pdf)
+- [Export an order's size run to Excel](#export-an-orders-size-run-to-excel)
+- [Export held sales order items with the customer's email](#export-held-sales-order-items-with-the-customers-email)
+
+## Export a Tether table to CSV
+
+**Table Settings → Export CSV** (the button above a table).
 
 <Steps>
   <Step title="Filter the table">
@@ -26,34 +38,29 @@ Tether exports what you see. A table export downloads the rows as the table curr
 
 You can also press `⌘ + K` (`Ctrl + K` on Windows) on any page with an exportable table and choose **Export table to CSV**. If the action isn't offered, that page's table has no export.
 
-## How do I export inventory to Excel?
+## Export inventory to Excel
 
-**Where:** **Inventory** → **Dashboard** → **Inventory** tab → **Table Settings** → **Export to CSV**.
+**Inventory → Dashboard → Inventory → Table Settings → Export CSV.**
 
-The inventory export is a CSV file, which opens directly in Excel or Google Sheets. It contains the rows and columns currently shown, so set your filters and columns first.
+The inventory export is a CSV file, which opens directly in Excel or Google Sheets. It contains the rows and columns currently shown, so set your filters and columns first. For a history of inventory changes, export the **History** tab's table the same way.
 
-For a history of inventory changes, use the **History** tab's table export the same way.
+## Download a purchase order as a PDF
 
-## Can I download a PO as a PDF?
+**Transactions → an order → Documents → a document's export button → PDF.**
 
-**Where:** open the order → **Export PDF**, or the order's **Documents** tab → the download button on a document → **PDF**.
+The **Documents** tab lists the order's documents, such as the purchase order. Click a document's export button and pick **PDF** or **CSV**, or click **View** to preview it. If your organization has more than one template for that kind of document, the menu also lets you pick the **Template**, for this export only; the default is marked "(default)".
 
-Depending on your organization, an order page offers one of these:
+What appears on the PDF (fields, columns, your logo and addresses) is set in **Settings → General → Documents**. See [Change what's on your purchase order PDF](/administration/settings-reference#change-whats-on-your-purchase-order-pdf).
 
-- **Export PDF** at the top of the line items, with **By SKU** or **By Collection** layouts. **Export CSV** next to it downloads the line items.
-- A **Documents** tab listing the order's documents (such as the purchase order). Click a document's download button and pick **PDF** or **CSV**, or click **View** to preview it.
+## Export an order's size run to Excel
 
-If your organization has more than one template for that kind of document, the menu also lets you pick the **Template**; the default is marked "(default)". What appears on the PDF (fields, columns, your logo and addresses) is set in **Settings** → **General** → **Documents**. See [How do I change what's on our PO PDF?](/administration/settings-reference#how-do-i-change-whats-on-our-po-pdf)
-
-## Can I export an order's size run to Excel?
-
-**Where:** open the order → **Lines** tab → **Export**.
+**Transactions → an order → Lines → Export.**
 
 On orders with a **Lines** tab, **Export** offers **CSV** or **Excel (.xlsx)**. It exports saved values only: if you have unsaved line edits, save them first. If you've searched the lines, only matching rows are exported.
 
-## Can I export held items with the customer's email?
+## Export held sales order items with the customer's email
 
-**Where:** **Sales** → **Orders** → **Table Settings**.
+**Sales → Orders → Table Settings.**
 
 1. Set the **Status** filter to **Held by Tether**.
 2. In **Table Settings**, show the columns **Held item**, **Held qty**, **Customer email** and **Customer phone**. They're hidden until you turn them on.
@@ -61,15 +68,33 @@ On orders with a **Lines** tab, **Export** offers **CSV** or **Excel (.xlsx)**. 
 
 With **Held item** showing, the file has one row per held item instead of one per order.
 
-## Other exports
+## Tether exports reference: other exports
 
 | What | Where |
 |------|-------|
-| Planning tables (Transfer, Production, Purchase, MRP) | **Table Settings** → **Export CSV** |
-| Season Plan | **Table Settings** → **Export CSV** |
-| Setup & Health issues | the **Download CSV** button on an issue in **Settings** → **Setup & Health** |
-| A pick list for a sales order | **Print pick list** on the order (prints rather than downloading a file) |
+| Planning tables (Transfer, Production, Purchase, MRP) | **Supply Chain → the page → Table Settings → Export CSV** |
+| Season Plan | **Demand → Season Plan → Table Settings → Export CSV** |
+| Setup & Health issues | **Settings → Administration → Setup & Health** (or **Principal Setup & Health**) → an issue → **Download CSV** |
+| A pick list for a sales order | **Sales → Orders → the order → Print pick list** (prints rather than downloading a file) |
 
-## Can I export through the agent or an API?
+## What Tether exports don't do
 
-The agent can read and summarize data for you in chat; ask it, for example, "List SKUs with under 2 weeks of cover". For automated exports into your own systems, create an API key (needs `api_keys:manage`) in **Settings** → **Integrations** → **API Keys**, or connect BigQuery if Tether has set it up for you.
+- Tether has no separate export screen with scope or field pickers. Set the table's filters and columns, then export.
+- A table export doesn't include rows the table is hiding. Clear filters first to export everything.
+- Exports are one-off downloads. To feed data into your own systems, create an API key in **Settings → Integrations → API Keys** (needs `api_keys:manage`), or push forecasts to BigQuery if Tether has set it up for you.
+
+## Troubleshoot Tether exports
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| No **Export CSV** in Table Settings | That table has no export | Ask the agent for the data in chat instead. |
+| **Export table to CSV** isn't in the command palette | The page has no exportable table | Open the page with the table first. |
+| The export is missing rows | The table's filters or search hid them | Clear the filters and export again. |
+| The size-run export doesn't show your latest edits | It exports saved values only | Save your line edits, then export. |
+
+## Related to Tether exports
+
+- [Command palette](/tips/command-palette): **Export table to CSV** from search.
+- [Settings reference](/administration/settings-reference): document templates.
+- [Reports and analytics](/analytics/metrics): where reports live.
+- [Keyboard shortcuts](/tips/shortcuts): open the command palette.

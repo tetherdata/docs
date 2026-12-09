@@ -120,7 +120,8 @@
               "transactions/types",
               "transactions/creating",
               "transactions/detail-view",
-              "transactions/workflow"
+              "transactions/workflow",
+              "transactions/supplier-bills"
             ]
           },
           {
@@ -149,8 +150,7 @@
             "group": "Analytics",
             "pages": [
               "analytics/metrics",
-              "analytics/overview",
-              "finance/overview"
+              "analytics/overview"
             ]
           },
           {
@@ -158,6 +158,7 @@
             "pages": [
               "administration/user-access",
               "administration/settings-reference",
+              "administration/setup-health",
               "administration/terminology",
               "administration/inventory-settings",
               "administration/periods"

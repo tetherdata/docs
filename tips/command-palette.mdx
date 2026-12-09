@@ -1,62 +1,93 @@
 ---
 title: Command palette (search)
 sidebarTitle: Command palette
-description: "Search any page, SKU, order, warehouse or supplier, run actions, and ask the agent from one box. Answers: How do I search for a sales order number? How do I export this table? How do I ask the agent from the search bar? Where: ⌘K / Ctrl+K, or Search at the top of the sidebar."
+description: "Search any page, SKU, order, warehouse or supplier, run actions such as Export table to CSV, and ask the agent, from one box: ⌘K or Ctrl+K, or Search at the top of the sidebar."
+keywords: ["search", "find", "command palette", "cmd k", "ctrl k", "search order number", "find a SKU", "find a page", "go to page", "ask the agent", "quick search"]
+nav_path: "Sidebar → Search"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Command palette (search)
 
-The command palette is Tether's search box. It finds pages, records and actions, and hands anything else to the agent.
+The command palette is Tether's search box. Open it with `⌘ + K` (Mac) or `Ctrl + K` (Windows), or click **Search** at the top of the sidebar. It finds pages, records and actions, and hands anything else to the agent.
 
-## How do I open search?
+## What you can do in the command palette
 
-**Where:** press `⌘ + K` (Mac) or `Ctrl + K` (Windows), or click **Search** (magnifying glass) at the top of the sidebar.
+- [Open the command palette](#open-the-command-palette)
+- [Find a page in the command palette](#find-a-page-in-the-command-palette)
+- [Find a sales order number in the command palette](#find-a-sales-order-number-in-the-command-palette)
+- [Export a table from the command palette](#export-a-table-from-the-command-palette)
+- [Ask the agent from the command palette](#ask-the-agent-from-the-command-palette)
+- [Change the look from the command palette](#change-the-look-from-the-command-palette)
 
-Type in the **Search or navigate...** box, use the arrow keys to move, and press `Enter` to open. `Escape` closes it.
+## Open the command palette
 
-## What can I search for?
+**`⌘ + K` (Mac) or `Ctrl + K` (Windows), or Sidebar → Search** (the magnifying glass).
 
-**Where:** `⌘ + K` → type.
+Type in the **Search or navigate...** box, use the arrow keys to move, and press `Enter` to open a result. `Escape` closes it.
 
-Results are grouped:
+## Find a page in the command palette
+
+**`⌘ + K` → type the page's name.**
+
+Pages match on their title and on common words: typing "po" or "buy" finds **Purchase**, "notifications" or "alerts" finds **Inbox**, "integration" finds **Data Ingestion** (plus **API Keys** and **MCP**), and "command center" still finds **Overview**. Pages show under your organization's names for them.
+
+## Find a sales order number in the command palette
+
+**`⌘ + K` → type the order number → Sales Orders.**
+
+Type the order number, or part of it. Matching orders appear under **Sales Orders**; press `Enter` to open one. Purchase orders, transfers and other orders appear under **Transactions**, by their reference number.
+
+## Export a table from the command palette
+
+**`⌘ + K` → Export table to CSV.**
+
+On a page with an exportable table, open the palette and choose **Export table to CSV** (under **Actions**, or type "export" or "csv"). It downloads the table as it's currently filtered, the same as **Table Settings → Export CSV**. See [Exporting data](/tips/exports).
+
+## Ask the agent from the command palette
+
+**`⌘ + K` → type a question → Ask** *agent name*.
+
+Type your question, for example "which SKUs stock out next month", and choose the last item, **Ask** *agent name*: *your question*. The agent chat opens with your question already sent as a new conversation. See [Agent chat](/agent/chat).
+
+## Change the look from the command palette
+
+**`⌘ + K` → type "dark", "light" or "theme".** "Dark" or "light" switches mode, and "theme" lists color themes. You can also switch mode from the **Tether** workspace menu, and themes in **Settings → General → Theme**.
+
+## Command palette reference: result groups
+
+**`⌘ + K` → type.** Results are grouped:
 
 | Group | What it holds |
 |-------|---------------|
 | **Recent** | Pages and records you opened recently |
-| **Pages** | Every sidebar and Settings page your role can open, under your organization's names, plus **Inbox**, and **Location Groups**, which isn't in the sidebar |
+| **Pages** | Every sidebar and Settings page your role can open, under your organization's names, plus **Inbox** and **Location Groups** (which isn't in the sidebar) |
 | **Actions** | **Export table to CSV**, **Show Keyboard Shortcuts**, **Switch to Dark Mode** / **Switch to Light Mode** |
-| **Color Themes** | Switch the app's color theme (type "theme") |
+| **Color Themes** | The app's color themes (type "theme") |
 | **SKUs** | SKUs by code or name |
-| **Collections** | SKU groups that were collections |
+| **Collections** | SKU groups by name |
 | **Transactions** | Orders by reference number or name |
 | **Sales Orders** | Sales orders by order number |
 | **Warehouses**, **Suppliers** | Warehouses and suppliers by code |
 | *Your agent's name* | **Ask** *agent*: *what you typed* |
 
-Pages match on their title and on common words: typing "po" or "buy" finds **Purchase**, "notifications" or "alerts" finds **Inbox**, "integration" finds **Data Ingestion** (plus API Keys and MCP), and "command center" still finds **Overview**.
+## What the command palette doesn't do
 
-## Can I search for a sales order number?
+- The command palette doesn't search inside documents, chat history or Inbox items.
+- It doesn't change data. Actions are exports, display settings and opening pages; anything else goes to the agent, which asks before it changes anything.
 
-**Where:** `⌘ + K` → type the order number → **Sales Orders** group.
+## Troubleshoot the command palette
 
-Type the order number (or part of it). Matching orders appear under **Sales Orders**; press `Enter` to open one. Purchase orders, transfers and other orders appear under **Transactions** by their reference number.
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| A page isn't in the results | Your role can't open it, or your organization doesn't have it | See [Find out why a page is missing](/navigation#find-out-why-a-page-is-missing-from-your-tether-sidebar). |
+| A page shows under another name | Your organization renamed it | The result opens the same page. |
+| **Export table to CSV** isn't offered | The current page has no exportable table | Open the page with the table first. |
 
-## How do I export this table?
+## Related to the command palette
 
-**Where:** `⌘ + K` → **Export table to CSV**.
-
-On a page with an exportable table, open the palette and choose **Export table to CSV** (it's listed under **Actions**, or type "export" or "csv"). It downloads the table as it's currently filtered, the same as **Table Settings** → **Export CSV**. See [Exporting data](/tips/exports).
-
-## How do I ask the agent from the search bar?
-
-**Where:** `⌘ + K` → type a question → **Ask** *agent name*.
-
-Type your question, for example "which SKUs stock out next month", and choose the last item, **Ask** *agent name*: *your question*. The agent chat opens with your question already sent as a new conversation. See [Agent chat](/agent/chat).
-
-## Change the look
-
-Type "dark" or "light" to switch mode, or "theme" to list color themes. You can also switch mode from the **Tether** workspace menu, and themes in **Settings** → **Theme**.
-
-## Keyboard shortcuts
-
-Type "shortcuts" and choose **Show Keyboard Shortcuts**, or press `⌘ + /`. See [Keyboard shortcuts](/tips/shortcuts).
+- [Keyboard shortcuts](/tips/shortcuts): every shortcut in Tether.
+- [Navigation & interface](/navigation): the sidebar map.
+- [Exporting data](/tips/exports): table and order exports.
+- [Agent chat](/agent/chat): what happens after **Ask** *agent*.

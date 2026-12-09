@@ -1,20 +1,31 @@
 ---
 title: Members and invitations
 sidebarTitle: Members & invitations
-description: "Invite teammates, change roles and remove people. Answers: How do I invite a new user? How do I change someone's role? How do I remove a user? My invite expired, what do I do? Where: Settings → Access → Members (Members and Invitations tabs). Formerly documented as 'User Access'."
+description: "Invite teammates, resend an expired invitation, change someone's role and remove people in Settings → Access → Members (Members and Invitations tabs). Formerly documented as User Access."
+keywords: ["invite user", "add a teammate", "add user", "invitation expired", "resend invite", "change role", "remove user", "deactivate user", "members", "user access", "invitation link"]
+nav_path: "Settings → Access → Members"
+applies_to: "permission:members:read"
+last_verified: 2026-12-10
 ---
 
 # Members and invitations
 
-Manage who belongs to your organization in **Settings** → **Access** → **Members**. The page has two tabs: **Members** (people who have joined) and **Invitations** (people you've invited who haven't joined yet). Older versions of these docs called this the "User Access card"; there is no such card.
+**Settings → Access → Members** is where you manage who belongs to your organization. It has two tabs: **Members** (people who have joined) and **Invitations** (people you've invited who haven't joined yet). Older versions of these docs called it "User Access".
 
-## How do I invite a new user?
+## What you can do in Members
 
-**Where:** **Settings** → **Access** → **Members** → **Invitations** tab → **Invite User**.
+- [Invite a new user to Tether](#invite-a-new-user-to-tether)
+- [Replace an expired Tether invitation](#replace-an-expired-tether-invitation)
+- [Change someone's role in Members](#change-someones-role-in-members)
+- [Remove someone from your Tether organization](#remove-someone-from-your-tether-organization)
+
+## Invite a new user to Tether
+
+**Settings → Access → Members → Invitations → Invite User.** Needs `invitations:write`.
 
 <Steps>
   <Step title="Open Invitations">
-    Go to **Settings** → **Members** and click the **Invitations** tab.
+    Go to **Settings → Access → Members** and click the **Invitations** tab.
   </Step>
   <Step title="Click Invite User">
     In the **Invite User** dialog, enter their **Email** and pick a **Role**: **Admin**, **Sales Rep** or **Receiving**. See [User roles & permissions](/roles-permissions) for who each is for.
@@ -23,48 +34,58 @@ Manage who belongs to your organization in **Settings** → **Access** → **Mem
     Leave **Send email** on to email them the invitation. Turn it off to get an invitation link instead: the **Invitation Created** dialog shows the URL with a copy button, so you can send it yourself.
   </Step>
   <Step title="Send">
-    Click **Send Invitation**. The invitation appears in the **Invitations** list until they accept it.
+    Click **Send Invitation**. The invitation appears on the **Invitations** tab until they accept it.
   </Step>
 </Steps>
 
-## My invite expired, what do I do?
+## Replace an expired Tether invitation
 
-**Where:** **Settings** → **Access** → **Members** → **Invitations** tab.
+**Settings → Access → Members → Invitations.**
 
-The **Status** column shows when each invitation expires, or an **Expired** badge once it has. An expired invitation can't be used. Revoke it (the row's **Revoke** action) and click **Invite User** to send a new one to the same email.
+The **Status** column shows when each invitation expires, or an **Expired** badge once it has. An expired invitation can't be used. Revoke it with the row's **Revoke** action, then click **Invite User** to send a new one to the same email.
 
-## How do I change someone's role?
+## Change someone's role in Members
 
-**Where:** **Settings** → **Access** → **Members** → **Members** tab → **Role** column.
+**Settings → Access → Members → Members → the person's Role cell.** Needs `members:update_roles`.
 
 <Steps>
   <Step title="Click their role">
-    In the **Members** tab, click the person's role. The **Edit roles** popover opens.
+    On the **Members** tab, click the person's role. The **Edit roles** popover opens.
   </Step>
   <Step title="Tick the roles they should have">
     Under **Assignable roles**, tick or untick **Admin**, **Sales Rep** and **Receiving**. A person can hold more than one. **Managed roles** such as Tether Admin are shown but can't be changed here.
   </Step>
   <Step title="Save">
-    Click **Save**. You'll see "Role updated".
+    Click **Save**. You see "Role updated".
   </Step>
 </Steps>
 
-If you change your own roles, Tether asks you to confirm in **Change Your Own Roles**, because you could lose access to this page. Tether won't let you remove the Admin role from the only Admin in the organization.
+If you change your own roles, Tether asks you to confirm in **Change Your Own Roles**, because you could lose access to Members. Tether won't let you remove the Admin role from the only Admin in the organization.
 
-## How do I remove a user?
+## Remove someone from your Tether organization
 
-**Where:** **Settings** → **Access** → **Members** → **Members** tab → the person's **Remove** action.
+**Settings → Access → Members → Members → the person's Remove action.** Needs `members:remove`.
 
 Choose **Remove** on their row and confirm in **Remove Member**. They lose access to your organization right away. This can't be undone; to bring them back, invite them again. You can't remove the only Admin.
 
-There is no "deactivate" or "reactivate": removing is the only way to take someone's access away. Passwords and sign-in are handled by your login provider, not in Tether's Settings.
+## What Members doesn't do
 
-## How do I limit what a sales rep sees?
+- Members has no "deactivate" or "reactivate". Removing someone is the only way to take their access away.
+- Members doesn't reset passwords or change sign-in. Your login provider handles those.
+- Members doesn't limit which channels a sales rep sees. Use **Settings → Access → Channel Access**. See [Limit a sales rep to certain channels](/roles-permissions#limit-a-sales-rep-to-certain-channels).
 
-**Where:** **Settings** → **Access** → **Channel Access** → click the person → **Access Rules**.
+## Troubleshoot Members and invitations
 
-Channel access rules decide which channels a sales rep can see. See [How do I restrict a sales rep to certain channels?](/roles-permissions#how-do-i-restrict-a-sales-rep-to-certain-channels)
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| No **Members** entry in Settings | You can't read the member list (`members:read`) | Ask Tether which role includes it. |
+| No **Invite User** button | You lack `invitations:write` | Ask Tether which role includes it. |
+| No **Remove** action | You lack `members:remove`, or the person is the only Admin | Ask Tether, or make someone else an Admin first. |
+| An invitation shows **Expired** | Invitations expire | Revoke it and send a new one. |
 
-## Why can't I see Members?
+## Related to Members and invitations
 
-The **Members** entry only shows if you can read the member list (`members:read`). Each change has its own permission: **Invite User** needs `invitations:write`, **Remove** needs `members:remove`, and changing roles needs `members:update_roles`. Ask Tether which role includes them.
+- [User roles & permissions](/roles-permissions): what each role is for.
+- [Settings reference](/administration/settings-reference): every Settings entry.
+- [Navigation & interface](/navigation): why a page may be missing for someone.
+- [Quickstart](/quickstart): your first session in Tether.

@@ -1,45 +1,68 @@
 ---
 title: Reports and analytics
-description: "Where to find reports, KPIs and forecast accuracy in Tether. Answers: Is there a reports page? Where can I see forecast accuracy? How do I see inventory turns? Where: Overview, Agent → Standing reports, Inventory → Custom views, Demand → Comparison → Accuracy / vs Actuals, and the Metrics Explorer at /metrics."
+description: "Where to find reports, KPIs and forecast accuracy in Tether: the Overview board, standing reports, custom views, Demand → Comparison accuracy, CSV exports, and asking the agent for numbers such as inventory turns."
+keywords: ["reports", "reporting", "KPIs", "analytics", "dashboard", "forecast accuracy", "MAPE", "bias", "inventory turns", "fill rate", "weekly report", "metrics"]
+nav_path: "n/a"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Reports and analytics
 
-Tether has no single "Reports" menu. Reporting lives where the work is. Use this page to find the right place.
+Tether has no single Reports menu: reporting lives next to the work. This page says where to find each kind of report.
 
-## Is there a reports page?
+## What you can do with Tether reports and analytics
 
-**Where:** depends on what you need; most organizations use **Agent** → **Standing reports** and **Inventory** → **Custom views**.
+- [Find the right Tether report](#find-the-right-tether-report)
+- [See forecast accuracy in Demand → Comparison](#see-forecast-accuracy-in-demand-comparison)
+- [Get inventory turns or fill rate from the agent](#get-inventory-turns-or-fill-rate-from-the-agent)
+
+## Find the right Tether report
+
+**Sidebar.** Most organizations use **Agent → Standing reports** and **Inventory → Custom views**.
 
 | You want… | Go to |
 |-----------|-------|
-| A live summary of service level, stock risk and open orders | **Overview** (if your organization has one). See [Overview](/analytics/overview). |
-| A report that runs on a schedule (for example, a Monday stock-risk summary) | **Agent** → **Standing reports**. Ask the agent to set one up in chat; this page lists each report, when it runs, and what the last run said, and lets you change its schedule. |
-| A report built for your team (such as a daily DTC report) | **Inventory** → **Custom views**, or a view Tether has placed in your sidebar |
-| Forecast accuracy | **Demand** → **Comparison** → **Accuracy / vs Actuals** (below) |
-| A one-off number or list | Ask the agent in chat |
-| A table you can open in Excel | Any table's **Table Settings** → **Export CSV**. See [Exporting data](/tips/exports). |
+| A live summary of service level, stock risk and open orders | **Overview → Overview**, if Tether has set one up for your organization. See [Overview page](/analytics/overview). |
+| A report that runs on a schedule, such as a Monday stock-risk summary | **Agent → Standing reports**. Ask the agent to set one up in chat. The page lists each report, when it runs and what its last run said, and lets you change its schedule. |
+| A report built for your team, such as a daily DTC report | **Inventory → Custom views**, or a view Tether has placed in your sidebar. See [Custom views](/custom-views/overview). |
+| Forecast accuracy | **Demand → Comparison → Accuracy / vs Actuals**, if your organization has forecast accuracy turned on. See [See forecast accuracy in Demand → Comparison](#see-forecast-accuracy-in-demand-comparison). |
+| A one-off number or list | Ask the agent in chat. |
+| A table you can open in Excel | Any table's **Table Settings → Export CSV**. See [Exporting data](/tips/exports). |
 
-## Where can I see forecast accuracy?
+## See forecast accuracy in Demand → Comparison
 
-**Where:** **Demand** → **Comparison** → **Accuracy / vs Actuals** tab.
+**Demand → Comparison → Accuracy / vs Actuals.** Only if your organization has forecast accuracy (run capture) turned on. Without it, **Demand → Comparison** has no tabs and shows only the forecast comparison.
 
-The **Accuracy / vs Actuals** tab compares forecasts with what actually sold. It shows **MAPE** (average percentage error), **Bias (signed)** (whether you over- or under-forecast), **Coverage** (how much of actual demand had a forecast), and **FVA vs naïve** (whether your forecast beats a simple naïve forecast), with a trend over time and a heatmap of where the errors are. The **Compare forecasts** tab sets two forecasts side by side. See [Forecast comparison](/demand-forecasting/comparison).
+The **Accuracy / vs Actuals** tab compares forecasts with what actually sold. It shows **MAPE** (average percentage error), **Bias (signed)** (whether you over- or under-forecast), **Coverage** (how much of actual demand had a forecast) and **FVA vs naïve** (whether your forecast beats a simple naïve forecast), with a trend over time and a heatmap of where the errors are. The **Compare forecasts** tab sets two forecasts side by side. See [Forecast comparison](/demand-forecasting/comparison).
 
-## How do I see inventory turns?
+If your organization doesn't have the tab, ask the agent for forecast accuracy, or ask Tether to turn it on.
 
-**Where:** ask the agent, or a custom view.
+## Get inventory turns or fill rate from the agent
 
-Tether has no built-in inventory-turns or fill-rate screen. Ask the agent, and give it the formula, for example "For each SKU group, what were units sold divided by average units on hand last quarter?" Ask it to check that your inventory history covers the whole period, or the answer will be off. If your team needs it every week, ask the agent to make it a standing report, or ask Tether about a custom view.
+**New chat (top of the sidebar).**
+
+Ask the agent and give it the formula, for example "For each SKU group, what were units sold divided by average units on hand last quarter?" Ask it to check that your inventory history covers the whole period, or the answer will be off. If your team needs the number every week, ask the agent to make it a standing report, or ask Tether about a custom view.
 
 For days of cover and run-out dates, see [Coverage and run-out](/inventory/coverage-and-runout).
 
-## Metrics Explorer
+## What Tether reports and analytics don't do
 
-**Where:** go to `/metrics` in your browser (for example `app.tetherdata.io/metrics`). It isn't in the sidebar or search.
+- Tether has no built-in inventory-turns or fill-rate screen. Ask the agent, or ask Tether about a custom view.
+- Tether has no report builder where you drag fields into a layout. Standing reports are set up by asking the agent; custom views are built by Tether or your team's plugin developers.
+- A table export is a CSV of the table as it's shown, with your filters. There is no separate export screen with a field picker.
 
-**Metrics Explorer** lists stored metric values (such as sales units, revenue and average price) by date. Choose a **Metric**, **Channel**, SKU group, **SKU**, **Start Date** and **End Date**. Cards show **Total Value**, **Data Points** and **Edited Values** (manual adjustments), and a table lists each value. Pick a date range first; until you do, it says "Please select a date range to view metrics". It needs `metrics:access`; if you're sent to an access-denied page, ask Tether which role includes it.
+## Troubleshoot Tether reports and analytics
 
-## Finance
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| **Demand → Comparison** has no **Accuracy / vs Actuals** tab | Forecast accuracy isn't turned on for your organization | Ask the agent for accuracy, or ask Tether to turn it on. |
+| No **Overview** section in the sidebar | Tether hasn't set up an Overview for your organization | Ask Tether. See [Overview page](/analytics/overview). |
+| An agent-computed figure looks wrong | The inventory history doesn't cover the whole period | Ask the agent which dates it had data for, and narrow the period. |
 
-If your organization has the **Finance** section turned on, it is a preview with sample data. To record supplier bills and payments for real (only if turned on for your organization), see [Supplier invoices and payments](/finance/overview).
+## Related to Tether reports and analytics
+
+- [Overview page](/analytics/overview): the live status board.
+- [Standing reports](/agent/standing-reports): reports the agent runs on a schedule.
+- [Forecast comparison](/demand-forecasting/comparison): compare forecasts side by side.
+- [Exporting data](/tips/exports): download any table as CSV.

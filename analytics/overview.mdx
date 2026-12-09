@@ -1,41 +1,72 @@
 ---
 title: Overview page
 sidebarTitle: Overview
-description: "The Overview page (formerly Command Center): live supply-chain status from your current plan. Answers: What's on the Overview page? Why don't I have an Overview page? What does Stock Risk or Service Level mean? Where: sidebar → Overview."
+description: "The Overview page (formerly Command Center): a live status board built from your current supply plan. What its tiles mean (Service Level, Stock Risk, Cash Exposure, Open Actions), its pipeline cards and tabs, and why you may not have one."
+keywords: ["overview", "command center", "dashboard", "KPIs", "service level", "stock risk", "cash exposure", "open actions", "status board", "home page"]
+nav_path: "Overview → Overview"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Overview page
 
-**Overview** is a live status board for your supply chain, built from your current supply plan and open orders. It was called **Command Center** in older versions of Tether; searching "command center" still finds it.
+**Overview** is a live status board for your supply chain, built from your current supply plan and open orders. It is at **Overview → Overview** in the sidebar, if Tether has set one up for your organization. It was called **Command Center** in older versions of Tether. Your organization may show this page under another name.
 
-## What's on the Overview page?
+## What you can do on the Overview page
 
-**Where:** sidebar → **Overview** → **Overview**.
+- [Read the Overview page](#read-the-overview-page)
+- [Change the Overview page's time horizon](#change-the-overview-pages-time-horizon)
+- [Act on what the Overview page shows](#act-on-what-the-overview-page-shows)
 
-Tether sets up the board for your organization, so you may not see every part below.
+## Read the Overview page
 
-- **Time horizon**: buttons at the top (for example "Next 2 weeks") set the window every number on the board uses.
-- **KPI tiles**: a row of headline numbers. Hover or click a number to see what it counts. Some open a list of the SKUs behind them.
-  - **Service Level**: the share of demanded units your plan fills within the horizon.
-  - **Stock Risk**: finished SKUs whose stock across your whole network falls below safety stock this month, with demand due soon. Click it to list them.
-  - **Cash Exposure**: the value of open purchase-order lines arriving within the horizon (quantity × unit cost).
-  - **Open POs**, **Production Runs**, **Transfers**: open orders of each kind within the horizon.
-  - **Open Actions**: every purchase, production run and transfer the plan recommends within the horizon, added together. The color shows the most urgent one.
-- **Pipeline**: one card each for **Demand**, **Production**, **Purchasing**, **Distribution** and **Fulfillment**, with a health color. Click a card to open its tab.
+**Overview → Overview.** Tether sets up the board for your organization, so you may not see every part listed here.
+
+- **KPI tiles**: a row of headline numbers. Hover or click a number to see what it counts. Some open a list of the SKUs behind them. See [Overview page reference: tiles](#overview-page-reference-tiles).
+- **Pipeline**: one card each for **Demand**, **Production**, **Purchasing**, **Distribution** and **Fulfillment**, each with a health color. Click a card to open its tab.
 - **Tabs**: **Actions**, **Production**, **Purchasing**, **Distribution & Routing** and **Demand Plan vs Actuals**, each listing the detail behind the cards.
 
-If the board says "No system plan for this organization yet", Tether hasn't produced a supply plan for your organization yet; ask Tether to run one.
+## Change the Overview page's time horizon
 
-## Why don't I have an Overview page?
+**Overview → Overview → the horizon buttons at the top** (for example **Next 2 weeks**). The horizon sets the window every number on the board uses. Tiles that depend on it show it in their name, for example "Open POs (30d)" or "Open POs (this week)".
 
-**Where:** sidebar.
+## Act on what the Overview page shows
 
-The **Overview** section only appears after Tether sets up a board for your organization, and which tiles and tabs it shows depends on that setup. If you don't see it, ask Tether to set one up. Your organization's sidebar setup can also hide it.
+**Overview → Overview.** The board shows; you act on the planning pages:
 
-## Where do I act on what Overview shows?
+- Recommendations: **Supply Chain → Transfer**, **Production**, **Purchase** or **Connected Planning**.
+- The committed plan: **Supply Chain → Supply Plan**.
+- Stock by location: **Inventory → Dashboard**.
 
-- Recommendations: **Supply Chain** → **Transfer**, **Production**, **Purchase**, or **Connected Planning**.
-- The committed plan: **Supply Chain** → **Supply Plan**.
-- Stock by location: **Inventory** → **Dashboard**.
+## Overview page reference: tiles
 
-See [Reports and analytics](/analytics/metrics) for other reporting.
+**Overview → Overview → the KPI tiles.**
+
+| Tile | What it counts |
+|------|----------------|
+| **Service Level** | The share of demanded units your plan fills within the horizon. |
+| **Stock Risk** | Finished SKUs whose stock across your whole network falls below safety stock this month, with demand due soon. Click it to list them. |
+| **Cash Exposure** | The value of open purchase order lines arriving within the horizon (quantity × unit cost). |
+| **Open POs**, **Production Runs**, **Transfers** | Open orders of each kind within the horizon. |
+| **Open Actions** | Every purchase, production run and transfer the plan recommends within the horizon, added together. The color shows the most urgent one. |
+
+## What the Overview page doesn't do
+
+- The Overview page doesn't let you accept or change recommendations. Use **Supply Chain → Transfer**, **Production** or **Purchase**.
+- You can't choose its tiles and tabs yourself. Tether sets up the board for your organization; ask Tether to change it.
+- It isn't a forecast-accuracy report. See [Reports and analytics](/analytics/metrics).
+
+## Troubleshoot the Overview page
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| No **Overview** section in the sidebar | Tether hasn't set up a board for your organization, or your organization's sidebar hides it | Ask Tether to set one up. |
+| "No system plan for this organization yet — trigger a solve, then reload." | Tether hasn't produced a supply plan for your organization yet | Ask Tether to run one, then reload the page. |
+| A tile or tab from this page is missing | Your organization's board doesn't include it | Ask Tether to add it. |
+
+## Related to the Overview page
+
+- [Reports and analytics](/analytics/metrics): where each kind of report lives.
+- [Supply planning overview](/supply-planning/overview): where recommendations come from.
+- [Supply Plan](/supply-planning/execution-plan): the plan you've committed to.
+- [Inventory dashboard](/inventory/dashboard): stock by location.

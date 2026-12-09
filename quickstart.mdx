@@ -1,66 +1,93 @@
 ---
 title: Quickstart
-description: "First steps in Tether: set up SKUs, add a warehouse or location, see sales channels, check inventory and invite your team. Answers: How do I set up my first SKUs? How do I add a new warehouse? Where do I add a sales channel? How do I invite a teammate? Where: Products → SKUs, Supply Chain → Locations, Settings → Members."
+description: "Your first session in Tether: sign in, set up SKUs, add a warehouse location, add a sales channel, connect your systems, check inventory, invite your team and ask the agent."
+keywords: ["getting started", "first steps", "set up SKUs", "add a warehouse", "add a location", "add a sales channel", "create channel", "invite a teammate", "connect shopify", "onboarding", "sign in"]
+nav_path: "n/a"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Quickstart
 
-This page walks you through your first session in Tether. Most of your data usually arrives from your connected systems (Shopify, NetSuite, your 3PL and others), so setup is mostly checking what came in and filling gaps.
+This page walks you through your first session in Tether. Most of your data arrives from your connected systems (Shopify, NetSuite, your 3PL and others), so setup is mostly checking what came in and filling gaps.
 
-## Sign in and find your way around
+## What you can do in your first Tether session
 
-Go to [app.tetherdata.io](https://app.tetherdata.io) and sign in with the account you were invited with. Everything is in the left sidebar; press `⌘ + K` (`Ctrl + K` on Windows) to search for any page, SKU or order. See [Navigation & interface](/navigation) for the full sidebar map.
+- [Sign in to Tether](#sign-in-to-tether)
+- [Set up your first SKUs in Tether](#set-up-your-first-skus-in-tether)
+- [Add a warehouse in Tether](#add-a-warehouse-in-tether)
+- [Add a sales channel in Tether](#add-a-sales-channel-in-tether)
+- [Connect your systems to Tether](#connect-your-systems-to-tether)
+- [Check your inventory in Tether](#check-your-inventory-in-tether)
+- [Invite a teammate to Tether](#invite-a-teammate-to-tether)
+- [Ask the Tether agent a question](#ask-the-tether-agent-a-question)
 
-## How do I set up my first SKUs?
+## Sign in to Tether
 
-**Where:** **Products** → **SKUs** → **Create SKU**.
+**[app.tetherdata.io](https://app.tetherdata.io).** Sign in with the account you were invited with. Everything is in the left sidebar. Press `⌘ + K` (`Ctrl + K` on Windows) to search for any page, SKU or order. See [Navigation & interface](/navigation) for the full sidebar map.
 
-1. Open **Products** → **Attributes** and check the attributes your products vary by (such as size or color). Click **New attribute** to add one.
-2. Open **Products** → **SKU Groups** and click **New sku group** for a family of related SKUs (a style, a product line).
-3. Open **Products** → **SKUs** and click **Create SKU**, or open a SKU group and use **Bulk Create SKUs** to create every variant at once.
-4. If a SKU is made from components, add its bill of materials in **Products** → **BOMs** → **New BOM**.
+## Set up your first SKUs in Tether
 
-See [Products overview](/principal-catalog/overview) for details.
+**Products → SKUs → Create SKU.** If your SKUs come from a connected system, they appear here after the first sync, and you don't need to create them by hand.
 
-If your SKUs come from a connected system, they appear here after the first sync; you don't need to create them by hand.
+1. Open **Products → Attributes** and check the attributes your products vary by, such as size or color. Click **New attribute** to add one.
+2. Open **Products → SKU Groups** and click **New sku group** for a family of related SKUs, such as a style or product line.
+3. Open **Products → SKUs** and click **Create SKU**, or open a SKU group and use **Bulk Create SKUs** to create every variant at once.
+4. If a SKU is made from components, add its bill of materials in **Products → BOMs → New BOM**.
 
-## How do I add a new warehouse?
+The SKUs then appear on **Products → SKUs**. See [Products overview](/principal-catalog/overview).
 
-**Where:** **Supply Chain** → **Locations** → **+ Location** (most organizations). Older organizations: **Inventory** → **Warehouses** → **New Warehouse**.
+## Add a warehouse in Tether
 
-- **Organizations on Locations:** warehouses, suppliers, factories and sales channels are all locations. Open **Supply Chain** → **Locations** and click **+ Location**. The old Warehouses page sends you here automatically.
-- **Older organizations:** open **Inventory** → **Warehouses** (your sidebar may say **Locations**, depending on your organization's terminology) and click **New Warehouse**.
+**Supply Chain → Locations → + Location.** Warehouses, suppliers, factories and sales channels are all locations.
 
-## Where do I add a sales channel?
+If your organization isn't on Locations yet, your sidebar has **Inventory → Warehouses** instead (it may say **Locations**, depending on your organization's terminology). Open it and click **New Warehouse**. On organizations that use Locations, the old Warehouses page sends you to **Supply Chain → Locations** automatically.
 
-**Where:** **Sales** → **Sales Channels** (older organizations) or **Supply Chain** → **Locations** (organizations on Locations).
+## Add a sales channel in Tether
 
-There is no "Create Channel" button. Sales channels come from your supply network and connected sales systems: when you connect Shopify, Amazon or another sales source, its channels appear. An empty list says "Sales channels arrive from the supply network". If a channel is missing, check the integration in **Settings** → **Integrations** → **Data Ingestion**, or ask Tether.
+**New chat (top of the sidebar)** → ask the agent, for example "Add a Costco channel." Channels also arrive on their own from your connected sales systems: when you connect Shopify, Amazon or another sales source, its channels appear.
 
-## Connect your systems
+Channels are listed in **Sales → Sales Channels**, or as channel locations in **Supply Chain → Locations** on organizations that use Locations. An empty Sales Channels list says "Sales channels arrive from the supply network". If a channel is missing, check the integration in **Settings → Integrations → Data Ingestion**, or ask the agent to add it.
 
-**Where:** **Settings** → **Integrations** → **Data Ingestion**.
+## Connect your systems to Tether
 
-Integrations bring in your SKUs, inventory, orders and sales. See [Integration setup](/integrations/setup).
+**Settings → Integrations → Data Ingestion.** Integrations bring in your SKUs, inventory, orders and sales. See [Integration setup](/integrations/setup).
 
-## Check your inventory
+## Check your inventory in Tether
 
-**Where:** **Inventory** → **Dashboard**.
+**Inventory → Dashboard → Inventory.** The **Inventory** tab shows stock by SKU and location.
 
-The **Inventory** tab shows stock by SKU and location. Other tabs: **History** (every change), **Counts** (physical counts), **Approvals** (adjustments waiting for you) and **My requests** (adjustments you proposed). Counts, Approvals and My requests show only if you have the permission for them. If you can change stock directly (`inventory:write`), you can load it from a spreadsheet with **Upload Inventory**. See [Inventory dashboard](/inventory/dashboard).
+The other tabs are **History** (every change), **Counts** (physical counts), **Approvals** (adjustments waiting for you) and **My requests** (adjustments you proposed). Counts, Approvals and My requests show only if you have the permission for them. If you can change stock directly (`inventory:write`), you can load it from a spreadsheet with **Upload Inventory**. See [Inventory dashboard](/inventory/dashboard).
 
-## How do I invite a teammate?
+## Invite a teammate to Tether
 
-**Where:** **Settings** → **Access** → **Members** → **Invitations** tab → **Invite User**.
+**Settings → Access → Members → Invitations → Invite User.**
 
-Enter their **Email**, choose a **Role** (**Admin**, **Sales Rep** or **Receiving**) and click **Send Invitation**. See [Members and invitations](/administration/user-access) and [User roles & permissions](/roles-permissions).
+Enter their **Email**, choose a **Role** (**Admin**, **Sales Rep** or **Receiving**) and click **Send Invitation**. The invitation appears on the **Invitations** tab until they accept it. See [Members and invitations](/administration/user-access) and [User roles & permissions](/roles-permissions).
 
-## Check your Inbox
+## Ask the Tether agent a question
 
-**Where:** sidebar → **Inbox**.
+**New chat (top of the sidebar).** Ask in plain words, such as "Which SKUs will stock out in the next 30 days?" See [Agent chat](/agent/chat).
 
-Alerts and reports sent to you arrive here, and the number beside it counts the ones that need you. See [Inbox](/inbox/overview).
+Alerts and reports sent to you arrive in **Inbox**, and the number beside it counts the ones that need you. See [Inbox](/inbox/overview).
 
-## Ask the agent
+## What the Tether quickstart doesn't cover
 
-Click **New chat** at the top of the sidebar and ask a question in plain words, such as "Which SKUs will stock out in the next 30 days?" See [Agent chat](/agent/chat).
+- Setting up policies such as safety stock and lead times. See [Policies](/supply-planning/policies).
+- Connecting a specific system step by step. See [Integration setup](/integrations/setup).
+- Tether has no "Create Channel" button on **Sales → Sales Channels**. Ask the agent, or connect the sales system.
+
+## Troubleshoot your first Tether session
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| A page from this quickstart isn't in your sidebar | Your role can't open it, or your organization doesn't have it | See [Why a page is missing](/navigation#find-out-why-a-page-is-missing-from-your-tether-sidebar). |
+| **Products → SKUs** is empty after connecting a system | The first sync hasn't finished | Check the sync in **Settings → Integrations → Data Ingestion**. |
+| "Sales channels arrive from the supply network" | No channels have come in yet | Ask the agent to add one, or connect your sales system. |
+
+## Related to getting started with Tether
+
+- [Navigation & interface](/navigation): where every page is.
+- [Products overview](/principal-catalog/overview): SKUs, SKU groups, BOMs and attributes.
+- [Integration setup](/integrations/setup): connect your systems.
+- [Agent chat](/agent/chat): ask Tether's agent.

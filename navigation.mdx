@@ -1,104 +1,142 @@
 ---
 title: Navigation & interface
-description: "Map of Tether's sidebar and Settings menu. Answers: Where is Settings? Where is the Inbox? Why don't I see a page (Shipments, Finance, Season Plan) in my sidebar? Where did Data issues go? Can we rename, hide or reorder sidebar sections? Where: the left sidebar, its Tether workspace menu, and Settings."
+description: "Map of Tether's sidebar and Settings menu: where each page is, why a page is missing from your sidebar, and how Tether can rename, hide or move pages for your organization."
+keywords: ["where is settings", "sidebar", "menu", "can't find a page", "missing page", "rename sidebar", "hide a page", "reorder sidebar", "command center", "execution plan", "principal catalog", "where did data issues go", "navigation"]
+nav_path: "Sidebar; Settings"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Navigation & interface
 
-Everything in Tether is reached from the left sidebar. There is no top navigation bar. Which sections and pages you see depends on your role, your organization's enabled features, and how Tether has set up your organization's sidebar.
+Everything in Tether is reached from the left sidebar; there is no top navigation bar. Which sections and pages you see depends on your role, the features turned on for your organization, and how Tether has set up your organization's sidebar. Your organization may show some pages under another name.
 
-## What's at the top of the sidebar?
+## What you can do in the Tether sidebar
 
-**Where:** the top of the left sidebar.
+- [Use the top of the Tether sidebar](#use-the-top-of-the-tether-sidebar)
+- [Open Tether Settings](#open-tether-settings)
+- [Find a page in the Tether sidebar](#find-a-page-in-the-tether-sidebar)
+- [Find out why a page is missing from your Tether sidebar](#find-out-why-a-page-is-missing-from-your-tether-sidebar)
+- [Rename, hide or reorder Tether sidebar pages for your organization](#rename-hide-or-reorder-tether-sidebar-pages-for-your-organization)
+- [Find a Tether Settings entry](#find-a-tether-settings-entry)
+
+## Use the top of the Tether sidebar
+
+**Sidebar → Tether (workspace menu).** The top of the sidebar holds:
 
 - **Tether** (workspace menu): click it to see your name and role, switch **Sidebar** between **Full**, **Compact** and **Hidden**, switch **Mode** between **Light** and **Dark**, and open **Profile**, **Theme**, **Settings** or log out.
 - **New chat**: starts a new conversation with the agent.
 - **Search** (`⌘ + K`, or `Ctrl + K` on Windows): opens the [command palette](/tips/command-palette).
 
-**Inbox** is the first link in the list below these, or the one after **Overview** if your organization has it. See [Inbox](/inbox/overview).
+**Inbox** is the first link under these, or the one after **Overview** if your organization has an Overview. See [Inbox](/inbox/overview).
 
-## Where is Settings?
+## Open Tether Settings
 
-**Where:** the **Settings** link at the bottom of the sidebar, or **Tether** (workspace menu) → **Settings**.
+**Sidebar → Settings**, or **Tether (workspace menu) → Settings.**
 
-Settings appears when your role can open at least one settings page beyond **Profile** and **Theme**. Each settings page has its own permission. If you see only Profile and Theme in the workspace menu, your role has no settings pages. See [Settings reference](/administration/settings-reference) for what each entry does.
+The **Settings** link appears when your role can open at least one settings page besides **Profile** and **Theme**. Each settings page has its own permission. If the workspace menu shows only **Profile** and **Theme**, your role has no settings pages. See [Settings reference](/administration/settings-reference) for what each entry does.
 
-## Sidebar sections and pages
+## Find a page in the Tether sidebar
 
-**Where:** the left sidebar. This is the full list; you'll see a subset.
+**Sidebar.** This table lists every section and page. You see only the ones your role and organization have.
 
 | Section | Pages | Who sees it |
 |---------|-------|-------------|
-| **Overview** | Overview | Only when Tether has set up an Overview for your organization. See [Overview](/analytics/overview). |
+| **Overview** | Overview | Only when Tether has set up an Overview for your organization. See [Overview page](/analytics/overview). |
 | **Inbox** | Inbox, with a count of items that need you | Everyone. It can't be hidden. See [Inbox](/inbox/overview). |
 | **Agent** | Chat Sessions, Standing reports | Anyone who can use the agent. |
-| **Demand** | Dashboard, Comparison, Season Plan, Edit Log, Admin | Season Plan only when turned on for your organization. Admin only for forecast admins. |
-| **Marketing & Promotions** | Drivers, Promotions, Price Calendar | Only when Marketing & Promotions is turned on for your organization. |
-| **Finance** | Dashboard, Accounts Payable, Accounts Receivable, General Ledger, Reports, Profitability, Budget & Forecast | Only when turned on for your organization (a preview with sample data). See [Supplier invoices and payments](/finance/overview). |
-| **Inventory** | Dashboard, Locations (or Warehouses), Suppliers, Lots, Custom views, plus any custom views placed here | Locations/Warehouses and Suppliers only on organizations not yet on Locations (see below). Lots only with lot tracking. Custom views for anyone allowed to read them. A custom view with no page of its own isn't listed. |
-| **Transactions** | Transactions, Review lists, Shipments | Review lists and Shipments only when turned on for your organization. |
-| **Supply Chain** | Locations, Policies, Connected Planning, Series Explorer, Transfer, Production, Purchase, MRP, Supply Plan | Organizations on the supply network. Planning pages need planning access. Series Explorer only when turned on. |
+| **Demand** | Dashboard, Classic Dashboard, Comparison, Season Plan, Hybrid Demand Plan, Edit Log, Admin | If your organization plans demand in the demand plan, **Dashboard** opens the demand plan and the older forecast grid stays under **Classic Dashboard**. Otherwise **Dashboard** opens the forecast grid and there is no Classic Dashboard. Season Plan and Hybrid Demand Plan appear only if your organization has them turned on. Admin appears only for forecast admins. |
+| **Marketing & Promotions** | Drivers, Promotions, Price Calendar | Only if your organization has Marketing & Promotions turned on. |
+| **Inventory** | Dashboard, Lots, Custom views, plus any custom views placed here. Organizations not yet on Locations also see Warehouses (or Locations) and Suppliers here. | Lots appears only if your organization has lot tracking turned on. Custom views appears for anyone allowed to read them. |
+| **Transactions** | Transactions, Review lists, Shipments | Review lists and Shipments appear only if your organization has them turned on. |
+| **Supply Chain** | Locations, Policies, Connected Planning, Series Explorer, Transfer, Production, Purchase, MRP, Supply Plan | Organizations on the supply network. Planning pages need planning access. Series Explorer appears only if your organization has it turned on. |
 | **Products** | SKUs, SKU Groups, BOMs, Attributes | People with catalog access (`catalog:access`). Formerly called "Principal Catalog". |
-| **Sales** | Sales Channels, Orders, Sales History | Sales Channels disappears once channels move to Locations. Orders needs sales-order access. |
+| **Sales** | Sales Channels, Orders, Sales History | Sales Channels disappears once your organization's channels move to Locations. Orders needs sales-order access (`sales_orders:read`). |
 
 <Note>
-  Labels such as Locations, Policies, SKUs, SKU Groups, BOMs and Attributes follow your organization's names in **Settings** → **Terminology**, so your sidebar may use different words.
+  Labels such as Locations, Policies, SKUs, SKU Groups, BOMs and Attributes follow your organization's words in **Settings → General → Terminology**, and Tether can rename any page for your organization, so your sidebar may use different names.
 </Note>
 
-### What changed from older versions of these docs
+## Renamed pages in the Tether sidebar
 
-**Where:** the left sidebar and **Settings**.
+**Sidebar.** These pages have new names. Searching for the old name in the command palette still finds them.
 
 - **Command Center** is now **Overview**.
 - **Principal Catalog** (Attribute, SKU, SKU Group, BOM) is now **Products** (SKUs, SKU Groups, BOMs, Attributes).
-- **Catalog** (Collections, SKUs) is now **Products**. Collections are now SKU groups.
 - **Execution plan** is now **Supply Plan**.
-- **Memory** is no longer in the Agent section; it has **Standing reports** instead.
-- **Data issues** moved out of Supply Chain to **Settings** → **Supply planning** → **Data issues**.
-- **Sales Orders** is now **Sales** → **Orders**.
+- **Memory** is no longer in the Agent section. The Agent section has **Standing reports** instead.
+- **Data issues** moved from Supply Chain to **Settings → Administration → Supply planning → Data issues**.
+- **Sales Orders** is now **Sales → Orders**.
 
-## Why don't I see a page in my sidebar?
+## Find out why a page is missing from your Tether sidebar
 
-**Where:** the left sidebar.
+**Sidebar.** A page is missing for one of three reasons:
 
-A page is missing for one of three reasons:
+1. **It isn't turned on for your organization.** Shipments, Review lists, Season Plan, Hybrid Demand Plan, Series Explorer, Lots and Marketing & Promotions show only to organizations that have them. Ask Tether to turn one on.
+2. **Your role can't open it.** For example, **Demand → Admin** needs `settings:forecast-admin:access`, and **Sales → Orders** needs `sales_orders:read`. Ask Tether which role includes a permission. An Admin can change your role in [Members](/administration/user-access).
+3. **Your organization's sidebar hides, moves or renames it.** Tether sets this up for your organization in **Settings → Administration → Navigation**. **Inbox** is the exception: it always shows.
 
-1. **It isn't turned on for your organization.** Shipments, Review lists, Season Plan, Series Explorer, Lots, Marketing & Promotions and Finance are only shown to organizations that have them. Ask Tether to turn it on.
-2. **Your role can't open it.** For example, Demand → Admin needs `settings:forecast-admin:access`, and Sales → Orders needs `sales_orders:read`. Ask Tether which role includes a permission. An Admin can change your role in [Members](/administration/user-access).
-3. **Your organization's sidebar hides or moves it.** See the next section. **Inbox** is the exception: it always shows.
+Some pages also leave when your organization moves to Locations. **Inventory → Warehouses** and **Inventory → Suppliers** give way to **Supply Chain → Locations**, and **Sales → Sales Channels** gives way to channel locations.
 
-Older pages also disappear when your organization moves to Locations: **Inventory → Warehouses** and **Inventory → Suppliers** give way to **Supply Chain → Locations**, and **Sales → Sales Channels** gives way to channel locations.
+## Rename, hide or reorder Tether sidebar pages for your organization
 
-## Can we rename, hide or reorder sidebar sections?
+**Settings → Administration → Navigation** (Tether staff only). Ask Tether to make the change.
 
-**Where:** **Settings** → **Navigation** (Tether staff only).
+For your whole organization, Tether can:
 
-Yes. Tether can set, for your whole organization, which sections, pages and Settings entries are shown, move a page to another section, change their order, and add sections of your own (for example, a section that holds your custom views). Ask Tether to change it. To rename what things are called (for example, "SKU Groups" to "Styles"), use **Settings** → **Terminology**.
+- show or hide any section, page or Settings entry;
+- move a page to another section, and change the order of sections and pages;
+- rename any page. The sidebar, the command palette and the browser tab show your organization's name. Text inside the app and these docs keep the app's name;
+- add sections of your own, for example one that holds your custom views;
+- have a [custom view](/custom-views/overview) stand in for one of the app's pages, at that page's own address.
 
-Each person can also collapse a section by clicking its heading, or switch the whole sidebar to **Compact** or **Hidden** from the **Tether** workspace menu.
+To change words such as "SKU Groups" everywhere in the app, use **Settings → General → Terminology**. See [Terminology](/administration/terminology).
 
-## Settings menu
+Each person can collapse a section by clicking its heading, or switch the whole sidebar to **Compact** or **Hidden** from the **Tether** workspace menu.
 
-**Where:** **Settings**. Settings has its own sidebar, grouped like this. You see only the entries your role allows.
+## Find a Tether Settings entry
+
+**Settings.** Settings has its own sidebar, grouped like this. You see only the entries your role allows.
 
 | Group | Entries |
 |-------|---------|
 | **General** | Profile, Theme, Terminology, Documents, Default Columns |
 | **Catalog** | SKU Group Hierarchy, Channel Hierarchy, Channel Bindings, Working-days Calendars, Units, Transaction types, Shipments, Sales orders, Production, Lot Tracking |
 | **Forecasting** | Forecast Admin, Inventory & Forecast, Period Management, Forecast Edit Log, Order Grouping, Automatic Re-planning |
-| **Integrations** | Data Ingestion, Unknown codes, BigQuery, API Keys, MCP |
+| **Integrations** | Data Ingestion, Unknown codes, Stock Owners, BigQuery, API Keys, MCP |
 | **Agent** | Agent Settings, Agent Files |
+| **Plugins** | Plugin fuel |
 | **Access** | Channel Access, Members |
 | **Administration** | Setup & Health, Principal Setup & Health, ERP SKU ID Sync, Mapper Config, Data Management, Supply planning, Reconciliation, Navigation, Feature Flags, Inventory Sources, Organizations |
 
 What each entry does is in [Settings reference](/administration/settings-reference).
 
-## Tabs on a page
+## Tether pages: open a tab from a link
 
-Many pages split into tabs, and the selected tab is kept in the URL, so you can bookmark or share a link to it. For example, **Inventory** → **Dashboard** has **Inventory**, **History**, **Counts**, **Approvals** and **My requests**. Counts, Approvals and My requests only show when your role can count stock, approve adjustments or propose them.
+**Any page with tabs.** Many pages split into tabs, and the selected tab is kept in the page's address, so you can bookmark or share a link to it. For example, **Inventory → Dashboard** has **Inventory**, **History**, **Counts**, **Approvals** and **My requests**. Counts, Approvals and My requests show only when your role can count stock, approve adjustments or propose them.
 
-## Tables
+## Tether tables: Table Settings
 
-**Where:** the **Table Settings** button (or sliders icon) above most tables.
+**Table Settings** (or the sliders icon) above most tables. It holds the table's options: which columns show, grouping, row density, **Show all filters**, **Hide 0s** and **Export CSV**, depending on the table. See [Exporting data](/tips/exports) and [Keyboard shortcuts](/tips/shortcuts).
 
-**Table Settings** holds the table's options: which columns show, grouping, row density, **Show all filters**, **Hide 0s**, and **Export CSV**, depending on the table. See [Exports](/tips/exports) and [Keyboard shortcuts](/tips/shortcuts).
+## What Tether navigation doesn't do
+
+- You can't rename, hide or reorder sidebar pages just for yourself. Changes in **Settings → Administration → Navigation** apply to your whole organization, and only Tether staff can make them.
+- You can't hide **Inbox**.
+- Tether has no top navigation bar. Every page is in the left sidebar or the command palette.
+
+## Troubleshoot Tether navigation
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| A page from these docs isn't in your sidebar | It isn't turned on for your organization, your role can't open it, or your organization's sidebar hides it | Search for it with `⌘ + K`. If it isn't there either, ask Tether. |
+| A page has a different name from these docs | Your organization renamed it, or uses its own terms | Your sidebar's name points to the same page. Ask Tether if you're not sure which page it is. |
+| A page looks different from these docs | A custom view may stand in for that page in your organization | Ask Tether. See [Custom views](/custom-views/overview). |
+| The workspace menu shows only Profile and Theme | Your role has no settings pages | Ask an Admin to check your role in [Members](/administration/user-access). |
+
+## Related to Tether navigation
+
+- [Command palette](/tips/command-palette): search for any page by name.
+- [Settings reference](/administration/settings-reference): what each Settings entry does.
+- [User roles & permissions](/roles-permissions): which role sees which page.
+- [Inbox](/inbox/overview): alerts and reports that need you.
