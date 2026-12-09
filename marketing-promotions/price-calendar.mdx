@@ -1,25 +1,30 @@
 ---
-title: Price Calendar
-description: "Where: Marketing & Promotions → Price Calendar. A draft preview for planning dated price changes (% off or sale price) by SKU group and channel and seeing the resolved rate by month. Nothing on it is saved: export to CSV, and use Promotions for a price cut the forecast should account for."
+title: "Price Calendar (preview)"
+sidebarTitle: "Price Calendar"
+description: "Marketing & Promotions → Price Calendar, if your organization has it. A draft preview for planning dated price changes (% off or sale price) by SKU group and channel and seeing the rate each month resolves to. Nothing is saved; export to CSV."
+keywords: ["price calendar", "plan a price cut", "markdown", "sale price", "percent off", "price change next month", "resolved rate", "AUR"]
+nav_path: "Marketing & Promotions → Price Calendar"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Price Calendar
+# Price Calendar (preview)
 
-The Price Calendar is a preview for planning dated price changes over your real prices: windows of **% off** or a **Sale price**, draft promotions with a discount and expected lift, and the resolved rate each month that they produce.
+The Price Calendar, at **Marketing & Promotions → Price Calendar**, is a preview for planning dated price changes over your real prices: windows of **% off** or a **Sale price**, draft promotions with a discount and expected lift, and the resolved rate each month that they produce.
 
 <Warning>
   **The Price Calendar is a draft preview. Nothing on it is saved.** Your prices and catalog are real, but every window and promotion you add lives in this browser tab only. No promotion is created or changed, and refreshing the page returns it to the starting draft. **Export CSV** is the only way to keep what you build.
 </Warning>
 
-## Where is the Price Calendar?
+## Open the Price Calendar
 
-Where: **Marketing & Promotions** → **Price Calendar** (`/marketing-promotions/price-calendar`).
+**Marketing & Promotions → Price Calendar**.
 
 The **Marketing & Promotions** group is shown to organizations that have it turned on, to users with promotions access. If you don't see it, ask Tether.
 
-## How do I record a 20% price cut for next month?
+## Try a 20% price cut for next month on the Price Calendar
 
-Where: **Marketing & Promotions** → **Price Calendar** → **Windows without a promotion** → **Add a window**.
+**Marketing & Promotions → Price Calendar → Windows without a promotion → Add a window**.
 
 To try it out on the calendar:
 
@@ -29,20 +34,49 @@ To try it out on the calendar:
 4. Choose what it **Applies to**: **All items**, a group at the **Group by** level, or one item.
 5. Check the **resolved rate by month** grid, then click **Export CSV** to keep it.
 
-This does not change the forecast or your stored prices. For a price cut you want reflected on the forecast, create it as a promotion under [Promotions](/marketing-promotions/promotions) (**Create Promotion**); the Demand Dashboard shows promotions' lift with **Show promo overlay**.
+This does not change the forecast or your stored prices. For a price cut you want reflected on the forecast, create it as a promotion under [Promotions](/marketing-promotions/promotions) (**Create Promotion**); the forecast grid shows promotions' lift with **Show promo overlay**.
 
-## Where do I see planned price changes?
+## See planned price changes on the Price Calendar
 
-Where: **Marketing & Promotions** → **Price Calendar** → the resolved-rate grid.
+**Marketing & Promotions → Price Calendar** → the resolved-rate grid.
 
 The grid shows, for each row at the **Group by** level, the rate each month resolves to: **Base** where nothing applies, otherwise the rate the windows and promotions covering it resolve to. A cell marked "From a promotion" comes from a draft promotion; a flag means the deepest rate and the narrowest scope disagree on that cell.
 
 Stored promotions are listed under [Promotions](/marketing-promotions/promotions). They carry lift, not price, so they don't appear as price changes here.
 
-## What else is on the page?
+## Price Calendar reference: other panels
 
-Where: **Marketing & Promotions** → **Price Calendar**.
+**Marketing & Promotions → Price Calendar**.
 
 - **Promotions** panel: add a draft promotion (**Add a draft promotion**) with a name, dates, **Discount** or **Sale price**, and **Expected lift**.
 - **Projection preview**: pick a row and season dollars to see **Units**, **Dollars**, **AUR** and **Shape %** by month.
 - **Reset draft** puts the page back to its starting draft.
+
+## What the Price Calendar doesn't do
+
+- The Price Calendar doesn't save. Every window and draft promotion lives in your browser tab until you refresh. **Export CSV** is the only way to keep it.
+- The Price Calendar doesn't change your stored prices or the forecast, and doesn't create promotions. Create a promotion on **Marketing & Promotions → Promotions → Create Promotion**.
+
+## Troubleshoot the Price Calendar
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Your windows are gone | The page was refreshed; the Price Calendar never saves | Click **Export CSV** before you leave |
+| No **Marketing & Promotions** group | It isn't turned on for your organization, or you don't have promotions access | Ask Tether |
+
+## Related to the Price Calendar
+
+<CardGroup cols={2}>
+  <Card title="Promotions" icon="tag" href="/marketing-promotions/promotions">
+    Promotions the forecast accounts for
+  </Card>
+  <Card title="Season Plan" icon="calendar-days" href="/demand-forecasting/season-plan">
+    Plan a season's dollars by month
+  </Card>
+  <Card title="Demand drivers" icon="chart-mixed" href="/marketing-promotions/drivers">
+    Spend and event series that shape the forecast
+  </Card>
+  <Card title="Demand Dashboard" icon="table" href="/demand-forecasting/dashboard">
+    See promotions on the forecast
+  </Card>
+</CardGroup>

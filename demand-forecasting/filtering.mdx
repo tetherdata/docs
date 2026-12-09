@@ -1,22 +1,27 @@
 ---
-title: Filtering & Grouping
-description: "Where: Demand → Dashboard → Grouping and the filter chips. How to group the forecast by channel then SKU, filter it to one product group, and save the grouping as a view. On the demand plan, use Rows, Group by and Filter."
+title: "Filtering & grouping the forecast grid"
+sidebarTitle: "Filtering & Grouping"
+description: "Demand → Dashboard → Grouping and the filter chips (Demand → Classic Dashboard with the demand plan). Group the forecast by channel then SKU, filter to one product group, change dates, hide zeros and save a view."
+keywords: ["group forecast by channel", "filter forecast", "forecast by SKU group", "collection filter", "saved views", "hide zeros", "configure grouping"]
+nav_path: "Demand → Dashboard → Grouping"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Filtering & Grouping
+# Filtering & grouping the forecast grid
 
-This page covers grouping and filtering on the standard [Demand Dashboard](/demand-forecasting/dashboard). If your organization uses the [demand plan](/demand-forecasting/demand-plan), group with **Rows** or **Group by** and filter with **Filter** in its settings bar instead.
+This page covers grouping and filtering on the forecast grid, at **Demand → Dashboard** ([Demand Dashboard](/demand-forecasting/dashboard)), or **Demand → Classic Dashboard** if your organization has the demand plan. Your organization may show this page under another name. If you plan in the [demand plan](/demand-forecasting/demand-plan), group with **Rows** or **Group by** and filter with **Filter** in its settings bar instead.
 
 Labels follow your organization's terms: "SKU group" may read **Collection**, "channel" may read your own word, and hierarchy levels show the names your organization gave them.
 
-## How do I group the forecast by channel then SKU?
+## Group the forecast grid by channel then SKU
 
-Where: **Demand** → **Dashboard** → **Grouping** → **Configure Grouping**.
+**Demand → Dashboard → Grouping → Configure Grouping**. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
 
 1. Click **Grouping** in the toolbar.
 2. In **Configure Grouping**, add levels from **Available Options** to **Selected Grouping Order**: for example the channel, then the SKU.
 3. Drag the selected levels into the order you want. The first level is the outermost group.
-4. Click **Save Grouping**.
+4. Click **Save Grouping**. The grid regroups, outermost level first.
 
 Available levels:
 
@@ -31,9 +36,9 @@ Available levels:
 
 You must keep at least one level ("Please select at least one grouping level"). Expand or collapse a group with its row arrow.
 
-## How do I filter the forecast to one product group?
+## Filter the forecast grid to one product group
 
-Where: **Demand** → **Dashboard** → the filter chips in the toolbar.
+**Demand → Dashboard** → the filter chips in the toolbar. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
 
 1. Click the filter for the SKU group (your organization's word for it, for example **Collection**).
 2. Pick the group or groups to keep.
@@ -41,26 +46,55 @@ Where: **Demand** → **Dashboard** → the filter chips in the toolbar.
 
 Filters combine: a row must match every chip. Remove a chip to clear it. **Table Settings** → **Show all filters** keeps every filter chip visible in the bar.
 
-## How do I change the dates or periods?
+## Change the dates or periods on the forecast grid
 
-Where: **Demand** → **Dashboard** → **Date Range** chip, and **Table Settings** → **View Type**.
+**Demand → Dashboard → Date Range** chip, and **Table Settings** → **View Type**. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
 
 - **Date Range** sets the first and last dates shown.
 - **View Type** sets the columns: **Daily**, **Weekly**, **Monthly**, or **Custom Periods** if your organization uses its own fiscal periods.
 
-## Can I save my grouping?
+## Save a forecast grid grouping as a view
 
-Where: **Demand** → **Dashboard** → **Saved views**.
+**Demand → Dashboard → Saved views**. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
 
-Yes. Grouping, filters and display settings save together as a view.
+Grouping, filters and display settings save together as a view.
 
 1. Set the grouping and filters you want.
 2. Open **Saved views**, type a name in **View name...**, and click **Save current view**.
 3. To change a loaded view, adjust it and click **Update "…"**; or **Save as new view** to keep both.
 4. Click **Set as default** beside a view to open the page with it. Views marked "Set up for you by an admin" were shared by an admin.
 
-## How do I hide empty rows?
+## Hide empty rows on the forecast grid
 
-Where: **Demand** → **Dashboard** → **Table Settings** → **Hide 0s**.
+**Demand → Dashboard → Table Settings → Hide 0s**. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
 
 Tick **Hide 0s** to hide zero values so the rows with a forecast stand out.
+
+## What forecast grid filtering doesn't do
+
+- The forecast grid's **Grouping** and filters don't apply to the [demand plan](/demand-forecasting/demand-plan). On the plan, use **Rows** or **Group by**, and **Filter**, in its settings bar.
+- A saved view doesn't change what other people see, unless an admin sets it up for them.
+
+## Troubleshoot forecast grid filtering
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Please select at least one grouping level" | **Selected Grouping Order** is empty | Add at least one level before **Save Grouping** |
+| No rows after filtering | A row must match every filter chip | Remove a chip |
+
+## Related to filtering the forecast grid
+
+<CardGroup cols={2}>
+  <Card title="Demand Dashboard (forecast grid)" icon="table" href="/demand-forecasting/dashboard">
+    Which Dashboard your organization has
+  </Card>
+  <Card title="Editing forecasts" icon="pen" href="/demand-forecasting/editing">
+    Edit a grouped total and how it spreads
+  </Card>
+  <Card title="Demand plan" icon="layer-group" href="/demand-forecasting/demand-plan">
+    Group and filter the plan with Rows and Filter
+  </Card>
+  <Card title="SKU groups" icon="sitemap" href="/principal-catalog/sku-groups">
+    The SKU groups you filter by
+  </Card>
+</CardGroup>

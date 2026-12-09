@@ -1,23 +1,28 @@
 ---
-title: Edit Log
-description: "Where: Demand → Edit Log (page title Forecast Edit Log). Who changed the forecast for a SKU and when, the reason they gave, and how much forecast edits changed total units or revenue. Logging and required reasons are set in Settings → Forecast Edit Log."
+title: "Edit Log"
+sidebarTitle: "Edit Log"
+description: "Demand → Edit Log (page title Forecast Edit Log). Who changed the forecast grid for a SKU and when, the reason they gave, and how much edits changed units or revenue. Logging and required reasons are set in Settings → Forecast Edit Log."
+keywords: ["who changed the forecast", "forecast edit history", "forecast audit log", "reason for forecast change", "forecast edit log", "qty impact"]
+nav_path: "Demand → Edit Log"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Edit Log
 
-The Edit Log lists every saved forecast edit from the [Demand Dashboard](/demand-forecasting/dashboard): one row per save, with who saved it, why, which SKUs and channels it touched, and its impact on units and revenue.
+The Edit Log, at **Demand → Edit Log**, lists every saved edit to the forecast grid ([Demand Dashboard](/demand-forecasting/dashboard), or **Demand → Classic Dashboard** if your organization has the demand plan): one row per save, with who saved it, why, which SKUs and channels it touched, and its impact on units and revenue.
 
-## Where is the forecast edit log?
+## Open the forecast Edit Log
 
-Where: **Demand** → **Edit Log** in the sidebar (`/demand-forecast/edit-log`). The page title is **Forecast Edit Log**.
+**Demand → Edit Log** in the sidebar (`/demand-forecast/edit-log`). The page title is **Forecast Edit Log**.
 
-**Settings** → **Forecast Edit Log** is a different page: it holds the logging settings, not the log (see [below](#how-do-i-turn-on-logging-or-require-a-reason)).
+**Settings → Forecast Edit Log** is a different page. It holds the logging settings, not the log (see [Turn on forecast edit logging or require a reason](#turn-on-forecast-edit-logging-or-require-a-reason)).
 
-If your organization uses the [demand plan](/demand-forecasting/demand-plan), edits made there are listed under the plan's own **Edits** button.
+Edits to the [demand plan](/demand-forecasting/demand-plan) aren't on this page. They're listed under the plan's own **Edits** button, at **Demand → Dashboard → Edits** on organizations with the demand plan.
 
-## What does each row show?
+## Forecast Edit Log reference: what each row shows
 
-Where: **Demand** → **Edit Log** → the table.
+**Demand → Edit Log** → the table.
 
 Each row is one save:
 
@@ -33,9 +38,9 @@ Each row is one save:
 | **Rev Impact** | Net change in forecast revenue, where prices are known |
 | **Model** | The forecast model that was edited |
 
-## Who changed the forecast for this SKU last week?
+## Find who changed the forecast for a SKU last week
 
-Where: **Demand** → **Edit Log** → filter chips → **Date Range** and **SKU**.
+**Demand → Edit Log** → filter chips → **Date Range** and **SKU**.
 
 1. Set **Date Range** to last week.
 2. Add the **SKU** filter and pick the SKU.
@@ -43,22 +48,53 @@ Where: **Demand** → **Edit Log** → filter chips → **Date Range** and **SKU
 
 Other filters: channel, SKU group, channel and product hierarchy levels, and attributes. The empty state says "No edit logs match your filters" when nothing matches.
 
-## Where can I see the reason someone gave for a forecast change?
+## See the reason given for a forecast change
 
-Where: **Demand** → **Edit Log** → **Reason** column, or click the row → **Edit Log Detail**.
+**Demand → Edit Log → Reason** column, or click the row → **Edit Log Detail**.
 
 The **Reason** column shows the reason given at save time. Click any row to open **Edit Log Detail**: the reason, the model and version, the periods, and each **Channel / SKU** changed with its before-to-after change.
 
-## How much did forecast edits change total units this month?
+## Total how much forecast edits changed units this month
 
-Where: **Demand** → **Edit Log** → **Date Range** = this month → **Qty Impact** and **Rev Impact**.
+**Demand → Edit Log → Date Range** = this month → **Qty Impact** and **Rev Impact**.
 
 Filter **Date Range** to this month and read **Qty Impact** on each save (or **Rev Impact** for revenue). To total them, export the log with the export button in the toolbar and sum the column.
 
-## How do I turn on logging or require a reason?
+## Turn on forecast edit logging or require a reason
 
-Where: **Settings** → **Forecast Edit Log** (admins).
+**Settings → Forecast Edit Log** (admins).
 
 - **Channel Logging**: choose which channels have **Log Edits** turned on. If logging is off, the Edit Log shows **Edit Logging Disabled** with a link here.
 - **User Comment Requirements**: turn **Require Comment** on for users who must give a reason when they save.
-- **Override Staleness Thresholds**: the **Drift threshold (%)** and **Absolute floor (units)** that decide when a manual override is flagged as stale (see [Model assignment](/demand-forecasting/model-assignment#stale-override-exceptions)).
+- **Override Staleness Thresholds**: the **Drift threshold (%)** and **Absolute floor (units)** that decide when a manual override is flagged as stale (see [Model assignment](/demand-forecasting/model-assignment#forecast-grid-stale-override-exceptions)).
+
+## What the Edit Log doesn't do
+
+- The Edit Log doesn't list demand plan edits. Use **Demand → Dashboard → Edits** on organizations with the demand plan.
+- The Edit Log doesn't undo an edit. Re-enter the values on the forecast grid, or see [Undo a forecast edit on the forecast grid](/demand-forecasting/editing#undo-a-forecast-edit-on-the-forecast-grid).
+- The Edit Log doesn't total the impact across saves on screen. Export it and sum the column.
+
+## Troubleshoot the Edit Log
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **Edit Logging Disabled** | Logging is off for the channels you're looking at | An admin turns on **Log Edits** in **Settings → Forecast Edit Log** |
+| "No edit logs match your filters" | No save matches every filter | Widen **Date Range** or remove a filter |
+| A demand plan change isn't listed | Demand plan edits are kept in the plan's own log | Open **Edits** on the demand plan |
+
+## Related to the Edit Log
+
+<CardGroup cols={2}>
+  <Card title="Editing forecasts" icon="pen" href="/demand-forecasting/editing">
+    Make and save forecast grid edits
+  </Card>
+  <Card title="Demand plan" icon="layer-group" href="/demand-forecasting/demand-plan">
+    The plan's own Edits panel
+  </Card>
+  <Card title="Model assignment" icon="shuffle" href="/demand-forecasting/model-assignment">
+    Stale overrides and drift thresholds
+  </Card>
+  <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
+    Did overrides make the forecast better?
+  </Card>
+</CardGroup>

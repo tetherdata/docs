@@ -1,17 +1,20 @@
 ---
-title: Promotions
-description: Managing promotional events and their forecast impact
+title: "Promotions"
+sidebarTitle: "Promotions"
+description: "Marketing & Promotions → Promotions, if your organization has it turned on. Create a promotion so the forecast accounts for its lift, see its status and detail, and measure realized lift against what you expected."
+keywords: ["create promotion", "promo lift", "promotion impact", "promo overlay", "marketing event", "measure promotion performance", "promotions moved"]
+nav_path: "Marketing & Promotions → Promotions"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Promotions
 
 Promotions are marketing events that affect demand. Tether allows you to define promotions so their impact on forecasts can be properly accounted for, and to measure realized lift against what you expected.
 
-<Info>
-  The Marketing & Promotions section is enabled per organization. If you don't see it in the sidebar, it is not switched on for your organization.
-</Info>
+Promotions are at **Marketing & Promotions → Promotions**, if your organization has Marketing & Promotions turned on. If you don't see it in the sidebar, ask Tether. Your organization may show this page under another name.
 
-## Why track promotions?
+## Why track promotions in Tether
 
 Promotions cause demand spikes that disrupt normal patterns:
 
@@ -22,9 +25,9 @@ Promotions cause demand spikes that disrupt normal patterns:
 | May overstock after event | Smooth transition back to normal |
 | Hard to measure promo impact | Clear lift measurement |
 
-## Promotions dashboard
+## Open the promotions dashboard
 
-Navigate to **Marketing & Promotions** → **Promotions** (`/marketing-promotions/promotions`).
+**Marketing & Promotions → Promotions**, if your organization has Marketing & Promotions turned on.
 
 <Note>
   Promotions previously lived under Demand Forecast. Old links redirect to the new location automatically.
@@ -47,9 +50,9 @@ Status is derived from the promotion's date range:
 | **Upcoming** | Scheduled for the future |
 | **Past** | Ended (counted under the **Completed** card) |
 
-## Creating a promotion
+## Create a promotion
 
-Planning a dated price cut rather than a lift? The [Price Calendar](/marketing-promotions/price-calendar), in the same **Marketing & Promotions** group, is a draft preview for % off and sale-price windows; it doesn't save. A promotion here is what the Demand Dashboard's **Show promo overlay** shows on the forecast.
+Planning a dated price cut rather than a lift? The [Price Calendar](/marketing-promotions/price-calendar), in the same **Marketing & Promotions** group, is a draft preview for % off and sale-price windows; it doesn't save. A promotion here is what the forecast grid's **Show promo overlay** shows on the forecast.
 
 
 <Steps>
@@ -59,7 +62,7 @@ Planning a dated price cut rather than a lift? The [Price Calendar](/marketing-p
 
   <Step title="Enter promotion details">
     - **Name** — e.g., "Summer Sale 2025"
-    - **Promotion Type** — the category (see types below). When the type has measured history, the form shows its median realized lift so you can start from data, not a guess.
+    - **Promotion Type** — the category (see [Promotion types](#promotion-types)). When the type has measured history, the form shows its median realized lift so you can start from data, not a guess.
     - **Start Date** and **End Date** — when the promotion runs. Consider lead time for inventory.
     - **Notes** — optional context about the promotion.
   </Step>
@@ -127,7 +130,7 @@ After a promotion ends:
 2. Compare realized lift against expected lift, per pairing.
 3. Let the per-type history inform the expected lift on the next promotion of that type.
 
-## Best practices
+## Promotions: tips for useful lift numbers
 
 <AccordionGroup>
   <Accordion title="Plan ahead">
@@ -159,7 +162,12 @@ After a promotion ends:
   </Accordion>
 </AccordionGroup>
 
-## Troubleshooting
+## What Promotions doesn't do
+
+- A promotion doesn't change your stored prices. Try a dated price cut on the [Price Calendar](/marketing-promotions/price-calendar) draft, which doesn't save.
+- Promotions don't create purchase or transfer orders.
+
+## Troubleshoot Promotions
 
 ### Promotions not visible in the sidebar
 
@@ -171,7 +179,7 @@ After a promotion ends:
 1. Contact your Tether administrator about enabling the section.
 2. Check your role's permissions with your administrator.
 
-### Unexpected lift numbers in the impact view
+### Unexpected lift numbers in the promotion impact view
 
 **Possible causes:**
 - Overlapping promotions on the same products
@@ -183,7 +191,7 @@ After a promotion ends:
 2. Review the promotion's assignments against what actually ran.
 3. Check the **Coverage** metric before drawing conclusions.
 
-## Next Steps
+## Related to Promotions
 
 <CardGroup cols={2}>
   <Card title="Demand drivers" icon="chart-line-up" href="/marketing-promotions/drivers">

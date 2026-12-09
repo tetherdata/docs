@@ -1,21 +1,26 @@
 ---
-title: Sales History
-description: "Where: Sales → Sales History (it moved out of the Demand / Demand Forecast group). See last month's sales by channel in units or revenue, by day, week, month or custom period; find a specific sales order on the Orders tab; and export sales history to CSV."
+title: "Sales History"
+sidebarTitle: "Sales History"
+description: "Sales → Sales History. See last month's sales by channel in units or revenue, by day, week, month or custom period; find a specific sales order on the Orders tab; and export sales history to CSV."
+keywords: ["actual sales", "sales by channel", "historical sales", "last month sales", "find sales order", "export sales", "sales history moved"]
+nav_path: "Sales → Sales History"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Sales History
 
-Sales History shows what actually sold: totals by SKU, channel and period on the **Summary** tab, and the individual sales orders behind them on the **Orders** tab.
+Sales History shows what actually sold: totals by SKU, channel and period on the **Summary** tab, and the individual sales orders behind them on the **Orders** tab, at **Sales → Sales History**. Your organization may show this page under another name.
 
-## Where is Sales History?
+## Open Sales History
 
-Where: **Sales** → **Sales History** in the sidebar (`/sales-history`).
+**Sales → Sales History** in the sidebar (`/sales-history`).
 
 Sales History used to sit under **Demand Forecast**. It is now in the **Sales** group, next to **Orders**. You need sales history read access to see it.
 
-## Where can I see last month's sales by channel?
+## See last month's sales by channel
 
-Where: **Sales** → **Sales History** → **Summary** tab.
+**Sales → Sales History → Summary** tab.
 
 1. Set the **Date Range** filter to last month.
 2. Open the view type menu (**View Type**) and pick **Monthly** (or **Daily**, **Weekly**, or **Custom Periods** if your organization uses its own fiscal periods).
@@ -24,9 +29,9 @@ Where: **Sales** → **Sales History** → **Summary** tab.
 
 Filters available: **Date Range**, channel, channel hierarchy levels, SKU group, product hierarchy levels, **SKU**, attributes, and **Fulfillment Status**. Turn on hide-zeros once a filter is set to drop empty rows.
 
-## How do I find a specific sales order in sales history?
+## Find a specific sales order in Sales History
 
-Where: **Sales** → **Sales History** → **Orders** tab.
+**Sales → Sales History → Orders** tab.
 
 1. Open the **Orders** tab and set a filter (the tab asks you to "select filters above to view sales orders" until you do).
 2. Narrow by **Date Range**, channel, SKU or **Fulfillment Status**.
@@ -47,14 +52,44 @@ Columns on the Orders tab:
 | **Created**, **Submitted**, **Updated** | Record timestamps |
 | **Manual** | **Yes** if the order was entered by hand rather than synced |
 
-## Can I export sales history?
+## Export Sales History
 
-Where: **Sales** → **Sales History** → export button in the toolbar (either tab).
+**Sales → Sales History** → export button in the toolbar (either tab).
 
-Yes. The export on the **Summary** tab downloads the table as shown (grouping, period columns, units or revenue). The export on the **Orders** tab downloads every order that matches the current filters, not just the page on screen.
+The export on the **Summary** tab downloads the table as shown (grouping, period columns, units or revenue). The export on the **Orders** tab downloads every order that matches the current filters, not just the page on screen.
 
-## How do I compare sales to the forecast?
+## Compare Sales History to the forecast
 
-Where: **Demand** → **Comparison** → **Dataset** → **Actuals (Historical Sales)** and **Prior Year Sales**.
+**Demand → Comparison → Dataset → Actuals (Historical Sales)** and **Prior Year Sales**.
 
 Sales History shows actuals only. To see actuals next to a forecast, or this year against last year, add **Actuals** and **Prior Year** as datasets on [Forecast Comparison](/demand-forecasting/comparison).
+
+## What Sales History doesn't do
+
+- Sales History doesn't show the forecast. Compare actuals with a forecast on **Demand → Comparison**.
+- Sales History doesn't edit or create sales orders. Sales orders are on **Sales → Orders**.
+
+## Troubleshoot Sales History
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "select filters above to view sales orders" on the **Orders** tab | The **Orders** tab needs a filter first | Set **Date Range** or another filter |
+| No **Sales History** under **Demand** | It moved to the **Sales** group | Open **Sales → Sales History** |
+
+
+## Related to Sales History
+
+<CardGroup cols={2}>
+  <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
+    Put actuals next to a forecast
+  </Card>
+  <Card title="Sales channels" icon="store" href="/channels/overview">
+    The channels sales are grouped by
+  </Card>
+  <Card title="Demand Dashboard" icon="table" href="/demand-forecasting/dashboard">
+    The forecast those sales feed
+  </Card>
+  <Card title="Demand plan" icon="layer-group" href="/demand-forecasting/demand-plan">
+    Actuals and last year on the plan
+  </Card>
+</CardGroup>

@@ -1,37 +1,42 @@
 ---
-title: Forecast Comparison
-description: "Where: Demand → Comparison (page title Forecast Comparison). Compare two forecast models, versions or baselines side by side with actuals and prior year; and, where turned on, see how accurate last quarter's forecast was (MAPE, bias, coverage) and whether manual overrides made it better or worse."
+title: "Forecast Comparison"
+sidebarTitle: "Comparison"
+description: "Demand → Comparison. Compare forecast models, submitted versions and baselines side by side with actuals and last year; where turned on, see last quarter's forecast accuracy (MAPE, bias) and whether overrides helped."
+keywords: ["compare forecasts", "forecast accuracy", "MAPE", "bias", "forecast vs actuals", "forecast value added", "FVA", "compare two models", "which run was closer", "accuracy tab missing"]
+nav_path: "Demand → Comparison"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Forecast Comparison
 
-Forecast Comparison puts forecast models, submitted versions, baselines, actual sales and last year's sales side by side for the same SKUs, channels and periods. For some organizations it also scores past forecasts against what actually sold.
+Forecast Comparison puts forecast models, submitted versions, baselines, actual sales and last year's sales side by side for the same SKUs, channels and periods, at **Demand → Comparison**. If your organization has forecast accuracy turned on, it also scores past forecasts against what actually sold. Your organization may show this page under another name.
 
-## Where is Forecast Comparison?
+## Open Forecast Comparison
 
-Where: **Demand** → **Comparison** in the sidebar (`/forecast-comparison`). The page title is **Forecast Comparison**.
+**Demand → Comparison** in the sidebar (`/forecast-comparison`). The page title is **Forecast Comparison**.
 
 - Most organizations see one view: the side-by-side comparison.
 - Organizations with forecast run capture turned on see two tabs: **Compare forecasts** (the side-by-side comparison) and **Accuracy / vs Actuals**. If you'd like accuracy tracking, ask Tether to turn it on.
 
-## How do I compare two forecast models side by side?
+## Compare two forecast models side by side
 
-Where: **Demand** → **Comparison** → **Compare forecasts** → **Dataset**.
+**Demand → Comparison → Compare forecasts → Dataset**.
 
 1. Click **Dataset** in the toolbar. The menu lists what you can add:
    - **Forecast Versions** (each submitted version, shown as "Version: …")
    - Models (each forecast model)
    - Baselines (each uploaded baseline)
    - **Actuals (Historical Sales)** and **Prior Year Sales**
-2. Add the first model, then the second. The table then shows both models' values for the same rows and periods.
+2. Add the first model, then the second. The table shows both models' values for the same rows and periods.
 3. Narrow the rows with the filter chips (**Date Range**, channel, SKU group, SKU, hierarchy levels) and group them with **Grouping**.
 4. Use the toolbar toggles to switch periods (**Daily**, **Weekly**, **Monthly**, **Custom Periods**), **Units** vs **Bundles**, and SKU **Names** vs **Codes**.
 
 The page says "Select a dataset to begin" until you add one. To compare the forecast with what sold, add **Actuals (Historical Sales)**; for this year against last year, add **Prior Year Sales**.
 
-## How accurate was last quarter's forecast?
+## Check how accurate last quarter's forecast was
 
-Where: **Demand** → **Comparison** → **Accuracy / vs Actuals** tab → **Accuracy dashboard** (organizations with run capture turned on).
+**Demand → Comparison → Accuracy / vs Actuals** tab → **Accuracy dashboard**, if your organization has forecast accuracy (run capture) turned on. Without it, Forecast Comparison shows no tabs; ask Tether, or ask the agent for forecast accuracy.
 
 The accuracy dashboard scores retained forecast runs against actual sales. Filter it by channel, SKU group and model, and pick the **Horizon** (30, 60 or 90 days ahead).
 
@@ -50,9 +55,9 @@ Below the cards, **Are we getting better?** charts MAPE and bias over time, and 
   Older docs listed **MAE** and **Hit Rate**. The app does not show those metrics.
 </Note>
 
-## Did our manual overrides make the forecast better or worse?
+## Check whether manual overrides made the forecast better or worse
 
-Where: **Demand** → **Comparison** → **Accuracy / vs Actuals** → **Accuracy dashboard** → the forecast value added (FVA) scorecard.
+**Demand → Comparison → Accuracy / vs Actuals → Accuracy dashboard** → the forecast value added (FVA) scorecard, if your organization has forecast accuracy turned on.
 
 The scorecard scores each step of the forecast the same way and shows the change (**Δ vs prev**) each step made to **MAPE**:
 
@@ -64,16 +69,48 @@ The scorecard scores each step of the forecast the same way and shows the change
 
 If **② + Manual overrides** makes MAPE worse than **① Model baseline**, manual edits are making the forecast less accurate.
 
-## Which of two forecast runs was closer to what sold?
+## Find which of two forecast runs was closer to what sold
 
-Where: **Demand** → **Comparison** → **Accuracy / vs Actuals** → **Run comparison**.
+**Demand → Comparison → Accuracy / vs Actuals → Run comparison**, if your organization has forecast accuracy turned on.
 
 1. Pick **Run A** and **Run B** from the retained runs (each shows when it was produced, its scope, model and inputs).
 2. The chart plots both runs and **Actual (where known)**; set the **Grain** and the channel (**Channel: All** by default).
 3. The movers table lists each **SKU · Channel** with **Run A**, **Run B**, **Actual**, the **Δ move**, and which was the **Closer run**.
 
-## How do I switch to a better model after comparing?
+## Switch to a better forecast model after comparing
 
-Where: **Demand** → **Admin** → **Models** (organization default) or **Assignments** (per pairing).
+**Demand → Admin → Models** (organization default) or **Assignments** (per pairing).
 
-Comparison doesn't change anything by itself. Pick the model your forecast uses on [Forecast Admin](/demand-forecasting/admin), or assign a model to particular SKU-channel pairings ([Model assignment](/demand-forecasting/model-assignment)). How each algorithm works: [Forecast Algorithms](/demand-forecasting/algorithms).
+Pick the model your forecast uses on [Forecast Admin](/demand-forecasting/admin), or assign a model to particular SKU-channel pairings ([Model assignment](/demand-forecasting/model-assignment)). How each algorithm works: [Forecast Algorithms](/demand-forecasting/algorithms).
+
+## What Forecast Comparison doesn't do
+
+- Forecast Comparison doesn't change your forecast or its model. Switch models on **Demand → Admin → Models**, or per pairing with [Model assignment](/demand-forecasting/model-assignment).
+- Forecast Comparison doesn't list the [demand plan](/demand-forecasting/demand-plan)'s saved versions. Compare those on the plan, under **Versions**.
+- Without forecast accuracy turned on, Forecast Comparison doesn't score accuracy. The agent can still report forecast accuracy.
+- Forecast Comparison doesn't show MAE or hit rate.
+
+## Troubleshoot Forecast Comparison
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "Select a dataset to begin" | No dataset added yet | Click **Dataset** and add one |
+| No **Accuracy / vs Actuals** tab | Your organization doesn't have forecast accuracy (run capture) turned on | Ask Tether to turn it on, or ask the agent for accuracy |
+
+
+## Related to Forecast Comparison
+
+<CardGroup cols={2}>
+  <Card title="Model assignment" icon="shuffle" href="/demand-forecasting/model-assignment">
+    Use a different model for some SKUs and channels
+  </Card>
+  <Card title="Forecast Admin" icon="gear" href="/demand-forecasting/admin">
+    Models, versions and the organization default
+  </Card>
+  <Card title="Sales History" icon="chart-column" href="/demand-forecasting/sales-history">
+    The actual sales behind the comparison
+  </Card>
+  <Card title="Demand plan" icon="layer-group" href="/demand-forecasting/demand-plan">
+    Compare the plan to its saved versions
+  </Card>
+</CardGroup>

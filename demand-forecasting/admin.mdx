@@ -1,18 +1,33 @@
 ---
-title: Forecast Admin
-description: "Where: Demand → Admin (admins only). How to regenerate forecasts, create forecast models, submit a forecast version, upload a forecast or baseline CSV, and assign models per SKU and channel. Channel availability moved to Settings → Inventory & Forecast."
+title: "Forecast Admin"
+sidebarTitle: "Forecast Admin"
+description: "Demand → Admin (forecast admins only). Regenerate forecasts, create and tune forecast models, submit a forecast version, upload a forecast or baseline CSV, and turn forecasting on or off or assign models per SKU and channel."
+keywords: ["regenerate forecast", "generate forecasts", "create forecast model", "forecast models", "submit forecast version", "upload forecast csv", "upload baseline", "turn off forecasting for SKU", "exclude SKU from forecast", "channel availability"]
+nav_path: "Demand → Admin"
+applies_to: "permission:settings:forecast-admin:access"
+last_verified: 2026-12-10
 ---
 
 # Forecast Admin
 
-Forecast Admin is where an admin configures how demand forecasts are generated: the forecast date range, forecast models, version submissions, CSV uploads and per-pairing model assignments.
+Forecast Admin, at **Demand → Admin**, is where a forecast admin configures how demand forecasts are generated: the forecast date range, forecast models, version submissions, CSV uploads and per-pairing model assignments. You need forecast administration access (`settings:forecast-admin:access`). Your organization may show this page under another name.
 
-## Who can open Forecast Admin?
+## What you can do on Forecast Admin
 
-Where: **Demand** → **Admin** in the sidebar (`/demand-forecast/admin`), or **Settings** → **Forecast Admin**.
+- [Set which SKUs are sold on which channel](#set-which-skus-are-sold-on-which-channel)
+- [Regenerate forecasts on Forecast Admin](#regenerate-forecasts-on-forecast-admin)
+- [Calculate historical sales on Forecast Admin](#calculate-historical-sales-on-forecast-admin)
+- [Create and manage forecast models on Forecast Admin](#create-and-manage-forecast-models-on-forecast-admin)
+- [Submit a forecast version on Forecast Admin](#submit-a-forecast-version-on-forecast-admin)
+- [Upload a forecast file on Forecast Admin](#upload-a-forecast-file-on-forecast-admin)
+- [Turn forecasting on or off for many SKUs on Forecast Admin](#turn-forecasting-on-or-off-for-many-skus-on-forecast-admin)
+
+## Open Forecast Admin
+
+**Demand → Admin**, or **Settings → Forecast Admin**.
 
 - The **Admin** entry appears under **Demand** only for users with forecast administration access. Other users don't see it.
-- If someone without that access opens the page by link, they see a "requires access" message with links to the Demand dashboard and to channel availability settings.
+- If someone without that access opens the page by link, they see a "requires access" message with links to the Demand Dashboard and to channel availability settings.
 - The page has five tabs: **Admin**, **Models**, **Versioning**, **Upload** and **Assignments**.
 
 | Tab | What it's for |
@@ -23,17 +38,17 @@ Where: **Demand** → **Admin** in the sidebar (`/demand-forecast/admin`), or **
 | **Upload** | Upload a consensus forecast, a baseline dataset or historical sales from CSV |
 | **Assignments** | Turn forecasting on or off per SKU and channel, and assign a model to many pairings at once |
 
-## Where do I set which SKUs are sold on which channel?
+## Set which SKUs are sold on which channel
 
-Where: **Settings** → **Inventory & Forecast** → **Channel Availability** tab.
+**Settings → Inventory & Forecast → Channel Availability** tab.
 
-Forecast Admin used to have an **Availability** tab. It is gone. SKU-channel availability now lives in **Settings** → **Inventory & Forecast** → **Channel Availability**. On organizations that use Locations for channels, the **Channel Availability** tab is gone too: open the channel under **Locations** and set availability on its **Forecast** tab. Admins can also switch forecasting on or off per pairing on the **Assignments** tab below.
+Forecast Admin used to have an **Availability** tab. It is gone. SKU-channel availability now lives in **Settings** → **Inventory & Forecast** → **Channel Availability**. On organizations that use Locations for channels, the **Channel Availability** tab is gone too: open the channel under **Locations** and set availability on its **Forecast** tab. Admins can also switch forecasting on or off per pairing on **Demand → Admin → Assignments**.
 
-## How do I regenerate forecasts? (Admin tab)
+## Regenerate forecasts on Forecast Admin
 
-Where: **Demand** → **Admin** → **Admin** tab → **Forecast Generation Status** card → **Generate Forecasts**.
+**Demand → Admin → Admin** tab → **Forecast Generation Status** card → **Generate Forecasts**.
 
-### Forecast date range configuration
+### Forecast Admin: forecast date range
 
 The **Forecast Date Range Configuration** card controls how far forward forecasts extend:
 
@@ -42,7 +57,7 @@ The **Forecast Date Range Configuration** card controls how far forward forecast
 
 Click **Save Configuration** to apply. A confirmation appears: "Configuration updated. Regenerate forecasts to apply changes." — configuration changes do not take effect in forecast values until the next generation run.
 
-### Forecast generation status
+### Forecast Admin: forecast generation status
 
 The **Forecast Generation Status** card shows the current state of demand forecast generation and lets you trigger a run:
 
@@ -55,11 +70,13 @@ The **Forecast Generation Status** card shows the current state of demand foreca
   **Generate Forecasts** regenerates the *demand forecast* (model outputs for SKU-channel combinations). It does not start an engine run or produce a new Supply Plan; planning picks up the new forecast on its next run. See the [Supply Planning overview](/supply-planning/overview).
 </Note>
 
-### Calculation coverage summary
+### Forecast Admin: calculation coverage summary
 
 This card summarizes the calculated historical sales data that feeds the forecast algorithms: total records, active channels, active SKUs, coverage percentage, the covered date range, and the calculation status.
 
-### Calculate historical sales
+## Calculate historical sales on Forecast Admin
+
+**Demand → Admin → Admin** tab → **Calculate Historical Sales** card.
 
 Use the **Calculate Historical Sales** card to aggregate sales orders into daily historical sales records for a date range:
 
@@ -77,9 +94,9 @@ Use the **Calculate Historical Sales** card to aggregate sales orders into daily
   </Step>
 </Steps>
 
-## Models tab
+## Create and manage forecast models on Forecast Admin
 
-Where: **Demand** → **Admin** → **Models** tab.
+**Demand → Admin → Models** tab.
 
 The Models tab (**Model Management**) is where you create and manage forecast models. A **model** is a method for generating a possible forecast. Each model uses an **algorithm** that defines how forecast values are calculated. Your organization can define multiple models with different algorithms and compare their outputs.
 
@@ -87,7 +104,7 @@ The Models tab (**Model Management**) is where you create and manage forecast mo
   For a deep dive into how each algorithm works, including mathematical formulas and parameter details, see the [Forecast Algorithms](/demand-forecasting/algorithms) page.
 </Tip>
 
-### Available algorithms
+### Forecast Admin: available algorithms
 
 When you create a model, the **Algorithm** list offers 13 algorithms (names as they appear in the app; older names in brackets):
 
@@ -107,11 +124,11 @@ When you create a model, the **Algorithm** list offers 13 algorithms (names as t
 | **Driver Regression** | Fits driver series such as ad spend to demand and projects from their forward values | Demand that follows marketing or other [drivers](/marketing-promotions/drivers) |
 | **Static Baseline** | Uses an uploaded baseline as-is | External forecasts and imports |
 
-### Creating a model
+### Create a forecast model
 
 <Steps>
   <Step title="Open the Models tab">
-    Navigate to **Demand** → **Admin** and open the **Models** tab.
+    Open **Demand → Admin → Models**.
   </Step>
 
   <Step title="Click Create Model">
@@ -119,7 +136,7 @@ When you create a model, the **Algorithm** list offers 13 algorithms (names as t
   </Step>
 
   <Step title="Configure the model">
-    Provide a name and description, then select an algorithm from the list above. A **Driver Regression** model also asks which driver series it consumes.
+    Provide a name and description, then select an algorithm (see [Forecast Admin: available algorithms](#forecast-admin-available-algorithms)). A **Driver Regression** model also asks which driver series it consumes.
   </Step>
 
   <Step title="Save">
@@ -127,7 +144,7 @@ When you create a model, the **Algorithm** list offers 13 algorithms (names as t
   </Step>
 </Steps>
 
-### Quick actions
+### Forecast model quick actions
 
 The **Quick Actions** card on the Models tab includes:
 
@@ -137,11 +154,11 @@ The **Quick Actions** card on the Models tab includes:
 
 The **Current Selection** card shows which model currently drives the official sales forecast, and the **Model Overview** table lists every model with edit, delete, and optimize actions.
 
-### Consensus Model
+### Forecast Admin: the Consensus Model
 
 If your organization has no Consensus Model yet, the Models tab offers **Create Consensus Forecast Model**. The Consensus Model enables direct editing of forecast values for specific SKU-channel combinations, so you can override algorithmic forecasts with business knowledge. See [Editing Forecasts](/demand-forecasting/editing).
 
-### Parameter optimization (auto-tune)
+### Forecast model parameter optimization (auto-tune)
 
 Seven algorithms support **automatic parameter optimization**. When enabled, the system finds the best parameter values by minimizing forecast error on historical data.
 
@@ -163,21 +180,21 @@ Seven algorithms support **automatic parameter optimization**. When enabled, the
   For the full list of parameters, defaults, and optimization ranges, see [Forecast Algorithms](/demand-forecasting/algorithms). To assign different models to different SKU-channel pairings, see [Model assignment](/demand-forecasting/model-assignment).
 </Info>
 
-## How do I submit a forecast version? (Versioning tab)
+## Submit a forecast version on Forecast Admin
 
-Where: **Demand** → **Admin** → **Versioning** tab.
+**Demand → Admin → Versioning** tab.
 
 - **Versioning Status** shows whether versioning is enabled and the current period.
 - Submit a version to snapshot the current forecast for the current period. Submitting needs the forecast submission permission; without it the tab says "Forecast submission permission is required."
 - **Submission History** lists past submissions. Each one can be downloaded.
 
-## How do I upload a forecast file? (Upload tab)
+## Upload a forecast file on Forecast Admin
 
-Where: **Demand** → **Admin** → **Upload** tab.
+**Demand → Admin → Upload** tab.
 
 The Upload tab imports one CSV in the Tether template. To load your own forecast workbook (several tabs, retailer columns, a scenario such as a downside case), ask the agent instead: see [Forecast import templates](/demand-forecasting/forecast-import-templates).
 
-### Data type
+### Forecast upload: data type
 
 Choose what the upload targets:
 
@@ -189,7 +206,7 @@ Choose what the upload targets:
 
 For baseline uploads, pick an existing label or enter a new one (e.g., "Q4 2024 Optimistic"). Existing baselines are listed on the tab and can be managed there.
 
-### Templates
+### Forecast upload: templates
 
 Click **Download Template** to get a starter CSV. The template format follows your organization's period configuration automatically:
 
@@ -216,7 +233,7 @@ Click **Download Template** to get a starter CSV. The template format follows yo
   Do not mix date and period columns in the same file. The system rejects files that contain both a `date` column and `period_label`/`fiscal_year` columns.
 </Warning>
 
-### Upload process
+### Forecast upload: steps
 
 <Steps>
   <Step title="Download the template">
@@ -240,7 +257,7 @@ Click **Download Template** to get a starter CSV. The template format follows yo
   </Step>
 </Steps>
 
-### Upload validation
+### Forecast upload: validation
 
 The system validates all uploads:
 
@@ -254,9 +271,9 @@ The system validates all uploads:
   Invalid rows are rejected. You can fix errors and re-upload, or proceed with valid rows only.
 </Warning>
 
-## How do I turn forecasting on or off for many SKUs at once? (Assignments tab)
+## Turn forecasting on or off for many SKUs on Forecast Admin
 
-Where: **Demand** → **Admin** → **Assignments** tab.
+**Demand → Admin → Assignments** tab.
 
 The Assignments tab lists every SKU × channel pairing with its forecast state and model. If it shows "Per-pairing model assignments require Demand Planning v2…", ask Tether to turn it on.
 
@@ -270,11 +287,16 @@ To change many pairings:
 2. In the selection bar, choose the forecast button (turn on), **Exclude**, **Set … to automatic** (let sales activity decide), or **Set model for selection**.
 3. Your choices are staged on the rows. Click **Save All** to apply them, or **Cancel** to drop them.
 
-Changing the forecast state writes a forecast rule, so it needs permission to edit Policies. See [Model assignment](/demand-forecasting/model-assignment) for assigning a model to one row from the dashboard.
+Changing the forecast state writes a forecast rule, so it needs permission to edit Policies. See [Model assignment](/demand-forecasting/model-assignment) for assigning a model to one row from the forecast grid.
 
-## Data quality
+## What Forecast Admin doesn't do
 
-### Data requirements by algorithm
+- **Generate Forecasts** doesn't start an engine run or a new Supply Plan. Planning picks up the new forecast on its next run.
+- Forecast Admin doesn't configure the [demand plan](/demand-forecasting/demand-plan). Tether sets up the plan's controls and lines.
+- The **Upload** tab doesn't read your own workbook layout. Load your own spreadsheet through the agent with a [forecast import template](/demand-forecasting/forecast-import-templates).
+- Forecast Admin no longer sets channel availability. Use **Settings → Inventory & Forecast → Channel Availability**.
+
+## Forecast Admin reference: history each algorithm needs
 
 Different algorithms have different minimum data requirements:
 
@@ -288,9 +310,9 @@ Different algorithms have different minimum data requirements:
   Seasonal algorithms (Simplified Seasonal, Holt-Winters, SARIMA, Seasonal YoY Growth) automatically fall back to a 90-day rolling average if fewer than 365 days of history are available.
 </Warning>
 
-## Troubleshooting
+## Troubleshoot Forecast Admin
 
-### Forecasts not updating
+### Forecasts not updating after a Forecast Admin change
 
 **Possible causes:**
 - No generation run has happened since the change — configuration changes wait for the next run.
@@ -302,7 +324,7 @@ Different algorithms have different minimum data requirements:
 2. Check the **Current Selection** card on the Models tab to confirm which model is active.
 3. Check that data integrations have synced, then recalculate historical sales if needed.
 
-### Generation fails
+### Forecast generation fails
 
 **Possible causes:**
 - Insufficient historical sales data for the selected algorithm.
@@ -313,7 +335,7 @@ Different algorithms have different minimum data requirements:
 2. Review the **Calculation Coverage Summary** — if coverage is low, run **Calculate Historical Sales** first.
 3. Wait for the in-progress run to finish before starting another.
 
-### Upload errors
+### Forecast Admin upload errors
 
 **Common issues:**
 - Wrong template type (date template vs. period template).
@@ -325,3 +347,20 @@ Different algorithms have different minimum data requirements:
 1. Download the template again — it matches your organization's period configuration.
 2. Verify all SKU codes and channel names exist in the system before uploading.
 3. Check for non-numeric or negative quantity values.
+
+## Related to Forecast Admin
+
+<CardGroup cols={2}>
+  <Card title="Forecast algorithms" icon="chart-line" href="/demand-forecasting/algorithms">
+    How each forecast model works
+  </Card>
+  <Card title="Model assignment" icon="shuffle" href="/demand-forecasting/model-assignment">
+    Use a different model for some SKUs and channels
+  </Card>
+  <Card title="Forecast import templates" icon="file-import" href="/demand-forecasting/forecast-import-templates">
+    Load your own forecast workbook
+  </Card>
+  <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
+    Compare models and versions
+  </Card>
+</CardGroup>

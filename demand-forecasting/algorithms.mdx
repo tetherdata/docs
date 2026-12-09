@@ -1,18 +1,22 @@
 ---
-title: Forecast Algorithms
-description: "Where: Demand → Admin → Models → Create Model → Algorithm. Which forecast methods Tether supports, which algorithm to use for seasonal or intermittent products, and how a driver-based (Driver Regression) model works."
-sidebarTitle: Algorithms
+title: "Forecast algorithms"
+sidebarTitle: "Algorithms"
+description: "The forecast methods you can pick on Demand → Admin → Models → Create Model: which to use for stable, seasonal, trending or intermittent products, how a Driver Regression model works, and parameter optimization."
+keywords: ["forecast algorithm", "forecast method", "which forecast model", "seasonal forecast", "intermittent demand", "Holt-Winters", "SARIMA", "rolling average", "EWMA", "driver regression", "auto-tune", "optimize parameters"]
+nav_path: "Demand → Admin → Models → Create Model"
+applies_to: "permission:settings:forecast-admin:access"
+last_verified: 2026-12-10
 ---
 
-# Forecast Algorithms
+# Forecast algorithms
 
-Tether generates demand forecasts using **13 algorithms** (pick one under **Demand** → **Admin** → **Models** → **Create Model**), each designed for different demand patterns and business requirements. Every algorithm operates on individual SKU-channel combinations independently, using only the historical sales data for that specific pair.
+Tether generates demand forecasts using **13 algorithms**. A forecast admin picks one at **Demand → Admin → Models → Create Model**. They are each designed for different demand patterns and business requirements. Every algorithm operates on individual SKU-channel combinations independently, using only the historical sales data for that specific pair.
 
 <Info>
   All algorithms support runtime parameter configuration. Seven of them also support automatic parameter optimization to find the best settings for each SKU-channel combination.
 </Info>
 
-## Algorithm overview
+## Forecast algorithms overview
 
 | Algorithm | Best for | Auto-optimize | Min. history |
 |-----------|----------|:-------------:|:------------:|
@@ -45,7 +49,7 @@ The Rolling Average computes the simple arithmetic mean of daily sales over a hi
 
 **When to use it:** Products with stable, predictable demand that does not exhibit strong trends or seasonality.
 
-### Implementations
+### Rolling Average: 90-day and 120-day recursive
 
 <Tabs>
   <Tab title="90-Day Rolling Average">
@@ -386,11 +390,11 @@ For details on how to enter and adjust Consensus Model values, see [Forecast edi
 
 ---
 
-## Parameter optimization
+## Forecast algorithm parameter optimization
 
 Tether can automatically find the best parameter values for each algorithm by testing them against historical data. This process is called **parameter optimization** (or auto-tune).
 
-### How optimization works
+### How forecast parameter optimization works
 
 <Steps>
   <Step title="Split historical data">
@@ -410,7 +414,7 @@ Tether can automatically find the best parameter values for each algorithm by te
   </Step>
 </Steps>
 
-### Error metrics
+### Forecast optimization error metrics
 
 The optimizer can minimize any of three error metrics:
 
@@ -420,7 +424,7 @@ The optimizer can minimize any of three error metrics:
 | **MAE** | Mean of |predicted − actual| | More robustness to outliers |
 | **MAPE** | Mean of |predicted − actual| / actual × 100% | Scale-independent comparisons across SKUs |
 
-### Which algorithms support optimization?
+### Forecast algorithms that support optimization
 
 | Algorithm | Optimizable | Method | Parameters optimized |
 |-----------|:-----------:|--------|---------------------|
@@ -438,7 +442,7 @@ The optimizer can minimize any of three error metrics:
 
 ---
 
-## Algorithm selection guide
+## Choose a forecast algorithm
 
 Use this guide to choose the right algorithm based on your data patterns.
 
@@ -468,7 +472,7 @@ Use this guide to choose the right algorithm based on your data patterns.
   </Accordion>
 </AccordionGroup>
 
-### Parameter tuning tips
+### Forecast algorithm parameter tuning tips
 
 | Parameter area | Guidance |
 |----------------|----------|
@@ -477,3 +481,26 @@ Use this guide to choose the right algorithm based on your data patterns.
 | **Momentum sensitivity** | Start at 0.5 and adjust based on accuracy. Higher values amplify momentum effects. |
 | **Holt-Winters smoothing** | α: 0.1–0.3 for stable series, 0.3–0.5 for volatile. β: 0.05–0.15 for most cases. γ: 0.05–0.2 for seasonal adaptation. |
 | **SARIMA orders** | Start with (1,1,1)(1,1,0)[365] and use Grid Search to find the best combination. |
+
+## What forecast algorithms don't do
+
+- A forecast algorithm forecasts each SKU and channel on its own history. It doesn't pool history across SKUs or channels, except **Driver Regression**, which reads the driver series you pick.
+- Choosing an algorithm doesn't change the forecast until forecasts are generated. Run **Generate Forecasts** on **Demand → Admin → Admin**.
+- Forecast algorithms don't produce the [demand plan](/demand-forecasting/demand-plan)'s numbers. Tether can show a model's forecast beside **Live** on the plan.
+
+## Related to forecast algorithms
+
+<CardGroup cols={2}>
+  <Card title="Forecast Admin" icon="gear" href="/demand-forecasting/admin">
+    Create models and generate forecasts
+  </Card>
+  <Card title="Model assignment" icon="shuffle" href="/demand-forecasting/model-assignment">
+    Use a different model for some SKUs and channels
+  </Card>
+  <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
+    Compare models and check accuracy
+  </Card>
+  <Card title="Demand drivers" icon="chart-mixed" href="/marketing-promotions/drivers">
+    The driver series Driver Regression reads
+  </Card>
+</CardGroup>

@@ -1,29 +1,64 @@
 ---
-title: Season Plan (preview)
-sidebarTitle: Season Plan
-description: "Where: Demand → Season Plan, shown to some organizations only. What the Season Plan is for (a season dollar target spread down your product hierarchy and across months). It is a preview: edits are not saved."
+title: "Season Plan (preview)"
+sidebarTitle: "Season Plan"
+description: "Demand → Season Plan, if your organization has it turned on. A preview of a top-down season plan: a season dollar target spread down your product hierarchy and across months. Edits stay in your browser tab and aren't saved."
+keywords: ["season plan", "seasonal plan", "season dollar target", "MFP", "merchandise financial plan", "top-down plan", "seasonal curve", "fall season", "spring season"]
+nav_path: "Demand → Season Plan"
+applies_to: "flag:demand-targets"
+last_verified: 2026-12-10
 ---
 
 # Season Plan (preview)
 
-The Season Plan is a preview turned on for individual organizations. If you don't see it under **Demand**, it isn't turned on for you; ask Tether if you're interested.
+If your organization has the Season Plan turned on, it's at **Demand → Season Plan**. It's a preview of a top-down seasonal plan, and nothing you type on it is saved. Your organization may show this page under another name.
 
-## What is the Season Plan page for?
+## What you can do on the Season Plan
 
-Where: **Demand** → **Season Plan** (`/demand-forecast/season-plan`), for organizations with the `demand-targets` setting.
+- [Plan a season's dollar target on the Season Plan](#plan-a-seasons-dollar-target-on-the-season-plan)
+- [Keep a Season Plan by exporting it](#keep-a-season-plan-by-exporting-it)
 
-The Season Plan is a top-down seasonal plan:
+## Plan a season's dollar target on the Season Plan
 
-- Set a season dollar target, cascade it down your product hierarchy, spread it across months, and convert it to units through your prices.
-- It has two layouts: **MFP** (the year's two halves side by side against history, target against current, with carryover and new lines) and **Season** (one half's cascade with units, curves and mix).
-- It reads your real sales, prices and hierarchy. It also reads any windows on the [Price Calendar](/marketing-promotions/price-calendar) for each month's average unit retail.
+**Demand → Season Plan**, then pick the season (**Fall** or **Spring**, and the year), if your organization has the Season Plan turned on.
 
-<Warning>
-  The Season Plan is a draft: edits stay in your browser tab and nothing is saved. Use **Reset all edits** to start over.
-</Warning>
+The Season Plan reads your real sales, prices and product hierarchy. On it you:
 
-## How do I set a seasonal curve for a new season?
+- set a season dollar target, cascade it down your product hierarchy, spread it across months, and convert it to units through your prices;
+- switch between two layouts: **MFP** (the year's two halves side by side against history, target against current, with carryover and new lines) and **Season** (one half's cascade with units, curves and mix).
 
-Where: **Demand** → **Season Plan** → pick the season (Fall or Spring and the year).
+Each month's average unit retail comes from the [Price Calendar](/marketing-promotions/price-calendar) draft. The Season Plan spreads a target across months by curves measured from your own sales history. You plan the season by setting the target and adjusting rows, not by drawing a curve.
 
-The Season Plan spreads a target across months by curves measured from your own sales history; you plan the season by setting the target and adjusting rows, not by drawing a curve. Because the page doesn't save, it can't yet set the curve your forecast uses. To shape a new SKU's forecast from a seasonal pattern today, ask the agent (it can seed a forecast from a seasonal profile), or edit the forecast on the [Demand Dashboard](/demand-forecasting/dashboard).
+## Keep a Season Plan by exporting it
+
+**Demand → Season Plan**, if your organization has the Season Plan turned on.
+
+The Season Plan is in draft mode: edits live in your browser tab only, and refreshing the page resets it from your actuals. Export it to CSV to keep the plan. **Reset all edits** starts over.
+
+## What the Season Plan doesn't do
+
+- The Season Plan doesn't save anything. Export to CSV to keep a plan.
+- The Season Plan doesn't change your forecast, or set the seasonal curve your forecast uses. To shape a new SKU's forecast from a seasonal pattern, ask the agent (it can seed a forecast from a seasonal profile), or edit the forecast on the [forecast grid](/demand-forecasting/dashboard).
+
+## Troubleshoot the Season Plan
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Season Plan** under **Demand** | It isn't turned on for your organization | Ask Tether if you're interested |
+| Your edits are gone | The page was refreshed; the Season Plan never saves | Export to CSV before you leave the page |
+
+## Related to the Season Plan
+
+<CardGroup cols={2}>
+  <Card title="Price Calendar" icon="calendar" href="/marketing-promotions/price-calendar">
+    Dated price changes and each month's rate
+  </Card>
+  <Card title="Demand plan" icon="layer-group" href="/demand-forecasting/demand-plan">
+    The plan you save, with versions
+  </Card>
+  <Card title="Demand Dashboard (forecast grid)" icon="table" href="/demand-forecasting/dashboard">
+    The forecast you edit and save
+  </Card>
+  <Card title="Sales History" icon="chart-column" href="/demand-forecasting/sales-history">
+    The actuals the Season Plan starts from
+  </Card>
+</CardGroup>
