@@ -1,64 +1,119 @@
 ---
 title: Report production
-description: "Where: Transactions → Report production, or a production line's Report production button. Record a finished production run: units produced (any unit, e.g. kg), the lot made, components and lots used, loss, preview and post. Match a run to its PO number. Reverse a production report that was posted by mistake, or correct its date."
+description: "Transactions → Report production: record a finished production run (units produced, lot made, components and lots used, loss), match it to a production order's PO number, correct the lots a run used, correct its date, or reverse a report posted by mistake."
+keywords: ["record production", "production report", "finished goods", "co-packer run", "components used", "wrong lot used", "reverse production report", "production date wrong", "WIP", "yield loss"]
+nav_path: "Transactions → Transactions → Report production"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Report production
 
-**Report production** records a run that has already happened: one output, one count, one date. Posting it adds the finished goods to stock and takes the components out, lot by lot.
+**Report production** records a production run that has already happened: one output, one count, one date. Posting it adds the finished goods to stock and takes the components out, lot by lot. It's at **Transactions → Transactions → Report production**. You need permission to create or edit orders (`orders:edit` or `transactions:write`) and to receive and fulfill them (`orders:receive` and `orders:fulfill`). If you don't see **Report production**, ask your admin or Tether.
 
-<Info>
-  On accounts with the new order screens. You need permission to receive and fulfill orders. If you don't see **Report production**, ask your admin or Tether.
-</Info>
+## What you can do with Report production
 
-## How do I record a finished production run?
+- [Record a finished production run](#record-a-finished-production-run)
+- [Match a production report to its PO number](#match-a-production-report-to-its-po-number)
+- [Correct the lots a production run used](#correct-the-lots-a-production-run-used)
+- [Correct the date of a production report](#correct-the-date-of-a-production-report)
+- [Reverse a production report](#reverse-a-production-report)
 
-**Where:** Transactions → **Report production**. Or open a production order → **Lines** → **Report production** on the run (this pre-fills the run). It's also linked from **Receiving** and from **Run, lots & WIP lots** in the order editor.
+## Record a finished production run
 
-1. **The run**:
+**Transactions → Transactions → Report production**, or a production order → **Lines** tab → **Report production** on the run (this pre-fills the run). It's also linked from **Receiving** and from **Run, lots & WIP lots** in the order editor.
+
+1. Under **The run**:
    - Choose the SKU produced.
    - Enter **Units produced**. If the SKU has unit conversions, pick the unit (for example kg) and Tether shows the conversion.
    - **Lot made**: type a **New lot code**, or carry the lot from the lots used.
-   - **Date it ran** and **Where it ran**.
-   - **PO number (optional)**: the number of the production order the run belongs to. The report goes on that order. Leave it blank and Tether creates a new order for the run.
+   - Set **Date it ran** and **Where it ran**.
+   - **PO number (optional)**: the number of the production order the run belongs to. Leave it blank and Tether creates a new order for the run.
    - Tick **This run is more than a month old** for old runs.
-2. **Components used**: Tether lists what the BOM says next to **Actually used**, **Variance**, **On hand** and **In WIP**. Change **Actually used** to what really went in. Add a missing component with **Add a component**.
+2. Under **Components used**, Tether lists what the BOM says next to **Actually used**, **Variance**, **On hand** and **In WIP**. Change **Actually used** to what really went in. Add a missing component with **Add a component**.
 3. Check the lots. Tether proposes **Lots used, earliest expiry first**. If you don't know the lot, choose **Lot not known: use Unallocated stock**.
-4. **Loss**: enter what **Went in** and what was **Lost**, with a **Reason**.
+4. Under **Loss**, enter what **Went in** and what was **Lost**, with a **Reason**.
 5. Click **Preview effect** to see **What this will move** (SKU, from, to, quantity).
 6. Click **Post report** (or **Confirm and post** when the components were pre-filled).
 
-If an earlier report on the same run already made the same quantity, Tether warns you and the post button stays off. Tick **Post it anyway** if this really is a second batch.
+The finished goods are added at **Where it ran**, the components come out of stock, and the report is listed under **Already reported against this run**.
 
-If your production settings use staging, a **Staging and leftovers** card lets you say material was already staged into WIP, and return unused staged material to on-hand.
+If an earlier report on the same run already made the same quantity, Tether warns you and the post button stays off. Tick **Post it anyway** if this really is a second batch. If your production settings use staging, a **Staging and leftovers** card lets you say material was already staged into WIP, and return unused staged material to on-hand. If the run happened before your opening stock count, Tether asks whether it's **already in the opening count** or **isn't in the opening count**, so it isn't counted twice.
 
-If the run happened before your opening stock count, Tether asks whether it's **already in the opening count** or **isn't in the opening count**, so it isn't counted twice.
+## Match a production report to its PO number
 
-## What if the PO number matches no order, or more than one?
-
-**Where:** Transactions → **Report production** → **PO number (optional)**.
+**Transactions → Transactions → Report production → PO number (optional).**
 
 Tether looks for an open production order with that number and a line for the SKU you made. If it can't settle on one order, it asks before anything is posted. Choose one:
-- **Report on** *order*: use one of the orders it found.
-- **It belongs to another order**: type that order's current PO number, click **Find**, then **Record** *number* **on** *order* **and report on it**. Next time, that number goes straight to the order.
-- **Create a new order numbered** *number*.
 
-## How do I correct the date of a production report?
+1. **Report on** *order*: use one of the orders it found.
+2. **It belongs to another order**: type that order's current PO number, click **Find**, then **Record** *number* **on** *order* **and report on it**. Next time, that number goes straight to that order.
+3. **Create a new order numbered** *number*.
 
-**Where:** Report production for the run → **Already reported against this run** → **Correct date**.
+The report then posts on the order you chose.
 
-1. Open the run. On the production order's **Lines** tab, click **Report production**, or **View run** if the run is finished.
+## Correct the lots a production run used
+
+**Report production for the run → Already reported against this run → Correct lots** (next to a component under **Used**). You need `orders:receive`, `orders:fulfill`, `inventory:adjust` and `inventory:lots:write`.
+
+Use this when a report took a component from the wrong lot.
+
+1. Open the run: on the production order's **Lines** tab, click **Report production**, or **View run** if the run is finished.
+2. Under **Already reported against this run**, find the component under **Used** and click **Correct lots**.
+3. In **Correct lots used**, say which lots the quantity really came from. Click **Add a lot** to split it across lots.
+4. Click **Preview**, check the moves, then click **Apply correction**.
+
+Each lot changes by exactly what moves, and lot trace follows the new lots. This works even after the run's output has been used. **Correct lots** isn't offered on a reversal, on a report kept only as history from before your opening count, or on a component whose lot code matches no registered lot.
+
+## Correct the date of a production report
+
+**Report production for the run → Already reported against this run → Correct date.** You need `inventory:adjust`, `orders:receive` and `orders:fulfill`.
+
+1. Open the run: on the production order's **Lines** tab, click **Report production**, or **View run** if the run is finished.
 2. Under **Already reported against this run**, click **Correct date** on the report.
 3. Set **It ran on** and answer **Why is the date changing?**, then confirm.
 
-You need `inventory:adjust`, `orders:receive` and `orders:fulfill`. Reports dated before your opening stock count have no **Correct date**.
+The report's stock movements move to the new date. Reports dated before your opening stock count have no **Correct date**.
 
-## How do I reverse a production report?
+## Reverse a production report
 
-**Where:** Report production for the run → **Already reported against this run** → **Reverse**.
+**Report production for the run → Already reported against this run → Reverse.** You need `inventory:adjust`, `orders:receive` and `orders:fulfill`.
 
-1. Open the same run: on the production order's **Lines** tab, click **Report production**, or **View run** if the run is finished.
+1. Open the run: on the production order's **Lines** tab, click **Report production**, or **View run** if the run is finished.
 2. Under **Already reported against this run**, click **Reverse** on the report.
 3. Answer **Why is it being reversed?** (for example "Posted twice") and click **Reverse report**.
 
-Reversing needs permission to adjust inventory as well as to receive and fulfill orders. You can also ask the in-app agent: "Reverse the production report for run 123". It shows what it will undo first. A report can't be reversed once its output has moved on, for example shipped or used in another run.
+The report's finished goods come out of stock and its components go back. You can also ask the in-app agent: "Reverse the production report for run 123." It shows what it will undo first.
+
+## What Report production doesn't do
+
+- Report production doesn't plan runs. Planned runs come from **Supply Chain → Production** or **New order**.
+- It doesn't compare what you made with the plan. For planned vs made by site and SKU, see **Supply Chain → Production → Output against plan** on [Production](/supply-planning/production).
+- A report can't be reversed once its output has moved on, for example shipped or used in another run. Use **Correct lots** for a wrong component lot instead.
+- Tether doesn't let you pick **In-house** or **Outsourced** here. That comes from planning or your connected system.
+
+## Troubleshoot Report production
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Report production** button | You lack one of the permissions it needs, or your organization isn't on the current order screens. | Ask your admin, or email help@tetherdata.io. |
+| The post button stays off, with a warning about an earlier report | An earlier report on the same run made the same quantity. | If it's really a second batch, tick **Post it anyway**. |
+| **Reverse** fails | The run's output has already shipped or been used in another run. | Correct the components with **Correct lots**, or adjust inventory. |
+| No **Correct date** on a report | The report is dated before your opening stock count. | Ask Tether. |
+
+## Related to Report production
+
+<CardGroup cols={2}>
+  <Card title="Production" icon="industry" href="/supply-planning/production">
+    Planned runs, Runs at risk and Output against plan
+  </Card>
+  <Card title="Order types" icon="tags" href="/transactions/types">
+    In-house and outsourced production orders
+  </Card>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Receive purchase orders and transfers
+  </Card>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    The production order's Lines tab
+  </Card>
+</CardGroup>

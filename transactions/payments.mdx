@@ -1,0 +1,120 @@
+---
+title: Payments on purchase orders
+sidebarTitle: Payments
+description: "A purchase order's Terms and payments tab → Payments: record a payment or deposit, match a payment already made to the supplier, apply a deposit to an invoice, see Order value, Paid and Balance due, and edit or void a payment."
+keywords: ["record payment", "pay a PO", "deposit on purchase order", "balance due", "match a payment", "apply deposit to invoice", "supplier payments", "void payment", "duplicate payment"]
+nav_path: "Transactions → Transactions → a purchase order → Terms and payments → Payments"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Payments on purchase orders
+
+The **Payments** card on a purchase order records what you've paid the supplier, deposits included, against what the order is worth and what has been invoiced. It's on the order page's **Terms and payments** tab, which purchase orders have if your organization has terms and payments turned on. Tether records payments. It never sends them.
+
+## What you can do with PO payments
+
+- [Record a payment on a purchase order](#record-a-payment-on-a-purchase-order)
+- [Match a payment already made to the supplier](#match-a-payment-already-made-to-the-supplier)
+- [Apply a deposit to an invoice](#apply-a-deposit-to-an-invoice)
+- [Edit or void a PO payment](#edit-or-void-a-po-payment)
+- [Settle a possible duplicate payment](#settle-a-possible-duplicate-payment)
+
+## Record a payment on a purchase order
+
+**Transactions → Transactions → a purchase order → Terms and payments tab → Payments → Record payment.** You need `orders:edit`.
+
+1. Click **Record payment**.
+2. Enter the **Amount**, **Currency**, **Paid on** date and **Reference**. Optionally add **Paid from (optional)** and **Method (optional)**.
+3. Under **Matched to**, pick the order or invoice each part of the payment goes to, and how much. To split one payment across several orders or invoices, click **Add another PO**.
+4. Click **Record payment**.
+
+The payment appears in the card's table, and **Paid** and **Balance due** update. A payment made before the invoice arrives counts as a **Deposit** on the order.
+
+## Match a payment already made to the supplier
+
+**Transactions → Transactions → a purchase order → Terms and payments tab → Payments → Match a payment.** You need `orders:edit`. Only shown when the supplier has a payment with money not yet matched to any order.
+
+1. Click **Match a payment**.
+2. Under **Payment**, pick the supplier's payment.
+3. Enter **Amount for this order**.
+4. Save.
+
+That part of the payment now counts against this order. The rest stays unmatched, ready for another order.
+
+## Apply a deposit to an invoice
+
+**Transactions → Transactions → a purchase order → Terms and payments tab → Payments → the invoice's row → Apply deposit.** You need `orders:edit`.
+
+When the supplier's invoice arrives on an order that has a deposit, its row offers **Apply deposit**.
+
+1. Click **Apply deposit** on the invoice's row.
+
+The deposit comes off what's left to pay on that invoice. When nothing is left, the row reads **Paid in full**.
+
+## Edit or void a PO payment
+
+**Transactions → Transactions → a purchase order → Terms and payments tab → Payments → the payment's row → Edit.** You need `orders:edit`.
+
+1. Click **Edit** on the payment's row. The **Edit payment** dialog opens.
+2. Change its details and click **Save**. To take it off one order or invoice, click **Take off** beside that match under **Matched to**.
+3. To cancel the payment, click **Void payment**, answer **Why is it void?**, and click **Void payment** again.
+
+The card's **Paid** and **Balance due** update. A voided payment no longer counts toward **Paid**.
+
+## Settle a possible duplicate payment
+
+**Transactions → Transactions → a purchase order → Terms and payments tab → Payments → a row marked Possible duplicate.** You need `orders:edit`.
+
+Tether marks a payment **Possible duplicate** when it looks like one already recorded.
+
+1. If both are real, click **Keep both**.
+2. If this one is the same payment recorded twice, click **Void this one**.
+
+The mark goes away, and **Paid** counts only the payments you kept.
+
+## Payments card reference
+
+**Transactions → Transactions → a purchase order → Terms and payments tab → Payments.**
+
+| Figure or column | What it shows |
+|---|---|
+| **Order value** | What the order is worth. |
+| **Paid** | Payments matched to this order. |
+| **Balance due** | What's left to pay. |
+| **Date**, **Type**, **Reference** | Each row's date, its type (**Deposit**, **Invoice** or **Payment**) and its reference. |
+| **Billed**, **Paid** | What an invoice billed, and what a payment paid. |
+
+The same tab also has **Payment terms and tolerance** (**Payment terms**, **Receipt tolerance**, **Confirm by**) and the **Due schedule**.
+
+## What PO payments don't do
+
+- Tether doesn't send money to suppliers or connect to a bank. It only records payments you made elsewhere.
+- Transfers, production orders and sales orders have no **Payments** card. It's on purchase orders only.
+- **Match a payment** doesn't match across currencies. Only the supplier's payments in the order's currency are offered.
+
+## Troubleshoot PO payments
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Terms and payments** tab | The order isn't a purchase order, or your organization doesn't have terms and payments turned on. | Ask Tether to turn it on. |
+| No **Record payment** button | You don't have `orders:edit`, or the order has no supplier. | Ask your admin, or set the supplier with **Edit order**. |
+| No **Match a payment** button | The supplier has no payment with an unmatched amount in this order's currency. | Record the payment with **Record payment**. |
+| No **Apply deposit** on an invoice | The order has no deposit left to apply, or the invoice is already paid. | Nothing to do. |
+
+## Related to PO payments
+
+<CardGroup cols={2}>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Every tab on a purchase order
+  </Card>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Receipt tolerance and what arrived
+  </Card>
+  <Card title="Creating orders" icon="plus" href="/transactions/creating">
+    Create a purchase order
+  </Card>
+  <Card title="Purchase order grouping" icon="layer-group" href="/transactions/po-grouping">
+    How a supplier's POs are cut
+  </Card>
+</CardGroup>

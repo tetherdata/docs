@@ -1,90 +1,144 @@
 ---
 title: Receiving
-description: "Where: Transactions → Receiving tab, or an order → Report a receipt. Receive a purchase order or transfer, record a partial delivery, enter lot codes and expiry dates, check condition on arrival, handle short and over-received lines, and receive a whole order at once."
+description: "Transactions → Receiving tab, or an order → Report a receipt: receive a purchase order or transfer, receive one line, record a partial delivery, enter lot codes and expiry dates, check condition on arrival, handle over-receipts, and lower a received quantity with the agent."
+keywords: ["receive a PO", "receive goods", "partial delivery", "short shipment", "over received", "lot code on receipt", "expiry date", "return to supplier", "receipt", "check in goods"]
+nav_path: "Transactions → Transactions → Receiving"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Receiving
 
-Receiving records goods arriving at a location against an open purchase order, transfer or production run. Each receipt adds stock at the location where it arrived, and the order's **Received** and **Open** quantities update.
+Receiving records goods arriving at a location against an open purchase order, transfer or production run. Each receipt adds stock where the goods arrived, and the order's **Received** and **Open** quantities update. You receive on **Transactions → Transactions → Receiving**, or from the order with **Report a receipt**. You need `orders:receive`.
 
-<Info>
-  Receiving is on accounts with the new order screens. If you can receive orders (`orders:receive`) but can't create or edit them, Transactions opens on the **Receiving** tab and shows nothing else. If you don't see **Receiving**, ask your admin or Tether.
-</Info>
+## What you can do on Receiving
 
-## How do I receive a purchase order?
+- [Receive a whole purchase order](#receive-a-whole-purchase-order)
+- [Receive one order line](#receive-one-order-line)
+- [Record a partial delivery](#record-a-partial-delivery)
+- [Enter lot codes when receiving](#enter-lot-codes-when-receiving)
+- [Check condition on arrival when receiving](#check-condition-on-arrival-when-receiving)
+- [Receive more than was ordered](#receive-more-than-was-ordered)
+- [Lower a received quantity that's too high](#lower-a-received-quantity-thats-too-high)
+- [Receive a container or shipment](#receive-a-container-or-shipment)
 
-**Where:** Transactions → **Receiving** tab → **Receive** (one line) or **Receive order** (all lines).
+## Receive a whole purchase order
 
-1. Go to **Transactions** → **Receiving**. The list shows every open line waiting for stock: **Order**, **Destination**, **Expected**, **Ordered**, **Received** and **Outstanding**.
+**Transactions → Transactions → Receiving tab → Receive order.**
+
+1. Open **Receiving**. It lists every open line waiting for stock: **Order**, **Destination**, **Expected**, **Ordered**, **Received** and **Outstanding**.
 2. Narrow it with **Due today**, **This week** or **All open**, the **Destination** and **Shipment** filters, or **Search by order, supplier, SKU or destination…**.
-3. Click **Receive order** to receive every line of the order at once. A line that isn't in this delivery can be set to **0** to leave it open. Click **Receive N lines**.
-4. Or click **Receive** on one line (see the next section).
+3. Click **Receive order** on the order. Set any line that isn't in this delivery to **0** to leave it open.
+4. Click **Receive N lines**.
 
-You can also receive from the order itself: open the order and click **Report a receipt**. If several lines are open, pick **Which line arrived?** first.
+The stock is added at each line's destination, and the lines' **Received** quantities update. If everything arrived, the order reads **Received**.
 
-## How do I receive one line?
+## Receive one order line
 
-**Where:** Transactions → Receiving → **Receive**, or order page → **Report a receipt**, or the line's **Receive** on the order's **Lines** tab.
+**Transactions → Transactions → Receiving tab → Receive**, or the order → **Report a receipt**, or **Receive** on the line on the order's **Lines** tab.
 
-1. **Receiving at**: where the goods arrived. It defaults to the line's destination.
-2. **How many arrived?**: enter the quantity and **Unit**.
-3. For lot-tracked SKUs, add the lots (see below).
-4. **Arrived on**: the date it arrived.
-5. Fill the condition checks if your organization uses them.
-6. Check **This will post**, then click **Post receipt**.
+1. If you started from **Report a receipt** and several lines are open, pick **Which line arrived?**.
+2. **Receiving at**: where the goods arrived. It defaults to the line's destination.
+3. **How many arrived?**: enter the quantity and **Unit**.
+4. For lot-tracked SKUs, add the lots. See [Enter lot codes when receiving](#enter-lot-codes-when-receiving).
+5. **Arrived on**: the date the goods arrived.
+6. Fill in the condition checks, if your organization uses them.
+7. Check **This will post**, then click **Post receipt**.
 
-## How do I record a partial delivery?
+The stock is added at the location you chose, and the line's **Received** and **Open** quantities update.
 
-**Where:** the receive dialog → **How many arrived?**.
+## Record a partial delivery
 
-Enter only what arrived. The line stays open for the rest, and the receive dialog asks **N short — what happens to the rest?**:
+**Transactions → Transactions → Receiving → Receive → How many arrived?**
 
-| Choice | Effect |
-|---|---|
-| **Still coming** | The line stays open. Optionally set an **Expected by** date. |
-| **Write it off** | Noted on the order now. Stock is not written off yet. |
-| **Return to supplier** | Records the return. **Reason for returning** is required. |
+1. Enter only what arrived.
+2. The dialog asks **N short — what happens to the rest?** Choose:
 
-Click **Post and record**, or **Post, decide later** to post now and decide later. When nothing more is coming, close the line or order. See [How do I close a PO short?](/transactions/detail-view#how-do-i-close-a-po-short).
+   | Choice | Effect |
+   |---|---|
+   | **Still coming** | The line stays open. Optionally set an **Expected by** date. |
+   | **Write it off** | It isn't coming. Noted on the order now; stock is not written off yet. |
+   | **Return to supplier** | Going back to the supplier. Noted on the order; no return document is created yet. **Reason for returning** is required. |
 
-## How do I enter a lot code when receiving?
+3. Click **Post and record**, or **Post, decide later** to post now and choose later.
 
-**Where:** the receive dialog → lot rows.
+The receipt posts. With **Still coming**, the line stays open for the rest. When nothing more is coming, close the line or order. See [Close a PO short](/transactions/detail-view#close-a-po-short).
 
-For lot-tracked SKUs, each receipt needs at least one lot row:
-- **Lot code**
-- **Expiration date** (Tether doesn't suggest one)
-- **Supplier lot code**, if the supplier has its own
-- **Quantity**: split the delivery across several lots by adding rows. Use **Remove lot row** to delete one.
+## Enter lot codes when receiving
 
-The lot then appears on the Lots page with the order it came from.
+**Transactions → Transactions → Receiving → Receive → the lot rows.** Only for lot-tracked SKUs, if your organization has lot tracking turned on.
 
-## Condition on arrival
+Each receipt of a lot-tracked SKU needs at least one lot row.
 
-**Where:** the receive dialog → **On arrival**.
+1. Enter the **Lot code**.
+2. Enter the **Expiration date**. Tether doesn't suggest one.
+3. Enter the **Supplier lot code**, if the supplier has its own.
+4. Enter the **Quantity**. To split the delivery across several lots, add rows. Use **Remove lot row** to delete one.
 
-If your organization has a receiving checklist, its checks show under **On arrival**. A check you leave unticked receives the lot **On hold**, with your notes as the reason. Add details under **Notes (optional)**, for example "Two cases crushed on the left side of the pallet."
+After you post, each lot appears on **Inventory → Lots** with the order it came from.
 
-## What if more arrived than was ordered?
+## Check condition on arrival when receiving
 
-**Where:** the receive dialog.
+**Transactions → Transactions → Receiving → Receive → On arrival.** Only shown if your organization has a receiving checklist.
 
-You can still post. If the receipt takes the line over the order's receipt tolerance (on the order's **Terms** tab), Tether warns you and flags the line, but it still posts. **% received** on the order then reads above 100%.
+1. Tick each check under **On arrival** that the goods pass.
+2. Add details under **Notes (optional)**, for example "Two cases crushed on the left side of the pallet."
 
-Other warnings you may see:
-- The goods arrived somewhere other than the line's destination. You can correct the order to that location. This moves no stock.
-- The source would go negative (for transfers). You can still post.
-- The date is far in the past. Confirm it, then post again.
-- Someone else reported against the line while you were counting. Check their receipt first.
+A check you leave unticked receives the lot **On hold**, with your notes as the reason.
 
-## How do I lower a received quantity that's too high?
+## Receive more than was ordered
 
-**Where:** the in-app agent chat. There's no button for this.
+**Transactions → Transactions → Receiving → Receive.**
 
-If a purchase or production line shows more received than really arrived, and the location's stock is already right, ask the agent, for example: "PO 1234 shows 120 received of SKU100, but only 100 arrived. Stock is right. Correct the received quantity." The agent shows the change and asks you to confirm. The line's received quantity drops and stock stays the same. You need `orders:receive`. It doesn't work on lot-tracked lines. If the stock is wrong too, [adjust inventory](/inventory/adjustments) instead.
+Enter what actually arrived and post. If the receipt takes the line over the order's receipt tolerance (on the purchase order's **Terms and payments** tab), Tether warns you and flags the line, but it still posts. The order's **% received** then reads above 100%.
 
-## How do I receive a container or shipment?
+## Lower a received quantity that's too high
 
-**Where:** Transactions → **Shipments** → the shipment → **Receive shipment**.
+**The in-app agent chat.** There's no button for this. You need `orders:receive`.
 
-If your organization uses shipments, receive everything on a container at once. See [Shipments](/transactions/shipments#how-do-i-receive-a-shipment).
+Use this when a purchase or production line shows more received than really arrived, and the location's stock is already right.
+
+1. Ask the agent, for example: "PO 1234 shows 120 received of SKU100, but only 100 arrived. Stock is right. Correct the received quantity."
+2. The agent shows the change. Confirm.
+
+The line's received quantity drops, and stock stays the same. This doesn't work on lot-tracked lines. If the stock is wrong too, [adjust inventory](/inventory/adjustments) instead.
+
+## Receive a container or shipment
+
+**Transactions → Shipments → the shipment → Receive shipment.** Only shown if your organization uses shipments.
+
+Receive everything on a container at once. See [Shipments](/transactions/shipments#receive-a-shipment).
+
+## What Receiving doesn't do
+
+- **Return to supplier** doesn't create a return document or move stock yet. It notes the return on the order.
+- **Write it off** in the receive dialog doesn't write off stock yet. It notes it on the order. To write units off, close the order with **Write off**.
+- Tether doesn't suggest expiry dates for new lots.
+- The agent's received-quantity correction doesn't change stock and doesn't work on lot-tracked lines.
+
+## Troubleshoot Receiving
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Receiving** tab | You don't have `orders:receive`, or your organization doesn't use it. | Ask your admin or Tether. |
+| A warning that the goods arrived somewhere other than the line's destination | **Receiving at** differs from the line's destination. | Correct the order to that location if needed. This moves no stock. |
+| A warning that the source would go negative (transfers) | The source location shows less stock than you're receiving. | You can still post. Check the source's stock afterwards. |
+| A warning that the date is far in the past | **Arrived on** is long ago. | Confirm the date, then post again. |
+| A warning that someone else reported against the line | Another person posted a receipt while you were counting. | Check their receipt first so the goods aren't counted twice. |
+
+## Related to Receiving
+
+<CardGroup cols={2}>
+  <Card title="Shipments" icon="ship" href="/transactions/shipments">
+    Receive a whole container at once
+  </Card>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Close a PO short or correct a posted date
+  </Card>
+  <Card title="Order lifecycle" icon="diagram-project" href="/transactions/workflow">
+    What Received and Completed mean
+  </Card>
+  <Card title="Report production" icon="industry" href="/transactions/report-production">
+    Record a finished production run
+  </Card>
+</CardGroup>

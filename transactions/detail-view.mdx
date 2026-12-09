@@ -1,135 +1,210 @@
 ---
 title: The order page
-description: "Where: Transactions → click an order. The order page tabs (Overview, Lines, Activity, Documents, Terms); edit quantities on the Lines tab; Edit order; download the PO PDF to send your supplier; close an order short, cancel, write off; reopen; archive and restore; correct the supplier or a received or shipped date; see the history of changes."
+description: "Open an order from Transactions → Transactions. Edit quantities on the Lines tab, download the PO PDF, close a PO short, reopen, archive, duplicate, correct the supplier or a posted date, see what reached your ERP, and the Overview, Lines, Activity, Documents and Terms and payments tabs."
+keywords: ["PO page", "order detail", "close PO short", "cancel a purchase order", "download PO PDF", "send PO to supplier", "supplier notes", "internal notes", "reopen order", "archive order", "duplicate order", "terms and payments", "order history"]
+nav_path: "Transactions → Transactions → an order"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # The order page
 
-Click an order on **Transactions** to open its page. Most accounts get the order page described here. Older accounts get the step-based page instead. See [Older accounts: the step-based page](#older-accounts-the-step-based-page).
+Click any order on **Transactions → Transactions** to open its page. The order page shows one order's header, lines, history, documents and, for purchase orders, its terms and payments, and it's where you edit, close, reopen or archive the order.
 
-## What's on the order page
+## What you can do on the order page
 
-**Where:** Transactions → click an order.
+- [Edit quantities on the order page](#edit-quantities-on-the-order-page)
+- [Download the PO PDF to send your supplier](#download-the-po-pdf-to-send-your-supplier)
+- [Write notes that print on the PO](#write-notes-that-print-on-the-po)
+- [Close a PO short](#close-a-po-short)
+- [Reopen a closed order](#reopen-a-closed-order)
+- [Archive or restore an order](#archive-or-restore-an-order)
+- [Duplicate an order from the order page](#duplicate-an-order-from-the-order-page)
+- [Correct the supplier on a PO](#correct-the-supplier-on-a-po)
+- [Correct the date an order was received or shipped](#correct-the-date-an-order-was-received-or-shipped)
+- [See what the warehouse shipped on a transfer](#see-what-the-warehouse-shipped-on-a-transfer)
+- [See an order's history of changes](#see-an-orders-history-of-changes)
+- [Attach a document to an order](#attach-a-document-to-an-order)
+- [Check whether an order reached your ERP](#check-whether-an-order-reached-your-erp)
 
-The header shows the order's reference and badges such as **Received**, **Closed**, **Archived** or **No destination**. An order with no destination isn't counted as on order and can't be received until you set one. A band shows how far the order has got: **Ordered**, **Shipped**, **Received**, **Closed**.
+## Edit quantities on the order page
 
-Header buttons:
-- **Report a receipt**: record goods arriving. See [Receiving](/transactions/receiving).
-- **Edit order**: open the full order editor.
-- **⋯** (**More order actions**): **All orders**, **Reopen order**, **Close order…**, **Correct supplier…**, **Archive…** / **Restore**.
+**Transactions → Transactions → the order → Lines tab.**
 
-| Tab | What it shows |
-|---|---|
-| **Overview** | Header fields: **Reference**, **Type**, **Status**, **Source**, **Destination**, **Ordered date**, **Expected arrival**, **Incoterms**, **Ship to**, **Internal notes**, **Instructions** and more. Also **Posted dates** and the **Case file** card. |
-| **Lines** | Each line with **Ordered**, **Shipped**, **Received**, **Open** and **% received**, plus dates, lot, destination and the line's own **Status** (**On order**, **In transit**, **Part received**, **Received**, or how it was closed). Finished production lines have **View run**. |
-| **Activity** | Everything recorded on the order, with a **Show** filter. |
-| **Documents** | The order's paperwork (PO PDF and others) to view or export. |
-| **Terms** | Purchase orders: **Payment terms**, **Receipt tolerance**, **Confirm by** and the due schedule. |
-
-**Close order**, **Reopen order** and **Terms** aren't on every account. If you don't see them, ask Tether to turn them on.
-
-## How do I edit quantities on an order?
-
-**Where:** order page → **Lines** tab → click a cell. Or **Edit order** in the header.
-
-1. On the **Lines** tab, click the cell you want to change (for example **Ordered** or **Expected arrival**) and type the new value. Changed cells are marked and can be reverted one by one.
+1. Click the cell you want to change, for example **Ordered** or **Expected arrival**, and type the new value. Changed cells are marked, and you can revert them one by one.
 2. A bar shows **N unsaved changes**. Nothing is written to the order until you save.
 3. Click **Save changes**, or **Discard** to throw them away.
 
-For bigger changes, such as adding lines, changing the supplier or splitting a line across warehouses, click **Edit order**. That opens the full editor with **Preview & apply**. See [Creating orders](/transactions/creating#how-do-i-edit-an-order).
+The order now shows the new values, and the **Activity** tab records the change. For bigger changes, such as adding lines, changing the supplier or splitting a line across warehouses, click **Edit order** in the header. That opens the full editor with **Preview & apply**. See [Creating orders](/transactions/creating#edit-an-existing-order).
 
-On the Lines tab:
-- Switch between **Line list** and **Size run** (if your PO template uses size runs). **Export** downloads the size run as **CSV** or **Excel (.xlsx)**.
-- Use **Search lines** to find a SKU.
-- **% received** can go above 100% when more arrived than was ordered.
+## Download the PO PDF to send your supplier
 
-## Why are there two arrival dates on an order?
+**Transactions → Transactions → the order → Documents tab → Export.**
 
-**Where:** order page → **Overview** and **Lines** tabs.
+1. Open the order and go to **Documents**.
+2. On the document's row, click **View** to see it, or click **Export**.
+3. If your organization has more than one template, pick one under **Template** in the **Export** menu. That choice applies to this export only.
+4. Click **PDF** (or **CSV**).
 
-Most orders have one date, **Expected arrival**, which you can edit. When a line goes on past its first destination to a **Final destination**, the order shows two:
-- **First-stop arrival**: when the goods reach the first destination. This is the date you edit.
-- **Expected arrival**: when they reach the final destination. Tether works it out, so you can't edit it.
+The file downloads. The tab says why a template was picked, for example "Selected because this order's type, ITR, prints as …", or "You picked … for this export." If a PO is split across shipments, the PDF prints the whole-order page first, then one page per shipment. To change what the PDF looks like, see [Document templates](/administration/document-templates).
 
-## How do I correct the date an order was received or shipped?
+## Write notes that print on the PO
 
-**Where:** order page → **Overview** → **Posted dates** → **Correct date**.
+**Transactions → Transactions → the order → Overview tab → Supplier notes.**
+
+1. On **Overview**, click **Supplier notes** (it reads **None** when empty).
+2. Type the note for the supplier, for example delivery instructions, and save.
+
+**Supplier notes** print on exported documents when the template has **Show supplier notes** turned on (**Settings → Documents → Sections**). **Internal notes**, the field beside it, never print. Your organization may call suppliers something else, and the field takes that name.
+
+## Close a PO short
+
+**Transactions → Transactions → the order → ⋯ (More order actions) → Close order….** Only shown if your organization has order closing turned on.
+
+1. Click **⋯** → **Close order…**. The dialog says how many units are still expected.
+2. Under **What happened to the rest?**, choose:
+
+   | Choice | Use it when | Effect |
+   |---|---|---|
+   | **It all arrived: receive the N still expected, then close** | Everything came but wasn't recorded | Receives the rest today at each line's destination |
+   | **Close short** | You accept what arrived and stop waiting | Not counted against the supplier |
+   | **Cancel** | The order was withdrawn or the supplier failed | Counted against the supplier |
+   | **Write off** | Goods were lost in transit | Writes the units off from stock |
+   | **Superseded** | You re-ordered elsewhere | Not counted against the supplier |
+
+3. Optionally add a **Note**, then click **Close order**.
+
+The order's status becomes **Completed**. The page shows the reason, who closed it and when, and the remaining units no longer count as on order. To close one line instead, use **Close** on that line on the **Lines** tab. It has the same choices. If the order is on a shipment, closing short also takes the missing units off the shipment.
+
+## Reopen a closed order
+
+**Transactions → Transactions → the order → ⋯ → Reopen order.** For one line: **Lines** tab → **Reopen**. Only shown if your organization has order closing turned on.
+
+Click **⋯** → **Reopen order**. The order goes back to **In Progress**, and its remaining quantity counts as on order again. To reopen a single closed line, use **Reopen** on that line.
+
+## Archive or restore an order
+
+**Transactions → Transactions → the order → ⋯ → Archive… / Restore**, or the row's **⋯** menu on the Transactions list.
+
+1. Click **⋯** → **Archive…**. If units are still expected, the dialog offers **Stop expecting them (cancel), then archive**.
+2. Confirm.
+
+The order's status becomes **Archived** and it leaves the working list. Inventory doesn't change. Click **Restore** to bring it back. On the Transactions list, the row menu's **Archive**, **Restore** and **Delete** need `orders:delete`. Use **Delete** only for orders nothing has been posted against.
+
+## Duplicate an order from the order page
+
+**Transactions → Transactions → the order → ⋯ → Duplicate order.** You need `orders:edit`.
+
+Click **⋯** → **Duplicate order**. The **Create order** page opens, filled from this order's lines, supplier or source, sites, dates and prices. Change what's different, then click **Preview & apply** and **Apply**. The original isn't changed. See [Creating orders](/transactions/creating#duplicate-an-existing-order).
+
+## Correct the supplier on a PO
+
+**Transactions → Transactions → the order → ⋯ → Correct supplier….**
+
+1. Pick the right supplier.
+2. Give a **Reason**.
+3. Click **Correct supplier**.
+
+The PO now names the new supplier. Lots already received from the order are updated too, including the lot page, trace and recall report.
+
+## Correct the date an order was received or shipped
+
+**Transactions → Transactions → the order → Overview tab → Posted dates → Correct date.** You need `inventory:adjust`, plus `orders:receive` for a receipt or `orders:fulfill` for a shipment.
 
 1. Under **Posted dates**, find the receipt or shipment and click **Correct date**.
 2. Set **When it actually happened**. Tether shows what will move.
 3. Answer **Why is it being corrected?** and confirm with **Correct received date** or **Correct ship date**.
 
-Tether moves the stock movements to the new day and keeps the originals in the history. You need `inventory:adjust`, plus `orders:receive` for a receipt or `orders:fulfill` for a shipment. Archived orders can't be corrected. For a production run, see [Report production](/transactions/report-production#how-do-i-correct-the-date-of-a-production-report).
+Tether moves the stock movements to the new day and keeps the originals in the history. Archived orders can't be corrected. For a production run, see [Report production](/transactions/report-production#correct-the-date-of-a-production-report).
 
-## What did the warehouse ship on my transfer?
+## See what the warehouse shipped on a transfer
 
-**Where:** a transfer's order page → **Overview** → **Shipped by the warehouse**.
+**Transactions → Transactions → a transfer → Overview tab → Shipped by the warehouse** (your organization's word for warehouse).
 
-This card only shows when the warehouse the transfer leaves reports its shipments to Tether. Click **Show the N lines** to see each line's **Reported** and **Shipped** quantity. A badge such as **2 not shipped** means the warehouse reported lines that Tether didn't ship on the transfer. **Not shipped because** gives the reason, and those lines moved no stock.
+This card only shows when the warehouse the transfer leaves reports its shipments to Tether.
 
-## How do I download the PO PDF to send to my supplier?
+1. Click **Show the N lines** to see each line's **Reported** and **Shipped** quantity.
+2. A badge such as **2 not shipped** means the warehouse reported lines that Tether didn't ship on the transfer. **Not shipped because** gives the reason. Those lines moved no stock.
 
-**Where:** order page → **Documents** tab → **Export** → **PDF**.
+## See an order's history of changes
 
-1. Open the order and go to **Documents**.
-2. On the document's row, click **View** to see it, or **Export** → **PDF** (or **CSV**).
-3. If your organization has more than one template, pick one under **Template** first.
+**Transactions → Transactions → the order → Activity tab.**
 
-The tab says why a template was picked, for example because the order's type prints as that template. If a PO is split across shipments, the PDF prints the whole-order page first, then one page per shipment. To change what the PDF looks like, see [Document templates](/administration/document-templates).
+**Activity** lists everything recorded on the order: edits, receipts, closes and reopens, with who did it and when. Use **Show** to narrow it down.
 
-## How do I close a PO short?
+## Attach a document to an order
 
-**Where:** order page → **⋯** → **Close order…**.
+**The in-app agent chat.** The **Documents** tab has no upload button.
 
-1. Click **⋯** → **Close order…**. The dialog says how many units are still expected.
-2. Under **What happened to the rest?**, choose:
+1. In the agent chat, attach the file, for example a supplier invoice, packing list or receipt.
+2. Ask, for example, "Attach this invoice to PO 1234."
+3. The agent shows what it will attach. Confirm.
 
-| Choice | Use it when | Effect |
+The document appears on the order's **Documents** tab.
+
+## Check whether an order reached your ERP
+
+**Transactions → Transactions → the order → the badges in the header.** Only shown if your organization writes orders back to an ERP such as NetSuite.
+
+The header shows a badge such as **Written to NetSuite · 4021**, **Held, not sent to NetSuite** or **Failed at NetSuite**, with **Resend** where it can be sent again. What each badge means is on [NetSuite write-back](/integrations/netsuite-write-back).
+
+## Order page reference
+
+**Transactions → Transactions → the order.**
+
+Header badges include **Received**, **Closed**, **Archived** and **No destination**. An order with no destination isn't counted as on order and can't be received until you set one. A band shows how far the order has got: **Ordered**, **Shipped**, **Received**, **Closed**. If your organization writes orders back to an ERP, its status badges sit in the header too.
+
+Header buttons:
+
+| Button | What it does |
+|---|---|
+| **Report a receipt** | Records goods arriving. See [Receiving](/transactions/receiving). |
+| **Edit order** | Opens the full order editor. |
+| **⋯** (**More order actions**) | **All orders**, **Duplicate order**, **Reopen order**, **Close order…**, **Correct supplier…**, **Archive…** or **Restore**. Each shows only when it applies and you have permission. |
+
+Tabs:
+
+| Tab | What it shows |
+|---|---|
+| **Overview** | Header fields: **Reference**, **Type**, **Status**, **Source**, **Destination**, **Ordered** (the order date), **Expected arrival**, **Incoterms**, **Ship to**, **Internal notes**, **Supplier notes**, **Instructions** and more. Also **Posted dates** and the **Case file** card. |
+| **Lines** | Each line with **Ordered**, **Shipped**, **Received**, **Open** and **% received**, plus dates, lot, destination and the line's own **Status** (**On order**, **In transit**, **Part received**, **Received**, or how it was closed). Finished production lines have **View run**. Switch between **Line list** and **Size run** if your PO template uses size runs; **Export** downloads the size run as **CSV** or **Excel (.xlsx)**. |
+| **Activity** | Everything recorded on the order, with a **Show** filter. |
+| **Documents** | The order's paperwork, such as the PO PDF, invoices and bills. Every row has **View** and **Export**. |
+| **Terms and payments** | Purchase orders only, if your organization has it: **Payment terms and tolerance** (**Payment terms**, **Receipt tolerance**, **Confirm by**), the **Due schedule**, and the **Payments** card. See [Payments on purchase orders](/transactions/payments). |
+
+When a line goes on past its first destination to a **Final destination**, the order shows two dates: **First-stop arrival** (when the goods reach the first destination, which you edit) and **Expected arrival** (when they reach the final one, which Tether works out). **% received** can go above 100% when more arrived than was ordered.
+
+## What the order page doesn't do
+
+- The **Documents** tab doesn't upload files. Attach documents through the in-app agent.
+- Tether doesn't email the PO to your supplier. Download the PDF and send it yourself, or let your ERP send it if your organization writes orders back.
+- **Internal notes** never print on exported documents. Use **Supplier notes** for text the supplier should see.
+- Tether doesn't send payments. The **Payments** card records them.
+- An archived order can't be edited or have its dates corrected. Restore it first.
+
+## Troubleshoot the order page
+
+| Symptom | Cause | Fix |
 |---|---|---|
-| **It all arrived: receive the N still expected, then close** | Everything came but wasn't recorded | Receives the rest today at each line's destination |
-| **Close short** | You accept what arrived and stop waiting | Not counted against the supplier |
-| **Cancel** | The order was withdrawn or the supplier failed | Counted against the supplier |
-| **Write off** | Goods were lost in transit | Writes the units off from stock |
-| **Superseded** | You re-ordered elsewhere | Not counted against the supplier |
+| No **Close order…** or **Reopen order** in the **⋯** menu | Your organization doesn't have order closing turned on, or the order isn't open (or closed, for Reopen). | Ask Tether to turn order closing on. |
+| No **Terms and payments** tab | The order isn't a purchase order, or your organization doesn't have terms and payments turned on. | Ask Tether. |
+| Notes you typed didn't print on the PDF | They're in **Internal notes**, or the template has **Show supplier notes** off. | Move the text to **Supplier notes**, and turn on **Show supplier notes** in **Settings → Documents**. |
+| **Correct date** is missing | The order is archived, or you lack `inventory:adjust` and `orders:receive` or `orders:fulfill`. | Restore the order, or ask your admin. |
+| A **No destination** badge, and the order can't be received | The order has no destination. | Set **Destination** with **Edit order**. |
 
-3. Optionally add a **Note**, then click **Close order**.
+## Related to the order page
 
-The order page then shows the reason, who closed it and when. To close just one line, use the line's **Close** menu on the **Lines** tab. It has the same choices. If the order is on a shipment, closing short also takes the missing units off the shipment.
-
-## How do I reopen a closed order?
-
-**Where:** order page → **⋯** → **Reopen order**. For one line: **Lines** tab → **Reopen**.
-
-Click **⋯** → **Reopen order**. The order goes back to open, and its remaining quantity counts as on order again. To reopen a single closed line, use **Reopen** on that line.
-
-## How do I archive or restore an order?
-
-**Where:** order page → **⋯** → **Archive…** / **Restore**, or the **⋯** menu on the Transactions list.
-
-Archiving takes an order off the working list without changing inventory. You can restore it any time. If units are still expected, the button reads **Stop expecting them (cancel), then archive**. Use **Delete** (Transactions list row menu) only for orders nothing has been posted against. Archiving, restoring and deleting need `orders:delete`. Without it, the list's row menu doesn't offer them.
-
-## How do I correct the supplier on a PO?
-
-**Where:** order page → **⋯** → **Correct supplier…**.
-
-Pick the right supplier and give a **Reason**, then click **Correct supplier**. This also updates lots already received from the order, including the lot page, trace and recall report.
-
-## How do I see the history of changes to an order?
-
-**Where:** order page → **Activity** tab.
-
-**Activity** lists everything recorded on the order: edits, receipts, closes and reopens, with who and when. Use **Show** to narrow it down.
-
-## How do I attach or find documents on an order?
-
-**Where:** order page → **Documents** tab.
-
-**Documents** lists the paperwork attached to the order, with **Document**, **Reference** and **Created**. Rows marked **View only** can be viewed but not exported. Invoices show here for reference only.
-
-There's no upload button on the tab. To attach a supplier invoice, packing list or receipt to an order, ask the in-app agent, for example: "Attach this invoice to PO 1234." The agent shows what it will attach and asks you to confirm.
-
-## Older accounts: the step-based page
-
-**Where:** Transactions → click an order (accounts without the new order screens).
-
-Older accounts see tabs **Overview**, **Steps & Inventory**, **Documents**, **Inventory Impact** and **Analysis**. **Steps & Inventory** and **Analysis** only appear when the order has steps. Progress is recorded by updating steps. See [Order lifecycle](/transactions/workflow#older-accounts-steps).
+<CardGroup cols={2}>
+  <Card title="Payments on purchase orders" icon="money-bill" href="/transactions/payments">
+    Record payments and deposits against a PO
+  </Card>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Record goods arriving against the order
+  </Card>
+  <Card title="NetSuite write-back" icon="arrows-rotate" href="/integrations/netsuite-write-back">
+    Whether the order reached your ERP
+  </Card>
+  <Card title="Order lifecycle" icon="diagram-project" href="/transactions/workflow">
+    What each status means
+  </Card>
+</CardGroup>

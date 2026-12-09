@@ -98,6 +98,8 @@
               "transactions/types",
               "transactions/creating",
               "transactions/detail-view",
+              "transactions/payments",
+              "transactions/po-grouping",
               "transactions/receiving",
               "transactions/shipments",
               "transactions/report-production",
@@ -130,6 +132,9 @@
             "pages": [
               "integrations/setup",
               "integrations/order-sending",
+              "integrations/netsuite-write-back",
+              "integrations/amazon-inbound-plans",
+              "integrations/shipbob-receiving-orders",
               "integrations/sync-sessions",
               "integrations/troubleshooting"
             ]

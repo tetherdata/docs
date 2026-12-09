@@ -1,60 +1,97 @@
 ---
 title: Order lifecycle
-description: "How an order moves from Draft to In Progress, Received, Completed and Archived. What Received status means, how partial receipts work, what happens when you close an order (close short, cancel, write off, superseded), reopening, and the step-based lifecycle on older accounts."
+description: "How an order moves from Draft to In Progress, Received, Completed and Archived: what Received means vs Completed, partial receipts, closing an order (close short, cancel, write off, superseded), reopening, and In transit when orders follow their shipment."
+keywords: ["order status", "received vs completed", "partial receipt", "close short", "order statuses", "in transit status", "why is my PO still open", "draft order"]
+nav_path: "Transactions → Transactions → Status"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Order lifecycle
 
-An order's status changes as stock moves against it. On accounts with the new order screens, nothing advances an order except what actually happens to it: receipts, shipments and closes. Older accounts use steps instead. See [Older accounts: steps](#older-accounts-steps).
+An order's status changes as stock moves against it. Nothing advances an order except what actually happens to it: receipts, shipments and closes. You see the status in the **Status** column and filter on **Transactions → Transactions**, and as badges on the order page.
 
-## Order statuses
+## What you can do with order statuses
 
-**Where:** Transactions → **Status** column and filter. The order page shows the same status as badges.
+- [Tell Received from Completed on an order](#tell-received-from-completed-on-an-order)
+- [Receive part of a purchase order](#receive-part-of-a-purchase-order)
+- [Close an order you no longer expect in full](#close-an-order-you-no-longer-expect-in-full)
+- [Show In transit on orders that follow their shipment](#show-in-transit-on-orders-that-follow-their-shipment)
+
+## Tell Received from Completed on an order
+
+**Transactions → Transactions → Status column and filter.**
+
+**Received** means every unit ordered has arrived, but the order is still open. You can still receive extra units on it. **Completed** means the order has been closed: received in full, or closed short, cancelled, written off or superseded. Closing a fully received order records it as received in full. If one of its lines was closed short earlier, the order is recorded as closed short. An order that's only partly received stays **In Progress**, and its lines show **Open** quantities and **% received**.
+
+## Receive part of a purchase order
+
+**Transactions → Transactions → Receiving tab**, or the order → **Report a receipt**.
+
+1. Receive only what arrived. See [Receiving](/transactions/receiving#record-a-partial-delivery).
+2. When the receive dialog asks what happens to the rest, choose **Still coming**.
+
+The line keeps the rest open, and the order stays **In Progress** until everything arrives or you close it.
+
+## Close an order you no longer expect in full
+
+**Transactions → Transactions → the order → ⋯ → Close order….** For one line: **Lines** tab → **Close**. Only shown if your organization has order closing turned on.
+
+1. Click **Close order…**.
+2. Say why: **Close short** (accept what arrived; not counted against the supplier), **Cancel** (withdrawn or the supplier failed; counted against the supplier), **Write off** (lost in transit; writes the units off from stock), **Superseded** (re-ordered elsewhere), or **It all arrived** (receives the rest, then closes).
+3. Click **Close order**.
+
+The order becomes **Completed**. Its remaining units no longer count as on order, and planning stops counting on them. The reason, who closed it and when are kept on the order, and closed lines read, for example, "Closed short — 40 not coming". To undo it, use **Reopen order**, or **Reopen** on the line. Full steps: [Close a PO short](/transactions/detail-view#close-a-po-short).
+
+## Show In transit on orders that follow their shipment
+
+**Settings → Shipments → Orders follow shipment status.** You need `orders:edit`. Only shown if your organization uses shipments.
+
+1. Turn on **Orders follow shipment status**.
+
+Orders on a shipment then read **In transit** or **Part in transit** once their shipment has left. Receipts still decide **Part received** and **Received**. See [Shipments](/transactions/shipments).
+
+## Order lifecycle reference
+
+**Transactions → Transactions → Status.**
 
 | Status | Meaning |
 |---|---|
 | **Draft** | Saved with **Save draft** and not applied yet. Doesn't affect inventory or planning. |
 | **In Progress** | Applied and open. Its open quantity counts as on order. |
-| **Received** | Everything ordered has arrived, but the order hasn't been closed yet. |
+| **Received** | Everything ordered has arrived, but the order hasn't been closed. |
 | **Completed** | Closed: received in full, or closed short, cancelled, written off or superseded. |
-| **Archived** | Taken off the working list. Inventory is unchanged and you can restore it. |
+| **Archived** | Taken off the working list. Inventory is unchanged, and you can restore it. |
 
-On the order page the phase band shows **Ordered**, **Shipped**, **Received** and **Closed**, each marked **Nothing reported yet**, **Under way**, **Some reported, some still outstanding** or **Complete**.
+On the order page, the phase band shows **Ordered**, **Shipped**, **Received** and **Closed**, each marked **Nothing reported yet**, **Under way**, **Some reported, some still outstanding** or **Complete**.
 
-## What does Received status mean vs Completed?
+## What the order lifecycle doesn't do
 
-**Where:** Transactions → **Status** filter and column.
+- An order doesn't complete by itself when everything arrives. It reads **Received** until someone closes it.
+- Archiving doesn't change inventory or cancel open quantities. To stop expecting units, close the order, or use **Stop expecting them (cancel), then archive**.
+- Changing a shipment's status doesn't receive its goods. Receipts do that.
 
-**Received** means every unit ordered has been received, but the order is still open. You can still receive extra units, and it hasn't been closed. **Completed** means the order has been closed, whether received in full or closed short, cancelled, written off or superseded. Closing a fully received order records it as received in full. If one of its lines was closed short earlier, the order is recorded as closed short. An order that's partly received stays **In Progress**, and its lines show **Open** quantities and **% received**.
+## Troubleshoot order statuses
 
-If your organization ties orders to shipments, orders can also read **In transit** or **Part in transit** once their shipment has left (Settings → **Shipments** → **Orders follow shipment status**).
+| Symptom | Cause | Fix |
+|---|---|---|
+| Everything arrived, but the order still isn't **Completed** | **Received** orders stay open until someone closes them. | Close the order with **Close order…**. |
+| A partly received PO still counts the rest as on order | The rest is still expected. | Close the lines you no longer expect. |
+| Orders never read **In transit** | **Orders follow shipment status** is off, or the order isn't on a shipment. | Turn it on in **Settings → Shipments**. |
 
-## How do I receive part of a PO?
+## Related to the order lifecycle
 
-**Where:** Transactions → **Receiving**, or the order → **Report a receipt**.
-
-Receive only what arrived. The line keeps the rest open and the order stays **In Progress** until everything arrives or you close it. Steps: [Receiving](/transactions/receiving#how-do-i-record-a-partial-delivery).
-
-## What happens when I close an order?
-
-**Where:** order page → **⋯** → **Close order…**. For one line: **Lines** tab → **Close**.
-
-Closing stops Tether expecting the remaining units. They no longer count as on order, and planning stops counting on them. You say why:
-- **Close short**: accept what arrived. Not counted against the supplier.
-- **Cancel**: withdrawn or the supplier failed. Counted against the supplier.
-- **Write off**: lost in transit. Writes the units off from stock.
-- **Superseded**: re-ordered elsewhere.
-- **It all arrived**: receives the rest, then closes.
-
-The reason, who closed it and when are kept on the order. Closed lines read, for example, "Closed short — 40 not coming". To undo, use **Reopen order** (or **Reopen** on the line). Steps: [How do I close a PO short?](/transactions/detail-view#how-do-i-close-a-po-short).
-
-## Older accounts: steps
-
-**Where:** accounts without the new order screens. The order page's **Steps & Inventory** tab.
-
-On older accounts, an order moves **Draft → In Progress → Completed → Archived** through steps:
-- A purchase has a purchase step and shipment steps.
-- A transfer has shipment steps.
-- A production order has production steps.
-
-You submit a draft to create its steps, then update each step as goods ship and arrive. The order completes when every step is done. To change a step's dates or quantities, open the order's **Steps & Inventory** tab.
+<CardGroup cols={2}>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Close, reopen and archive an order
+  </Card>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Record goods arriving
+  </Card>
+  <Card title="Shipments" icon="ship" href="/transactions/shipments">
+    Containers and shipment status
+  </Card>
+  <Card title="Transactions" icon="list" href="/transactions/overview">
+    Filter orders by status
+  </Card>
+</CardGroup>

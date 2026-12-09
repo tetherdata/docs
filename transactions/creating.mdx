@@ -1,109 +1,175 @@
 ---
 title: Creating orders
-description: "Where: Transactions → New order (or Create Draft Transaction on older accounts). Create a purchase order, transfer, production or sales order; save and find drafts; import an order; create orders from Supply Plan recommendations."
+description: "Transactions → New order: create a purchase order, transfer, production or sales order, duplicate an order, save and find drafts, import an order, edit an order, load POs from a spreadsheet with the agent, and fill arrival dates from lead times."
+keywords: ["create a PO", "new purchase order", "create transfer", "duplicate order", "copy an order", "draft orders", "import purchase orders from spreadsheet", "edit an order", "first-stop arrival", "new order"]
+nav_path: "Transactions → Transactions → New order"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Creating orders
 
-You create purchase orders, transfers, production orders and sales orders from the **Transactions** page. Which button you see depends on your account:
-- **New order** (with **Import orders** and **Report production**): most accounts. Opens the order editor described below.
-- **Create Draft Transaction**: older accounts that haven't moved to the new order screens. See [Older accounts: Create Draft Transaction](#older-accounts-create-draft-transaction).
+You create purchase orders, transfers, production orders and sales orders with **New order** on **Transactions → Transactions**. **New order** and **Import orders** need permission to edit orders (`orders:edit`). If you see neither button, ask your admin.
 
-**New order** and **Import orders** need permission to edit orders (`orders:edit`). If you see neither button, ask your admin.
+## What you can do when creating orders
 
-## How do I create a purchase order?
+- [Create a purchase order](#create-a-purchase-order)
+- [Create a transfer between warehouses](#create-a-transfer-between-warehouses)
+- [Create a production order](#create-a-production-order)
+- [Create a sales order](#create-a-sales-order)
+- [Duplicate an existing order](#duplicate-an-existing-order)
+- [Find and finish draft orders](#find-and-finish-draft-orders)
+- [Import one order from a JSON file](#import-one-order-from-a-json-file)
+- [Load purchase orders from a spreadsheet with the agent](#load-purchase-orders-from-a-spreadsheet-with-the-agent)
+- [Edit an existing order](#edit-an-existing-order)
+- [Fill new orders' arrival dates from lead times](#fill-new-orders-arrival-dates-from-lead-times)
+- [Turn a recommendation into an order](#turn-a-recommendation-into-an-order)
 
-**Where:** Transactions → **New order** → **Kind** (or **Type**) = **Buy — purchase**.
+## Create a purchase order
 
-1. Go to **Transactions** and click **New order**. The **Create order** page opens.
-2. In **Kind**, choose **Buy — purchase**. If your org has its own order types, the field is called **Type**: pick a type such as "PO · Purchase".
-3. Choose the **Supplier** and **Default destination** (the location that receives the goods).
-4. Optionally fill **PO number** (leave it blank and Tether assigns one), **Incoterms**, **Order date** and **Expected arrival** (see [arrival dates](#why-does-the-order-say-first-stop-arrival)).
-5. Under **Items**, click **Add line** for each SKU. Enter **Ordered** quantity, **Unit**, **Unit price** and **Currency**. A line can have its own **Destination** and **Final destination** if it goes somewhere other than the default.
+**Transactions → Transactions → New order → Kind: Buy — purchase.**
+
+1. Click **New order**. The **Create order** page opens.
+2. In **Kind**, choose **Buy — purchase**. If your organization has its own order types, the field is called **Type**: pick a type such as "PO · Purchase".
+3. Choose the **Supplier** and the **Default destination** (the location that receives the goods).
+4. Optionally fill **PO number** (leave it blank and Tether assigns one), **Incoterms**, **Order date** and **Expected arrival**.
+5. Under **Items**, click **Add line** for each SKU. Enter the **Ordered** quantity, **Unit**, **Unit price** and **Currency**. A line can have its own **Destination** and **Final destination** if it goes somewhere other than the default.
 6. Add freight, duty or other charges under **Other costs** if you know them.
-7. Click **Preview & apply**. Check the changes, then click **Apply · N changes**. Nothing is saved until you apply.
+7. Click **Preview & apply**. Check the changes, then click **Apply · N changes**.
 
-Or click **Save draft** to finish later.
+Nothing is saved until you apply. The new purchase order opens with status **In Progress**, and its quantities count as on order. To finish later instead, click **Save draft**.
 
-## Why does the order say First-stop arrival?
+When a line has a **Final destination** past its **Destination**, the date field reads **First-stop arrival**: the day the goods reach the first destination. After you apply, the order page also shows **Expected arrival** at the final destination, which Tether works out.
 
-**Where:** Transactions → **New order** or **Edit order** → the arrival date.
+## Create a transfer between warehouses
 
-The date reads **Expected arrival** on most orders. When a line has a **Final destination** past its **Destination**, it reads **First-stop arrival** instead: the day the goods reach the first destination. After you save, the order page also shows **Expected arrival**, the day they reach the final one, which Tether works out.
+**Transactions → Transactions → New order → Kind: Move — transfer.**
 
-## Can Tether fill in arrival dates from lead times?
-
-**Where:** Settings → Supply planning → **Plan approval** → **Arrival dates on new orders**. You need `planning:configure`.
-
-Yes. Turn on **Fill arrival dates from lead times** (off by default). Each line of a new purchase order then arrives on the order date plus the supplier's lead time. A date you type is never changed, and existing orders keep their dates.
-
-## How do I create a transfer between warehouses?
-
-**Where:** Transactions → **New order** → **Kind** = **Move — transfer**.
-
-1. Click **New order** and choose **Move — transfer** (or your org's transfer type, such as "ITR · Transfer").
+1. Click **New order** and choose **Move — transfer** (or your organization's transfer type, such as "ITR · Transfer").
 2. Choose the **Source** location (where stock leaves) and the **Default destination**.
 3. Optionally fill **Reference**, **Order date** and **Expected arrival**.
 4. Add lines with **Add line**: SKU, **Ordered** quantity, and **Lot** if you track lots.
 5. Click **Preview & apply**, then **Apply**.
 
-## How do I create a production order?
+The transfer opens with status **In Progress**. Stock moves when it ships and is received.
 
-**Where:** Transactions → **New order** → **Kind** = **Make — production**.
+## Create a production order
+
+**Transactions → Transactions → New order → Kind: Make — production.**
 
 1. Click **New order** and choose **Make — production**.
-2. Choose the **Default destination** (where finished goods land), and optionally a **Reference**, **Order date** and **Expected arrival**.
+2. Choose the **Default destination** (where finished goods land). Optionally fill **Reference**, **Order date** and **Expected arrival**.
 3. Add a line for each finished SKU. Choose its BOM if it has more than one.
 4. Click **Preview & apply**, then **Apply**.
 
-To record a run that has already happened, use [Report production](/transactions/report-production) instead.
+The production order opens with status **In Progress**. To record a run that has already happened, use [Report production](/transactions/report-production) instead.
 
-## How do I create a sales order?
+## Create a sales order
 
-**Where:** Transactions → **New order** → **Kind** = **Sell — sales order**, or Sales → Orders → **Create Manual Order**.
+**Transactions → Transactions → New order → Kind: Sell — sales order**, or **Sales → Orders → Create Manual Order**.
 
-Choose **Sell — sales order**, then the channel, **Ship from**, recipient and lines. Details: [Sales orders](/sales/orders#how-do-i-create-a-manual-sales-order).
+Choose **Sell — sales order**, then the channel, **Ship from**, the recipient and the lines. The full steps are in [Sales orders](/sales/orders#create-a-manual-sales-order).
 
-## Where are my draft orders?
+## Duplicate an existing order
 
-**Where:** Transactions → **Drafts** tab, or **View drafts** on the Create order page.
+**Transactions → Transactions → the order → ⋯ (More order actions) → Duplicate order.** You need `orders:edit`.
+
+1. Open the order you want to repeat. It can be in any state, including received or closed.
+2. Click **⋯** → **Duplicate order**. The **Create order** page opens, filled from the order: its lines, supplier or source, sites, dates and prices. It reads **Copied from** with a link back to the original.
+3. Change what's different this time, for example the quantities and dates.
+4. Click **Preview & apply**, then **Apply**.
+
+The copy is a new order with its own reference and number. The original order isn't changed.
+
+## Find and finish draft orders
+
+**Transactions → Transactions → Drafts tab**, or **View drafts** on the **Create order** page. Only shown if your organization uses drafts.
 
 **Save draft** keeps an order you haven't applied yet. Drafts don't affect inventory or planning.
-- Find them on the **Drafts** tab of Transactions, or click **View drafts** in the order editor.
-- The list shows **Kind**, **Reference** (or "Untitled draft"), **Lines**, **Created by** and **Last saved**.
-- Click a draft to carry on editing. When it's ready, click **Preview & apply**.
-- To discard one, use **Delete**.
 
-## How do I import orders from a file, spreadsheet or CSV?
+1. Open the **Drafts** tab. It lists **Kind**, **Reference** (or "Untitled draft"), **Lines**, **Created by** and **Last saved**.
+2. Click a draft to carry on editing.
+3. When it's ready, click **Preview & apply**, then **Apply**.
 
-**Where:** Transactions → **Import orders**.
+The draft becomes an order and leaves the **Drafts** tab. To discard a draft instead, click **Delete**.
 
-**Import orders** opens the **Import order** page, which takes one order as a JSON document (an `ImportOrder`: external reference, sequence and the order's desired contents). It is meant for orders exported from another system. It does not read spreadsheets or CSV files.
+## Import one order from a JSON file
+
+**Transactions → Transactions → Import orders.** You need `orders:edit`.
+
+**Import orders** opens the **Import order** page. It takes one order as a JSON document (an `ImportOrder`: external reference, sequence, and the order's desired contents), meant for orders exported from another system.
+
 1. Click **Import orders**.
 2. Upload the `.json` file or paste its contents.
-3. Click **Preview & apply** to see exactly what will change, then **Apply**. Tether opens the new order.
+3. Click **Preview & apply** to see exactly what will change, then **Apply**.
 
-**To load a batch of purchase orders from a spreadsheet or CSV**, attach the file in the in-app agent chat and ask, for example, "Import these POs from this file." The agent reads the file, shows you the orders it will create, and creates them once you confirm.
+Tether opens the new order.
 
-## How do I edit an order?
+## Load purchase orders from a spreadsheet with the agent
 
-**Where:** Transactions → the order's **⋯** menu → **Edit order**, or **Edit order** on the order page.
+**The in-app agent chat.** Attach the file.
 
-Edit opens the same editor on the existing order. Change the header or lines, then click **Preview & apply**. The preview lists exactly what changes. If someone else changed the order in the meantime, you'll see a fresh preview to check again. You can change the **Type** to another type of the same kind. Small quantity changes can also be made right on the order page's **Lines** tab. See [The order page](/transactions/detail-view).
+1. Attach the spreadsheet or CSV in the agent chat.
+2. Ask, for example, "Import these POs from this file."
+3. The agent reads the file and shows you the orders it will create. Confirm.
 
-## How do I turn a recommendation into an order?
+The agent creates the purchase orders, and they appear on **Transactions → Transactions**.
 
-**Where:** Supply Chain → **Purchase**, **Transfer** or **Production**, then **Supply Plan**.
+## Edit an existing order
+
+**Transactions → Transactions → the order → Edit order.**
+
+1. Click **Edit order**. The same editor opens on the existing order.
+2. Change the header or lines. You can change **Type** to another type of the same kind.
+3. Click **Preview & apply**. The preview lists exactly what changes. If someone else changed the order in the meantime, you'll see a fresh preview to check again.
+4. Click **Apply**.
+
+Small quantity and date changes can also be made right on the order's **Lines** tab. See [The order page](/transactions/detail-view#edit-quantities-on-the-order-page).
+
+## Fill new orders' arrival dates from lead times
+
+**Settings → Supply planning → Plan approval → Arrival dates on new orders.** You need `planning:configure`.
+
+1. Turn on **Fill arrival dates from lead times**. It's off by default.
+2. Save.
+
+Each line of a new purchase order then arrives on the order date plus the supplier's lead time. A date you type is never changed, and existing orders keep their dates.
+
+## Turn a recommendation into an order
+
+**Supply Chain → Purchase**, **Transfer** or **Production**, then **Supply Chain → Supply Plan.**
 
 Recommendations open in the same order editor, so you can change quantities, dates and lines before you accept. Accepted recommendations become orders from the **Supply Plan**. See [Working with recommendations](/supply-planning/recommendations) and [Supply Plan](/supply-planning/execution-plan).
 
-## Older accounts: Create Draft Transaction
+## What creating orders doesn't do
 
-**Where:** Transactions → **Create Draft Transaction** (accounts without the new order screens).
+- **Import orders** doesn't read spreadsheets or CSV files. Use the agent for those.
+- **Duplicate order** doesn't copy the reference, PO number or ERP numbers. The copy gets its own.
+- **New order** doesn't let you pick **In-house** or **Outsourced** for production. That comes from planning or your connected system.
+- Applying an order doesn't send it to your supplier. Download the PDF from the order's **Documents** tab, or, if your organization writes orders back to its ERP, Tether sends it there. See [NetSuite write-back](/integrations/netsuite-write-back).
 
-1. Click **Create Draft Transaction**.
-2. Under **Transaction Type**, choose **Buy New Inventory** (purchase from a supplier) or **Move Inventory** (transfer between locations).
-3. Choose the **Supplier** (for Buy) or **Source Location** (for Move), and the **Destination Location**.
-4. Click **Create Draft Transaction**. Then open the draft to add products, and submit it when ready.
+## Troubleshoot creating orders
 
-If your account shows **New order** instead, use the steps above.
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **New order** or **Import orders** button | You don't have `orders:edit`. | Ask your admin. |
+| No **Duplicate order** in the **⋯** menu | You don't have `orders:edit`, or one of the order's lines is of a kind the editor can't open. | Ask your admin, or create the order with **New order**. |
+| The date field says **First-stop arrival**, not **Expected arrival** | A line has a **Final destination** past its **Destination**. | Enter the day goods reach the first destination. Tether works out the final one. |
+| **Apply** shows a fresh preview | Someone else changed the order while you were editing. | Check the new preview, then apply again. |
+
+## Related to creating orders
+
+<CardGroup cols={2}>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Edit, close and archive an order once it exists
+  </Card>
+  <Card title="Order types" icon="tags" href="/transactions/types">
+    The four kinds and your own types like ITR
+  </Card>
+  <Card title="Purchase order grouping" icon="layer-group" href="/transactions/po-grouping">
+    How placed recommendations are cut into POs
+  </Card>
+  <Card title="Sales orders" icon="cart-shopping" href="/sales/orders">
+    Manual sales orders and Held by Tether
+  </Card>
+</CardGroup>

@@ -1,39 +1,44 @@
 ---
 title: Shipments
-description: "Where: Transactions → Shipments. Put PO lines on a container or other shipment, split a line across two shipments, move or take lines off, track a container's milestones, send a container to another warehouse (Change ship-to), see warehouse receipts that weren't posted, add freight and duty costs to landed cost, receive a shipment, and load a factory packing list (CI/PL) with the agent."
+description: "Transactions → Shipments: create a container or other shipment, put PO lines on it, split or move lines, track milestones, change a container's ship-to warehouse, add freight and duty to landed cost, receive a shipment, see warehouse receipts not posted, and load a packing list with the agent."
+keywords: ["container", "put PO on container", "track container", "change ship-to", "landed cost", "freight cost", "duty", "receive container", "packing list", "CI/PL", "receipts not posted", "LCL", "air shipment"]
+nav_path: "Transactions → Shipments"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Shipments
 
-A shipment is a container, LCL booking, air shipment or truck that carries lines from one or more orders. Shipments let you plan what goes on which container, track it, spread freight and duty across the goods, and receive everything on it at once.
+A shipment is a container, LCL booking, air shipment or truck that carries lines from one or more orders. On **Transactions → Shipments** you plan what goes on which container, track it, spread freight and duty across the goods, and receive everything on it at once. **Shipments** is only in the sidebar if your organization uses shipments. If you don't see it, ask Tether to turn it on.
 
-<Info>
-  **Where:** sidebar **Transactions** → **Shipments**. Only shown if your organization uses shipments. If you don't see it, ask Tether to turn it on.
-</Info>
+## What you can do on Shipments
 
-## The Shipments list
+- [Create a shipment](#create-a-shipment)
+- [Put PO lines on a container](#put-po-lines-on-a-container)
+- [Split a line across two shipments](#split-a-line-across-two-shipments)
+- [Send a container to another warehouse](#send-a-container-to-another-warehouse)
+- [Track a container's milestones](#track-a-containers-milestones)
+- [Add freight or duty to a shipment](#add-freight-or-duty-to-a-shipment)
+- [Receive a shipment](#receive-a-shipment)
+- [Find warehouse receipts that weren't posted](#find-warehouse-receipts-that-werent-posted)
+- [Load a factory packing list onto containers with the agent](#load-a-factory-packing-list-onto-containers-with-the-agent)
+- [Change shipment settings](#change-shipment-settings)
 
-**Where:** Transactions → Shipments.
+## Create a shipment
 
-Switch between **Shipments** (one row per shipment) and **Lines** (one row per order line on a shipment).
-- **Shipments** columns: **Shipment**, **CI number**, **Mode**, **Status**, **Ship to**, **Costs**, **Load date**, **Leaves**, **Delivery**, **Orders**, **Lines**, **CBM**, **Notes**. **Ship to** reads **Mixed** when lines still to arrive go to more than one warehouse.
-- **Lines** columns include **PO**, SKU, **Cartons**, **CBM**, **Shipment**, **Line ETA**, **Destination**, **Final destination** and **Ready date**.
-
-Search with **Search by number or CI**. If Settings → Shipments → **Search by SKU only** is on, the box searches by SKU instead.
-
-## How do I create a shipment?
-
-**Where:** Transactions → Shipments → **New shipment**.
+**Transactions → Shipments → New shipment.**
 
 1. Click **New shipment**. Everything is optional. Leave the number blank and it reads SHP-nnn.
 2. Choose **Mode**: **Container (FCL)**, **LCL (shared container)**, **Air** or **Truck / LTL**.
-3. Fill the number (**Container #**, **House B/L #**, **Air waybill #** or **PRO or B/L #**), **Size**, **CI number** and **Status**.
-4. Set dates: **Loads**, **At port** and **Delivery**. The lines' expected arrival follows **Delivery**.
+3. Fill in the number (**Container #**, **House B/L #**, **Air waybill #** or **PRO or B/L #**), **Size**, **CI number** and **Status**.
+4. Set the dates: **Loads**, **At port** and **Delivery**.
 5. Click **Create**, or **Create and add** to go straight to adding lines.
 
-## How do I put PO lines on a container?
+The shipment appears on the list. The expected arrival of lines you put on it follows its **Delivery** date.
 
-**Where:** the shipment → **Add lines**. Or the order page → **Lines** → **Put on shipment**.
+## Put PO lines on a container
+
+**Transactions → Shipments → the shipment → Add lines**, or the order → **Lines** tab → **Put on shipment**.
 
 From the shipment:
 1. Open the shipment and click **Add lines**.
@@ -45,88 +50,84 @@ From the order:
 1. On the order's **Lines** tab, click **Put on shipment** on a line.
 2. Pick the **Shipment**, or **A new shipment (fill in its details later)**, then the **Mode** and quantity.
 
-Loading less than the line's open quantity splits the line. The rest stays open for another shipment. Set a container **Size** to see how full it is.
+The lines are on the shipment. Loading less than a line's open quantity splits the line, and the rest stays open for another shipment. Set a container **Size** to see how full it is.
 
-## How do I split a line across two shipments?
+## Split a line across two shipments
 
-**Where:** the shipment → the line → **Split**.
+**Transactions → Shipments → the shipment → the line → Split.**
 
-Enter **Quantity to split off**, choose whether it **Comes off this shipment** or **Goes on a new shipment** (and the **Mode of the new shipment**), and confirm. Other line actions:
+1. Enter **Quantity to split off**.
+2. Choose whether it **Comes off this shipment** or **Goes on a new shipment** (and the **Mode of the new shipment**).
+3. Confirm.
+
+The line is now two lines. Other line actions on a shipment:
 - **Move**: pick another shipment for the line.
 - **Take off**: removes the line from the shipment when you click **Save load**. It stays open on its order.
 - **Final destination**: where the goods go after the first destination. It defaults to **Same as destination**.
 
-## How do I send a container to another warehouse?
+## Send a container to another warehouse
 
-**Where:** Transactions → Shipments → the shipment → **Change ship-to**.
+**Transactions → Shipments → the shipment → Change ship-to.** You need `orders:edit`.
 
-1. Open the shipment and click **Change ship-to**.
-2. Pick the new warehouse. Tether lists which lines move and which stay.
+1. Open the shipment and click **Change ship-to**. The button only shows while something is still to arrive.
+2. Pick the new warehouse. Tether lists which lines move and which stay, with the reason under each line that stays.
 3. Click **Change ship-to** to confirm.
 
 Every line that moves now arrives at the new warehouse, so receiving and on-order quantities follow. Each order records the change. A PO you already printed doesn't change, so reprint it if the supplier needs the new address.
 
-You need permission to edit orders (`orders:edit`). The button only shows while something is still to arrive. If it's greyed out, save or cancel your unsaved load changes first.
+A line stays where it was when everything on it has arrived or it was closed, when part of it has arrived (split what's still to come onto its own line, then change the ship-to again), when the supplier has already billed it, or when its goods have been dispatched or go on from its destination.
 
-## Why do some lines stay when I change ship-to?
+## Track a container's milestones
 
-**Where:** the shipment → **Change ship-to** → the preview.
+**Transactions → Shipments → the shipment → Edit → Status and dates.**
 
-The preview gives the reason under each line that stays:
-- Everything on it has arrived, or it was closed.
-- Part of it has arrived. Split what's still to come onto its own line, then change the ship-to again.
-- The supplier has already billed it.
-- Its goods have been dispatched, or go on from its destination.
+1. Update the **Status** as the shipment moves:
+   - **Container (FCL)**: Planned → Loaded → Sailed → At port
+   - **LCL**: Booked → Loaded → Sailed → At port
+   - **Air**: Booked → Departed → Landed
+   - **Truck**: Booked → Picked up
 
-## How do I track a container?
+   Then **In transit** and **Received**.
+2. Keep **Loads**, **At port** and **Delivery** current.
 
-**Where:** the shipment → **Edit** → **Status** and dates.
+The lines' expected arrival follows **Delivery**. On the Receiving tab, lines whose own ETA differs from their shipment are flagged.
 
-Update the **Status** as the shipment moves:
-- **Container (FCL)**: Planned → Loaded → Sailed → At port
-- **LCL**: Booked → Loaded → Sailed → At port
-- **Air**: Booked → Departed → Landed
-- **Truck**: Booked → Picked up
+## Add freight or duty to a shipment
 
-Then **In transit** and **Received**. Keep **Loads**, **At port** and **Delivery** current, since the lines' expected arrival follows **Delivery**. On the Receiving tab, lines whose own ETA differs from their shipment are flagged.
-
-If Settings → **Shipments** → **Orders follow shipment status** is on, orders read **In transit** or **Part in transit** once their shipment has left.
-
-## How do I add freight or duty to a shipment?
-
-**Where:** the shipment → **Costs** → **Add a cost**.
+**Transactions → Shipments → the shipment → Costs → Add a cost.**
 
 1. Click **Add a cost**. Choose the type: **Freight**, **Duty**, **Insurance**, **Handling** or **Other**.
 2. Enter **Name**, **Amount** and **Currency**.
 3. Choose how to **Spread** it across the lines: **By units**, **By CBM**, **By value** or **By weight**.
-4. Click **Post to landed cost** to add it to the goods' landed cost. **Re-post** updates a posted cost, and **Undo the posting?** takes it back out.
+4. Click **Post to landed cost**.
 
-## How do I receive a shipment?
+The cost is added to the goods' landed cost. **Re-post** updates a posted cost, and **Undo the posting?** takes it back out.
 
-**Where:** the shipment → **Receive shipment**.
+## Receive a shipment
+
+**Transactions → Shipments → the shipment → Receive shipment.**
 
 1. Click **Receive shipment**. There's one receipt per order on the shipment.
 2. For each line, check **Received now**. Set a line to 0 to leave it open on the shipment.
 3. Set **Receive at**, any **Lots**, and **Arrived on**, then post.
 
-Single lines can also be received from Transactions → **Receiving**. See [Receiving](/transactions/receiving).
+The stock is added at **Receive at**, and each order's received quantities update. Single lines can also be received from Transactions → **Receiving**. See [Receiving](/transactions/receiving).
 
-## The warehouse received my PO. Why does it still show open?
+## Find warehouse receipts that weren't posted
 
-**Where:** Transactions → Shipments → **Receipts not posted**.
+**Transactions → Shipments → Receipts not posted.**
 
-If your warehouse sends its receipts to Tether, some can be kept off the order. **Receipts not posted** lists them. Search by receipt, SKU or the number the receipt named. The columns include:
-- **Receipt**: the warehouse's own number for it.
-- **Counted**: the units the warehouse counted.
-- **It named**: the PO or container number on the receipt.
-- **Why not posted**: see the next section.
-- **Still posted**: units this receipt added earlier that still count as received.
+If your warehouse sends its receipts to Tether, some can be kept off the order. **Receipts not posted** lists them. Search by receipt, SKU or the number the receipt named.
 
-You can't change anything on this page. If the receipt isn't listed, record it yourself in [Receiving](/transactions/receiving) or ask Tether to check the warehouse's feed.
+| Column | What it shows |
+|---|---|
+| **Receipt** | The warehouse's own number for it. |
+| **Counted** | The units the warehouse counted. |
+| **It named** | The PO or container number on the receipt. |
+| **Why not posted** | Why Tether kept it off the order. |
+| **Still posted** | Units this receipt added earlier that still count as received. |
 
-## What does "Why not posted" mean on a receipt, and how do I fix it?
-
-**Where:** Transactions → Shipments → **Receipts not posted** → **Why not posted**.
+What each **Why not posted** reason means:
 
 | Why not posted | What to do |
 |---|---|
@@ -137,25 +138,64 @@ You can't change anything on this page. If the receipt isn't listed, record it y
 | **Another source counted this line** | Nothing. The goods are already counted from another system. |
 | **Its order is one Tether shows completed** | Check what that order already received, so the goods aren't counted twice. |
 
-## What are receipt holds on a shipment?
+## Load a factory packing list onto containers with the agent
 
-**Where:** the shipment → **Lines** → **Receipt holds**.
+**The in-app agent chat.** Attach the CI/PL file.
 
-The **Receipt holds** column only shows when a line has one. It marks a difference between what was counted and what was expected, for example **24 over · held** or **40 short · held**. Once settled, it reads **released**.
+1. Upload the factory's commercial invoice / packing list in the agent chat.
+2. Ask, for example, "Load this packing list onto containers."
+3. The agent finds the saved import template that matches the file, and shows what it would load onto which containers. It asks you about anything the template doesn't cover. Confirm.
 
-## Can the agent load a factory packing list onto containers?
+The lines are loaded onto the containers. The first time, the agent can build a template from a sample file. If you don't have permission to approve templates, the new one is saved as a draft until someone approves it.
 
-**Where:** the in-app agent chat. Attach the CI/PL file.
+## Change shipment settings
 
-Yes. Upload the factory's commercial invoice / packing list and ask, for example, "Load this packing list onto containers." The agent:
-- finds the saved import template that matches the file
-- shows what it would load onto which containers, and asks before applying
-- asks you when the file has something the template doesn't cover
+**Settings → Shipments.** You need `orders:edit`. Only shown if your organization uses shipments.
 
-The first time, it can build a template from a sample file. If you don't have permission to approve templates, the new one is saved as a draft until someone approves it.
+1. Turn on **Orders follow shipment status** to have orders read **In transit** or **Part in transit** once their shipment has left. Receipts still decide **Part received** and **Received**.
+2. Turn on **Search by SKU only** to have the Shipments search box search SKUs instead of numbers.
 
-## Shipment settings
+## Shipments reference
 
-**Where:** Settings → **Shipments**. You need permission to edit orders.
-- **Orders follow shipment status**: orders read **In transit** or **Part in transit** once their shipment has left. Receipts still decide **Part received** and **Received**.
-- **Search by SKU only**: the Shipments search box searches SKUs.
+**Transactions → Shipments.**
+
+Switch between **Shipments** (one row per shipment) and **Lines** (one row per order line on a shipment).
+
+| View | Columns |
+|---|---|
+| **Shipments** | **Shipment**, **CI number**, **Mode**, **Status**, **Ship to**, **Costs**, **Load date**, **Leaves**, **Delivery**, **Orders**, **Lines**, **CBM**, **Notes**. **Ship to** reads **Mixed** when lines still to arrive go to more than one warehouse. |
+| **Lines** | **PO**, SKU, **Cartons**, **CBM**, **Shipment**, **Line ETA**, **Destination**, **Final destination**, **Ready date**, and **Receipt holds** when a line has one. |
+
+Search with **Search by number or CI**. **Receipt holds** marks a difference between what was counted and what was expected, for example **24 over · held** or **40 short · held**. Once settled, it reads **released**.
+
+## What Shipments doesn't do
+
+- Changing a shipment's status doesn't receive its goods. Use **Receive shipment**.
+- **Change ship-to** doesn't change a PO you already printed or sent. Reprint it.
+- **Receipts not posted** is read-only. You can't post a receipt from it. Record it in [Receiving](/transactions/receiving), or ask Tether to check the warehouse's feed.
+
+## Troubleshoot Shipments
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Shipments** in the sidebar | Your organization doesn't use shipments. | Ask Tether to turn it on. |
+| **Change ship-to** is greyed out | You have unsaved load changes. | Click **Save load** or cancel your changes first. |
+| **Change ship-to** is missing | Nothing on the shipment is still to arrive, or you don't have `orders:edit`. | Nothing to change, or ask your admin. |
+| The warehouse received my PO, but it still shows open | The receipt was kept off the order. | Check **Receipts not posted** and its **Why not posted**. |
+
+## Related to Shipments
+
+<CardGroup cols={2}>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Receive single lines
+  </Card>
+  <Card title="Document templates" icon="file-pdf" href="/administration/document-templates">
+    POs that print one page per shipment
+  </Card>
+  <Card title="Order lifecycle" icon="diagram-project" href="/transactions/workflow">
+    In transit and other order statuses
+  </Card>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Put a line on a shipment from its order
+  </Card>
+</CardGroup>

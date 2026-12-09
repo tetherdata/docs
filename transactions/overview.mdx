@@ -1,103 +1,149 @@
 ---
-title: Transactions overview
-description: "Where: sidebar Transactions → Transactions. The list of purchase orders, transfers, production orders and sales orders: view tabs (Transactions, Drafts, Case files, Receiving, Line Items, Timeline), New order / Import orders / Report production, filters (Status incl. Received, Kind, Type, Source, Destination, dates), case files and review lists."
+title: Transactions
+description: "Transactions → Transactions lists purchase orders, transfers, production orders and sales orders. Find open POs, filter by status, see arrivals on the Timeline, file orders in case files, use review lists, and open New order, Import orders or Report production."
+keywords: ["orders list", "open purchase orders", "find a PO", "transactions page", "line items", "case files", "review lists", "timeline of arrivals", "where are my orders"]
+nav_path: "Transactions → Transactions"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Transactions overview
+# Transactions
 
-A transaction (order) is any planned or actual movement of stock: a **purchase** from a supplier, a **transfer** between your locations, a **production** run, or a **sale**. The **Transactions** page lists them all and is where you create, receive and track orders.
+A transaction (order) is any planned or actual movement of stock: a **purchase** from a supplier, a **transfer** between your locations, a **production** run, or a **sale**. The **Transactions** page, at **Transactions → Transactions** in the sidebar, lists them all and is where you create, receive and track orders. Your organization may show this page under another name.
 
-## The Transactions page
+## What you can do on Transactions
 
-**Where:** sidebar **Transactions** → **Transactions**.
+- [Find open purchase orders on Transactions](#find-open-purchase-orders-on-transactions)
+- [Transactions Line Items: line status vs order status](#transactions-line-items-line-status-vs-order-status)
+- [See arrivals over time on the Transactions Timeline](#see-arrivals-over-time-on-the-transactions-timeline)
+- [File orders together in a case file](#file-orders-together-in-a-case-file)
+- [Review recommendations together in a review list](#review-recommendations-together-in-a-review-list)
+- Create an order: [Creating orders](/transactions/creating). Receive one: [Receiving](/transactions/receiving). Record a run: [Report production](/transactions/report-production).
 
-The sidebar group **Transactions** holds:
-- **Transactions**: the order list (this page).
-- **Shipments**: containers and other shipments. Only shown if your organization uses shipments. See [Shipments](/transactions/shipments).
-- **Review lists**: only shown if your organization uses them. See [Review lists](#what-are-review-lists).
+## Find open purchase orders on Transactions
 
-### Header buttons
-
-What you see depends on your account:
-
-| Account | Buttons |
-|---|---|
-| Most accounts (new order screens) | **Report production**, **Import orders**, **New order** |
-| Older accounts | **Create Draft Transaction** |
-
-**New order** and **Import orders** need permission to edit orders (`orders:edit`). **Report production** needs permission to create or edit orders, and to receive and fulfill them (`orders:receive` and `orders:fulfill`). See [Creating orders](/transactions/creating) and [Report production](/transactions/report-production).
-
-### View tabs
-
-| Tab | What it shows | Who sees it |
-|---|---|---|
-| **Transactions** | One row per order. | Everyone |
-| **Drafts** | Orders saved with **Save draft** and not yet applied. | Accounts with the new order screens |
-| **Case files** | Groups of orders filed together. See below. | Accounts with the new order screens |
-| **Receiving** | Open lines waiting for stock, to receive against. See [Receiving](/transactions/receiving). | Users who can receive orders |
-| **Line Items** | One row per order line: SKU, quantity, source, destination, dates, status. | Everyone |
-| **Timeline** | Quantities arriving (or leaving) over time, by location or by SKU. | Everyone |
-
-Your organization can hide **Drafts**, **Case files** or **Receiving**. Users who can receive but not create orders see only the **Receiving** tab.
-
-## How do I see only open purchase orders?
-
-**Where:** Transactions → **Transactions** tab → filters **Kind** and **Status**.
+**Transactions → Transactions → Transactions tab → Kind and Status filters.**
 
 1. Set **Kind** to **Purchase**.
-2. Set **Status** to **In Progress**. The list starts filtered to **Draft** and **In Progress**; remove **Draft** to see only orders that are open.
+2. Set **Status** to **In Progress**. The list starts filtered to **Draft** and **In Progress**. Remove **Draft** to see only open orders.
 
-**Status** values: **Draft**, **In Progress**, **Received** (everything has arrived), **Completed**, **Archived**.
+The list then shows only purchase orders that are applied and still expecting goods. To narrow it further, use **Source** (the supplier), **Destination**, a SKU or SKU group, or the date filters.
 
-Other filters:
-- **Kind**: **Purchase**, **Transfer**, **Production**, **Sale**.
-- **Type**: your organization's own order types, such as "ITR". Only shown if you have any. See [Order types](/transactions/types).
-- **Source** and **Destination**: suppliers and locations.
-- SKU and SKU group.
-- Dates: **Start date**, **Completion date**, **Promised arrival**, **Closed**.
+## Transactions Line Items: line status vs order status
 
-Columns include **Name**, **Reference**, **Internal notes**, **Type**, **Status**, **Source**, **Destination**, **Value** and **Created by**. On accounts with the new order screens you also get **Lines**, **Ordered**, **Received** and **On order**.
+**Transactions → Transactions → Line Items tab.**
 
-## What's the difference between Status and Order status on Line Items?
+The **Line Items** tab has one row per order line. Its **Status** column is the line's own status: **On order**, **In transit**, **Part received**, **Received** or **Closed**. Its **Order status** column is the whole order's, such as **In Progress**. A line can read **Received** while its order is still **In Progress**, because other lines are still open.
 
-**Where:** Transactions → **Line Items** tab.
+## See arrivals over time on the Transactions Timeline
 
-On accounts with the new order screens, **Status** is the line's own: **On order**, **In transit**, **Part received**, **Received** or **Closed**. **Order status** is the whole order's, such as **In Progress**. A line can be **Received** while its order is still **In Progress**. Older accounts have one **Status** column, the order's.
+**Transactions → Transactions → Timeline tab.**
 
-## Where do I receive a shipment?
+The **Timeline** tab pivots order quantities over time, so you can see what lands when.
 
-**Where:** Transactions → **Receiving** tab, or the order page → **Report a receipt**.
+1. Use the toggle to show rows by location or by SKU.
+2. Set **Date range** to the window you want.
+3. In **Table settings**, choose **Measure** (**Units** or **Value**), **Anchor** (**Arrival** or **Departure**) and **Granularity** (**Day**, **Week** or **Month**). **Group by**, **Filters** and **Export** are there too.
 
-See [Receiving](/transactions/receiving). If your organization uses shipments, you can also receive a whole container from **Transactions → Shipments**. See [Shipments](/transactions/shipments#how-do-i-receive-a-shipment).
+## File orders together in a case file
 
-## What's the Timeline view on Transactions?
+**Transactions → Transactions → Case files tab**, or the **Case file** card on an order's **Overview** tab. Only shown if your organization uses case files.
 
-**Where:** Transactions → **Timeline** tab.
+A case file groups orders that belong together, for example a PO and the transfer that moves its goods on. Adding an order to a case file, or removing it, is filing only. It never moves stock.
 
-**Timeline** pivots order quantities over time so you can see what lands when. Use the toggle to show rows by location or by SKU. In **Table settings** you can choose:
-- **Measure**: **Units** or **Value**.
-- **Anchor**: **Arrival** or **Departure**.
-- **Granularity**: **Day**, **Week** or **Month**.
-- **Group by**, **Filters** and **Export**.
-
-Use **Date range** to set the window.
-
-## What are case files?
-
-**Where:** Transactions → **Case files** tab. Also the **Case file** card on an order's **Overview** tab.
-
-A case file groups orders that belong together, for example a PO and the transfer that moves its goods on. Adding an order to a case file or removing it is filing only. It never moves stock.
-- The tab lists **Reference**, **Intent**, **Orders**, **Last computed status** and the opened, closed or archived date.
-- Click **Check live** to recompute the status from current stock movements.
+- The **Case files** tab lists **Reference**, **Intent**, **Orders**, **Last computed status** and the opened, closed or archived date.
+- Click **Check live** to recompute a case file's status from current stock movements.
 - Search with **Search by reference or intent…**.
 - An archived case file is kept as a read-only record.
 
-## What are review lists?
+Imported orders can be filed into case files automatically. That is set in **Settings → Order Grouping** ("Control whether imported orders are automatically collected into a case file"). It doesn't change how purchase orders are cut. For that, see [Purchase order grouping](/transactions/po-grouping).
 
-**Where:** Transactions → **Review lists**. Only shown if your organization uses them.
+## Review recommendations together in a review list
 
-A review list is a shared, versioned page of recommendations for your team to look over together. Each list has a **Version** and a **Notes** panel, where you can comment on one recommendation (**This recommendation**) or on the whole review (**This review as a whole**). Use **Filter by tag** to find lists, and **New review list** to start one (give it a **Name** and **Tags**). Tether publishes the versions. If a banner says "This version is newer than the one customers see", you're looking at a draft.
+**Transactions → Review lists.** Only shown if your organization uses review lists. If you don't see it, ask Tether to turn it on.
 
-## Opening an order
+A review list is a shared, versioned page of recommendations for your team to look over together.
 
-Click any row to open the order. Most accounts get the order page with **Overview**, **Lines**, **Activity**, **Documents** and **Terms** tabs. Older accounts get the step-based page. See [The order page](/transactions/detail-view).
+1. Use **Filter by tag** to find a list, or click **New review list** and give it a **Name** and **Tags**.
+2. Open the list. It shows its **Version** and a **Notes** panel.
+3. In **Notes**, comment on one recommendation (**This recommendation**) or on the whole review (**This review as a whole**).
+
+Tether publishes the versions. If a banner says "This version is newer than the one customers see", you're looking at a draft.
+
+## Transactions reference
+
+**Transactions → Transactions.**
+
+The sidebar group **Transactions** holds:
+
+| Entry | What it is |
+|---|---|
+| **Transactions** | The order list on this page. |
+| **Shipments** | Containers and other shipments. Only shown if your organization uses shipments. See [Shipments](/transactions/shipments). |
+| **Review lists** | Shared review pages. Only shown if your organization uses them. |
+
+Header buttons on **Transactions → Transactions**:
+
+| Button | What it opens | You need |
+|---|---|---|
+| **New order** | The order editor. See [Creating orders](/transactions/creating). | `orders:edit` |
+| **Import orders** | The **Import order** page, for one order as a JSON document. | `orders:edit` |
+| **Report production** | Report production. See [Report production](/transactions/report-production). | `orders:receive` and `orders:fulfill`, plus `orders:edit` or `transactions:write` |
+
+View tabs on **Transactions → Transactions**:
+
+| Tab | What it shows | Who sees it |
+|---|---|---|
+| **Transactions** | One row per order. | Everyone who can see orders |
+| **Drafts** | Orders saved with **Save draft** and not yet applied. | If your organization uses drafts |
+| **Case files** | Groups of orders filed together. | If your organization uses case files |
+| **Receiving** | Open lines waiting for stock. See [Receiving](/transactions/receiving). | Users who can receive orders (`orders:receive`) |
+| **Line Items** | One row per order line: SKU, quantity, source, destination, dates, status. | Everyone who can see orders |
+| **Timeline** | Quantities arriving or leaving over time, by location or by SKU. | Everyone who can see orders |
+
+Users who can receive orders but can't create or edit them see only the **Receiving** tab.
+
+Filters on the **Transactions** tab:
+
+| Filter | Values |
+|---|---|
+| **Status** | **Draft**, **In Progress**, **Received** (everything has arrived), **Completed**, **Archived**. See [Order lifecycle](/transactions/workflow). |
+| **Kind** | **Purchase**, **Transfer**, **Production**, **Sale**. |
+| **Type** | Your organization's own order types, such as "ITR". Only shown if you have any. See [Order types](/transactions/types). |
+| **Source**, **Destination** | Suppliers and locations. |
+| SKU, SKU group | One SKU or a SKU group. |
+| Dates | **Start date**, **Completion date**, **Promised arrival**, **Closed**. |
+
+Columns on the **Transactions** tab include **Name**, **Reference**, **Internal notes**, **Type**, **Status**, **Source**, **Destination**, **Value**, **Created by**, **Lines**, **Ordered**, **Received** and **On order**. Click any row to open [the order page](/transactions/detail-view).
+
+## What Transactions doesn't do
+
+- **Import orders** doesn't read spreadsheets or CSV files. It takes one order as a JSON document. To load purchase orders from a spreadsheet, attach it in the in-app agent chat. See [Creating orders](/transactions/creating).
+- **Settings → Order Grouping** doesn't change how purchase orders are cut or which lines share a PO. It only files imported orders into case files. PO grouping is set on each supplier's page. See [Purchase order grouping](/transactions/po-grouping).
+- Tether doesn't send payments to suppliers. It records them on the order. See [Payments on purchase orders](/transactions/payments).
+
+## Troubleshoot Transactions
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The header shows **Create Draft Transaction** instead of **New order** | Your organization is still on the older order screens, which these pages don't cover. | Email help@tetherdata.io to ask about moving to the current order screens. |
+| No **New order** or **Import orders** button | You don't have `orders:edit`. | Ask your admin for permission to edit orders. |
+| Transactions opens on **Receiving** and shows no other tab | You can receive orders but can't create or edit them. | Ask your admin for `orders:edit` if you need the other tabs. |
+| An open PO is missing from the list | The list starts filtered to **Draft** and **In Progress**, and the order is **Received** or **Completed**. | Change the **Status** filter. |
+
+## Related to Transactions
+
+<CardGroup cols={2}>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Edit, close, reopen and archive one order
+  </Card>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Receive purchase orders and transfers
+  </Card>
+  <Card title="Shipments" icon="ship" href="/transactions/shipments">
+    Put PO lines on containers and track them
+  </Card>
+  <Card title="Sales orders" icon="cart-shopping" href="/sales/orders">
+    Sales orders and why Tether holds them
+  </Card>
+</CardGroup>
