@@ -1,27 +1,43 @@
 ---
-title: Lots and lot tracking
-description: "Where do I see lot balances and expiry dates? How do I put a lot on hold, change its expiry, assign stock to a lot, or find which customers got a lot (recall)? Where: Inventory → Lots (On-hand, Allocations, Attributes) and a lot's Lot Details page. Lots appear only when lot tracking is turned on for your org."
-sidebarTitle: Lots
+title: "Lots and lot tracking"
+sidebarTitle: "Lots"
+description: "Inventory → Lots: see lot balances and expiry dates, put a lot on hold, change its expiry, create a lot, assign unassigned stock, and trace which customers got a lot (recall). Shows only when lot tracking is on for your organization."
+keywords: ["lots", "batches", "lot balances", "expiry date", "best by", "FEFO", "put a lot on hold", "recall", "which customers got a lot", "trace a lot", "unassigned inventory", "below zero with no lot", "locations that don't report lots", "hold lots for an order", "sent orders still need these units"]
+nav_path: "Inventory → Lots"
+applies_to: "feature:lot-tracking; permission:inventory:lots:read"
+last_verified: 2026-12-10
 ---
 
 # Lots and lot tracking
 
-A **lot** (also called a batch) is a quantity of one SKU that shares a code, an expiry date and a history. Tether keeps on-hand per lot, suggests which lot to ship first (FEFO, first expiry first out), and traces a lot forward to the customers who received it and back to what it was made from.
+A **lot** (also called a batch) is a quantity of one SKU that shares a code, an expiry date and a history. On **Inventory → Lots**, Tether keeps on hand per lot, suggests which lot to ship first (FEFO, first expiry first out), and traces a lot forward to the customers who received it and back to what it was made from.
 
-## Why don't I see Lots in my menu?
+## What you can do on Lots
 
-Where: sidebar → **Inventory** → **Lots**.
+- [Find Lots in your menu](#find-lots-in-your-menu)
+- [See lot balances and expiry dates](#see-lot-balances-and-expiry-dates)
+- [Fix stock the Lots page flags](#fix-stock-the-lots-page-flags)
+- [Put a lot on hold](#put-a-lot-on-hold)
+- [Change a lot's expiry date](#change-a-lots-expiry-date)
+- [Create a lot](#create-a-lot)
+- [Assign unassigned stock to a lot](#assign-unassigned-stock-to-a-lot)
+- [Move stock between lots and orders](#move-stock-between-lots-and-orders)
+- [Hold lots for a sales order](#hold-lots-for-a-sales-order)
+- [Trace which customers got a lot (recall)](#trace-which-customers-got-a-lot-recall)
+- [Find which lots a customer received](#find-which-lots-a-customer-received)
+- [Define lot attributes](#define-lot-attributes)
 
-Lot tracking is off by default. **Lots** appears in the sidebar only when:
+## Find Lots in your menu
 
-- lot tracking is turned on for your organization. If it isn't, ask Tether to turn it on; direct links to lot pages show "not found" until it is.
-- you have the `inventory:lots:read` permission. Creating lots, changing status or expiry, and the bulk actions also need `inventory:lots:write`.
+**Inventory → Lots.** Lot tracking is off by default. **Lots** shows in the sidebar only when lot tracking is turned on for your organization and you have `inventory:read`. If it isn't on, email help@tetherdata.io to turn it on.
+
+Opening the Lots pages also needs `inventory:lots:read`. Creating lots, changing status or expiry, and the bulk actions need `inventory:lots:write`.
 
 Once it's on, each lot-tracked SKU also gets a **Lots** tab on its SKU page (**Products** → **SKUs** → a SKU → **Lots**). To choose which SKUs are tracked, see [Lot tracking settings](/administration/lot-tracking).
 
-## Where do I see lot balances and expiry dates?
+## See lot balances and expiry dates
 
-Where: **Inventory** → **Lots** → **On-hand**.
+**Inventory → Lots → On-hand.**
 
 The Lots page has three views, switched at the top right: **On-hand**, **Allocations** and **Attributes**. **On-hand** lists every lot with stock:
 
@@ -36,11 +52,21 @@ The Lots page has three views, switched at the top right: **On-hand**, **Allocat
 | **On hand** | Units of this lot at this warehouse |
 | **Available** | On hand less what open orders have reserved |
 
-Each [lot attribute](#what-are-lot-attributes) your org defines adds its own column.
+Each [lot attribute](#define-lot-attributes) your organization defines adds its own column.
 
-## How do I put a lot on hold?
+## Fix stock the Lots page flags
 
-Where: **Inventory** → **Lots** → **On-hand** → the **⋯** menu at the end of the lot's row → **Hold**.
+**Inventory → Lots → On-hand.** Boxes at the top of the table flag stock that isn't lot-traceable:
+
+| Box | What it means | What to do |
+|-----|---------------|------------|
+| **Unassigned inventory** | Units at some positions aren't in a lot yet, for example stock on hand before tracking was turned on | Assign them; see [Assign unassigned stock to a lot](#assign-unassigned-stock-to-a-lot) |
+| **Below zero with no lot** | A SKU's on hand is below zero at a location, with no lot to take it from | Receive the stock into a lot, or correct the count |
+| **Locations that don't report lots** | Units sit at locations whose connected system doesn't send lots | Nothing to fix in Tether; those units show without a lot |
+
+## Put a lot on hold
+
+**Inventory → Lots → On-hand → ⋯** at the end of the lot's row **→ Hold**.
 
 | Menu item | Effect |
 |-----------|--------|
@@ -50,25 +76,23 @@ Where: **Inventory** → **Lots** → **On-hand** → the **⋯** menu at the en
 
 You can add a note when you change the status; it shows when you hover the status badge.
 
-## How do I change a lot's expiry date?
+## Change a lot's expiry date
 
-Where: **Inventory** → **Lots** → **On-hand** → **⋯** on the lot's row → **Edit expiry**.
+**Inventory → Lots → On-hand → ⋯** on the lot's row **→ Edit expiry**.
 
 Enter the new **Expiry date** and click **Save**.
 
-## How do I create a lot?
+## Create a lot
 
-Where: **Inventory** → **Lots** → **Create lot**.
+**Inventory → Lots → Create lot.**
 
 Enter the **SKU**, **Lot code**, **Expiry date**, **Production date** and an optional **Supplier lot reference**. Under **Opening on-hand (optional)** you can give a **Quantity** and **Warehouse** for stock already on the shelf. Click **Create lot**.
 
-<Note>
-  **Create lot** and **Assign lots** are hidden when your org keeps lots to production runs and receipts (Settings → Production → **Where lots come from**). Then lots can only be made by a production run or recorded at receipt.
-</Note>
+**Create lot** and **Assign lots** are hidden when your organization keeps lots to production runs and receipts (**Settings → Production → Where lots come from**). Then lots can only be made by a production run or recorded at receipt.
 
-## How do I assign stock to a lot?
+## Assign unassigned stock to a lot
 
-Where: **Inventory** → **Lots** → **Assign lots (N)**, or **Inventory** → **Dashboard** → right-click a cell → **Assign unassigned stock to a lot…**.
+**Inventory → Lots → Assign lots (N)**, or **Inventory → Dashboard** → right-click a cell **→ Assign unassigned stock to a lot…**.
 
 On-hand that arrived without a lot (for example before tracking was turned on) sits as **unassigned** stock. To give it a lot:
 
@@ -77,34 +101,34 @@ On-hand that arrived without a lot (for example before tracking was turned on) s
 
 To undo, use **⋯** → **Return to unassigned** on the lot's row.
 
-## Moving stock between lots and orders
+## Move stock between lots and orders
 
-Where: **Inventory** → **Lots** → **⋯** on a lot's row, or **Inventory** → **Lots** → **Allocations**.
+**Inventory → Lots → ⋯** on a lot's row, or **Inventory → Lots → Allocations**.
 
 - **Reallocate** (row menu) moves this lot's open order allocations to other lots.
 - **Allocations** lists every lot reservation on an order, filterable by status (**Open**, **Shipped**, **Released**), SKU and warehouse, and searchable by lot, order or SKU. Select rows and choose **Release**, **Reassign FEFO**, **Correct to lot...** or **Return to unassigned**.
 - **Adjust quantity** on a lot's details page adds or removes units with a reason such as **Discard**, **Retention sample** or **Count correction**.
 
-## Where do lots get entered?
+## Lots reference: where lots get entered
 
-Where: receiving a PO, transfer lines, production runs, and fulfilling a sales order.
-
-You record lots as stock moves:
+**Receiving a PO, transfer lines, production runs, and fulfilling a sales order.** You record lots as stock moves:
 
 - **Receiving** a purchase order: each received line takes one or more lot codes, expiry, and any lot attributes.
 - **Transfers**: lines are filled from lots by your org's transfer rule (**Oldest received first** or **Earliest expiry first**).
-- **Production runs**: inputs are drawn from lots; the output gets a new lot code by your [lot code format](/administration/lot-tracking#lot-code-format), or inherits the input's code.
+- **Production runs**: inputs are drawn from lots; the output gets a new lot code by your [lot code format](/administration/lot-tracking#set-the-default-lot-code-format), or inherits the input's code.
 - **Sales orders**: when you fulfill an order you choose its lots (FEFO lots are suggested). Lots chosen for an order are held for it and print on the pick list.
 
-## Why was this order held for lots?
+## Hold lots for a sales order
 
-Where: the sales order's lines and pick list; release in **Inventory** → **Lots** → **Allocations**.
+**Sales → Orders → an order → Hold lots.** Holding lots for an order sets them aside so nothing else takes them before it ships. Lots are also held when you choose them at fulfillment. The held lots show on the order's lines and on its pick list.
 
-When lots are chosen for a sales order at fulfillment, Tether holds those lots for that order so nothing else takes them before it ships. The held lots show on the order's lines and on its pick list. To free them, release the allocation in **Inventory** → **Lots** → **Allocations** (select the row → **Release**).
+Before saving, Tether checks orders already sent to the warehouse. If the hold would take units those orders still need, **Sent orders still need these units** lists each SKU's units short and the orders that need them. Click **Hold anyway** to save the hold, or **Cancel** to save nothing. If the check can't be made, it says **Couldn't check sent orders** and offers the same choice.
 
-## How do I find which customers got lot 24-117? (recall)
+To free held lots, release the allocation in **Inventory → Lots → Allocations** (select the row → **Release**).
 
-Where: **Inventory** → **Lots** → search or click the lot code → **Lot Details**.
+## Trace which customers got a lot (recall)
+
+**Inventory → Lots →** search or click the lot code **→ Lot Details.**
 
 The **Lot Details** page traces one lot:
 
@@ -116,19 +140,50 @@ The **Lot Details** page traces one lot:
 
 Click **Print report** for a printable recall report (status, expiry, on hand, associated lots, receiving, transfers and customer shipments), or **Export** for a CSV.
 
-## How do I find which lots a customer received?
+## Find which lots a customer received
 
-Where: **Inventory** → **Lots** → **Allocations**.
+**Inventory → Lots → Allocations.**
 
 Search by the order number, set status to **Shipped**, and read the lot on each line. Each lot's **Lot Details** → **Customer shipments** answers the reverse question.
 
-## What are lot attributes?
+## Define lot attributes
 
-Where: **Inventory** → **Lots** → **Attributes** → **New lot attribute**.
+**Inventory → Lots → Attributes → New lot attribute.**
 
 A lot attribute is something each lot records, like a floor color or a drain date. Give it a **Name**, choose what it **Holds** (**List**, **Text**, **Number** or **Date**; fixed once defined), add the **Values** for a list, and pick the SKU groups whose lots carry it. Those SKUs ask for it at receipt and show it on the lot and as a column on the On-hand view.
 
-## Related
+## Ask the agent about lots
 
-- [Lot tracking settings](/administration/lot-tracking): which SKUs are tracked, shelf life, lot code formats.
-- [Inventory counts](/inventory/counts): counts can record a lot per line.
+You can ask the in-app agent, for example:
+
+- "List the lots of SKU-1042 that expire this month."
+- "Trace lot 24-117: which customers got it and what was it made from?"
+- "Create lot 24-130 for SKU-1042, expiring 1 June, with 200 on hand at the East warehouse."
+- "Assign the unassigned SKU-1042 stock at the East warehouse to lot 24-130."
+- "Put lot 24-117 on hold" or "change lot 24-117's expiry to 30 May."
+- "Turn on lot tracking for the Sauces group and set a 180-day shelf life."
+
+Anything that changes a lot is shown to you first and waits for your approval.
+
+## What Lots doesn't do
+
+- Lots doesn't turn lot tracking on. Tether turns it on for your organization; then you choose the SKUs in [Lot tracking settings](/administration/lot-tracking).
+- Holding a lot doesn't stop an order already sent to the warehouse. Tether warns you, and **Hold anyway** holds it.
+- When your organization keeps lots to production runs and receipts, nobody can create or assign a lot by hand, whatever their role.
+
+## Troubleshoot Lots
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Lots** in the sidebar | Lot tracking isn't on for your organization, or you don't have `inventory:read` | Ask Tether to turn it on, or ask an administrator for the permission |
+| **Lots** is in the sidebar but the page won't open | You don't have `inventory:lots:read` | Ask an administrator |
+| No **Create lot** or **Assign lots** button | Lots are kept to production runs and receipts, or you don't have `inventory:lots:write` | Check **Settings → Production → Where lots come from** |
+| **Below zero with no lot** | On hand went below zero with no lot to draw from | Receive the stock into a lot, or correct the count |
+| **Sent orders still need these units** when holding lots | The hold takes units orders already at the warehouse need | **Cancel**, or **Hold anyway** and short those orders |
+
+## Related to Lots
+
+- [Lot tracking settings](/administration/lot-tracking): which SKUs are tracked, shelf life, lot code formats
+- [Inventory counts](/inventory/counts): counts can record a lot per line
+- [Inventory dashboard](/inventory/dashboard)
+- [Stock owners](/inventory/stock-owners)

@@ -1,15 +1,27 @@
 ---
-title: Inventory Adjustments
-description: "How do I fix an on-hand count? Who approves my inventory adjustment, and why was it rejected? Where: Inventory → Dashboard → right-click a position → Adjust on-hand…; Approvals and My requests tabs."
+title: "Inventory adjustments"
+sidebarTitle: "Adjustments"
+description: "Inventory → Dashboard → right-click a position → Adjust on-hand…: fix an on-hand figure with a signed change, see your requests and why one was turned down, and approve or reject others' adjustments."
+keywords: ["fix on hand", "adjust inventory", "inventory adjustment", "approve adjustment", "adjustment rejected", "my requests", "approvals tab", "damaged goods", "found stock"]
+nav_path: "Inventory → Dashboard → Adjust on-hand…"
+applies_to: "permission:inventory:adjust"
+last_verified: 2026-12-10
 ---
 
-# Inventory Adjustments
+# Inventory adjustments
 
 Adjustments are the audited way to correct a position's on-hand count — after a cycle count, damage, a found carton, or any other discrepancy between the shelf and the system. Adjustments are proposed as a **signed change**, and depending on your permissions they either apply immediately or wait in an approval queue.
 
-## How adjustments work
+## What you can do with adjustments
 
-You always enter the **difference** you found — for example `-2` or `+5` — never a replacement count. The change that eventually lands is your delta applied to whatever on-hand is at approval time. This matters because stock keeps moving while a proposal waits: an absolute count captured at proposal time would silently discard everything that sold in between.
+- [Propose an adjustment](#propose-an-adjustment)
+- [Check your adjustment requests](#check-your-adjustment-requests)
+- [Approve or reject an adjustment](#approve-or-reject-an-adjustment)
+- [Correct several positions at once](#adjustments-reference-other-ways-to-correct-on-hand)
+
+## Adjustments reference: how adjustments work
+
+**Inventory → Dashboard → Inventory** tab. You always enter the **difference** you found — for example `-2` or `+5` — never a replacement count. The change that eventually lands is your delta applied to whatever on-hand is at approval time. This matters because stock keeps moving while a proposal waits: an absolute count captured at proposal time would silently discard everything that sold in between.
 
 Who can do what:
 
@@ -20,9 +32,9 @@ Who can do what:
 
 See [Roles & Permissions](/roles-permissions) for how permissions are assigned.
 
-## Proposing an adjustment
+## Propose an adjustment
 
-Where: **Inventory** → **Dashboard** → **Inventory** tab → right-click a position → **Adjust on-hand…**.
+**Inventory → Dashboard → Inventory** tab → right-click a position → **Adjust on-hand…**.
 
 <Steps>
   <Step title="Open the adjustment dialog">
@@ -30,7 +42,7 @@ Where: **Inventory** → **Dashboard** → **Inventory** tab → right-click a p
   </Step>
 
   <Step title="Enter the change in on-hand">
-    Type a signed, non-zero delta such as `-2` or `+5`. Below the field, a preview shows the current on-hand and what it would become if applied now.
+    Type a signed, non-zero delta such as `-2` or `+5`. Under the field, a preview shows the current on-hand and what it would become if applied now.
 
     <Note>
       The preview is an estimate for orientation. The delta is re-applied against on-hand at approval time, so the final figure can differ if stock moves while the request waits.
@@ -45,16 +57,16 @@ Where: **Inventory** → **Dashboard** → **Inventory** tab → right-click a p
     Add a free-text note for context (for example, "water damage, back stockroom"). Set **When was this counted?** back if you counted earlier than now — the approver uses it to tell a miscount from stock that has since moved.
   </Step>
 
-  <Step title="Submit">
+  <Step title="Submit the adjustment">
     The submit button tells you what will happen:
     - **Apply adjustment** — you hold `inventory:approve`, so the change applies as soon as you submit it.
     - **Submit for approval** — the request goes to the approval queue. On-hand does not change until an approver resolves it.
   </Step>
 </Steps>
 
-## My requests tab
+## Check your adjustment requests
 
-Where: **Inventory** → **Dashboard** → **My requests** (needs `inventory:adjust`).
+**Inventory → Dashboard → My requests** (needs `inventory:adjust`).
 
 Users who can propose adjustments see a **My requests** tab on the Inventory Management page listing their own submissions, with:
 
@@ -67,62 +79,48 @@ Users who can propose adjustments see a **My requests** tab on the Inventory Man
 
 Statuses you may see: **Waiting for approval**, **Approved, applying**, **Applied**, **Turned down**, **Could not be applied**, and **Expired**.
 
-<Warning>
-  A rejected request never becomes an inventory change, so it appears nowhere in the [History feed](/inventory/history). The approver's note on the My requests tab is the only feedback you receive.
-</Warning>
+A rejected request never becomes an inventory change, so it appears nowhere in the [History feed](/inventory/history). The approver's note on the **My requests** tab is the only feedback you receive.
 
-## Approvals tab
+## Approve or reject an adjustment
 
-Where: **Inventory** → **Dashboard** → **Approvals** (needs `inventory:approve`).
+**Inventory → Dashboard → Approvals** (needs `inventory:approve`).
 
 Users with `inventory:approve` see an **Approvals** tab: the queue of adjustment requests waiting for a decision, newest first. Each row shows the SKU, the proposed change, **On hand now** and **After apply**, who requested it and when, the reason, any note, and when the count was taken.
 
-<Info>
-  **On hand now** and **After apply** are read live when you view the queue, not frozen at submission — the preview reflects the shelf as it stands at the moment of decision.
-</Info>
+**On hand now** and **After apply** are read live when you view the queue, not frozen at submission.
 
-### Approving
+### Approve an adjustment
 
 Click **Approve** to apply the request's delta to current on-hand. If current on-hand cannot be read, the Approve button is disabled and its tooltip explains that the effect of approving cannot be shown yet — approving without the numbers would be a blind decision.
 
-### Rejecting
+### Reject an adjustment
 
 Click **Reject** to turn a request down. A dialog asks for a note explaining the decision; on-hand is left untouched, and your note is the only feedback the requester sees, on their My requests tab. Rejecting stays available even when the on-hand preview fails, since it applies nothing.
 
-## Other ways to correct on-hand
+## Adjustments reference: other ways to correct on hand
 
-- **Several positions at once:** turn on **Edit quantities** in the Inventory grid's **Table Settings**, type the figures into **On Hand**, and click **Save Changes**. They go through the same approval flow. See [Inventory dashboard](/inventory/dashboard#how-do-i-edit-several-on-hand-quantities-at-once).
+**Inventory → Dashboard.**
+
+
+- **Several positions at once:** turn on **Edit quantities** in the Inventory grid's **Table Settings**, type the figures into **On Hand**, and click **Save Changes**. They go through the same approval flow. See [Inventory dashboard](/inventory/dashboard#edit-several-on-hand-quantities-at-once).
 - **A shelf count at one warehouse:** use the [Counts](/inventory/counts) tab. It compares what you counted to what the ledger held at the count time and posts the differences as adjustments dated to the count.
 
-## Best practices
+## What adjustments don't do
 
-<AccordionGroup>
-  <Accordion title="Report the difference, not the count">
-    Count the shelf, subtract what the system says, and enter that difference. Entering the shelf total as if it were a delta will double-count the position.
-  </Accordion>
+- An adjustment doesn't take a replacement count. Enter the difference, or the position is double-counted.
+- A request waiting for approval doesn't change on hand.
+- A rejected request doesn't show in [Inventory history](/inventory/history).
+- The dialog preview doesn't fix the result. The delta is applied to on hand at approval time.
 
-  <Accordion title="Set the count time honestly">
-    If the count happened this morning and you are submitting after lunch, set **When was this counted?** back. It is the approver's main tool for separating a genuine miscount from stock that moved after the count.
-  </Accordion>
+## Troubleshoot adjustments
 
-  <Accordion title="Write notes for the approver">
-    A reason code plus a one-line note ("found a carton behind the racking") resolves most requests without a follow-up conversation.
-  </Accordion>
-
-  <Accordion title="Always leave a rejection note">
-    Your note is the only thing the requester sees when a request is turned down. "Recount please" beats silence — without it, the requester learns nothing.
-  </Accordion>
-</AccordionGroup>
-
-## Troubleshooting
-
-### I don't see "Adjust on-hand…" in the context menu
+### No "Adjust on-hand…" in the right-click menu
 
 **Possible cause:** Proposing adjustments requires the `inventory:adjust` permission.
 
 **Solution:** Ask your administrator to review your role. See [Roles & Permissions](/roles-permissions).
 
-### The submit button is rejecting my entry
+### The adjustment won't submit
 
 **Possible causes:** The change must be a non-zero number (for example `-2` or `+5`), and a reason must be chosen before submitting.
 
@@ -140,19 +138,9 @@ Click **Reject** to turn a request down. A dialog asks for a note explaining the
 
 **Solution:** This is by design — the counted difference is preserved, not the projected total. Check the position in [History](/inventory/history) to see the surrounding changes.
 
-## Next Steps
+## Related to adjustments
 
-<CardGroup cols={2}>
-  <Card title="Inventory Management" icon="boxes-stacked" href="/inventory/dashboard">
-    Return to current stock levels
-  </Card>
-  <Card title="Inventory History" icon="clock-rotate-left" href="/inventory/history">
-    See applied adjustments in the change feed
-  </Card>
-  <Card title="Roles & Permissions" icon="user-shield" href="/roles-permissions">
-    Understand who can propose and approve
-  </Card>
-  <Card title="Transactions" icon="file-invoice" href="/transactions/overview">
-    Move stock with orders instead of adjustments
-  </Card>
-</CardGroup>
+- [Inventory Management](/inventory/dashboard)
+- [Inventory History](/inventory/history)
+- [Roles & Permissions](/roles-permissions)
+- [Transactions](/transactions/overview)

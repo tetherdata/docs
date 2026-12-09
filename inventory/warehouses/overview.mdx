@@ -1,25 +1,35 @@
 ---
-title: Warehouses Overview
-description: "How do I add a new warehouse? Where did the Warehouses page go? How do I see transactions for one warehouse? Where: Inventory → Warehouses (older setup) or Supply Chain → Locations (newer setup)."
+title: "Warehouses overview"
+sidebarTitle: "Warehouses"
+description: "Inventory → Locations (the older warehouse list, if your organization still has it) or Supply Chain → Locations: find your warehouses, add one, read a warehouse's page and see its transactions."
+keywords: ["warehouses page missing", "where did warehouses go", "add a warehouse", "new warehouse", "warehouse transactions", "externally managed", "3PL", "warehouse settings"]
+nav_path: "Inventory → Locations"
+applies_to: "permission:legacy_catalog:read"
+last_verified: 2026-12-10
 ---
 
-# Warehouses Overview
+# Warehouses overview
 
 Warehouses are the physical locations where your inventory is stored. In Tether, warehouses are essential for tracking stock levels, planning replenishment, and managing transfers.
 
-## Where did the Warehouses page go?
+## What you can do with warehouses
 
-Where: **Supply Chain** → **Locations** (newer setup) or **Inventory** → **Warehouses** (older setup).
+- [Find your warehouses](#find-your-warehouses)
+- [Add a warehouse](#add-a-warehouse)
+- [Read a warehouse's page](#warehouses-reference-a-warehouses-page)
+- [See transactions for one warehouse](#see-transactions-for-one-warehouse)
+- [Set transit lead times between warehouses](/inventory/warehouses/lead-times#set-transit-days-on-the-older-warehouses-page)
 
-<Note>
-  **If your sidebar shows Supply Chain → Locations, manage warehouses there.** On that setup a warehouse is a location with the **Storage** capability, the Warehouses entry is gone from the sidebar, and old warehouse links open the matching location. See [Locations](/supply-chain/locations).
-</Note>
+## Find your warehouses
 
-The rest of this page covers the older Warehouses pages. There the sidebar entry under **Inventory** uses your org's word for a warehouse; by default it reads **Locations**, so it may say **Inventory** → **Locations** rather than **Inventory** → **Warehouses**.
+**Inventory → Locations**, or **Supply Chain → Locations**. The older warehouse list sits under **Inventory** and uses your organization's word for a warehouse; by default it reads **Locations**, so it may say **Inventory → Locations** rather than **Inventory → Warehouses**.
 
-## What is a Warehouse?
+- **There's no warehouse list under Inventory in your sidebar:** your organization manages warehouses on **Supply Chain → Locations**. A warehouse is a location with the **Storage** capability, and old warehouse links open the matching location. See [Locations](/supply-chain/locations).
+- **The warehouse list is under Inventory:** the rest of this page covers those pages.
 
-A warehouse represents any location that holds inventory:
+## Warehouses reference: what a warehouse is
+
+**Inventory → Locations.** A warehouse represents any location that holds inventory:
 
 - Distribution centers
 - Retail stores
@@ -27,11 +37,11 @@ A warehouse represents any location that holds inventory:
 - Manufacturing plants
 - Fulfillment centers
 
-## The Warehouses Dashboard
+## Warehouses reference: the warehouse list
 
-Where: **Inventory** → **Warehouses** (or your org's word for it).
+**Inventory → Locations** (or your organization's word for it).
 
-### Dashboard Features
+### Warehouse list features
 
 | Feature | Description |
 |---------|-------------|
@@ -39,20 +49,20 @@ Where: **Inventory** → **Warehouses** (or your org's word for it).
 | **Search** | Find warehouses by name or code |
 | **New Warehouse** | Add new warehouses |
 
-## How do I add a new warehouse?
+## Add a warehouse
 
-Where: **Inventory** → **Warehouses** → **New Warehouse**. On the Locations setup, use **Supply Chain** → **Locations** → **+ Location** and tick **Storage** instead.
+**Inventory → Locations → New Warehouse.** If your organization manages warehouses on Locations, use **Supply Chain → Locations → + Location** and tick **Storage** instead.
 
 <Steps>
-  <Step title="Navigate to Warehouses">
-    Go to **Inventory** → **Warehouses**
+  <Step title="Open the warehouse list">
+    Go to **Inventory → Locations** (or your organization's word for warehouses).
   </Step>
 
-  <Step title="Click New Warehouse">
+  <Step title="Start a new warehouse">
     Click the **New Warehouse** button
   </Step>
 
-  <Step title="Enter Warehouse Information">
+  <Step title="Enter the warehouse details">
     | Field | Required | Description |
     |-------|----------|-------------|
     | **Warehouse Code** | Yes | Short identifier (2-10 characters, letters, numbers, and underscores only) |
@@ -62,20 +72,17 @@ Where: **Inventory** → **Warehouses** → **New Warehouse**. On the Locations 
     | **Contact Information** | No | Phone, email, or other contact details |
   </Step>
 
-  <Step title="Save">
-    Click **Create Warehouse** to create the warehouse
+  <Step title="Create the warehouse">
+    Click **Create Warehouse**.
   </Step>
 </Steps>
 
-<Tip>
-  Use clear, consistent naming. "NYC-01" is better than "Warehouse 1" when you have multiple locations.
-</Tip>
 
-## Warehouse Detail View
+## Warehouses reference: a warehouse's page
 
-Click on a warehouse to open its detail page. The tabs are **Overview**, **Inventory**, **Transactions**, **History**, **SKU Assignments** and **Settings**.
+**Inventory → Locations → a warehouse.** Click a warehouse to open its detail page. The tabs are **Overview**, **Inventory**, **Transactions**, **History**, **SKU Assignments** and **Settings**.
 
-### Overview Tab
+### Warehouse Overview tab
 
 The Overview tab displays basic warehouse information and lead time settings.
 
@@ -94,7 +101,7 @@ The Overview tab displays basic warehouse information and lead time settings.
 
 **Lead time settings** are also displayed in the Overview tab, showing transit lead times from this warehouse to other warehouses. See [Lead Time Configuration](/inventory/warehouses/lead-times) for details.
 
-### Inventory Tab
+### Warehouse Inventory tab
 
 View inventory at this warehouse:
 
@@ -103,9 +110,21 @@ View inventory at this warehouse:
 - Health status indicators
 - Quick filters
 
-### How do I see transactions for one warehouse?
+### Warehouse History tab
 
-Where: **Inventory** → **Warehouses** → a warehouse → **Transactions** tab (on the Locations setup: **Supply Chain** → **Locations** → the location → **Transactions**).
+Inventory changes at this warehouse, from the same change feed as [Inventory history](/inventory/history).
+
+### Warehouse SKU Assignments tab
+
+Configure SKU-warehouse assignments for this warehouse. This determines which SKUs are tracked and managed at this location.
+
+### Warehouse Settings tab
+
+Configure inventory and forecast settings specific to this warehouse, including safety stock levels, reorder points, and the **Max days** coverage cap.
+
+## See transactions for one warehouse
+
+**Inventory → Locations → a warehouse → Transactions** tab. If your organization manages warehouses on Locations: **Supply Chain → Locations → the location → Transactions**.
 
 Transaction history for this warehouse:
 
@@ -114,42 +133,28 @@ Transaction history for this warehouse:
 - Recent activity
 - Pending transactions
 
-### History Tab
+## Warehouses reference: externally managed
 
-Inventory changes at this warehouse, from the same change feed as [Inventory history](/inventory/history).
-
-### SKU Assignments Tab
-
-Configure SKU-warehouse assignments for this warehouse. This determines which SKUs are tracked and managed at this location.
-
-### Settings Tab
-
-Configure inventory and forecast settings specific to this warehouse, including safety stock levels, reorder points, and the **Max days** coverage cap.
-
-## Externally Managed Warehouses
-
-Warehouses can be flagged as **Externally Managed**:
+**Inventory → Locations → a warehouse → Overview → Management.** Warehouses can be flagged as **Externally Managed**:
 
 | Management Type | Behavior |
 |-----------------|----------|
 | **Internally Managed** | Standard warehouse managed within Tether |
 | **Externally Managed** | Warehouse managed by a third party (e.g., 3PL, supplier). Displayed with an "Externally Managed" badge |
 
-<Note>
-  Externally managed warehouses may be linked to suppliers. See [Supplier Held Inventory](/inventory/suppliers#supplier-held-inventory) for details.
-</Note>
+Externally managed warehouses may be linked to suppliers. See [supplier-held inventory](/inventory/suppliers#use-supplier-held-inventory).
 
-## Multi-Warehouse Operations
+## Warehouses reference: several warehouses
 
-When you have multiple warehouses:
+**Inventory → Locations.** When you have several warehouses:
 
-### Inventory Allocation
+### Inventory across several warehouses
 
 - Each SKU can have inventory in multiple warehouses
 - Inventory is tracked separately by location
 - [Supply planning](/supply-planning/overview) considers warehouse-specific needs
 
-### Transfers
+### Transfers between warehouses
 
 Move inventory between warehouses:
 
@@ -158,7 +163,7 @@ Move inventory between warehouses:
 3. Select SKUs and quantities
 4. Submit the transfer
 
-### Fulfillment Rules
+### Warehouse fulfillment rules
 
 Configure which warehouses fulfill which channels:
 
@@ -168,64 +173,14 @@ Configure which warehouses fulfill which channels:
 
 See [Inventory Settings](/administration/inventory-settings) for configuration.
 
-## Best Practices
+## What warehouses don't do
 
-<AccordionGroup>
-  <Accordion title="Naming Conventions">
-    Use consistent, meaningful names:
-    - Include location: "Chicago DC", "LA Warehouse"
-    - Include type: "3PL-ShipBob", "Retail-NYC"
-    - Use codes: "CHI-01", "LA-01"
-  </Accordion>
+- The older warehouse list doesn't show if your organization manages warehouses on Locations. Use **Supply Chain → Locations**.
+- Transit lead times set on the older Overview tab apply in both directions. On Locations, each direction is set separately.
 
-  <Accordion title="Code Standards">
-    Keep codes short and systematic:
-    - 2-10 characters
-    - Letters, numbers, and underscores only
-    - Uppercase letters recommended
-    - Include region if multi-location
-  </Accordion>
+## Troubleshoot warehouses
 
-  <Accordion title="Address Accuracy">
-    Maintain accurate addresses:
-    - Used for lead time calculations
-    - Needed for shipping integrations
-    - Important for reporting
-  </Accordion>
-
-  <Accordion title="Regular Audits">
-    Periodically verify warehouse data:
-    - Is inventory accurate?
-    - Are addresses current?
-    - Are lead times still correct?
-  </Accordion>
-</AccordionGroup>
-
-## Common Operations
-
-### Viewing Warehouse Inventory
-
-1. Open warehouse detail page
-2. Go to **Inventory** tab
-3. See all SKUs with stock at this location
-
-### Checking Warehouse Health
-
-1. Go to **Inventory** and filter the grid to the warehouse
-2. Review the health status indicators on each position
-3. For projected coverage and shortfalls, see [inventory coverage](/supply-planning/coverage)
-
-### Creating a Transfer
-
-1. Go to **Transactions**
-2. Create new Transfer Order
-3. Select source and destination warehouses
-4. Add SKUs and quantities
-5. Submit
-
-## Troubleshooting
-
-### Warehouse Not Showing in Dropdowns
+### A warehouse doesn't show in dropdowns
 
 **Possible causes:**
 - No inventory at warehouse
@@ -235,7 +190,7 @@ See [Inventory Settings](/administration/inventory-settings) for configuration.
 1. Verify filters include all warehouses
 2. Ensure warehouse is configured for the operation
 
-### Inventory Mismatch
+### A warehouse's inventory doesn't match
 
 **Possible causes:**
 - Pending transactions not completed
@@ -247,19 +202,9 @@ See [Inventory Settings](/administration/inventory-settings) for configuration.
 2. Wait for sync to complete
 3. Review transaction history for discrepancies
 
-## Next Steps
+## Related to warehouses
 
-<CardGroup cols={2}>
-  <Card title="Lead Time Configuration" icon="clock" href="/inventory/warehouses/lead-times">
-    Set up transfer times
-  </Card>
-  <Card title="Inventory Management" icon="gauge" href="/inventory/dashboard">
-    Monitor warehouse inventory
-  </Card>
-  <Card title="Transactions" icon="file-invoice" href="/transactions/overview">
-    Create transfers and orders
-  </Card>
-  <Card title="Inventory Settings" icon="gear" href="/administration/inventory-settings">
-    Configure fulfillment rules
-  </Card>
-</CardGroup>
+- [Lead Time Configuration](/inventory/warehouses/lead-times)
+- [Inventory Management](/inventory/dashboard)
+- [Transactions](/transactions/overview)
+- [Inventory Settings](/administration/inventory-settings)

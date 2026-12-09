@@ -43,6 +43,7 @@
               "inventory/adjustments",
               "inventory/counts",
               "inventory/lots",
+              "inventory/stock-owners",
               "supply-chain/locations",
               {
                 "group": "Warehouses",

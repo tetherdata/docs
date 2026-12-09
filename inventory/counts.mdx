@@ -1,7 +1,11 @@
 ---
-title: Inventory counts (cycle counts)
-description: "How do I do a cycle count or stock count in Tether, submit it for approval, and post it? Where: Inventory → Dashboard → Counts tab → Start a count. Also: why you might not see the Counts tab."
-sidebarTitle: Counts
+title: "Inventory counts (cycle counts)"
+sidebarTitle: "Counts"
+description: "Inventory → Dashboard → Counts: do a cycle count or stock take, submit it for approval, approve or reject it, and post it dated to the count. Also why you might not see the Counts tab."
+keywords: ["cycle count", "stock count", "stock take", "physical count", "count approval", "post a count", "count variance", "counts tab missing"]
+nav_path: "Inventory → Dashboard → Counts"
+applies_to: "feature:movement-ledger; permission:inventory:adjust"
+last_verified: 2026-12-10
 ---
 
 # Inventory counts (cycle counts)
@@ -10,18 +14,26 @@ A **count** records what was physically on the shelf at one warehouse at one mom
 
 Use a count when someone walks the shelves (a cycle count, a full stock take, a spot check). Use [Adjust on-hand…](/inventory/adjustments) to fix a single position you already know is wrong.
 
-## Why don't I see the Counts tab?
+## What you can do with counts
 
-Where: **Inventory** → **Dashboard** → tabs along the top.
+- [Find the Counts tab](#find-the-counts-tab)
+- [Do a cycle count](#do-a-cycle-count)
+- [Submit a count for approval](#submit-a-count-for-approval)
+- [Approve or reject a count](#approve-or-reject-a-count)
+- [Read count statuses](#counts-reference-statuses)
+
+## Find the Counts tab
+
+**Inventory → Dashboard** → tabs along the top.
 
 The **Counts** tab shows only when both are true:
 
-- Your organization reads and writes stock through Tether's movement ledger. Counts post through the ledger, so orgs that are not on it don't get the tab. If you think your org should have counts, ask Tether to turn the movement ledger on.
+- Your organization reads and writes stock through Tether's movement ledger. Counts post through the ledger, so orgs that are not on it don't get the tab. If you think your org should have counts, email help@tetherdata.io to turn the movement ledger on.
 - You can adjust or approve inventory: the `inventory:adjust` or `inventory:approve` permission (or the older `inventory:write`). See [Roles & Permissions](/roles-permissions).
 
-## How do I do a cycle count?
+## Do a cycle count
 
-Where: **Inventory** → **Dashboard** → **Counts** → **Start a count**.
+**Inventory → Dashboard → Counts → Start a count**.
 
 <Steps>
   <Step title="Start the count">
@@ -38,34 +50,32 @@ Where: **Inventory** → **Dashboard** → **Counts** → **Start a count**.
   </Step>
 </Steps>
 
-<Note>
-  Warehouses whose stock is owned by an outside feed (for example a 3PL that Tether only mirrors) are not offered in **Start a count**. A count there would be overwritten on the next sync, so Tether refuses it.
-</Note>
+Warehouses whose stock is owned by an outside feed (for example a 3PL that Tether only mirrors) aren't offered in **Start a count**. A count there would be overwritten on the next sync, so Tether refuses it. Which connection owns stock where is set in [Stock owners](/inventory/stock-owners).
 
-## How do I submit a stock count for approval?
+## Submit a count for approval
 
-Where: **Inventory** → **Dashboard** → **Counts** → open the count → **Submit for approval**.
+**Inventory → Dashboard → Counts** → open the count → **Submit for approval**.
 
 Users with `inventory:adjust` but not `inventory:approve` see **Submit for approval** instead of **Post this count**. The count's status becomes **Awaiting approval** and the page shows "Waiting for an approver. Stock is unchanged until this count is released."
 
 If the count was started without a reason, choose a **Reason** before you submit. Every adjustment the count writes carries that reason.
 
-## How do I approve or reject a count?
+## Approve or reject a count
 
-Where: **Inventory** → **Dashboard** → **Counts** → filter **Status** to **Awaiting approval** → open the count.
+**Inventory → Dashboard → Counts** → filter **Status** to **Awaiting approval** → open the count.
 
 Approvers (`inventory:approve`) see two buttons on a count that is awaiting approval:
 
 - **Approve and post** writes the adjustments, dated to the count time.
 - **Reject** closes the count without changing stock. Add a **Rejection note (optional)** so the counter knows why.
 
-### Posting a count dated well in the past
+### Approve a count dated well in the past
 
 If the count time is further back than usual, Tether asks you to confirm: **Post this count as of [date]?** Posting backdates the adjustments, so reports run as of that date, and the balances in between, change. Click **Yes, post it as of that date** to go ahead.
 
-## Count statuses
+## Counts reference: statuses
 
-Where: **Inventory** → **Dashboard** → **Counts** → **Status** filter.
+**Inventory → Dashboard → Counts → Status** filter.
 
 | Status | Meaning |
 |--------|---------|
@@ -77,8 +87,31 @@ Where: **Inventory** → **Dashboard** → **Counts** → **Status** filter.
 
 The list also filters by **Counted from** / **Counted to** dates and by warehouse, and shows each count's **Reason**, **Variances** and **Posted** time.
 
-## Other ways to correct on-hand
+## Counts reference: other ways to correct on hand
 
 - **Adjust on-hand…** (right-click a position on the Inventory tab) for one SKU at one warehouse. See [Inventory adjustments](/inventory/adjustments).
-- **Edit quantities** in the Inventory grid's Table Settings, to type several on-hand figures and save them together. See [Inventory dashboard](/inventory/dashboard#how-do-i-edit-several-on-hand-quantities-at-once).
+- **Edit quantities** in the Inventory grid's Table Settings, to type several on-hand figures and save them together. See [Inventory dashboard](/inventory/dashboard#edit-several-on-hand-quantities-at-once).
 - Posted counts show up in [Inventory history](/inventory/history) like any other adjustment.
+
+## What counts don't do
+
+- A count doesn't change stock that moved after the count time. Only the difference as of the count is posted.
+- A count isn't offered at a warehouse whose stock an outside feed owns.
+- A submitted count doesn't change stock until an approver posts it.
+- Counts don't show for organizations not on Tether's movement ledger.
+
+## Troubleshoot counts
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Counts** tab | Your organization isn't on the movement ledger, or you don't have `inventory:adjust` or `inventory:approve` | Ask Tether about the movement ledger, or an administrator for the permission |
+| A warehouse isn't offered in **Start a count** | An outside feed owns its stock | Count in that system, or change the owner in [Stock owners](/inventory/stock-owners) |
+| **Submit for approval** instead of **Post this count** | You have `inventory:adjust` but not `inventory:approve` | Submit it; an approver posts it |
+| **Post this count as of [date]?** | The count time is further back than usual | Click **Yes, post it as of that date** if the date is right |
+
+## Related to counts
+
+- [Inventory adjustments](/inventory/adjustments)
+- [Inventory history](/inventory/history)
+- [Lots](/inventory/lots)
+- [Inventory dashboard](/inventory/dashboard)

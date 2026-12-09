@@ -1,25 +1,36 @@
 ---
-title: Suppliers
-description: "How do I add a supplier? Where is the Suppliers page? Where do I set MOQ or lead time for a supplier? Where: Inventory → Suppliers (older setup) or Supply Chain → Locations → the supplier → Purchasing (newer setup)."
+title: "Suppliers"
+description: "Inventory → Suppliers (if your organization still has it) or Supply Chain → Locations: add a supplier, set MOQ and lead time, edit what a supplier provides and at what cost, and use supplier-held inventory."
+keywords: ["add a supplier", "supplier page missing", "where are suppliers", "MOQ", "minimum order quantity", "supplier lead time", "supplier capabilities", "supplier cost", "supplier held inventory", "deactivate a supplier"]
+nav_path: "Inventory → Suppliers"
+applies_to: "permission:legacy_catalog:read"
+last_verified: 2026-12-10
 ---
 
 # Suppliers
 
 Suppliers are the vendors who provide your products and materials. Tether helps you manage supplier information, capabilities, and costs for effective supply planning.
 
-## Where is the Suppliers page?
+## What you can do on Suppliers
 
-Where: **Supply Chain** → **Locations** (newer setup) or **Inventory** → **Suppliers** (older setup).
+- [Find your suppliers](#find-your-suppliers)
+- [Add a supplier](#add-a-supplier)
+- [Set MOQ or lead time for a supplier](#set-moq-or-lead-time-for-a-supplier)
+- [Edit what a supplier provides](#edit-what-a-supplier-provides)
+- [Set a supplier's costs](#set-a-suppliers-costs)
+- [Use supplier-held inventory](#use-supplier-held-inventory)
+- [Read a supplier's status](#suppliers-reference-active-and-inactive)
 
-<Note>
-  **If your sidebar shows Supply Chain → Locations, manage suppliers there.** On that setup a supplier is a location with the **Purchase** (or **Production**) capability, the Suppliers entry is gone from the sidebar, and old supplier links open the matching location. Add a supplier with **+ Location**; set MOQ and lead time on its **Purchasing** tab. See [Locations](/supply-chain/locations#how-do-i-see-a-suppliers-purchasing-terms).
-</Note>
+## Find your suppliers
 
-The rest of this page covers the older Suppliers pages.
+**Inventory → Suppliers**, or **Supply Chain → Locations**. Which one you have depends on whether your organization manages suppliers on Locations:
 
-## What is a Supplier?
+- **There's no Suppliers entry under Inventory in your sidebar:** your organization manages suppliers on **Supply Chain → Locations**. A supplier is a location with the **Purchase** (or **Production**) capability, and old supplier links open the matching location. Add a supplier with **+ Location**, and set MOQ and lead on its **Purchasing** tab. See [Locations](/supply-chain/locations).
+- **Inventory → Suppliers is in your sidebar:** the rest of this page covers those pages.
 
-A supplier is any external party that provides goods to your business:
+## Suppliers reference: what a supplier is
+
+**Inventory → Suppliers.** A supplier is any external party that provides goods to your business:
 
 - Product manufacturers
 - Raw material vendors
@@ -27,11 +38,11 @@ A supplier is any external party that provides goods to your business:
 - Component providers
 - Distributors
 
-## The Suppliers Dashboard
+## Suppliers reference: the Suppliers list
 
-Where: **Inventory** → **Suppliers**.
+**Inventory → Suppliers**.
 
-### Dashboard Columns
+### Suppliers list columns
 
 The supplier list displays the following information:
 
@@ -45,9 +56,9 @@ The supplier list displays the following information:
 | **Contact Email** | Contact email address |
 | **Contact Phone** | Contact phone number |
 
-## How do I add a supplier?
+## Add a supplier
 
-Where: **Inventory** → **Suppliers** → **New Supplier** (on the Locations setup: **Supply Chain** → **Locations** → **+ Location**, tick **Purchase**).
+**Inventory → Suppliers → New Supplier** (if your organization manages suppliers on Locations: **Supply Chain → Locations → + Location**, tick **Purchase**).
 
 <Steps>
   <Step title="Navigate to Suppliers">
@@ -93,9 +104,9 @@ Where: **Inventory** → **Suppliers** → **New Supplier** (on the Locations se
   </Step>
 </Steps>
 
-## Supplier Detail View
+## Suppliers reference: a supplier's page
 
-Click on a supplier to see full details. The detail page has the tabs **Overview**, **Inventory**, **Transactions**, **Settings** and **Lead Times**:
+**Inventory → Suppliers → a supplier.** Click a supplier to see full details. The detail page has the tabs **Overview**, **Inventory**, **Transactions**, **Settings** and **Lead Times**:
 
 | Tab | Description |
 |-----|-------------|
@@ -109,18 +120,18 @@ Click on a supplier to see full details. The detail page has the tabs **Overview
   The **Inventory**, **Settings**, and **Lead Times** tabs are fully functional only when a supplier has a linked warehouse. Otherwise, they display a message indicating no warehouse is linked.
 </Note>
 
-### Overview Tab
+### Supplier Overview tab
 
 The Overview tab contains two main sections:
 
 1. **Supplier Details** — Editable form showing name, code, description, address, and contact information. Click **Edit** to modify.
 2. **SKU Capabilities** — Data table showing which products this supplier provides and the terms for each.
 
-## Supplier Capabilities
+## Edit what a supplier provides
 
-Capabilities define what SKUs a supplier can provide and the terms for each.
+**Inventory → Suppliers → a supplier → Overview** → capabilities table. Capabilities define what SKUs a supplier can provide and the terms for each.
 
-### Capabilities Table Columns
+### Supplier capabilities table columns
 
 | Column | Description |
 |--------|-------------|
@@ -134,7 +145,7 @@ Capabilities define what SKUs a supplier can provide and the terms for each.
 | **Unit** | Unit of measurement for ordering |
 | **Vendor SKU** | Supplier's internal code for this product |
 
-### Viewing and Filtering Capabilities
+### Filter a supplier's capabilities
 
 The capabilities table supports several filters:
 
@@ -143,7 +154,7 @@ The capabilities table supports several filters:
 - **SKU** — Filter by specific SKUs
 - **Status Toggle** — Switch between **All**, **Enabled** (SKUs with capabilities), and **Disabled** (SKUs without capabilities)
 
-### Editing Capabilities
+### Edit a supplier capability
 
 Click on any editable field (Lead Time, MOQ, Vendor SKU) to modify it inline:
 
@@ -153,18 +164,18 @@ Click on any editable field (Lead Time, MOQ, Vendor SKU) to modify it inline:
 4. Pending changes are highlighted in blue
 5. Click **Save** to save all pending changes, or **Discard** to revert
 
-### Bulk Editing
+### Bulk edit supplier capabilities
 
 Apply settings to multiple SKUs at once:
 
 1. Set values in the **Lead Time** and/or **MOQ** bulk input fields
 2. Click **Apply to N Enabled** to apply those values to all enabled (with capabilities) SKUs matching the current filters
 
-## Cost Configuration
+## Set a supplier's costs
 
-Costs are managed through a **cost items** approach, where each SKU's total cost is composed of individual cost components.
+**Inventory → Suppliers → a supplier → Overview** → a SKU's cost cell. Costs are managed through a **cost items** approach, where each SKU's total cost is composed of individual cost components.
 
-### How Cost Items Work
+### Supplier cost items
 
 Each SKU-supplier combination can have multiple cost items that sum to the total cost per unit:
 
@@ -175,7 +186,7 @@ Each SKU-supplier combination can have multiple cost items that sum to the total
 | Packaging | $1.00 |
 | **Total** | **$8.50** |
 
-### Managing Cost Items
+### Manage supplier cost items
 
 Click on the **Cost** column for any SKU to open the cost breakdown popover:
 
@@ -189,13 +200,13 @@ Click on the **Cost** column for any SKU to open the cost breakdown popover:
   Cost is always expressed per the SKU's default unit of measurement.
 </Info>
 
-## Where do I set MOQ or lead time for a supplier?
+## Set MOQ or lead time for a supplier
 
-Where: **Inventory** → **Suppliers** → a supplier → **Overview** → capabilities table (**Lead Time (days)**, **MOQ**). On the Locations setup: **Supply Chain** → **Locations** → the supplier → **Purchasing** → **Purchasing Defaults** (**Min. Order Qty**, **Lead**) or a SKU's row.
+**Inventory → Suppliers** → a supplier → **Overview** → capabilities table (**Lead Time (days)**, **MOQ**). If your organization manages suppliers on Locations: **Supply Chain → Locations** → the supplier → **Purchasing → Purchasing Defaults** (**Min. Order Qty**, **Lead**) or a SKU's row.
 
-Lead times for each SKU are configured directly in the capabilities table.
+On the older Suppliers pages, each SKU's lead time is set in the capabilities table. On Locations, **Lead** is the supplier's order-to-ship time, and transit goes on the lane; see [Lead time configuration](/inventory/warehouses/lead-times).
 
-### Setting Lead Times
+### Set a supplier lead time on the older pages
 
 1. Navigate to the supplier's **Overview** tab
 2. Find the SKU in the capabilities table
@@ -203,9 +214,9 @@ Lead times for each SKU are configured directly in the capabilities table.
 4. Enter the total lead time in days
 5. Save changes
 
-### What Lead Time Includes
+### Supplier lead time: what to include
 
-The lead time value should account for the total time from placing an order to having inventory available:
+On the older Suppliers pages, the lead time covers the whole time from placing an order to having inventory available:
 
 - Order processing time
 - Manufacturing time (if made-to-order)
@@ -213,15 +224,12 @@ The lead time value should account for the total time from placing an order to h
 - Customs clearance (if international)
 - Receiving and stocking time
 
-<Info>
-  Use realistic lead times. Overly optimistic times lead to stockouts. Add buffer for reliability.
-</Info>
 
-## Supplier Held Inventory
+## Use supplier-held inventory
 
-Some suppliers hold inventory on your behalf in a linked warehouse. This is the **Supplier Held Inventory** feature.
+**Inventory → Suppliers → a supplier → Inventory**, **Settings** and **Lead Times** tabs. Some suppliers hold inventory on your behalf in a linked warehouse. This is the **Supplier Held Inventory** feature.
 
-### How It Works
+### Supplier-held inventory: linked warehouse
 
 A supplier can be linked to a specific warehouse (the `linked_warehouse_id`). When linked:
 
@@ -229,7 +237,7 @@ A supplier can be linked to a specific warehouse (the `linked_warehouse_id`). Wh
 - The **Settings** tab allows configuring SKU-warehouse assignments for the linked warehouse
 - The **Lead Times** tab shows transit lead times from the supplier's linked warehouse to your other warehouses (using the same interface as warehouse lead time configuration)
 
-### When to Use
+### Supplier-held inventory: when to use it
 
 Supplier Held Inventory is useful when:
 
@@ -237,11 +245,11 @@ Supplier Held Inventory is useful when:
 - You need to track inventory at a supplier's location
 - Transfer times from the supplier's warehouse to yours need to be configured
 
-## Suppliers in Supply Planning
+## Suppliers reference: supply planning
 
-Supplier data powers [supply planning](/supply-planning/overview):
+**Supply Planning.** Supplier data powers [supply planning](/supply-planning/overview):
 
-### Order Recommendations
+### Suppliers in purchase recommendations
 
 Tether recommends [purchases](/supply-planning/purchases) based on:
 1. Demand forecast
@@ -249,7 +257,7 @@ Tether recommends [purchases](/supply-planning/purchases) based on:
 3. Supplier lead times for each SKU
 4. Minimum order quantities
 
-### Order Timing
+### Supplier lead time and order timing
 
 ```
 Stockout projected: Day 30
@@ -257,61 +265,32 @@ Lead time: 14 days
 Order must be placed by: Day 16
 ```
 
-## Supplier Status
+## Suppliers reference: active and inactive
 
-Suppliers can be Active or Inactive:
+**Inventory → Suppliers.** Suppliers can be Active or Inactive:
 
 | Status | Behavior |
 |--------|----------|
 | **Active** | Available for orders and recommendations |
 | **Inactive** | Not used in planning, data preserved |
 
-### When to Deactivate
+### When a supplier should be inactive
 
 - Relationship ended
 - Quality issues
 - Temporary suspension
 
-<Note>
-  Deactivating doesn't delete history. Past transactions and costs remain for reporting.
-</Note>
+Deactivating doesn't delete history. Past transactions and costs remain for reporting.
 
-## Best Practices
+## What Suppliers doesn't do
 
-<AccordionGroup>
-  <Accordion title="Complete All Capabilities">
-    For supply planning to work well:
-    - Add capabilities for all SKUs each supplier provides
-    - Set accurate lead times
-    - Include cost information with detailed cost items
-    - Define minimum order quantities
-  </Accordion>
+- The older Suppliers pages don't show if your organization manages suppliers on Locations. Use **Supply Chain → Locations**.
+- Deactivating a supplier doesn't delete its past transactions or costs.
+- The **Inventory**, **Settings** and **Lead Times** tabs don't work without a linked warehouse.
 
-  <Accordion title="Use Detailed Cost Breakdown">
-    Break costs into components for better analysis:
-    - Separate raw material, manufacturing, and packaging costs
-    - Makes it easier to identify cost optimization opportunities
-    - Provides transparency into total cost composition
-  </Accordion>
+## Troubleshoot suppliers
 
-  <Accordion title="Regular Updates">
-    Keep information current:
-    - Review lead times quarterly
-    - Update costs when pricing changes
-    - Verify contact information
-  </Accordion>
-
-  <Accordion title="Document Terms">
-    Use the description field to record:
-    - Payment terms
-    - Special agreements
-    - Historical notes
-  </Accordion>
-</AccordionGroup>
-
-## Troubleshooting
-
-### Supplier Not Appearing in Recommendations
+### A supplier doesn't appear in recommendations
 
 **Possible causes:**
 - No capabilities configured for the relevant SKUs
@@ -323,7 +302,7 @@ Suppliers can be Active or Inactive:
 2. Verify supplier is active
 3. Set lead times in the capabilities table
 
-### Inventory/Lead Times Tabs Show "No Warehouse Linked"
+### Supplier Inventory or Lead Times tab shows "No Warehouse Linked"
 
 **Possible cause:**
 - Supplier doesn't have a linked warehouse configured
@@ -331,7 +310,7 @@ Suppliers can be Active or Inactive:
 **Solution:**
 The Inventory, Settings, and Lead Times tabs require a linked warehouse. These tabs are used for the Supplier Held Inventory feature. If the supplier doesn't hold inventory for you, this is expected behavior.
 
-### Cost Not Showing
+### A supplier cost doesn't show
 
 **Possible cause:**
 - No cost items have been configured for the SKU
@@ -341,19 +320,9 @@ The Inventory, Settings, and Lead Times tabs require a linked warehouse. These t
 2. Add cost items with names and amounts
 3. Save changes
 
-## Next Steps
+## Related to suppliers
 
-<CardGroup cols={2}>
-  <Card title="Supply Planning" icon="clipboard-list" href="/supply-planning/overview">
-    See supplier recommendations in action
-  </Card>
-  <Card title="Transactions" icon="file-invoice" href="/transactions/creating">
-    Create purchase orders
-  </Card>
-  <Card title="Lead Times" icon="clock" href="/inventory/warehouses/lead-times">
-    Configure warehouse transfer times
-  </Card>
-  <Card title="Demand Forecasting" icon="chart-line" href="/demand-forecasting/dashboard">
-    View demand and supply projections
-  </Card>
-</CardGroup>
+- [Supply Planning](/supply-planning/overview)
+- [Transactions](/transactions/creating)
+- [Lead Times](/inventory/warehouses/lead-times)
+- [Demand Forecasting](/demand-forecasting/dashboard)

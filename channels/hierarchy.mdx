@@ -1,162 +1,61 @@
 ---
-title: Channel Hierarchy
-description: "How do I group channels into Wholesale and DTC? Where do I set up channel hierarchy? How do I map a feed's store codes to channels? Where: Settings → Catalog → Channel Hierarchy (or Sales → Sales Channels → Manage Hierarchy); Settings → Catalog → Channel Bindings."
+title: "Channel hierarchy"
+description: "Settings → Channel Hierarchy: set up up to five fields (such as Business Model or Region) to group sales channels into Wholesale, DTC and more, assign each channel its values, and map feed store codes in Settings → Channel Bindings."
+keywords: ["group channels", "wholesale vs DTC", "business model", "channel region", "channel categories", "channel bindings", "store codes", "unresolved values", "manage hierarchy"]
+nav_path: "Settings → Channel Hierarchy"
+applies_to: "permission:settings:channel-hierarchy:access"
+last_verified: 2026-12-10
 ---
 
-# Channel Hierarchy
+# Channel hierarchy
 
-Channel hierarchy lets you organize channels using configurable classification fields for better reporting and analysis.
+Channel hierarchy groups your sales channels by up to five fields you name and fill with values, such as Business Model (DTC, Marketplace, Wholesale) or Region. You set up the fields in **Settings → Channel Hierarchy**, then give each channel its value for each field. The fields are independent, not a nested tree: a channel has one value per field.
 
-## What is Channel Hierarchy?
+## What you can do with channel hierarchy
 
-Channel hierarchy in Tether uses **up to 5 independent classification fields** that you can label and populate with values. Each channel can be assigned a value for each field, enabling flexible grouping and filtering.
+- [Set up channel hierarchy fields](#set-up-channel-hierarchy-fields)
+- [Group channels into Wholesale and DTC](#group-channels-into-wholesale-and-dtc)
+- [Assign a channel its hierarchy values](#assign-a-channel-its-hierarchy-values)
+- [Map a feed's store codes to channels](#map-a-feeds-store-codes-to-channels-with-channel-bindings)
 
-<Note>
-  Hierarchy fields are flat dimensions, not a nested tree. Each field is independent — for example, you might have "Region" as Field 1 and "Business Model" as Field 2, and assign values to each independently per channel.
-</Note>
+## Set up channel hierarchy fields
 
-### Example Configuration
-
-| Field | Custom Label | Available Values |
-|-------|-------------|-----------------|
-| Field 1 | Business Model | DTC, Marketplace, Wholesale |
-| Field 2 | Region | North America, Europe, Asia Pacific |
-| Field 3 | Platform | Shopify, Amazon, Manual |
-
-With this configuration, a channel like "Shopify US" might be assigned:
-- **Business Model**: DTC
-- **Region**: North America
-- **Platform**: Shopify
-
-## Why Use Channel Hierarchy?
-
-| Benefit | Description |
-|---------|-------------|
-| **Reporting** | Aggregate data by any hierarchy field |
-| **Filtering** | Filter by field values instead of individual channels |
-| **Organization** | Logical grouping for navigation and analysis |
-| **Flexibility** | Up to 5 independent dimensions to classify channels |
-
-## Configuring Channel Hierarchy
-
-### Where do I set up channel hierarchy?
-
-Where: **Settings** → **CATALOG** → **Channel Hierarchy**.
-
-On the older setup you can also reach it from **Sales** → **Sales Channels** → **Manage Hierarchy**. On the Locations setup, old links to the channel hierarchy page open this Settings page. You need the channel-hierarchy settings permission.
-
-### How do I group channels into Wholesale and DTC?
-
-Where: **Settings** → **CATALOG** → **Channel Hierarchy**, then each channel's hierarchy value.
-
-Label a field "Business Model", add the values **Wholesale** and **DTC** (or **Direct to Consumer**), activate the field, and assign each channel its value as described below.
-
-### Setting Up Hierarchy Fields
+**Settings → Channel Hierarchy** (in the **CATALOG** group). You need `settings:channel-hierarchy:access`. If your organization still has **Sales → Sales Channels**, **Manage Hierarchy** on that page opens the same settings.
 
 <Steps>
-  <Step title="Define Field Labels">
-    For each of the 5 available fields, set a custom label that describes what the field represents:
-
-    | Field | Example Label |
-    |-------|--------------|
-    | Field 1 | Business Model |
-    | Field 2 | Region |
-    | Field 3 | Platform |
-    | Field 4 | Account Manager |
-    | Field 5 | Priority |
+  <Step title="Activate a channel hierarchy field">
+    Click **Activate Field** (or **Activate** on a field's row). In **Activate Hierarchy Field**, type a **Custom Label**, for example "Business Model" or "Region", and click **Activate Field**. The field's **Status** changes to active.
   </Step>
-
-  <Step title="Activate Fields">
-    Toggle each field to active or inactive. Only active fields appear as columns in the channels table.
-  </Step>
-
-  <Step title="Add Available Values">
-    For each active field, define the list of available values. For example:
-
-    **Business Model:**
-    - Direct to Consumer
-    - Marketplace
-    - Wholesale
-    - Retail
-
-    **Region:**
-    - North America
-    - Europe
-    - Asia Pacific
-  </Step>
-
-  <Step title="Save Configuration">
-    Apply the hierarchy configuration. Changes will be reflected immediately in the channels table.
+  <Step title="Add the field's values">
+    Click the field's row to open it, type a value in **Add a value...**, and press Enter. Add each value, for example DTC, Marketplace and Wholesale. The values are offered wherever channels are assigned.
   </Step>
 </Steps>
 
-### Assigning Channels to Hierarchy Values
+To rename a field, click its pencil and use **Update Label**. To turn a field off, click its trash icon. The cards at the top count **Active Fields**, **Total Values** and **Inactive Fields**.
 
-On the Locations setup, open **Supply Chain** → **Locations** → the sales location → **Overview** → **Channel configuration** → **Hierarchy assignments**. If no field is active it says "No channel-hierarchy fields are active. Configure them in Settings."
+Turning a field off, or removing a value, clears it from every channel that holds it.
 
-On the older setup, hierarchy values are assigned directly from the **Sales Channels** table:
+You can also ask the in-app agent to set up the fields, add values and assign channels in one request, for example "add a Business Model field with DTC and Wholesale, and put US Shopify under DTC". It shows what it will change and waits for your approval.
 
-<Steps>
-  <Step title="Go to Channels Dashboard">
-    Navigate to **Sales** → **Sales Channels**
-  </Step>
+## Group channels into Wholesale and DTC
 
-  <Step title="Find Hierarchy Columns">
-    Active hierarchy fields appear as columns in the channels table (e.g., "Business Model", "Region")
-  </Step>
+**Settings → Channel Hierarchy**, then each channel's hierarchy value. Activate a field labelled "Business Model", add the values **Wholesale** and **DTC**, and give each channel its value; see [Assign a channel its hierarchy values](#assign-a-channel-its-hierarchy-values). Forecasts and reports can then filter all DTC channels at once.
 
-  <Step title="Select Values">
-    Use the inline dropdown selector in each hierarchy column to assign a value for that channel
-  </Step>
-</Steps>
+## Assign a channel its hierarchy values
 
-<Note>
-  Hierarchy assignments are saved automatically when you select a value from the dropdown.
-</Note>
+**Supply Chain → Locations → the sales location → Overview → Channel configuration → Hierarchy assignments**, if your organization manages channels on Locations. If no field is turned on, it says "No channel-hierarchy fields are active. Configure them in Settings."
 
-## Channel Bindings: mapping feed codes to channels
+If your organization still has **Sales → Sales Channels**, each active field is a column in the Sales Channels table. Pick the channel's value from the dropdown in that column; it saves as soon as you pick.
 
-Where: **Settings** → **CATALOG** → **Channel Bindings**.
+## Map a feed's store codes to channels with Channel Bindings
 
-Sales feeds name channels by their own codes, and different systems spell the same marketplace differently. A binding ties a feed's **Source** and **External code** to one channel. Tether resolves a binding first and the channel name second, so a bound channel can be renamed without breaking its feed. Several codes can point at the same channel.
+**Settings → Channel Bindings** (in the **CATALOG** group). Sales feeds name channels by their own codes, and different systems spell the same marketplace differently. A binding ties a feed's **Source** and **External code** to one channel. Tether resolves a binding first and the channel name second, so a bound channel can be renamed without breaking its feed. Several codes can point at the same channel.
 
-**Unresolved values** lists codes a feed sent that matched no channel (and customer names that matched no trading partner), with how many times each occurred. Bind them to stop the misses.
+**Unresolved values** lists codes a feed sent that matched no channel (and customer names that matched no trading partner), with how many times each occurred. Bind them so those sales land on the right channel.
 
-## Using Channel Hierarchy
+## Channel hierarchy reference: example setup
 
-### Filtering by Hierarchy
-
-In forecasts and reports, use hierarchy field values to filter:
-
-- Filter all "DTC" channels at once
-- Compare "North America" vs "Europe" performance
-- View data for a specific platform across all regions
-
-### Reporting with Hierarchy Fields
-
-| Dimension | Example Use |
-|-----------|-------------|
-| **Business Model** | Compare DTC vs Marketplace vs Wholesale revenue |
-| **Region** | Analyze geographic performance differences |
-| **Platform** | Track orders by platform type |
-
-## Common Hierarchy Patterns
-
-### By Business Model
-
-| Field Label | Values |
-|------------|--------|
-| Business Model | DTC, Marketplace, Wholesale, Retail |
-
-### By Geography
-
-| Field Label | Values |
-|------------|--------|
-| Region | North America, Europe, Asia Pacific, Latin America |
-
-### Combined Approach
-
-Use multiple fields together:
+**Settings → Channel Hierarchy.**
 
 | Field | Label | Values |
 |-------|-------|--------|
@@ -164,76 +63,27 @@ Use multiple fields together:
 | Field 2 | Region | North America, Europe, Asia Pacific |
 | Field 3 | Platform | Shopify, Amazon, Manual |
 
-This lets you answer questions like "How are DTC channels performing in North America?" by filtering on both dimensions simultaneously.
+A channel such as "Shopify US" might then be Business Model **DTC**, Region **North America**, Platform **Shopify**, and forecasts can be filtered to DTC channels in North America.
 
-## Best Practices
+## What channel hierarchy doesn't do
 
-<AccordionGroup>
-  <Accordion title="Match Business Structure">
-    Design hierarchy fields to match how you manage the business:
-    - How do you report performance?
-    - How are teams organized?
-    - What comparisons are meaningful?
-  </Accordion>
+- Channel hierarchy has five fields at most, and they don't nest: Region isn't a child of Business Model.
+- A channel holds one value per field.
+- Channel hierarchy doesn't create channels. Add a channel on Locations, or ask the in-app agent; see [Sales channels](/channels/overview).
+- Turning a field off doesn't keep its channel assignments. They're cleared.
 
-  <Accordion title="Keep It Simple">
-    Don't over-engineer:
-    - Start with 2-3 active fields
-    - Add more fields only when needed
-    - Use clear, descriptive labels
-  </Accordion>
+## Troubleshoot channel hierarchy
 
-  <Accordion title="Consistent Values">
-    Use consistent value names:
-    - Standardize terminology (e.g., always "DTC" not sometimes "Direct")
-    - Keep values short but descriptive
-    - Review values periodically for cleanup
-  </Accordion>
+| Symptom | Cause | Fix |
+|---|---|---|
+| No hierarchy columns in the Sales Channels table | No field is active | Click **Activate Field** in **Settings → Channel Hierarchy** |
+| "No channel-hierarchy fields are active. Configure them in Settings." | No field is active | Click **Activate Field** in **Settings → Channel Hierarchy** |
+| The value you need isn't offered | It hasn't been added to the field | Open the field's row in **Settings → Channel Hierarchy** and add it |
+| A feed's sales don't land on a channel | Its store code matches no channel | Bind it in **Settings → Channel Bindings** |
 
-  <Accordion title="Plan for Growth">
-    Consider future needs:
-    - New regions or business models?
-    - Keep available values list manageable
-    - You have up to 5 fields available
-  </Accordion>
-</AccordionGroup>
+## Related to channel hierarchy
 
-## Troubleshooting
-
-### Hierarchy Columns Not Showing in Table
-
-**Possible causes:**
-- Hierarchy fields are not set to active
-- No fields have been configured yet
-
-**Solutions:**
-1. Go to **Settings** → **CATALOG** → **Channel Hierarchy**
-2. Ensure at least one field is toggled to active
-3. Verify the field has a custom label set
-
-### Channel Missing a Hierarchy Value
-
-**Possible causes:**
-- Value not yet assigned from the channels table
-- The desired value hasn't been added to the field's available values
-
-**Solutions:**
-1. Older setup: go to **Sales** → **Sales Channels** and use the dropdown in the hierarchy column. Locations setup: open the sales location's **Overview** → **Hierarchy assignments**
-2. If the value you need isn't listed, add it in the hierarchy configuration
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="Channels Overview" icon="shopping-cart" href="/channels/overview">
-    Learn channel basics
-  </Card>
-  <Card title="Managing Channels" icon="gear" href="/channels/managing">
-    Configure channels
-  </Card>
-  <Card title="Demand Forecasting" icon="chart-line" href="/demand-forecasting/filtering">
-    Filter forecasts by hierarchy
-  </Card>
-  <Card title="Integration Setup" icon="plug" href="/integrations/setup">
-    Connect external platforms
-  </Card>
-</CardGroup>
+- [Sales channels](/channels/overview)
+- [Managing channels](/channels/managing)
+- [Demand filtering](/demand-forecasting/filtering): filter forecasts by hierarchy
+- [Locations](/supply-chain/locations)

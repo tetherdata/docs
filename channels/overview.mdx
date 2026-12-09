@@ -1,56 +1,86 @@
 ---
-title: Sales Channels
-description: "Where is the Channels page? How do I add a sales channel? Why is my Shopify store not listed as a channel? Where: Sales → Sales Channels (older setup) or Supply Chain → Locations, filtered to Sales (newer setup). Channels are not created with an Add Channel button."
-sidebarTitle: Overview
+title: "Sales Channels"
+sidebarTitle: "Sales channels"
+description: "Sales → Sales Channels or Supply Chain → Locations (Sales): find your sales channels, add one, see why a Shopify store isn't listed as a channel, and bind store codes in Settings → Channel Bindings."
+keywords: ["channels page", "add a sales channel", "add a channel", "Shopify store not showing", "marketplace", "wholesale account", "channel bindings", "unresolved values", "where are my channels"]
+nav_path: "Sales → Sales Channels"
+applies_to: "permission:channels:read"
+last_verified: 2026-12-10
 ---
 
 # Sales Channels
 
-A sales channel is where you sell: a Shopify store, a marketplace, a wholesale account. Tether uses channels to group sales orders, forecast demand by channel and report performance.
+A sales channel is where you sell: a Shopify store, a marketplace, a wholesale account. Tether uses channels to group sales orders, forecast demand by channel and report performance. Depending on your organization's setup, channels are under **Sales → Sales Channels** or **Supply Chain → Locations**. Your organization may show this page under another name; administrators can rename "Channel" in **Settings → Terminology**.
 
-## Where is the Channels page?
+## What you can do on Sales Channels
 
-Where: **Sales** → **Sales Channels** (older setup) or **Supply Chain** → **Locations** (newer setup).
+- [Find your sales channels](#find-your-sales-channels)
+- [Add a sales channel](#add-a-sales-channel)
+- [Fix a store that isn't listed as a sales channel](#fix-a-store-that-isnt-listed-as-a-sales-channel)
+- [Read the Sales Channels list](#sales-channels-reference-list-and-channel-page)
+- [Create a manual order, or archive a channel](/channels/managing)
 
-<Note>
-  **If your sidebar has no Sales Channels entry but has Supply Chain → Locations, your channels live there.** On that setup each channel is a location with the **Sales** capability; filter **Locations** by **Sales** to list them. Old links to `/channels` open that list, and a channel's link opens its location. See [Locations](/supply-chain/locations).
-</Note>
+## Find your sales channels
 
-On the older setup, **Sales** → **Sales Channels** opens the channels list. It needs channel access (the Sales Rep role or higher).
+**Sales → Sales Channels**, or **Supply Chain → Locations** filtered to **Sales**. Which one you have depends on whether your organization manages channels on Locations:
 
-## How do I add a sales channel?
+- **Sales → Sales Channels is in your sidebar:** that page lists your channels. You need `channels:read` to see it.
+- **Sales → Sales Channels is gone:** your channels are on **Supply Chain → Locations**. Each channel is a location with the **Sales** capability; filter **Locations** by **Sales** to list them. Old links to `/channels` open that list, and a channel's link opens its location. See [Locations](/supply-chain/locations).
 
-Where: **Supply Chain** → **Locations** → **+ Location** (tick **Sales**). There is no Add Channel button.
+## Add a sales channel
 
-Channels arrive from your supply network:
+**Supply Chain → Locations → + Location**, with **Sales** ticked. There's no **Add Channel** button.
 
-- **Newer setup (Locations):** **Supply Chain** → **Locations** → **+ Location**, give it a name and tick the **Sales** capability. Then set its **Channel type** and **Currency** on the location's **Overview** → **Channel configuration**.
-- **Older setup:** the Sales Channels list shows the channels your supply network already has; when it has none it says "Sales channels arrive from the supply network". Ask Tether to add a channel if you need one.
+- **If your organization manages channels on Locations:** click **+ Location**, give it a name and tick the **Sales** capability. Then set its **Channel type** and **Currency** on the location's **Overview → Channel configuration**. The channel shows when you filter Locations by **Sales**.
+- **If your organization still has Sales → Sales Channels:** the list shows the channels your supply network already has. When it has none, it says "Sales channels arrive from the supply network".
+- **Either way, you can ask the in-app agent** to add a sales channel (for example "add a channel called US Shopify, type Shopify, in USD"), or to archive one. It shows what it will do and waits for your approval.
 
-## Why is my Shopify store not listed as a channel?
+## Fix a store that isn't listed as a sales channel
 
-Where: **Settings** → **CATALOG** → **Channel Bindings**.
+**Settings → Channel Bindings** (in the **CATALOG** group). Sales from a feed land on a channel only when the feed's store or marketplace code resolves to one. Tether resolves a binding first and the channel name second. If nothing matches:
 
-Sales from a feed land on a channel only when the feed's store or marketplace code resolves to one. Tether resolves a binding first and the channel name second. If nothing matches:
+<Steps>
+  <Step title="Check the channel exists">
+    Look for it on **Sales → Sales Channels**, or on **Supply Chain → Locations** filtered to **Sales**. If it's missing, [add it](#add-a-sales-channel).
+  </Step>
+  <Step title="Find the unmatched code">
+    Open **Settings → Channel Bindings**. **Unresolved values** counts the codes a feed sent that matched no channel.
+  </Step>
+  <Step title="Bind the code to the channel">
+    Under **Bindings**, bind the store's **External code** (and **Source**) to the right channel. Several codes can point at the same channel. The feed's sales then land on that channel, and a bound channel can be renamed without breaking its feed.
+  </Step>
+</Steps>
 
-1. Make sure the channel exists (see above).
-2. Open **Settings** → **CATALOG** → **Channel Bindings**. **Unresolved values** counts the codes a feed sent that matched no channel.
-3. Under **Bindings**, bind the store's **External code** (and **Source**) to the right channel. Several codes can point at the same channel. A bound channel can be renamed without breaking its feed.
+## Sales Channels reference: list and channel page
 
-## The Sales Channels list (older setup)
-
-Where: **Sales** → **Sales Channels**.
+**Sales → Sales Channels**, if your organization still has it.
 
 - Cards at the top: **Total Channels** and **Active Channels**.
 - The table: **Name** (links to the channel's page), **Currency**, and one column per active [channel hierarchy](/channels/hierarchy) field, where you pick each channel's value.
 - Header buttons: **Manage Hierarchy** (opens [Channel hierarchy](/channels/hierarchy)) and **Create Manual Order** (opens a new manual sales order).
 
-## Channel detail page (older setup)
-
-Where: **Sales** → **Sales Channels** → a channel name.
-
-The header shows the channel name and an **Inactive** badge if it is inactive, with a **Create Manual Order** button that starts a manual order for this channel. Below are order counts (such as **Total Orders**) and the channel's sales orders. See [Managing channels](/channels/managing).
-
-## Channels and forecasting
+A channel's page shows the channel name, an **Inactive** badge if it's inactive, a **Create Manual Order** button, order counts such as **Total Orders**, and the channel's sales orders. See [Managing channels](/channels/managing).
 
 Each SKU and channel pair can carry its own forecast, so channels with different demand patterns are planned separately. See [Demand forecasting](/demand-forecasting/dashboard).
+
+## What Sales Channels doesn't do
+
+- There's no **Add Channel** button. Add a location with the **Sales** capability, or ask the in-app agent.
+- Sales Channels doesn't create channels from a feed. A store code that matches no channel is listed under **Unresolved values** in **Settings → Channel Bindings** until you bind it.
+- The older Sales Channels pages have no archive control. Archive a channel on Locations, or ask the in-app agent.
+
+## Troubleshoot Sales Channels
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Sales Channels** in the sidebar | Your organization manages channels on Locations, or you don't have `channels:read` | Look on **Supply Chain → Locations** filtered to **Sales**; otherwise ask an administrator for `channels:read` |
+| "Sales channels arrive from the supply network" | No location has the **Sales** capability yet | Add one, or ask the in-app agent to |
+| A store's sales don't show on its channel | The store code matched no channel | Bind it in **Settings → Channel Bindings** |
+| A channel doesn't show in forecasts | It's inactive, has no sales orders, or a forecast filter excludes it | Check its status and orders, and clear filters |
+
+## Related to Sales Channels
+
+- [Managing channels](/channels/managing): manual orders and archiving
+- [Channel hierarchy](/channels/hierarchy)
+- [Locations](/supply-chain/locations)
+- [Integrations](/integrations/setup)
