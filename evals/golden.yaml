@@ -457,10 +457,9 @@
 - id: "po-netsuite"
   q: "Did my purchase order reach NetSuite?"
   kind: "how-to"
-  expect_pages: ["integrations/netsuite", "integrations/netsuite-write-back", "transactions/detail-view"]
+  expect_pages: ["integrations/netsuite-write-back"]
   expect_text: ["Written to"]
   source: "CS ticket 2026-11"
-  note: "Page path depends on the integrations section; any listed counts."
 - id: "sync-retrigger"
   q: "Can I re-trigger the sync?"
   kind: "how-to"
