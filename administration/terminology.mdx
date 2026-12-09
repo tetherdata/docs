@@ -1,19 +1,32 @@
 ---
 title: "Terminology"
-description: "Where: Settings → Terminology. Rename Tether's words to your own: SKU Group → Style, BOM → Recipe, Location → Plant. Why does my sidebar say Styles instead of SKU Groups? Which terms can be renamed, and how to reset them."
+description: "Settings → Terminology: rename Tether's words to your own (SKU Group → Style, BOM → Recipe, Location → Plant), see which terms can be renamed, and reset them. Why your sidebar says Styles instead of SKU Groups."
+keywords: ["rename terms", "custom labels", "change what things are called", "Styles instead of SKU Groups", "Recipes instead of BOMs", "vocabulary", "reset terminology", "rename a page"]
+nav_path: "Settings → Terminology"
+applies_to: "permission:settings:terminology:access"
+last_verified: 2026-12-10
 ---
 
 # Terminology
 
-Tether lets your organization rename the words it uses for things, so the app speaks your vocabulary. Rename **SKU Group** to **Style** and every page, menu, filter and sidebar item that says SKU Group says Style instead.
+Tether lets your organization rename the words it uses for things, in **Settings → Terminology**, so the app speaks your vocabulary. Rename **SKU Group** to **Style** and every page, menu, filter and sidebar item that says SKU Group says Style instead.
 
-## Why does my sidebar say Styles instead of SKU Groups?
+## What you can do on Terminology
 
-An administrator in your organization renamed the term. Sidebar items, page titles, column headers and buttons all follow your organization's terminology, so your app may say **Styles**, **Recipes** or **Plants** where these docs say **SKU Groups**, **BOMs** or **Locations**. The pages work the same; only the words differ.
+- [Find out why your app says a different word than these docs](#why-terminology-differs-from-these-docs)
+- [Rename a term](#rename-a-term-in-terminology)
+- [Reset a renamed term](#reset-a-renamed-term)
+- [See which terms can be renamed](#terminology-reference-terms-you-can-rename)
 
-## How do I rename a term?
+## Why terminology differs from these docs
 
-Where: Settings → **Terminology** (page title **Terminology Settings**).
+**Settings → Terminology.** If your app says **Styles**, **Recipes** or **Plants** where these docs say **SKU Groups**, **BOMs** or **Locations**, an administrator in your organization renamed the term. Sidebar items, page titles, column headers and buttons all follow your organization's terminology. The pages work the same; only the words differ.
+
+A whole sidebar page can also have a different name. Tether can rename, hide or move a sidebar page for your organization in **Settings → Navigation**, which only Tether staff see. To change a page's name, ask Tether.
+
+## Rename a term in Terminology
+
+**Settings → Terminology** (page title **Terminology Settings**). You need `settings:terminology:access` to see the page and `terminology:write` to save.
 
 <Steps>
   <Step title="Open Terminology">
@@ -25,40 +38,36 @@ Where: Settings → **Terminology** (page title **Terminology Settings**).
   <Step title="Check the Preview">
     The **Preview** card shows sample catalog and network labels with your new words.
   </Step>
-  <Step title="Save">
-    Click **Save Changes** at the top of the page.
+  <Step title="Save the terms">
+    Click **Save Changes** at the top of the page. The new words show across the app for everyone in your organization.
   </Step>
 </Steps>
 
-To undo one term, use **Reset** on its row. To undo every change, click **Reset All** and confirm; this can't be undone.
+## Reset a renamed term
 
-You see this page with the `settings:terminology:access` permission. Saving Catalog, Network, Policies and Planning views terms also needs `terminology:write`; Demand and Inventory terms need `actions:execute`. See [Roles and permissions](/roles-permissions).
+**Settings → Terminology → a term's row → Reset.** **Reset** puts one term back to Tether's word. To put every term back, click **Reset All** and confirm; this can't be undone.
 
-## Which terms can I rename?
+## Terminology reference: terms you can rename
+
+**Settings → Terminology.**
 
 | Section | Terms |
 |---------|-------|
 | **Catalog** | SKU, SKU Group, Primary SKU Group, Secondary SKU Group, Attribute, Attribute Value, BOM, Component, Planning Group, Variant Preference, Sub Type, Unit Conversion, External ID |
 | **Network** | Location, Location Group, Production Line, Production Run, Supplier, Lane, Capability |
 | **Policies** | Policy, Scope, Declaration, Condition |
-| **Demand** | Channel, Channel Group, Forecast |
-| **Inventory** | Inventory, Purchase Order, Ex-factory, and the names of the days-of-supply rules (Tether's projection, Pooled walk, MRP month-end, Flat rate, Weekly walk) |
+| **Demand** | Channel, Channel Group, Forecast, and **Versions** (the name of the demand plan's Versions tab; only the singular is used) |
+| **Inventory** | Inventory, Purchase Order, Ex-factory, **First-stop arrival** (when a line's goods land at the site the order ships them to), **Expected arrival** (when a line's goods reach where they're ultimately bound), and the names of the days-of-supply rules (Tether's projection, Pooled walk, MRP month-end, Flat rate, Weekly walk) |
 | **Planning views** | The supply plan's view names: Do nothing, Follow my plan, Tether's plan, No input limits, Committed production, Estimated from demand, Engine run. Here the two fields are **Control label** (what the button says) and **Dataset name** (what the data under it is called). |
 
-### Words that follow another term
+### Terminology: words that follow another term
+
+**Settings → Terminology.** These aren't listed separately:
 
 - **Product** and **Collection** follow **SKU Group**. Rename SKU Group and they change with it.
 - **Warehouse** follows **Location**.
 
-These aren't listed separately.
-
-### Words that can't be renamed
-
-- The **Products** section label in the sidebar. It covers SKUs, SKU groups, BOMs and attributes, so it isn't tied to any one term.
-- The SKU type names: Finished Good, Variant, Bundle, Kit, Virtual Bundle, Component.
-- The cost and price names on a SKU's **Cost & price** tab (Default cost, Standard cost, Sales price…), except that **Supplier price** and **Inventory cost** follow your Supplier and Inventory terms. See [Cost & price](/principal-catalog/cost-and-price).
-
-## Examples
+### Terminology examples by industry
 
 | Industry | Change |
 |----------|--------|
@@ -66,3 +75,27 @@ These aren't listed separately.
 | Food and beverage | BOM → Recipe, Component → Ingredient, Production Run → Batch |
 | Manufacturing | Location → Plant, BOM → Formula |
 | Retail | Channel → Banner, Supplier → Vendor |
+
+## What Terminology doesn't do
+
+- Terminology doesn't rename sidebar pages or sections. Tether renames pages for your organization in **Settings → Navigation**; ask Tether.
+- The **Products** section label in the sidebar can't be renamed. It covers SKUs, SKU groups, BOMs and attributes, so it isn't tied to any one term.
+- The SKU type names can't be renamed: Finished Good, Variant, Bundle, Kit, Virtual Bundle, Component.
+- The cost and price names on a SKU's **Cost & price** tab (Default cost, Standard cost, Sales price and the rest) can't be renamed, except that **Supplier price** and **Inventory cost** follow your Supplier and Inventory terms. See [Cost & price](/principal-catalog/cost-and-price).
+- Terminology doesn't change these docs. They always use Tether's default words.
+- Terms apply to your whole organization. There are no per-user terms.
+
+## Troubleshoot Terminology
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A term's **Singular** and **Plural** fields are greyed out | You don't have `terminology:write` | Ask an administrator |
+| No **Terminology** in Settings | You don't have `settings:terminology:access` | Ask an administrator |
+| A page name in the sidebar didn't change after renaming a term | That page's name isn't a term, or Tether renamed the page in **Settings → Navigation** | Ask Tether to rename the page |
+| **Reset All** removed every custom word | Reset All can't be undone | Type your words again and click **Save Changes** |
+
+## Related to Terminology
+
+- [Products](/principal-catalog/overview): the catalog terms in use
+- [Cost & price](/principal-catalog/cost-and-price): cost names that don't change
+- [Roles and permissions](/roles-permissions)

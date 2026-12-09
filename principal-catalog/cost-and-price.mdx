@@ -1,15 +1,28 @@
 ---
 title: "Cost & price"
-description: "Where: Products → SKUs → a SKU → Cost & price. What's the difference between Default cost and Standard cost? Where do I change what a SKU costs us, set our selling price on a channel, or see what we paid? Why is inventory value labelled an estimate?"
+description: "Products → SKUs → a SKU → Cost & price: Default cost vs Standard cost, change what a SKU costs, set a channel's sales price, see what you paid, and why inventory value can be an estimate."
+keywords: ["unit cost", "COGS", "standard cost", "default cost", "landed cost", "last price paid", "selling price", "list price", "price paid", "inventory value", "estimate, not booked", "why no standard cost", "margin"]
+nav_path: "Products → SKUs → a SKU → Cost & price"
+applies_to: "permission:catalog:access"
+last_verified: 2026-12-10
 ---
 
 # Cost & price
 
-Every SKU has a **Cost & price** tab that shows each number a SKU's cost or price can mean, by one fixed name, with the policy each comes from. This page explains the names, where each one is set, and how to read the tab.
+Every SKU has a **Cost & price** tab, at **Products → SKUs → a SKU → Cost & price**. It shows each number a SKU's cost or price can mean, by one fixed name, with the policy each comes from.
 
-## The six cost and price names
+## What you can do on Cost & price
 
-Where: Products → SKUs → open a SKU → **Cost & price** tab.
+- [Learn the six cost and price names](#cost-and-price-the-six-names)
+- [Tell Default cost from Standard cost](#default-cost-vs-standard-cost)
+- [Change what a SKU costs you](#change-what-a-sku-costs-you)
+- [Base a bought SKU's Standard cost on the last price paid](#base-a-bought-skus-standard-cost-on-the-last-price-paid)
+- [Set your selling price for a SKU on a channel](#set-your-selling-price-for-a-sku-on-a-channel)
+- [Read the Cost & price tab](#cost--price-tab-reference)
+
+## Cost and price: the six names
+
+**Products → SKUs → a SKU → Cost & price.**
 
 Tether uses six names, and every screen and the in-app agent use the same ones. "Supplier" and "Inventory" follow your organization's [terminology](/administration/terminology); the rest never change.
 
@@ -24,23 +37,22 @@ Tether uses six names, and every screen and the in-app agent use the same ones. 
 
 For a made SKU, the cost of making it on a line is the **Make cost / unit** column on the SKU's **Production** tab.
 
-<Info>
-The **Cost & price** tab is on the SKU detail page under **Products**. If your sidebar shows **Catalog → Collections** instead of **Products**, your organization is on the [legacy catalog](/product-catalog/legacy-catalog) and doesn't have this tab yet. Ask Tether to move you to Products.
-</Info>
+## Default cost vs Standard cost
 
-## What's the difference between Default cost and Standard cost?
+**Products → SKUs → a SKU → Cost & price → Default cost and Standard cost cards.**
 
 - **Default cost** is a number you type: the SKU's own cost per unit. It's used as the purchase price wherever a supplier has no price of its own. A supplier's own **Supplier price** always wins at that supplier.
 - **Standard cost** is a number Tether works out, live, from your setup. Plans and margins use it.
-  - **Bought SKU:** the Supplier price at the supplier's minimum order quantity, plus that supplier's charges.
+  - **Bought SKU:** the Supplier price at the supplier's minimum order quantity, plus that supplier's charges. If a Purchase cost policy sets **Standard cost uses** to **The last price paid, freight and discounts included**, it's the landed price on the SKU's last received purchase order instead.
   - **Made SKU:** the recipe (BOM), with each component at its own Standard cost, plus the maker's cost to make it.
+  - **Made from a sales BOM template:** the template, priced at the maker the SKU is assigned to. If it's assigned to several makers and no ranking or recipe picks one, it has no Standard cost.
 - When several suppliers or makers are allowed, Standard cost uses the one a ranking policy puts first. With no ranking, it uses the cheapest, and the tab says so ("the cheapest of several, none ranked").
 
 So changing the Default cost can change the Standard cost of a bought SKU, but only when the supplier it's read at has no price of its own.
 
-## Where do I change what a SKU costs us?
+## Change what a SKU costs you
 
-Where: Products → SKUs → open a SKU → **Overview** tab → **Default cost**.
+**Products → SKUs → a SKU → Overview → Default cost.**
 
 <Steps>
   <Step title="Open the SKU">
@@ -55,9 +67,19 @@ Where: Products → SKUs → open a SKU → **Overview** tab → **Default cost*
 - It's stored as a cost policy on the SKU itself, so editing it needs the **network:write** permission as well as catalog write access. Without both, the field is read-only.
 - To change what one supplier charges, edit the **Supplier price** on the SKU's **Purchasing** tab instead. Supplier price beats Default cost for that supplier.
 
-## How do I set our selling price for a SKU on a channel?
+## Base a bought SKU's Standard cost on the last price paid
 
-Where: Products → SKUs → open a SKU → **Sales** tab → **Sales price** column.
+**Supply Chain → Policies → Create Policy**, or open the SKU's existing Purchase Cost policy. A Purchase Cost policy has a **Standard cost uses** choice:
+
+- **Whatever a broader policy says** (the default)
+- **The stated price**: the Supplier price at the minimum order, plus charges
+- **The last price paid, freight and discounts included**: the landed price on the SKU's last received purchase order
+
+Pick **The last price paid, freight and discounts included** and save. The **Standard cost** card then reads "at the landed price on its last received purchase order", and **History** records the change. Editing policies needs `network:write`.
+
+## Set your selling price for a SKU on a channel
+
+**Products → SKUs → a SKU → Sales → Sales price.**
 
 <Steps>
   <Step title="Open the Sales tab">
@@ -68,39 +90,37 @@ Where: Products → SKUs → open a SKU → **Sales** tab → **Sales price** co
   </Step>
 </Steps>
 
-- To set one price for every SKU in a product (for example every size), use the **Sales** tab on the SKU group instead. See [SKU groups](/principal-catalog/sku-groups#sales-tab).
+- To set one price for every SKU in a product (for example every size), use the **Sales** tab on the SKU group instead. See [Price every SKU in a SKU group at once](/principal-catalog/sku-groups#price-every-sku-in-a-sku-group-at-once).
 - A sales price is a `set_price` policy. Channel prices used to be rows in a price table; they are now policies, so the price you set shows on the **Policies** tab too.
 - Only the number can be edited in the table cell. A price's currency, price type (retail, wholesale), and dates or seasons are kept as they are.
 - A SKU sold on a channel with no price is flagged "Sold with no price — won't populate orders".
 
-### Which sales price wins?
+### Which sales price wins
 
-When more than one `set_price` policy reaches the same SKU on the same channel, Tether picks one. Prices replace each other; they don't add up.
+**Products → SKUs → a SKU → Sales.** When more than one `set_price` policy reaches the same SKU on the same channel, Tether picks one. Prices replace each other; they don't add up.
 
 1. **The most specific scope wins.** A price set on the SKU beats one set on its SKU group, which beats one set for all SKUs.
 2. **At the same scope, a dated price wins inside its date window.** Outside the window, the undated price applies again.
 3. **Then the higher priority wins.**
 4. A full tie is broken the same way every time, so the result never changes between runs.
 
-## Reading the Cost & price tab
+## Cost & price tab reference
 
-Where: Products → SKUs → open a SKU → **Cost & price** tab.
+**Products → SKUs → a SKU → Cost & price.** The tab has seven cards, top to bottom. Each value links to the policy it comes from, so you can open it and see or change the rule.
 
-The tab has seven cards, top to bottom. Each value links to the policy it comes from, so you can open it and see or change the rule.
-
-### Supplier price card
+### Cost & price: Supplier price card
 
 One row per supplier allowed to supply the SKU, showing that supplier's base price in force, its price breaks, and its charges. If a supplier has no price of its own, the row shows the **Default cost** it is bought at instead, marked "(no Supplier price)". If the card says no supplier is set up, allow one on the SKU's **Purchasing** tab.
 
-### Default cost card
+### Cost & price: Default cost card
 
-The SKU's own cost per unit, marked **To buy** or **To make**, plus any charges, and the policy that holds it. Edit it on the **Overview** tab (see above).
+The SKU's own cost per unit, marked **To buy** or **To make**, plus any charges, and the policy that holds it. Edit it at **Products → SKUs → a SKU → Overview → Default cost**.
 
-### Lot cost card
+### Cost & price: Lot cost card
 
 Filled in only for organizations that value stock from lots. A table of each lot still holding stock, newest first, with **Received**, the location, **Lot** (for lot-tracked stock), **Units left**, **Lot cost**, and **Basis**. **Basis** says how the lot was valued: **Lot cost** (from its receipt), or a fallback such as **Fallback: Standard cost** or **Fallback: last price paid** for a lot that came in without a price.
 
-### Inventory cost card
+### Cost & price: Inventory cost card
 
 What the SKU's stock on hand is worth, across every location you can see.
 
@@ -108,7 +128,7 @@ What the SKU's stock on hand is worth, across every location you can see.
 - **Organizations that don't value stock from lots:** on-hand units × the SKU's **Default cost**.
 - Stock with no cost at all is left out and counted separately. If nothing on hand has a cost, the card shows no value rather than $0.
 
-### Standard cost card
+### Cost & price: Standard cost card
 
 The Standard cost with how it was reached (for example "Bought from Acme at 500 (its minimum order), ranked first"), the parts it sums (Supplier price and charges, or each recipe line and the production cost), and the policy that ranked the supplier or maker. If there is no Standard cost, the card says why, for example:
 
@@ -116,27 +136,55 @@ The Standard cost with how it was reached (for example "Bought from Acme at 500 
 - It is both bought and made, and no rule yet says which one sets its cost.
 - The supplier or maker it is read at has no base price for it.
 - Its recipe uses a component that has no Standard cost.
+- It's assigned to several makers, and no ranking or recipe says which one sets its cost.
 
-Underneath, **History** lists each recorded change to the Standard cost: the date, the old and new cost, the change, and what caused it.
+Underneath, **History** lists each recorded change to the Standard cost: the date, the old and new cost, the change, and what caused it, for example a purchase order being received.
 
-### Sales price card
+### Cost & price: Sales price card
 
 The price the SKU sells at on each channel, with a mark showing whether it was set on the SKU or inherited from a SKU group, and a link to the policy. Change it on the **Sales** tab.
 
-### Price paid card
+### Cost & price: Price paid card
 
 What each posted purchase order paid per unit for the SKU, by supplier, over the last three years, with **Date** and **Price paid**. To export it, open the table settings menu on the card.
 
-## Why is my inventory value labelled an estimate?
+## Why inventory value is labelled an estimate
 
-Where: Products → SKUs → open a SKU → **Cost & price** → **Inventory cost**.
+**Products → SKUs → a SKU → Cost & price → Inventory cost.**
 
 Inventory value comes from the cost of each lot in stock. Some stock on hand may not be covered by any lot, for example stock counted before lots were tracked. Tether still values that part, at the price last paid or your organization's fallback cost, so the total isn't understated. No receipt records that cost, so it's shown as **Stock no lot covers** and labelled **estimate, not booked**. The same split appears in the inventory value the in-app agent reports.
 
-## Who can change costs and prices?
+## Who can change costs and prices
+
+**Products → SKUs → a SKU.**
 
 - **Default cost** and **vendor codes** need the **network:write** permission, because they are stored as policies and supplier records.
 - Supplier prices, make costs and sales prices are edited on the SKU's **Purchasing**, **Production** and **Sales** tabs, which need catalog write access.
 - Anyone who can open the SKU can read the **Cost & price** tab.
 
 See [Roles and permissions](/roles-permissions).
+
+## What Cost & price doesn't do
+
+- Standard cost can't be typed in by hand. It's worked out from supplier prices, the recipe or the last price paid. To change it, change one of those.
+- A Lot cost can't be edited. It's set when the lot is received or made.
+- Changing the Default cost doesn't change what a supplier with its own **Supplier price** is bought at.
+- Tether doesn't add up several sales prices on the same channel. The most specific one wins.
+- The **Price paid** card shows posted purchase orders from the last three years only.
+
+## Troubleshoot Cost & price
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **Default cost** has no pencil | You need `network:write` as well as `catalog:write` | Ask an administrator for both |
+| "No supplier may supply this SKU and no site may make it." | Nothing is allowed to supply or make it | Allow a supplier on the **Purchasing** tab, or a site on the **Production** tab |
+| "It is both bought and made, and no rule yet says which one sets its cost." | Both a supplier and a maker are allowed | Add a ranking policy that puts one first |
+| "Sold with no price — won't populate orders" | The SKU is **Allowed** on a channel with no Sales price | Add a price on the **Sales** tab |
+| Inventory value shows **Stock no lot covers**, labelled **estimate, not booked** | Some stock on hand isn't covered by any lot | Expected. That part is valued at the price last paid or your fallback cost |
+
+## Related to Cost & price
+
+- [SKUs](/principal-catalog/skus): Default cost, vendor codes, the Purchasing and Sales tabs
+- [SKU groups](/principal-catalog/sku-groups): price a whole product at once
+- [Policies](/supply-planning/policies): Purchase Cost, Set Price and ranking policies
+- [Roles and permissions](/roles-permissions)

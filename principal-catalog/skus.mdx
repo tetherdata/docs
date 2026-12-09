@@ -1,111 +1,181 @@
 ---
 title: "SKUs"
-description: "Where: Products → SKUs. Find, create, import, edit and archive SKUs; what tabs a SKU page has; enter a SKU's cost, a supplier's item number (vendor code), case packs and sales prices; generate size/color variants."
+description: "Products → SKUs: find, create, import, edit, archive and delete SKUs; what each tab on a SKU page holds; set a SKU's cost, vendor codes, case packs and sales prices."
+keywords: ["add a new product", "create SKU", "import SKUs from CSV", "where do I set a SKU's cost", "vendor code", "supplier item number", "case pack", "units of measure", "archive a product", "delete SKU", "SKU tabs", "stored at", "principal catalog"]
+nav_path: "Products → SKUs"
+applies_to: "permission:catalog:access"
+last_verified: 2026-12-10
 ---
 
 # SKUs
 
-SKUs are every item you make, buy or sell. Manage them under **Products → SKUs** (`/principal/skus`): find and filter the list, create SKUs one at a time or import them from a spreadsheet, and open a SKU to edit its details, costs, prices and planning rules.
+SKUs are every item you make, buy or sell. They live under **Products → SKUs**, where you find, create, import, edit and archive them, and open a SKU to set its costs, prices and planning rules. Your organization may show this page under another name; administrators can rename "SKU" in **Settings → Terminology**.
 
-<Note>
-Your sidebar may use a different word for SKUs. Administrators can rename catalog terms in **Settings → Terminology**. See [Terminology](/administration/terminology). If your sidebar shows **Catalog → SKUs** instead of **Products → SKUs**, see [Legacy catalog](/product-catalog/legacy-catalog).
-</Note>
+## What you can do on SKUs
 
-## SKU types
+- [Find SKUs on the SKU list](#find-skus-on-the-sku-list)
+- [Export the SKU list](#export-the-sku-list)
+- [Create a SKU](#create-a-sku)
+- [Create every size and color of a product at once](#create-every-size-and-color-of-a-product-at-once)
+- [Import SKUs from a CSV](#import-skus-from-a-csv)
+- [Edit a SKU's name, type or UPC](#edit-a-skus-name-type-or-upc)
+- [Set a SKU's Default cost](#set-a-skus-default-cost)
+- [Record a supplier's item number for a SKU](#record-a-suppliers-item-number-for-a-sku)
+- [Match SKUs to your ERP's item IDs](#match-skus-to-your-erps-item-ids)
+- [Set up case packs for a SKU](#set-up-case-packs-for-a-sku)
+- [Set the price a SKU sells at on a channel](#set-the-price-a-sku-sells-at-on-a-channel)
+- [Add or change a SKU's BOM from the SKU page](#add-or-change-a-skus-bom-from-the-sku-page)
+- [Archive a SKU](#archive-a-sku)
+- [Delete a SKU](#delete-a-sku)
+
+## Find SKUs on the SKU list
+
+**Products → SKUs.** The SKU list shows each SKU's **SKU code**, **Name**, **Type**, **Status**, unit of measurement and **Primary SKU Group**.
+
+- **Search** by code or name.
+- **Filter** with chips: **Primary Group**, **Secondary Group**, **Type**, **Status** (**Active** or **Archived**), and one chip per attribute (for example Color or Size). Add a chip with **+ Filter** and reset with **Clear all**. To see only archived SKUs, add the **Status** chip and pick **Archived**.
+- **Group** rows by **Type**, **Status**, **Primary SKU Group** or any attribute.
+- **Show more columns** from the table settings menu: Description, UPC, Archive reason, dimensions and weights, created and updated by and when, and one column per attribute.
+- **Save a view** of your filters to come back to.
+
+## Export the SKU list
+
+**Products → SKUs → table settings menu → export.** Filter the SKU list first if you want only some SKUs, then export it to CSV from the table settings menu. The CSV follows your filters.
+
+## Create a SKU
+
+**Products → SKUs → Create SKU.** You need `catalog:write` to see **Create SKU**.
+
+<Steps>
+  <Step title="Open the Create SKU form">
+    Click **Create SKU** on the SKU list.
+  </Step>
+  <Step title="Pick the primary SKU group">
+    Select a **Primary SKU Group**. Every SKU belongs to exactly one, and only primary groups appear in this picker.
+  </Step>
+  <Step title="Enter the SKU's name, code, type and unit">
+    Fill in **Name** and **SKU code** (the code fills in from the name; override it if you need to), then set **Type** and **Unit of measurement**.
+  </Step>
+  <Step title="Choose where the SKU is stored">
+    **Stored at** is required. Pick the locations that hold the SKU, or tick **Not stored anywhere yet**. The SKU shows at 0 on each chosen location's inventory list right away. Allowing production or purchase of the SKU somewhere doesn't store it there. If you don't have permission to grant storage, the SKU is created as not stored anywhere yet.
+  </Step>
+  <Step title="Add dimensions and weight (optional)">
+    Expand **Dimensions & Weight (optional)** to enter length, width and height (all three or none) and gross and net weight. To reuse another SKU's values, pick it in **Copy from another SKU**; the list holds the SKUs already in the chosen primary group.
+  </Step>
+  <Step title="Create the SKU">
+    Click **Create SKU**. The SKU is added to the SKU list. Set its attributes, units, costs and policies on the SKU's page.
+  </Step>
+</Steps>
+
+### SKU types
 
 | Type | Use it for |
 |------|-----------|
 | **Finished Good** | A product you sell |
-| **Variant** | One size/color/etc. of a product, usually generated from attribute values |
+| **Variant** | One size, color or other variation of a product, usually generated from attribute values |
 | **Bundle** | Several SKUs physically assembled and sold together |
 | **Kit** | A product assembled from components at fulfillment time |
 | **Virtual Bundle** | A grouping sold together but not physically assembled |
 | **Component** | Anything bought or made to go into another SKU: raw materials, packaging, parts |
 
-Change a SKU's type on its **Overview** tab or inline in the list.
+Change a SKU's type on its **Overview** tab, or inline in the SKU list.
 
-## Finding SKUs
+## Create every size and color of a product at once
 
-Where: Products → SKUs.
+**Products → SKU Groups → a primary SKU group → Bulk Create SKUs.** To create a SKU for every combination of attribute values (for example every Size × Color), use **Bulk Create SKUs** on the product's primary SKU group. See [Bulk create SKUs for a primary SKU group](/principal-catalog/sku-groups#bulk-create-skus-for-a-primary-sku-group).
 
-The list shows each SKU's **SKU code**, **Name**, **Type**, **Status**, unit of measurement and **Primary SKU Group**.
+## Import SKUs from a CSV
 
-- **Search** by code or name.
-- **Filter** with chips: **Primary Group**, **Secondary Group**, **Type**, **Status** (**Active** or **Archived**), and one chip per attribute (for example Color or Size). Add a chip with **+ Filter** and reset with **Clear all**.
-  - To see only archived SKUs, add the **Status** chip and pick **Archived**.
-  - To filter by color, add the **Color** chip and pick the values.
-- **Group** rows by **Type**, **Status**, **Primary SKU Group** or any attribute.
-- **Show more columns** from the table settings menu: Description, UPC, Archive reason, dimensions and weights, created/updated by and when, and one column per attribute.
-- **Save a view** of your filters to come back to.
-
-### Exporting your SKU list
-
-Where: Products → SKUs → table settings menu → export.
-
-Filter the list first if you want only some SKUs, then export it to CSV from the table settings menu. The export follows your filters.
-
-## Creating a SKU
-
-Where: Products → SKUs → **Create SKU**.
+**Products → SKUs → Import CSV.**
 
 <Steps>
-  <Step title="Open the form">
-    Click **Create SKU** on the SKU list. You need catalog write access to see it.
+  <Step title="Upload the CSV">
+    Click **Download template** to get a CSV with the right columns, including one column per attribute. Fill in one row per SKU, then drop the file on the dialog or click to browse. Only `.csv` files are accepted, so save Excel files as CSV first.
   </Step>
-  <Step title="Pick the primary group">
-    Select a **Primary SKU Group**. Every SKU belongs to exactly one, and only primary groups appear in the picker.
-  </Step>
-  <Step title="Enter core details">
-    Fill in **Name** and **SKU code** (the code fills in from the name; override it if you need to), then set **Type** and **Unit of measurement**.
-  </Step>
-  <Step title="Optionally add dimensions and weight">
-    Expand **Dimensions & Weight (optional)** to enter length, width and height (all three or none) and gross/net weight. You can copy these from another SKU in the same primary group.
-  </Step>
-  <Step title="Create">
-    Click **Create SKU**. Set attributes, units, costs and policies afterward on the SKU's page.
-  </Step>
-</Steps>
-
-### Generating all size/color variants at once
-
-Where: Products → SKU Groups → a primary SKU group → **Bulk Create SKUs**.
-
-To create a SKU for every combination of attribute values (for example every Size × Color), use **Bulk Create SKUs** on the product's primary SKU group. This was called the "SKU generator" in the legacy catalog. See [Bulk Create SKUs wizard](/principal-catalog/sku-groups#bulk-create-skus-wizard).
-
-## Importing SKUs from a spreadsheet
-
-Where: Products → SKUs → **Import CSV**.
-
-<Steps>
-  <Step title="Upload">
-    Click **Download template** to get a CSV with the right columns (including one column per attribute). Fill in one row per SKU, then drop the file on the dialog or click to browse. Only `.csv` files are accepted, so save Excel files as CSV first.
-  </Step>
-  <Step title="Review">
+  <Step title="Review the import">
     The **Review import** step checks every row and shows problems inline. Fix rows and check again before you apply.
   </Step>
-  <Step title="Import">
+  <Step title="Import the SKUs">
     Click **Import N skus**. The import creates new SKUs and updates existing ones.
   </Step>
-  <Step title="Done">
-    The summary shows how many SKUs were created, updated and skipped, and any groups or attribute values the import created. Click **Done**.
+  <Step title="Read the import summary">
+    The summary shows how many SKUs were created, updated and skipped, and any SKU groups or attribute values the import created. Click **Done**.
   </Step>
 </Steps>
 
-## Editing a SKU
+## Edit a SKU's name, type or UPC
 
-Where: Products → SKUs → a SKU → **Overview** tab, or inline in the SKU list.
+**Products → SKUs → a SKU → Overview**, or inline in the SKU list.
 
-- **On the SKU's page:** the **Overview** tab shows name, code, UPC, description, unit and type, each editable in place.
-- **In the list:** type, description, UPC and attribute values are editable directly in the grid. A banner collects your edits so you can save or discard them together.
+- **On the SKU's page:** the **Overview** tab shows name, code, UPC, description, unit and type, each editable in place. Click the field, type the new value and save.
+- **In the SKU list:** type, description, UPC and attribute values are editable in the grid. A banner collects your edits so you can save or discard them together.
 - **From the row menu:** **Edit** opens the SKU in a dialog.
 
-To change a SKU's name or UPC, click the field on the **Overview** tab (or the cell in the list), type the new value and save.
+The **Overview** tab also has a **SKU Groups** card, showing the SKU's **Primary SKU Group** (with a **Primary** badge) and its other group memberships, which you can add to or remove, and an **Attribute Values** card, where **Add Attribute** adds a value.
 
-## What tabs are on a SKU page?
+## Set a SKU's Default cost
 
-Where: Products → SKUs → click a SKU.
+**Products → SKUs → a SKU → Overview → Default cost.** Click the pencil next to **Default cost**, type the cost per unit, and press Enter. Editing it needs `network:write` as well as `catalog:write`.
 
-The page is titled with the SKU code. Its tabs, in order:
+The Default cost is the SKU's own cost, used wherever a supplier has no price of its own. A supplier's own price goes in **Supplier price** on the SKU's **Purchasing** tab. The cost to make the SKU goes in **Make cost / unit** on its **Production** tab. For what each cost means and how Standard cost is worked out, see [Cost & price](/principal-catalog/cost-and-price).
+
+## Record a supplier's item number for a SKU
+
+**Products → SKUs → a SKU → External IDs → Vendor codes.** The **Vendor codes** section lists each supplier's code for this SKU, with **Supplier** and **Vendor code** columns. Editing vendor codes needs `network:write`.
+
+- To add one, click **Add** beside **Vendor codes**, pick the **Supplier**, type the **Vendor code** and save.
+- To change one, edit it in place and press Enter.
+- To remove one, click the remove button on its row.
+
+The **External IDs** table on the same tab holds the SKU's IDs in other systems as **Type** / **Value** pairs (for example `shopify` / `12345`). Add one by typing a type and value and clicking **Add**.
+
+## Match SKUs to your ERP's item IDs
+
+**Settings → ERP SKU ID Sync.** Tether matches its SKUs to the item IDs it receives from your connected ERP by SKU code. Click **Sync ERP SKU ids** to re-run that match. SKUs whose code doesn't match, or whose ERP ID is already taken by another SKU, are listed for you to fix. It's safe to run more than once. These ERP IDs aren't shown on a SKU's **External IDs** tab. The page needs its own settings permission; if you don't see it, ask Tether.
+
+## Set up case packs for a SKU
+
+**Products → SKUs → a SKU → Units → Add conversion.** Click **Add conversion**, choose the unit (or type a custom one), and enter how many base units make one of it. For example, to say 1 case = 12 each, choose case and enter 12. Set conversions before you buy or sell in cases.
+
+## Set the price a SKU sells at on a channel
+
+**Products → SKUs → a SKU → Sales → Sales price.** Each row on the SKU's **Sales** tab is a channel (for example Amazon). In that row:
+
+- Set whether the SKU is sold there: **Allowed** (sold and forecast), **Excluded** (sold, kept out of the forecast) or **Denied** (not sold).
+- Click **Add price**, or the current price, in the **Sales price** column and type the price.
+
+To price every size of a product at once, use the **Sales** tab on its SKU group. For which price wins when several apply, see [Which sales price wins](/principal-catalog/cost-and-price#which-sales-price-wins).
+
+## Add or change a SKU's BOM from the SKU page
+
+**Products → SKUs → a SKU → BOM.** The SKU's **BOM** tab has two lists.
+
+**Made by** lists every BOM whose main output or co-product is this SKU, oldest first, with each BOM's status (**Draft**, **Active** or **Archived**), where it's on (for example **On at Northside Foods**), the sites the plan runs it at, and its component count. A SKU can have several BOMs, for example one per co-packer.
+
+- Click a BOM's **On** cell to switch it on or off at each site or everywhere, rank it at a site, or add a site. Every switch and reorder previews what the plan will do and asks you to confirm. See [Picking a BOM's sites](/principal-catalog/boms#picking-a-boms-sites).
+- To switch the whole SKU on or off at a site, use the **Assigned** switch on the SKU's **Production** tab.
+- Click a BOM's name to open its page.
+- Click the arrow at the start of a row to open its components underneath. There you can add and remove components and change each one's quantity, unit and optional flag. Each change saves as you make it.
+- Click **New BOM** to add another BOM for this SKU. The dialog opens with this SKU already chosen as what the BOM produces.
+- If the SKU has no BOM yet, click **Add component**. Adding the first component creates a BOM named after the SKU, with this SKU as its main output.
+
+**Used in** lists every BOM that takes this SKU as a component, with that BOM's status, the quantity and unit it uses, and what it produces. Circular BOMs are blocked.
+
+## Archive a SKU
+
+**Products → SKUs → Archive** (on the SKU's row or its page). Pick a **Reason** (such as Product Discontinued, Supplier Change, Quality Issues, Seasonal End or Other) and add optional notes. The SKU gets an **Archived** badge. To bring it back, click **Restore**.
+
+## Delete a SKU
+
+**Products → SKUs → row menu → Delete.** Delete asks for confirmation and can't be undone. Use it only for SKUs created by mistake; archive a SKU you've stopped selling.
+
+If policies still name the SKU, Tether shows **Can't delete** with the policies listed. Click **Archive instead**, or, if you can manage policies, **Delete anyway**, which removes policies scoped only to this SKU and takes the SKU out of the others.
+
+## SKUs reference
+
+### SKU page tabs
+
+**Products → SKUs → a SKU.** The page is titled with the SKU code. Its tabs, in order:
 
 | Tab | What it holds |
 |-----|---------------|
@@ -114,101 +184,59 @@ The page is titled with the SKU code. Its tabs, in order:
 | **Units** | Alternate units such as cases, added with **Add conversion** |
 | **BOM** | The BOMs that make this SKU (**Made by**) and those that use it (**Used in**) |
 | **Inventory** | Stock for the SKU by location |
-| **Lots** | Lot settings and the SKU's lots. Only for organizations with lot tracking turned on. |
-| **Supply & demand** | The SKU's supply and demand over time. Only for organizations with this feature turned on. |
-| **Purchasing** | Which suppliers may supply it, with **Supplier price**, lead time, MOQ and other purchase terms |
-| **Production** | Which sites and lines may make it, with **Make cost / unit**, capacity and rates |
-| **Storage** | Which locations may store it, with target, safety and maximum stock |
-| **Sales** | Which channels it's sold on (**Allowed**, **Excluded**, **Denied**) and its **Sales price** on each |
+| **Lots** | Lot settings and the SKU's lots. Shown only if your organization has lot tracking turned on. |
+| **Supply & demand** | The SKU's supply and demand over time. Shown only if your organization has it turned on. |
+| **Purchasing** | Which suppliers may supply the SKU, with **Supplier price**, **Lead**, **MOQ** and other purchase terms |
+| **Production** | Which sites and lines may make the SKU, with **Make cost / unit**, capacity and rates |
+| **Storage** | Which locations may store the SKU, with **Target days**, **Safety days** and **Max days** (or the same in units) and a **Downstream buffer (days)**. A row can read **Built to order**, and its cells are then read-only: the SKU is made for open orders there, with no stock held ahead of them. |
+| **Sales** | Which channels the SKU is sold on (**Allowed**, **Excluded**, **Denied**) and its **Sales price** on each |
 | **Cost & price** | Every cost and price for the SKU in one place. See [Cost & price](/principal-catalog/cost-and-price). |
-| **Policies** | All planning policies scoped to this SKU |
+| **Policies** | All planning policies scoped to this SKU, grouped by domain. Creating one here scopes it to the SKU. Editing policies needs `network:write`. |
 
-The **BOM** and **Policies** tab names follow your terminology.
+The **BOM** and **Policies** tab names follow your organization's terminology.
 
-### Why doesn't my SKU have a Lots tab?
+### SKU value marks on the Purchasing, Production, Storage and Sales tabs
 
-The **Lots** tab appears only when your organization has lot tracking turned on. If you need lot tracking, ask Tether to turn it on. The same goes for **Supply & demand**, which is behind its own feature setting.
+**Products → SKUs → a SKU → Purchasing, Production, Storage or Sales.** Each value carries one mark:
 
-## Where do I enter a SKU's cost?
+| Mark | Meaning |
+|------|---------|
+| **●** | Set here, on this SKU |
+| **⟳** | Inherited from a SKU group or a wider rule. Hover the value to see which. |
+| **○** | Not granted here |
+| **◐** | A switch that's on through a narrower rule, for one line or one BOM. Switching it off adds a rule withholding the row rather than editing that one. |
+| **N bills** chip | Some BOMs have a rule of their own, for example a throughput rate for one BOM on a line. The value is the rule for every BOM without one; click the chip to list each BOM's own value. |
 
-Where: Products → SKUs → a SKU → **Overview** tab → **Default cost**.
+To make a SKU built to order at a location, set a Coverage Target policy with the **Built to order** basis; see [Policies](/supply-planning/policies).
 
-Click the pencil next to **Default cost**, type the cost per unit, and press Enter. This is the SKU's own cost, used wherever a supplier has no price of its own. Editing it needs the **network:write** permission as well as catalog write access.
+## What SKUs doesn't do
 
-A supplier's own price goes in the **Supplier price** column on the **Purchasing** tab. The cost to make the SKU goes in **Make cost / unit** on the **Production** tab. For what each cost means and how Standard cost is worked out, see [Cost & price](/principal-catalog/cost-and-price).
+- Creating a SKU doesn't create a BOM. Add one from the SKU's **BOM** tab with **New BOM** or **Add component**.
+- Allowing a SKU to be bought or made at a location doesn't store it there. Storage is set in **Stored at** when you create the SKU, or on the SKU's **Storage** tab.
+- The SKU import doesn't read Excel files. Save the sheet as `.csv` first.
+- The SKU list doesn't show the item IDs from your ERP. Use **Settings → ERP SKU ID Sync** to check the match.
+- Deleting a SKU can't be undone, and there's no recycle bin. Archive SKUs you no longer sell.
 
-## How do I record a supplier's item number for a SKU?
+## Troubleshoot SKUs
 
-Where: Products → SKUs → a SKU → **External IDs** tab → **Vendor codes**.
-
-The **Vendor codes** section lists each supplier's code for this SKU, with **Supplier** and **Vendor code** columns.
-
-- To add one, click **Add** beside **Vendor codes**, pick the **Supplier**, type the **Vendor code** and save.
-- To change one, edit it in place and press Enter.
-- Remove one with the remove button on its row.
-- Editing vendor codes needs the **network:write** permission.
-
-The **External IDs** table above it holds the SKU's IDs in other systems as **Type** / **Value** pairs (for example `shopify` / `12345`). Add one by typing a type and value and clicking **Add**.
-
-### ERP SKU ID Sync
-
-Where: Settings → **ERP SKU ID Sync**.
-
-Tether matches its SKUs to the item IDs it receives from your connected ERP by SKU code. **ERP SKU ID Sync** re-runs that match: click **Sync ERP SKU ids**, and SKUs whose code doesn't match, or whose ERP ID is already taken by another SKU, are listed for you to fix. It is safe to run more than once. These ERP IDs aren't shown on the **External IDs** tab. The page needs its own settings permission; if you don't see it, ask Tether.
-
-## How do I set up case packs?
-
-Where: Products → SKUs → a SKU → **Units** tab → **Add conversion**.
-
-Click **Add conversion**, choose the unit (or type a custom one), and enter the conversion ratio: how many base units make one of it. For example, to say 1 case = 12 each, choose case and enter 12. Set conversions before you buy or sell in cases.
-
-## Where do I set the price we sell this SKU at?
-
-Where: Products → SKUs → a SKU → **Sales** tab → **Sales price**.
-
-Each row on the **Sales** tab is a channel (for example Amazon). In that row:
-
-- Set whether the SKU is sold there: **Allowed** (sold and forecast), **Excluded** (sold, kept out of the forecast) or **Denied** (not sold).
-- Click **Add price**, or the current price, in the **Sales price** column and type the price.
-
-To price every size of a product at once, use the **Sales** tab on its SKU group. For which price wins when several apply, see [Which sales price wins?](/principal-catalog/cost-and-price#which-sales-price-wins)
-
-## Purchasing, Production, Storage and Sales tabs
-
-On these tabs each value carries one mark: **●** set here, **⟳** inherited from a SKU group or a wider rule (hover the value to see which), **○** not granted here. A switch marked **◐** is on through a narrower rule, for one line or one BOM; switching it off adds a rule withholding the row rather than editing that one. Where some BOMs have a rule of their own, for example a throughput rate for one BOM on a line, the value shows an **N bills** chip: the value is the rule for every BOM without one, and clicking the chip lists each BOM's own value.
-
-## BOM tab
-
-**Made by** lists every BOM whose main output or co-product is this SKU, oldest first, with each BOM's status (**Draft**, **Active** or **Archived**), where it's on (for example **On at Northside Foods**), the sites the plan runs it at, and its component count. Click a BOM's **On** cell to switch it on or off at each site or everywhere, rank it at a site, or add a site; every switch and reorder previews what the plan will do and asks you to confirm. See [Picking a BOM's sites](/principal-catalog/boms#picking-a-boms-sites). To switch the whole SKU on or off at a site, use the **Assigned** switch on the **Production** tab. A SKU can have several BOMs, for example one per co-packer.
-
-- Click a BOM's name to open its page.
-- Click the arrow at the start of a row to open its components underneath. There you can add and remove components and change each one's quantity, unit and optional flag. Each change saves as you make it.
-- Click **New BOM** to add another BOM for this SKU. The dialog opens with this SKU already chosen as what the BOM produces.
-- If the SKU has no BOM yet, click **Add component**. Adding the first component creates a BOM named after the SKU, with this SKU as its main output.
-
-**Used in** lists every BOM that takes this SKU as a component, with that BOM's status, the quantity and unit it uses, and what it produces. Circular BOMs are blocked.
-
-## Overview tab: groups and attributes
-
-On the **Overview** tab, the **SKU Groups** card shows the SKU's **Primary SKU Group** (with a **Primary** badge) and its other group memberships, which you can add to or remove. The **Attribute Values** card lists the SKU's attribute values; click **Add Attribute** to add one, or remove one.
-
-## Archiving a SKU
-
-Where: Products → SKUs → **Archive** on the row or the SKU's page.
-
-Pick a **Reason** (such as Product Discontinued, Supplier Change, Quality Issues, Seasonal End or Other) and add optional notes. Archived SKUs get an **Archived** badge and can be brought back with **Restore**. **Delete** (from the row menu) asks for confirmation and can't be undone; use it only for SKUs created by mistake.
-
-## Policies tab
-
-The **Policies** tab lists the planning policies scoped to this SKU, grouped by domain, and lets you create new ones already scoped to it. Editing policies needs the **network:write** permission, which is separate from catalog write access. See [Supply planning](/supply-planning/overview).
-
-## Troubleshooting
-
-| Issue | Cause | Solution |
+| Symptom | Cause | Fix |
 |-------|-------|----------|
-| **Create SKU** and **Import CSV** are missing | You don't have catalog write access | Ask an administrator for `catalog:write` |
-| **Default cost** or **Vendor codes** can't be edited | They need `network:write` as well as catalog write | Ask an administrator for `network:write` |
+| **Create SKU** and **Import CSV** are missing on Products → SKUs | You don't have `catalog:write` | Ask an administrator for `catalog:write` |
+| **Default cost** or **Vendor codes** can't be edited | They need `network:write` as well as `catalog:write` | Ask an administrator for `network:write` |
+| "You don't have permission to grant storage, so it will be created as not stored anywhere yet." under **Stored at** | Your role can't add storage at locations | Create the SKU, then ask someone who can edit policies to set its storage on the **Storage** tab |
+| A new SKU doesn't show on a location's inventory list | It wasn't stored there in **Stored at** | Add the location on the SKU's **Storage** tab |
 | A secondary group filter returns no SKUs | The group was picked under **Primary Group** instead of **Secondary Group** | Use the matching filter chip |
 | Dimensions won't save | Length, width and height must all be set or all be blank | Fill in all three, or clear all three |
 | CSV file won't upload | The import accepts only `.csv` files | Save your spreadsheet as CSV and try again |
+| "Can't delete" with a list of policies | Policies still name the SKU | Click **Archive instead**, or **Delete anyway** if you can manage policies |
 | Adding a component is blocked with a circular BOM message | The component, directly or indirectly, uses a SKU this BOM makes | Restructure the BOM so no SKU depends on itself |
+| Storage cells for a location are read-only and read **Built to order** | A Coverage Target policy with the Built to order basis covers that row | Change or remove that policy in [Policies](/supply-planning/policies) |
+| No **Lots** or **Supply & demand** tab | Those tabs need features your organization doesn't have turned on | Ask Tether to turn on lot tracking or Supply & demand |
+
+## Related to SKUs
+
+- [Cost & price](/principal-catalog/cost-and-price): Default cost, Standard cost, Supplier price and Sales price
+- [SKU groups](/principal-catalog/sku-groups): primary and standard groups, bulk-creating variants
+- [BOMs](/principal-catalog/boms): bills of materials and where each one runs
+- [Attributes](/principal-catalog/attributes): Size, Color and other attributes
+- [Terminology](/administration/terminology): rename "SKU" and other terms
