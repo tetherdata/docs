@@ -1,17 +1,38 @@
 ---
 title: Recommendations
-description: Accept, change or reject what Tether suggests, follow a placed order to your ERP, and see how your reasons are used
+description: "Accept, change or reject a recommended purchase, production run or transfer on Supply Chain → Purchase, Production or Transfer; what each reject reason does; the Never list; restore a rejected line; approve, place and send an order to your ERP."
+keywords: ["accept recommendation", "reject recommendation", "dismiss", "not this time", "never", "never list", "ask again", "restore rejected", "wrong number", "place order", "send to NetSuite", "held order", "refused order", "un-accept", "just remove it"]
+nav_path: "Supply Chain → Purchase / Production / Transfer → List"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Recommendations
 
-Every solve produces recommendations: suggested purchases, production runs and transfers. You decide each one. Accept it as is, change it first, or reject it with a reason. Accepted lines join your committed plan, and placing them creates a real order that Tether can send to your ERP.
+Every solve produces recommendations: suggested purchases, production runs and transfers. You decide each one on **Supply Chain → Purchase**, **Production** or **Transfer**: accept it as is, change it first, or reject it with a reason. Accepted lines join your committed plan, and placing them creates a real order that Tether can send to your ERP. Your organization may show these pages under other names.
 
-This page follows one recommendation from suggestion to live order, shows where a placed order went, and explains what Tether does with the reasons you give.
+Recommendations come from Tether's plan (each solve) or, if your organization uses a recommendation engine for that order type, from the engine's run. See [Engine runs](/supply-planning/engine-runs).
 
-## From recommendation to order
+## What you can do with recommendations
 
-<Frame caption="The stages a recommendation can go through. Your account shows only the steps it uses.">
+- [Accept a recommendation as is](#accept-a-recommendation-as-is)
+- [Accept a recommendation with changes](#accept-a-recommendation-with-changes)
+- [Reject a recommendation](#reject-a-recommendation)
+- [Choose when a rejected recommendation comes back](#choose-when-a-rejected-recommendation-comes-back)
+- [Restore a rejected recommendation](#restore-a-rejected-recommendation)
+- [Stop Tether from recommending something again](#stop-tether-from-recommending-something-again)
+- [Lift a recommendation from the Never list](#lift-a-recommendation-from-the-never-list)
+- [Approve accepted recommendations](#approve-accepted-recommendations)
+- [Place an order from a recommendation](#place-an-order-from-a-recommendation)
+- [Undo an accepted recommendation before placing](#undo-an-accepted-recommendation-before-placing)
+- [Decide engine recommendations](#decide-engine-recommendations)
+- [Follow a placed order to your ERP](#follow-a-placed-order-to-your-erp)
+
+## Recommendations: from suggestion to order
+
+**Supply Chain → Purchase, Production or Transfer → List.**
+
+<Frame caption="The stages a recommendation can go through. Your organization sees only the steps it uses.">
   <img className="block dark:hidden" src="/images/recommendations/order-stages-light.svg" alt="A recommendation is accepted (as is or changed) or rejected with a reason; accepted lines may need approval, then are placed as an order and sent to your ERP. Un-accept, removal requests, changes after placing and production months branch off." />
   <img className="hidden dark:block" src="/images/recommendations/order-stages-dark.svg" alt="A recommendation is accepted (as is or changed) or rejected with a reason; accepted lines may need approval, then are placed as an order and sent to your ERP. Un-accept, removal requests, changes after placing and production months branch off." />
 </Frame>
@@ -19,25 +40,27 @@ This page follows one recommendation from suggestion to live order, shows where 
 | Stage | What it means | What you can do next |
 |-------|---------------|----------------------|
 | **Recommendation** | A suggestion from the latest solve | **Accept**, **Modify**, or **Reject** |
-| **Accepted** | The lines are in your committed plan, and the next solve plans around them | **Place order**, **Un-accept**, or approve it if your account needs approval |
+| **Accepted** | The lines are in your committed plan, and the next solve plans around them | **Place order**, **Un-accept**, or approve it if your organization needs approval |
 | **Approved** | Someone with approval rights signed it off | **Place order**, or **Request removal** |
 | **Placed order** | A real purchase, transfer or work order exists in Tether | Change or cancel it, or add to it in a production month |
 | **Live in your ERP** | Tether sent the order to your ERP and shows the number it got there | Follow its status from the plan |
 
-Approval and sending to your ERP are each set up per order type. If your account doesn't use them, those stages don't appear.
+Approval and sending to your ERP are each set up per order type. If your organization doesn't use them, those stages don't appear.
 
-## Where recommendations appear
+## Where recommendations appear on the planning pages
+
+**Supply Chain → Purchase, Production or Transfer → List**, and each page's drawers.
 
 Recommendations aren't a separate destination. They appear as rows in each planning page's **List** tab, alongside your committed plan and in-progress supply, and in detail drawers you can act on directly.
 
-### List rows
+### Recommendation rows on the List tab
 
 In the **List** tab on [Transfers](/supply-planning/transfers), [Production](/supply-planning/production), and [Purchases](/supply-planning/purchases), each row carries a provenance badge:
 
 | Badge | Meaning |
 |-------|---------|
 | **rec** (bot icon) | An uncommitted recommendation |
-| **committed** (lock icon) | A movement you've accepted into the execution plan |
+| **committed** (lock icon) | A movement you've accepted into the Supply Plan |
 | **in progress** (lock icon, muted) | Real supply already in motion: an open PO, in-flight transfer, or running production |
 | **receipt** (package icon) | A lane move whose origin is a supplier: goods arriving against a purchase, not stock you ship |
 
@@ -49,23 +72,25 @@ Row actions depend on the badge:
 - **committed** rows: **Edit** and **Order**
 - **in progress** rows: **Inspect**
 
-### The recommendation drawer
+### Recommendation drawer: what it shows
 
 Click a row to open its drawer. It shows a fact grid, the reasoning behind the recommendation, related policy chips, and detail such as coverage impact, materials and supplier context. The footer offers **Reject**, **Modify** and **Accept**. **Open full page** takes you to the recommendation on its full planning page.
 
-### Review views
+### Recommendations in a review view
 
-Your team may also review recommendations in a custom view built for your account, with one table per order type. These views offer the same decisions (accept, change, dismiss with a reason, approve, place), plus a **CSV** button to download the table.
+If your organization has one, your team may also review recommendations in a custom view built for your organization, with one table per order type. These views offer the same decisions (accept, change, dismiss with a reason, approve, place), plus a **CSV** button to download the table.
 
-## Accept a recommendation
+## Accept a recommendation as is
 
-### Accept as is
+**Supply Chain → Purchase, Production or Transfer → List → a rec row, or its drawer.**
 
-Click **Accept** on the row or in the drawer. The lines join your [execution plan](/supply-planning/execution-plan) as committed supply, and the next solve plans around them.
+Click **Accept** on the row or in the drawer. The lines join your [Supply Plan](/supply-planning/execution-plan) as committed supply, and the next solve plans around them.
 
 If the same SKU already has lines waiting in your plan, the button changes to **Accept anyway** or **Replace the pending lines and accept**, so you choose whether to add to them or replace them.
 
-### Accept with changes
+## Accept a recommendation with changes
+
+**Supply Chain → Purchase, Production or Transfer → List → a rec row → Modify.**
 
 If the recommendation is right in direction but not in detail, click **Modify** before you accept. You can change:
 
@@ -83,56 +108,118 @@ In a review view, a changed quantity needs a reason. Type it in **Your reason** 
 
 ## Reject a recommendation
 
-Click **Reject** on the row or in the drawer. Tether asks **Why?** because the reason decides what happens next. Pick one reason, and optionally add a note in **Note (optional)**, for example "bought from the broker".
+**Supply Chain → Purchase, Production or Transfer → List → a rec row or its drawer → Reject.** On the Supply Plan, an order awaiting review also has **Reject** in its row.
+
+Tether asks **Why?** because the reason decides what happens next. Pick one reason, and optionally add a note in **Note (optional)**, for example "bought from the broker". Then confirm.
 
 | Reason | What happens |
 |--------|--------------|
-| **Not this time** | The line stays listed as rejected, with your name and note. Tether stops suggesting it, and the same SKU at the same site from any source or week, for 7 days. Pick a date in **Ask again on** to choose a different day. |
-| **Done another way** | The need was met some other way. Hidden for the same length of time as **Not this time**. |
-| **Never** | Hidden from now on, until someone with approval rights lifts it from the **Never list**. Under **Never, for:** you choose where it applies, for example from this supplier or into this receiving site. |
+| **Not this time** | The line stays listed as rejected, with your name and note. Tether stops suggesting it, and the same SKU at the same site from any source or week, until the **Ask again on** date. |
+| **Done another way** | The need was met some other way. Hidden until the **Ask again on** date, the same as **Not this time**. |
+| **Never** | Hidden from now on, wherever it comes from, until someone with approval rights lifts it from the **Never list**. |
 | **Wrong number** | Nothing is hidden. The line stays on the list, marked under review, so the quantity can be looked at. The button reads **Flag**. |
 | **Wrong cost** | Same as **Wrong number**, for the cost. |
 | **Wrong date** | Same as **Wrong number**, for the date. |
 
-Your account's administrator can change the default hide length under **Settings** → **Plan approval** → **Ask again after (days)**.
+A message confirms what happened:
 
-A message confirms what happened: **Rejected** with the date it asks again, **Rejected for good** for a Never, or **Flagged** for a wrong number, cost or date. Every message except the one for Never offers **Undo**.
+- **Rejected**, "Hidden until Nov 23." for Not this time and Done another way;
+- **Rejected for good**, "Listed on the Never list." for Never;
+- **Flagged**, "Marked under review; it stays on the list." for a wrong number, cost or date.
+
+Every message except the one for Never offers **Undo**.
 
 If you only want the line out of the way, **Just remove it** removes it without a reason. It comes back after 14 days if the solve still suggests it.
 
 In a review view, the same reasons are under **Dismiss…** (Never appears as **Never here**), with a **Note** field for what planning should know.
 
-### Find and restore rejected lines
+## Choose when a rejected recommendation comes back
 
-On List tabs, a **Queue | Dismissed** switch sits next to the search box. **Dismissed** shows how many lines are set aside, each with the date it asks again. Click **Restore** to return a line to the queue straight away.
+**The Reject dialog → Ask again on.** The default is in **Settings → Supply planning → Plan approval → Rejected recommendations → Ask again after (days)**.
 
-To bring back something you marked **Never**, ask someone with approval rights to open the **Never list** and click **Lift**.
+**Not this time** and **Done another way** hide a recommendation until the **Ask again on** date. The date opens on your organization's default, **Ask again after (days)**, which is 7 days unless an admin changed it. You can pick any later day when you reject.
 
-## Approve, place and undo
+On that day the recommendation can come back if the plan still needs it. It can also come back early if the shortfall got worse since you rejected it. It's then marked "was rejected 11/12; shortfall worse since", so you know it isn't new.
 
-### Approval
+**Wrong number**, **Wrong cost** and **Wrong date** never hide anything, so there's nothing to come back.
 
-If your account requires approval for an order type, accepted lines wait for someone with approval rights. They click **Approve**, or **Approve & create PO** (**Approve & create order** for other types) where approval also places the order. On the Purchases and MRP pages, a **Review staged (N)** button shows how many purchase lines still wait, and opens the [Execution plan](/supply-planning/execution-plan) review.
+## Restore a rejected recommendation
+
+**Supply Chain → Purchase → List → Rejected; Supply Chain → Production or Transfer → List → Dismissed.**
+
+- Right after rejecting, click **Undo** on the confirmation message. It isn't offered for **Never**.
+- On Purchase, open the **List** tab and switch to **Rejected**. It shows who rejected each buy, when, why, and when it asks again. **Restore** puts it back under **Suggested**.
+- On List tabs with a **Queue | Dismissed** switch beside the search box, **Dismissed** lists lines you rejected until they ask again, each with the date it asks again and **Restore**. If it's empty, it reads "Nothing dismissed. Recommendations you reject appear here until they ask again."
+- A **Never** isn't listed in either view. Lift it from the Never list: see [Lift a recommendation from the Never list](#lift-a-recommendation-from-the-never-list).
+
+## Stop Tether from recommending something again
+
+**Supply Chain → Purchase, Production or Transfer → a recommendation → Reject → Never.**
+
+<Steps>
+  <Step title="Reject with Never">
+    Open the recommendation, click **Reject** and choose **Never**.
+  </Step>
+  <Step title="Choose where it holds">
+    Under **Never, for:** choose:
+    - Purchases: **From this supplier** or **Into this receiving site**.
+    - Transfers: **Out of the sending site** or **Into the receiving site**.
+    - Production: **At this co-man**.
+  </Step>
+  <Step title="Confirm">
+    The message reads **Rejected for good**. The recommendation is listed on **Settings → Supply planning → Never list** and won't come back until someone lifts it.
+  </Step>
+</Steps>
+
+For production, the solve won't plan new production there while the Never is in place.
+
+## Lift a recommendation from the Never list
+
+**Settings → Supply planning → Never list → Lift.** You need approval rights (`planning:approve`).
+
+The Never list shows every recommendation rejected for good, with its kind, where it holds, the note, who set it and when, plus a **History** of sets and lifts. Click **Lift** on the row. The message says "Its recommendations can come back on the next read." If a policy also stops the item, it says "A policy still stops these recommendations until staff remove it."
+
+Without approval rights, the row reads "Lifting needs approval rights" instead of **Lift**.
+
+## Approve accepted recommendations
+
+**Supply Chain → Supply Plan**, or **Review staged (N)** on Supply Chain → Purchase or MRP. If your organization requires approval for that order type.
+
+If your organization requires approval for an order type, accepted lines wait for someone with approval rights. They click **Approve**, or **Approve & create PO** (**Approve & create order** for other types) where approval also places the order. On the Purchases and MRP pages, a **Review staged (N)** button shows how many purchase lines still wait, and opens the [Supply Plan](/supply-planning/execution-plan) review.
 
 In a review view, an approver can also click **Send back**, which returns the lines for review.
 
-### Place the order
+## Place an order from a recommendation
+
+**Supply Chain → Purchase, Production or Transfer → a committed row → Order, or its drawer → Place order.**
 
 On a committed line, click **Place order** in the drawer or **Order** on the row. Tether creates the purchase order, transfer order or work order. In a review view, **Place order** first shows how many lines it will place; click **Confirm** to go ahead.
 
-### Undo before placing
+## Undo an accepted recommendation before placing
+
+**Supply Chain → Purchase, Production or Transfer → a committed row → Un-accept**, or on the Supply Plan, **Request removal**.
 
 - **Un-accept** takes accepted lines back out of the plan, and the recommendation returns to the queue.
 - On an approved line, **Request removal** asks an approver to take it out. They click **Approve removal** (the lines come out) or **Refuse removal** (the lines stay).
 
 Un-accept works only before placing. On a placed order, Tether asks you to cancel the order first.
 
-### After placing
+### Change a placed order
 
-- **Change or cancel the order** in Tether, like any other order. If Tether already sent it to your ERP, the copy there is updated to match (see below).
+- **Change or cancel the order** in Tether, like any other order. If Tether already sent it to your ERP, the copy there is updated to match. See [Follow a placed order to your ERP](#follow-a-placed-order-to-your-erp).
 - **Production months:** where production is planned by month, you can add runs to a month you already placed and place it again. The new lines go on that month's open order. In the plan, a run that lands on an ordered run offers **Add to work order** and shows how the line changes.
 
-## Where a placed order goes
+## Decide engine recommendations
+
+**Supply Chain → Purchase → Table settings → Advanced settings → Recommendations; Production or Transfer → Table settings → Advanced settings → Scenario.** If your organization uses a recommendation engine.
+
+Some organizations take their purchase, production or transfer orders from a recommendation engine instead of Tether's plan. On those pages, the setting chooses whose suggestions show: **Tether's plan** or **Engine run**. Only one source shows, so no order counts twice. Chips such as "Purchase recs not updated since Nov 12" or "Transfer recs built on an older Purchase engine run" warn that the engine hasn't re-run since the latest solve.
+
+You accept and reject engine recommendations the same way as Tether's. See [Engine runs](/supply-planning/engine-runs) for where each run comes from.
+
+## Follow a placed order to your ERP
+
+**Supply Chain → Supply Plan → the order's row**, or the order itself. If your organization sends orders to an ERP.
 
 Each placed order goes to one of three places, set per order type:
 
@@ -144,7 +231,7 @@ Each placed order goes to one of three places, set per order type:
 
 In a review view, the **Goes to** column says where each order goes, for example "NetSuite sandbox · queued" or "Tether only". The **Order no.** column shows the number it got there.
 
-### Sending to your ERP
+### How Tether sends an order to your ERP
 
 <Frame caption="How a placed order reaches your ERP, and what happens if it's held or refused.">
   <img className="block dark:hidden" src="/images/recommendations/sync-erp-light.svg" alt="A placed order is sent to your ERP within a minute; your ERP gives it a document number; Tether reads it back and shows the number. A hold stops it before sending; a refusal shows your ERP's message." />
@@ -170,7 +257,7 @@ Sending is safe to repeat. Sending again, or changing or cancelling the order in
 
 Orders placed before sending was switched on for their order type stay in Tether only.
 
-### Held and refused orders
+### Held and refused orders in your ERP
 
 | Status | What it means | What to do |
 |--------|---------------|------------|
@@ -180,7 +267,7 @@ Orders placed before sending was switched on for their order type stay in Tether
 
 **Send now** and **Resend** appear for people allowed to send orders.
 
-### Without an ERP connection
+### Download orders without an ERP connection
 
 <Frame caption="When orders stay in Tether only, you download them and enter them yourself.">
   <img className="block dark:hidden" src="/images/recommendations/sync-export-light.svg" alt="A placed order in Tether is downloaded as a PDF or CSV and keyed into your own system." />
@@ -188,13 +275,15 @@ Orders placed before sending was switched on for their order type stay in Tether
 </Frame>
 
 - On an order, click **Export PDF** to download it in your order layout. Choose a layout with **Template**.
-- On the [Execution plan](/supply-planning/execution-plan), click **Export plan CSV**, or **Export one CSV per supplier** for purchases.
+- On the [Supply Plan](/supply-planning/execution-plan), click **Export plan CSV**, or **Export one CSV per supplier** for purchases.
 
 The order stays in Tether, so your plan keeps counting it.
 
-## How your feedback is used
+## How your recommendation feedback is used
 
-The reason and note you give are saved with the rejection, and an edit reason is saved with the accepted lines. When you open an order in the execution plan, its earlier rejections show with the reason, note, who and when, so your team sees what was decided before.
+**Supply Chain → Supply Plan → an order → its earlier rejections.**
+
+The reason and note you give are saved with the rejection, and an edit reason is saved with the accepted lines. When you open an order on the Supply Plan, its earlier rejections show with the reason, note, who and when, so your team sees what was decided before.
 
 | What you gave | How Tether uses it |
 |---------------|--------------------|
@@ -207,55 +296,44 @@ The reason and note you give are saved with the rejection, and an edit reason is
   Tether doesn't yet tell you on the recommendation when a flag led to a change in how recommendations are made. Ask your Tether contact about any flag you'd like followed up.
 </Note>
 
-## Stale recommendations
+## Recommendations that predate your edits
 
-When you edit a committed movement after the last solve, the old recommendation for that same movement predates your edit. Those rows are hidden from the List until the next solve. The committed plan and recomputed projections already reflect your edit, so showing the outdated suggestion would only mislead.
+**Any planning page → Plan status (the info icon at the top of the page).**
 
-## Best practices
+When you edit a committed movement after the last solve, the old recommendation for that same movement predates your edit. Plan status says "recs for N rows predate your edits", and on the List those rec rows are dimmed until the next solve refreshes them. The committed plan and recomputed projections already reflect your edit.
 
-<AccordionGroup>
-  <Accordion title="Read the reasoning before accepting">
-    Each drawer shows why Tether suggests the order and which policies shaped it. Reading it catches data problems, such as a wrong lead time or an outdated policy, before they become real orders.
-  </Accordion>
+## What recommendations don't do
 
-  <Accordion title="Change instead of reject-and-recreate">
-    If a recommendation is right in direction but the quantity or timing is off, use **Modify**. You keep its context and coverage analysis, and your reason explains the difference.
-  </Accordion>
+- Rejecting with **Wrong number**, **Wrong cost** or **Wrong date** doesn't hide the line or change the next recommendation on its own. It flags the line for the Tether team.
+- **Un-accept** doesn't work on a placed order. Cancel the order first.
+- A **Never** has no end date and isn't restored with **Restore** or **Undo**. Lift it from **Settings → Supply planning → Never list**.
+- Tether doesn't tell you on the recommendation when a flag led to a change in how recommendations are made. Ask your Tether contact.
+- Approval doesn't create production runs yet. See [Supply planning settings](/supply-planning/settings#make-approving-an-order-create-it-in-your-connected-system).
 
-  <Accordion title="Pick the reason that matches what you want next">
-    **Not this time** brings the line back in 7 days. **Never** keeps it away until it's lifted. A wrong number, cost or date is a flag: the line stays, and the flag is what gets looked at. Choosing the right one keeps your queue clean and your feedback useful.
-  </Accordion>
+## Troubleshoot recommendations
 
-  <Accordion title="Try the flow in your sandbox first">
-    If your account sends orders to an ERP sandbox, place a few test orders and check them there before sending to your live account.
-  </Accordion>
-
-  <Accordion title="Clear holds promptly">
-    A held order hasn't reached your ERP. Fix the item, supplier or field the hold names, then click **Send now**, so the order doesn't sit unsent.
-  </Accordion>
-</AccordionGroup>
-
-## Troubleshooting
-
-| Issue | Cause | Solution |
+| Symptom | Cause | Fix |
 |-------|-------|----------|
-| A recommendation disappeared from the List | It was rejected, or an edit after the last solve made it stale | Check the **Dismissed** view; stale rows come back refreshed at the next solve |
+| A recommendation disappeared from the List | It was rejected, or an edit after the last solve made it stale | Check **Purchase → List → Rejected** or the **Dismissed** view, then the Never list; stale rows come back refreshed at the next solve. See [Why didn't Tether recommend a purchase, transfer or production run?](/supply-planning/why-no-recommendation) |
+| A rejected recommendation came back early, marked "was rejected …; shortfall worse since" | Its shortfall got worse since the rejection | Reject it again if it still isn't needed |
+| No **Lift** button; the row reads "Lifting needs approval rights" | Lifting needs approval rights | Ask someone who approves plans |
+| Lifted a Never and it still doesn't come back | A policy also stops it | Ask Tether to remove the policy |
 | A line marked **Never** doesn't come back | A Never has no end date | Ask someone with approval rights to **Lift** it on the **Never list** |
 | **Accept** stays disabled in a review view | A changed line has no reason | Fill in **Your reason** for every changed line |
 | **Un-accept** won't take a line back | The order is already placed | Cancel the order first, then un-accept |
 | An order shows **Held before …** | Something on the order isn't set up in your ERP yet | Fix what the hold names, then click **Send now** |
 | An order shows **Refused by …** | Your ERP rejected it | Read its message, fix the cause, then click **Resend** |
 | An order has no ERP number | It goes to Tether only, or it was placed before sending was switched on | Check **Goes to** in your review view; download it with **Export PDF** if needed |
-| No **Review staged** button | Your account doesn't require approval for purchases | Accepted lines go straight to ordering |
+| No **Review staged** button | Your organization doesn't require approval for purchases | Accepted lines go straight to ordering |
 
-## Next Steps
+## Related to recommendations
 
 <CardGroup cols={2}>
-  <Card title="Execution plan" icon="list-check" href="/supply-planning/execution-plan">
+  <Card title="Supply Plan" icon="list-check" href="/supply-planning/execution-plan">
     Review, approve and place everything you've committed
   </Card>
-  <Card title="Coverage" icon="chart-bar" href="/supply-planning/coverage">
-    Read the before/after coverage impact in each drawer
+  <Card title="Why no recommendation?" icon="circle-question" href="/supply-planning/why-no-recommendation">
+    Find out why Tether didn't suggest an order
   </Card>
   <Card title="Transactions" icon="file-invoice" href="/transactions/overview">
     Work with placed orders, export PDFs and resend

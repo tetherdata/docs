@@ -1,17 +1,26 @@
 ---
 title: Connected Planning
-description: "See inventory, inbound supply and the plan across all your locations in one grid, rerun the plan (Run now), and change the solver settings (penalties, horizon, scheduled solves). Where: Supply Chain → Connected Planning; Run now is at the top of Table settings. Also covers Series Explorer."
+description: "Supply Chain → Connected Planning: see inventory, inbound supply and the plan across all your locations in one grid, rerun the plan with Run now, change the solver settings (penalties, horizon, scheduled solves), and export the full plan."
+keywords: ["network grid", "inventory across all locations", "run now", "rerun the plan", "solver settings", "planning horizon", "scheduled solves", "stockout penalty", "coverage penalty", "solve time limit", "export plan"]
+nav_path: "Supply Chain → Connected Planning"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Connected Planning
 
-Connected Planning shows your whole network in one place: every SKU at every location, period by period, with a chart above the grid. It is also where you rerun the plan and change how the solver plans.
+Connected Planning shows your whole network in one place: every SKU at every location, period by period, with a chart above the grid. It's at **Supply Chain → Connected Planning**, and it's also where you rerun the plan and change how the solver plans. Your organization may show this page under another name.
 
-Where: Supply Chain → **Connected Planning** (`/planning/connected`). The page appears for organizations with supply planning turned on. If you don't see it, ask Tether to turn it on.
+## What you can do on Connected Planning
+
+- [See inventory across all your locations in one view](#see-inventory-across-all-your-locations-in-one-view)
+- [Rerun the plan after changing a policy](#rerun-the-plan-after-changing-a-policy)
+- [Change the solver settings](#change-the-solver-settings)
+- [Export the Connected Planning grid](#export-the-connected-planning-grid)
 
 ## See inventory across all your locations in one view
 
-Where: Supply Chain → **Connected Planning**.
+**Supply Chain → Connected Planning.** If your organization has supply planning turned on; if you don't see it, ask Tether to turn it on.
 
 The grid lists your SKUs by location and period, with the chart above it. Use the toolbar to search, filter by SKU or location, set the date range and weekly or monthly periods, and save views.
 
@@ -29,12 +38,12 @@ Useful **Table settings**:
 
 - **Show coverage badges** — tint each cell by days of supply. See [Coverage](/supply-planning/coverage).
 - **Bucket by landing date** — on: a quantity counts in the period the goods land. Off: it counts in the period the order is placed or scheduled.
-- **Scenario** — which plan the numbers show: **Do nothing**, **Follow my plan**, **Tether's plan** (the default here) or **No input limits**. See [Scenarios](/supply-planning/overview#scenario-in-table-settings).
+- **Scenario** (under **Advanced settings**) — which plan the numbers show: **Do nothing**, **Follow my plan**, **Tether's plan** (the default here) or **No input limits**. See [Choose a scenario on a planning page](/supply-planning/overview#choose-a-scenario-on-a-planning-page).
 
 
 ## Rerun the plan after changing a policy
 
-Where: Supply Chain → **Connected Planning** → **Table settings** → **Run now** (at the top of the panel).
+**Supply Chain → Connected Planning → Table settings → Run now** (at the top of the panel). You need permission to trigger a solve.
 
 1. Open **Table settings**.
 2. Click **Run now**. It reads **Running…** until the solve finishes.
@@ -42,15 +51,13 @@ Where: Supply Chain → **Connected Planning** → **Table settings** → **Run 
 
 After a run, a clock icon on the toolbar opens **Last solve timing breakdown**: Snapshot capture, Solve, Plan assembly, Plan persist and Total.
 
-Running the solver needs the planning trigger permission. Every planning page reads the new plan once it finishes. Solves also run on a schedule (see **Scheduled solves** below) and, if an admin turned it on, after upstream changes in Settings → **Automatic Re-planning**.
+Every planning page reads the new plan once it finishes. Solves also run on your organization's schedule (**Solver settings → Scheduled solves**), and after every upstream change if Tether has turned on automatic re-planning for your organization.
 
-<Note>
-  **Run now** used to be a button on the page toolbar. It now heads the **Table settings** panel.
-</Note>
+**Run now** used to be a button on the page toolbar. It now heads the **Table settings** panel.
 
-## What do the solver penalty settings do?
+## Change the solver settings
 
-Where: Supply Chain → **Connected Planning** → **Table settings** → **Solver settings**.
+**Supply Chain → Connected Planning → Table settings → Solver settings.** Saving needs the `planning:configure` permission.
 
 The **Solver settings** dialog "Applies to every solve for this organization." Saving needs permission to configure planning.
 
@@ -68,24 +75,32 @@ The **Solver settings** dialog "Applies to every solve for this organization." S
 
 The penalties weigh competing goals against each other, so their ratio matters more than any single value. Coverage targets themselves are set in [Policies](/supply-planning/policies).
 
-## Export
+## Export the Connected Planning grid
 
-Where: Supply Chain → **Connected Planning** → **Table settings** → **Export CSV**.
+**Supply Chain → Connected Planning → Table settings → Export CSV.**
 
 The export holds the full plan for the current filters, not just the rows on screen.
 
-## What is Series Explorer?
+## What Connected Planning doesn't do
 
-Where: Supply Chain → **Series Explorer** (`/planning/explorer`), for organizations that have it turned on.
+- Connected Planning doesn't accept or reject recommendations. Decide them on **Supply Chain → Purchase**, **Transfer** or **Production**.
+- Connected Planning doesn't chart one measure over time for a SKU group. Use [Series Explorer](/supply-planning/series-explorer), if your organization has it turned on.
+- Open purchase orders don't count as inventory until they land; they show as **Inbound**.
+- Solver settings don't set coverage targets. Set those in [Policies](/supply-planning/policies).
 
-Series Explorer draws any measure as one timeline, with history and plan split at today. Pick the measure, scope, period and window; the view is kept in the URL and in saved views, so you can share a link to it. If you don't see it, ask Tether to turn it on.
+## Troubleshoot Connected Planning
 
-## Troubleshooting
-
-| Issue | Cause | Solution |
+| Symptom | Cause | Fix |
 |-------|-------|----------|
 | I can't find **Run now** | It moved into **Table settings** | Open **Table settings**; **Run now** is at the top |
 | **Run now** fails | You don't have permission to trigger a solve | Ask an admin |
 | Solver settings won't save | You don't have permission to configure planning | Ask an admin |
 | The plan didn't change after editing a policy | The solver hasn't run since | Click **Run now**, or wait for the next scheduled solve |
 | History doesn't show | The date range doesn't start today | Move the date range back to today |
+
+## Related to Connected Planning
+
+- [Supply Planning Overview](/supply-planning/overview): scenarios and plan freshness.
+- [Policies](/supply-planning/policies): the rules the solve follows.
+- [Supply planning settings](/supply-planning/settings): Solve history and Current plan.
+- [Coverage](/supply-planning/coverage): coverage badges.

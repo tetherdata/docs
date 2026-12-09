@@ -1,31 +1,36 @@
 ---
 title: Purchases
-description: "Plan supplier buys and see every purchase by status. Where: Supply Chain → Purchase → Schedule, Worksheet or List. The List switches between Suggested, Pending review (POs waiting for approval), Approved, Ordered and Rejected (buys someone rejected)."
+description: "Supply Chain → Purchase: plan supplier buys on the Schedule, Worksheet and List; see POs waiting for approval, approved, ordered or rejected; group the List by supplier or date; place a PO; and see what an engine couldn't buy."
+keywords: ["purchase recommendations", "suggested PO", "buy plan", "POs waiting for approval", "pending review", "rejected buys", "restore rejected", "group by supplier", "group by date", "place order", "not bought", "MOQ rounding", "aggregate minimum", "purchase worksheet"]
+nav_path: "Supply Chain → Purchase"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Purchases
 
-The Purchases page is the buying workbench: open POs already placed, the purchases you've committed, and the solver's suggested POs, organized by supplier and period. The page header shows the plan freshness indicator.
+The Purchases page is the buying workbench: open POs already placed, the purchases you've committed, and Tether's suggested POs, organized by supplier and period. It's at **Supply Chain → Purchase**. Your organization may show this page under another name.
 
-Where: Supply Chain → **Purchase**.
+## What you can do on Purchases
 
-## Tabs
+- [See purchases by status on the Purchase List](#see-purchases-by-status-on-the-purchase-list)
+- [Group the Purchase List by supplier or date](#group-the-purchase-list-by-supplier-or-date)
+- [See POs waiting for approval](#see-pos-waiting-for-approval)
+- [See and restore buys someone rejected](#see-and-restore-buys-someone-rejected)
+- [Turn an approved purchase into a PO](#turn-an-approved-purchase-into-a-po)
+- [Accept or reject a suggested PO](#accept-or-reject-a-suggested-po)
+- [Round a suggested PO to the MOQ or order multiple](#round-a-suggested-po-to-the-moq-or-order-multiple)
+- [Check a PO's aggregate minimum](#check-a-pos-aggregate-minimum)
+- [Group the Purchase Schedule](#group-the-purchase-schedule)
+- [Switch between the engine's buys and Tether's](#switch-between-the-engines-buys-and-tethers)
+- [Find buys the purchase engine couldn't make](#find-buys-the-purchase-engine-couldnt-make)
+- [Change how the Purchase Worksheet reads](#change-how-the-purchase-worksheet-reads)
 
-| Tab | Purpose |
-|-----|---------|
-| **Schedule** | The default buying workbench — purchases by supplier and period |
-| **Worksheet** | The per-SKU inventory flow across the horizon |
-| **List** | Every purchase by status: **Suggested**, **Pending review**, **Approved**, **Ordered**, **Rejected**. See [List views](#list-views) |
+## See purchases by status on the Purchase List
 
-The active tab is URL-driven (`?tab=`), so deep links land on the right view. Each tab keeps its state (scroll, expansion, selection) when you switch away and back.
+**Supply Chain → Purchase → List → the status switch at the top.**
 
-Organizations that require approval for purchases also see a **Review staged (N)** button. It opens the [Supply Plan](/supply-planning/execution-plan), where accepted buys are approved.
-
-## List views
-
-Where: Supply Chain → **Purchase** → **List** → the status switch at the top.
-
-The List shows one status at a time. Each view has a help icon saying what it holds.
+The Purchase List shows one status at a time. Each view has a help icon saying what it holds.
 
 | View | What it holds | What you do there |
 |------|---------------|-------------------|
@@ -35,38 +40,55 @@ The List shows one status at a time. Each view has a help icon saying what it ho
 | **Ordered** | Open PO lines not yet fully received, by the date each states | Grouped **Past due**, **Due in the next 2 weeks** and **Later**. |
 | **Rejected** | Suggested buys someone rejected: who, when, why, and when each asks again | **Restore** puts one back under **Suggested**. |
 
-A buy moves Suggested → Pending review (accepted) → Approved (approved on the Supply Plan) → Ordered (order placed). Without an approval requirement it skips Pending review. The List can be shown **Detailed** (one row per SKU line) or **By order** (lines rolled up into orders).
+A buy moves Suggested → Pending review (accepted) → Approved (approved on the Supply Plan) → Ordered (order placed). Without an approval requirement it skips Pending review.
 
-### Where do I see POs waiting for approval?
+## Group the Purchase List by supplier or date
 
-Where: Supply Chain → **Purchase** → **List** → **Pending review**, or Supply Chain → **Supply Plan** → **Purchases**.
+**Supply Chain → Purchase → List → By order.**
 
-### How do I see the buys someone rejected?
+The List can be shown **Detailed** (one row per SKU line) or **By order** (lines rolled up into orders). In **By order**, group the orders by **Supplier**, **Date**, or **Date › Supplier** (each date, then each supplier's orders inside it). In **Detailed**, sort by any column; turn on the **Urgency** column in Table settings for a triage pass.
 
-Where: Supply Chain → **Purchase** → **List** → **Rejected**. Rejected recommendations stay here until they ask again. Buys rejected with **Never** are on the Never list instead (Settings → Supply planning → Never list). See [Recommendations](/supply-planning/recommendations#stop-tether-from-recommending-something-ever-again).
+## See POs waiting for approval
 
-### How do I turn an approved purchase into a real PO?
+**Supply Chain → Purchase → List → Pending review**, or **Supply Chain → Supply Plan → Purchases.** If your organization requires approval for purchases.
 
-Where: Supply Chain → **Purchase** → **List** → **Approved** → **Place order**, or Supply Chain → **Supply Plan** → **Purchases** → **Place order**. To send POs to NetSuite or another ERP, see [Supply Plan](/supply-planning/execution-plan#send-approved-pos-to-netsuite-or-your-erp).
+Pending review lists accepted buys waiting for approval. Click an order to see what it covers, what it's for and its rules. Approve it on the [Supply Plan](/supply-planning/execution-plan). Organizations that require approval also see a **Review staged (N)** button on Purchase, which opens the Supply Plan review.
 
-## Shared controls
+## See and restore buys someone rejected
 
-The Worksheet and List share one view: filters (SKU, groups, type, supplier, BOM), the date range, granularity, Qty/$ display, and saved views all carry across the two tabs and round-trip through the URL. Table settings also offer:
+**Supply Chain → Purchase → List → Rejected.**
 
-- **Group by urgency** on the Worksheet (the List stays a flat triage grid).
-- An **Anchor** control on the Schedule that re-buckets purchase dates by order date or arrival date.
-- **Group by** on the Schedule: by supplier, by SKU group, by buy group, or by **SKU** alone. SKU lists every SKU as its own row with nothing collapsed, the way the Worksheet reads.
-- **Export CSV** for the current rows.
+Rejected lists suggested buys someone rejected: who, when, why, and when each asks again. **Restore** puts one back under **Suggested**. Buys rejected with **Never** aren't here; they're on **Settings → Supply planning → Never list**. See [Recommendations](/supply-planning/recommendations#lift-a-recommendation-from-the-never-list).
 
-## Why does the worksheet show the engine's buy instead of Tether's?
+## Turn an approved purchase into a PO
 
-Where: Supply Chain → **Purchase** → **Worksheet** or **List** → **Table settings** → **Recommendations**.
+**Supply Chain → Purchase → List → Approved → Place order**, or **Supply Chain → Supply Plan → Purchases → Place order.**
 
-If your organization takes purchase orders from a recommendation engine, the **Recommendations** setting chooses whose suggested buys show: **Tether's plan** or **Engine run**. Only one shows, so no buy counts twice. A chip such as "Purchase recs not updated since Nov 12" means the scheduled engine run didn't produce new recs for the latest solve. See [Engine runs](/supply-planning/engine-runs).
+Place order creates the purchase order. Placed POs appear under **Ordered** and on [Transactions](/transactions/overview). To send POs to NetSuite or another ERP, see [Supply Plan](/supply-planning/execution-plan#send-approved-pos-to-netsuite-or-your-erp).
 
-## Worksheet settings
+## Group the Purchase Schedule
 
-Open **Table settings** on the Worksheet to change how its numbers read. Each setting shows a one-line explanation under its name, and the chosen option's explanation under its control.
+**Supply Chain → Purchase → Schedule → Table settings → Group by.**
+
+Group the Schedule by supplier then SKU, supplier then SKU group, SKU group then supplier, SKU group then SKU, buy group, or by **SKU** alone. SKU lists every SKU as its own row with nothing collapsed, the way the Worksheet reads. Table settings also has **Recs only** and **Hide empty rows**.
+
+## Switch between the engine's buys and Tether's
+
+**Supply Chain → Purchase → Worksheet or List → Table settings → Advanced settings → Recommendations.** If your organization takes purchases from a recommendation engine.
+
+The **Recommendations** setting chooses whose suggested buys show: **Tether's plan** or **Engine run**. Only one shows, so no buy counts twice. A chip such as "Purchase recs not updated since Nov 12" means the scheduled engine run didn't produce new recs for the latest solve. See [Engine runs](/supply-planning/engine-runs).
+
+## Find buys the purchase engine couldn't make
+
+**Supply Chain → Purchase → Schedule**, under **(No supplier)**. If your organization takes purchases from a recommendation engine.
+
+When the engine needs stock it can't buy, the Schedule shows a marker such as **250K not bought** in the week the order should go out, with a **No supplier permitted** chip on the row. While it loads, the page reads "Loading what the purchase engine couldn't buy…". Hover the marker for the reason, for example "no supplier permitted" or "no purchase lead". Click it to open a new purchase for the need with the supplier left blank. See [Why didn't Tether recommend a purchase, transfer or production run?](/supply-planning/why-no-recommendation#find-purchases-the-engine-couldnt-buy)
+
+## Change how the Purchase Worksheet reads
+
+**Supply Chain → Purchase → Worksheet → Table settings.** The model settings are under **Advanced settings**.
+
+The Worksheet and List share one view: filters (SKU, groups, type, supplier, BOM), the date range, granularity, Qty/$ display and saved views carry across the two tabs and round-trip through the page address. Open **Table settings** on the Worksheet to change how its numbers read. Each setting shows a one-line explanation under its name, and the chosen option's explanation under its control.
 
 | Setting | What it changes | Example |
 |---------|-----------------|---------|
@@ -83,62 +105,68 @@ Open **Table settings** on the Worksheet to change how its numbers read. Each se
 Recommendations only appear under **From the runs already committed**. **Estimated from demand** shows no recommendations, so **Recs only** isn't offered there. Organizations that take orders from an engine open on **From the runs already committed**; others open on **Estimated from demand**.
 </Note>
 
-## The suggested PO details
+## Accept or reject a suggested PO
 
-Where: Supply Chain → **Purchase** → click a suggested PO (Schedule, Worksheet or List).
+**Supply Chain → Purchase → a suggested PO on the Schedule, Worksheet or List.**
 
 A suggested PO opens in the order editor, scoped to the SKU you clicked. From it you can:
 
 - Change the units, then **Accept** the PO.
-- **Reject** it with a reason. See [Rejecting a recommendation](/supply-planning/recommendations#reject-a-recommendation-with-a-reason).
+- **Reject** it with a reason. See [Reject a recommendation](/supply-planning/recommendations#reject-a-recommendation).
 
 The body shows the PO's line items, coverage impact ("Coverage on PO Land Date", see [Coverage](/supply-planning/coverage)), and supplier context.
 
-### Round to MOQ or order multiple
+## Round a suggested PO to the MOQ or order multiple
+
+**Supply Chain → Purchase → a suggested PO → the quantity field → Off MOQ / multiple — round:**.
 
 When a suggested quantity is off the supplier's MOQ or order multiple, the editor shows **Off MOQ / multiple — round:** with two buttons: round down and round up to the nearest quantity the supplier accepts. Nothing changes until you pick one, and the quantity stays editable.
 
-### Aggregate minimums (MOQ)
+## Check a PO's aggregate minimum
 
-When a PO's items share an aggregate-minimum group, the drawer's **Aggregate minimums (MOQ)** section rolls them up: the group name, its member lines with quantities, the ordered total, and whether the floor is met. The minimum binds on the *summed* order across the group's SKUs — the rollup saves you from adding up per-SKU buys and guessing the floor.
+**Supply Chain → Purchase → a suggested PO → Aggregate minimums (MOQ).**
 
-## The locked PO drawer
+When a PO's items share an aggregate-minimum group, the drawer's **Aggregate minimums (MOQ)** section rolls them up: the group name, its member lines with quantities, the ordered total, and whether the floor is met. The minimum binds on the summed order across the group's SKUs, so removing or shrinking one line can drop the whole PO below it. The met or not-met state shows how much slack you have.
+
+## Purchases: the read-only PO drawer
+
+**Supply Chain → Purchase → a committed open PO.**
 
 Clicking a committed open PO (or a locked suggestion) opens a read-only summary drawer in the same visual language, with no action buttons. Its fact grid shows Supplier, PO number(s), Period, Order date, Arrival date, Lines, Total cost, and Total units, plus the per-line breakdown.
 
-## From plan to order
+## Purchases reference
 
-Accepted purchases go to the [Supply Plan](/supply-planning/execution-plan). Where approval is required they wait under **Pending review** until approved. **Place order** then creates the purchase order, and placed POs appear under **Ordered** and on [Transactions](/transactions/overview).
+**Supply Chain → Purchase.**
 
-## Best practices
+| Tab | What it's for |
+|-----|---------|
+| **Schedule** | The default buying workbench: purchases by supplier and period |
+| **Worksheet** | The per-SKU inventory flow across the horizon |
+| **List** | Every purchase by status: **Suggested**, **Pending review**, **Approved**, **Ordered**, **Rejected** |
 
-<AccordionGroup>
-  <Accordion title="Work the Schedule by supplier, triage in the List">
-    The Schedule groups the buy by supplier and period — the shape a PO actually takes. The List is best for a cross-supplier urgency pass; sort by urgency or value, then open drawers to act.
-  </Accordion>
+The active tab is kept in the page address (`?tab=`), so links land on the right view. Each tab keeps its scroll, expansion and selection when you switch away and back.
 
-  <Accordion title="Check the MOQ rollup before trimming lines">
-    Removing or shrinking one line can drop the group's summed order below its aggregate minimum, invalidating the whole PO. The rollup's met/not-met state tells you how much slack you have.
-  </Accordion>
+## What Purchases doesn't do
 
+- Purchases doesn't send POs to your ERP by itself. Placing and sending happen on the [Supply Plan](/supply-planning/execution-plan).
+- Purchases doesn't approve buys. Approve them on **Supply Chain → Supply Plan**.
+- Purchases doesn't plan transfers or production. Use **Supply Chain → Transfer** or **Supply Chain → Production**.
+- The Worksheet shows no recommendations under **Production use from → Estimated from demand**.
+- Rejected doesn't list buys rejected with **Never**. They're on **Settings → Supply planning → Never list**.
 
-  <Accordion title="Use the anchor to match your calendar">
-    Bucketing the Schedule by order date builds this week's work queue; bucketing by arrival date shows the receiving calendar. Same data, different question.
-  </Accordion>
-</AccordionGroup>
+## Troubleshoot Purchases
 
-## Troubleshooting
-
-| Issue | Cause | Solution |
+| Symptom | Cause | Fix |
 |-------|-------|----------|
 | A suggested PO opens as a read-only summary | Its recommendation was rejected or dropped by the latest solve | Check **List** → **Rejected**; the summary still shows the PO's contents |
 | Modify doesn't change the suggestion | Editing always operates on the committed PO, not the live suggestion | Accept first (or accept the line), then edit the committed movement |
 | MOQ section missing from a drawer | None of the PO's items carry an aggregate-minimum group | Nothing to roll up — per-line minimums still apply through the order form's rounding |
 | **Review staged** missing | Your organization doesn't require approval for purchases | Accepted buys are approved straight away |
 | A buy I rejected is gone from **Rejected** | It reached its ask-again date, or was rejected with **Never** | Check the Never list in Settings → Supply planning |
-| Grouping control missing on the List | Urgency grouping applies to the Worksheet only | The List stays flat by design; use column sort instead |
+| No grouping control on the List | The List is in **Detailed** | Switch to **By order**, then group by **Supplier**, **Date** or **Date › Supplier** |
+| **N not bought** markers on the Schedule | The purchase engine couldn't buy the need | Hover for the reason; add the missing supplier policy, or click to buy it by hand |
 
-## Related pages
+## Related to Purchases
 
 - [Recommendations](/supply-planning/recommendations): accept and reject with a reason.
 - [Supply Plan](/supply-planning/execution-plan): approve, place and send orders.

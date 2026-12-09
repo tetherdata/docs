@@ -1,25 +1,38 @@
 ---
 title: Data Issues
-description: "See data problems that break your plan, such as unmet demand next to idle stock, and dismiss or fix them. Where: Settings → Supply planning → Data issues (no longer in the Supply Chain sidebar)."
+description: "Settings → Supply planning → Data issues: see data problems that break your plan, such as unmet demand beside idle stock, stock with no cost, missing purchase leads or line capacity; filter, read and dismiss findings. No longer in the Supply Chain sidebar."
+keywords: ["data issues", "data audit", "unmet demand with stock", "solver audit", "findings", "no usable cost", "stock with no cost", "line capacity not modelled", "missing purchase lead", "missing minimum order", "lane with no route", "dismiss finding", "where did data issues go"]
+nav_path: "Settings → Supply planning → Data issues"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Data Issues
 
-The Data issues page surfaces findings from the solver's data audit — both structural mismatches caught before the solve ran and observations only knowable from the returned plan (for example, demand left unmet beside idle inventory). Fixing these removes misleading unmet-demand rows from the plan.
+Data issues lists findings from the plan's data checks: setup gaps caught before the solve ran, and problems only the returned plan shows, such as demand left unmet beside idle stock. It's at **Settings → Supply planning → Data issues**. It used to sit in the Supply Chain sidebar group. Fixing these removes misleading unmet-demand rows from the plan.
 
-Where: Settings → **Supply planning** → **Data issues** (`/planning/data-issues`). It used to sit in the Supply Chain sidebar group. The tab shows to people who can see both your network and planning. The subtitle counts the findings from the latest solve, and a badge next to the title flags findings that are new since the last plan.
+## What you can do on Data issues
 
-## Why does the plan show unmet demand when I have stock?
+- [Find out why the plan shows unmet demand when you have stock](#find-out-why-the-plan-shows-unmet-demand-when-you-have-stock)
+- [Filter data issues](#filter-data-issues)
+- [Read a data issue finding](#read-a-data-issue-finding)
+- [Dismiss a data issue](#dismiss-a-data-issue)
 
-Where: Settings → **Supply planning** → **Data issues**.
+## Find out why the plan shows unmet demand when you have stock
+
+**Settings → Supply planning → Data issues.** Shown to people who can see both your network and planning.
+
+The subtitle counts the findings from the latest solve, and a badge next to the title flags findings that are new since the last plan.
 
 Usually the stock can't reach the demand: a location outside the network, a SKU with no supplier or lane, or a coverage policy that doesn't reach the demand's path. The audit flags these as findings. Fix the data, then rerun the plan from [Connected Planning](/supply-planning/connected-planning#rerun-the-plan-after-changing-a-policy).
 
 Coverage findings link **View on the coverage map →**, which opens the policy coverage map at the location the finding is about. See [Policies](/supply-planning/policies).
 
-## Filtering findings
+## Filter data issues
 
-The filter row above the list offers:
+**Settings → Supply planning → Data issues → the filter row.**
+
+The filter row offers:
 
 - **Search** — free-text across findings.
 - **Severity** — a multi-select of **Errors**, **Warnings**, and **Info**.
@@ -28,7 +41,9 @@ The filter row above the list offers:
 
 A counter shows how many findings match ("N of M"), and **Expand all** / **Collapse all** toggles every section at once.
 
-## Reading a finding
+## Read a data issue finding
+
+**Settings → Supply planning → Data issues → a category → a finding.**
 
 Findings are grouped by category so you can triage one class at a time. Each section header shows the category name, its finding count, and severity badges (errors, warnings, info). Sections start collapsed; expanding one renders its cards, with a **Show N more findings** control for very large categories.
 
@@ -39,13 +54,24 @@ Each finding card carries:
 - A **scope row** of label:value pairs (SKU, location, candidate suppliers, and so on) — long lists open in a popover.
 - A **Suggested fix** where the audit can state one, and mechanical fix actions where the issue is fixable in place.
 
-<Info>
-  Severity is a triage signal: **Errors** are structural problems that distort the plan (fix these first), **Warnings** are likely problems worth confirming, and **Info** findings are observations that may be intentional.
-</Info>
+Severity is a triage signal: **Errors** are structural problems that distort the plan (fix these first), **Warnings** are likely problems worth confirming, and **Info** findings are observations that may be intentional.
+
+Some categories you may see:
+
+| Category | What it means |
+|---|---|
+| **Unmet demand beside idle inventory** | Demand goes unmet while stock that could serve it sits elsewhere |
+| **Stock with no cost, left out of inventory value** | Stocked SKUs with no usable cost, so inventory value leaves them out. Set a cost under [Products](/principal-catalog/overview) |
+| **Purchasable items with no purchase lead** | The plan can't time a buy for them |
+| **Purchasable items with no minimum order** | Buys may be suggested below what the supplier accepts |
+| **Line capacity not modelled** | A production line has no rate, so the plan treats it as unlimited |
+| **Staging lead silently overridden on a lane** | A lane's transit days replace the staging lead you set |
+| **Placed transfers on a lane with no route** | A transfer was placed on a lane the network doesn't have |
+| **Nothing in the network can supply it** | No supplier, production or lane reaches the SKU |
 
 ## Dismiss a data issue
 
-Where: Settings → **Supply planning** → **Data issues** → a finding → **Dismiss**.
+**Settings → Supply planning → Data issues → a finding → Dismiss.**
 
 Each card has a **Dismiss** button. Dismissing removes the finding from the list and shows a toast:
 
@@ -53,36 +79,28 @@ Each card has a **Dismiss** button. Dismissing removes the finding from the list
 
 The toast carries an **Undo** action that restores the finding immediately.
 
-<Note>
-  Unlike [rejecting a recommendation](/supply-planning/recommendations#reject-a-recommendation-with-a-reason), dismissing a finding takes no reason. A dismissed finding stays gone unless the next solve's audit flags it again. If the underlying condition persists, it will keep coming back — which is the point: a recurring finding is one you should fix rather than dismiss.
-</Note>
+Unlike [rejecting a recommendation](/supply-planning/recommendations#reject-a-recommendation), dismissing a finding takes no reason. A dismissed finding stays gone unless the next solve flags it again. If the condition persists, it keeps coming back: a recurring finding is one to fix rather than dismiss.
 
-## Best practices
+## What Data issues doesn't do
 
-<AccordionGroup>
-  <Accordion title="Clear errors before reading the plan">
-    An error-level finding (a SKU with no supplier, a location outside the network) usually shows up downstream as unexplained unmet demand. Fix errors, re-solve, then judge the plan.
-  </Accordion>
+- Data issues doesn't fix your data. Fix it on the page the finding names, then rerun the plan.
+- Dismissing doesn't stop the check. The next solve can flag the same finding again.
+- Data issues doesn't explain a single missing recommendation. See [Why didn't Tether recommend a purchase, transfer or production run?](/supply-planning/why-no-recommendation)
+- Data issues isn't in the Supply Chain sidebar any more.
 
-  <Accordion title="Work one category at a time">
-    Findings within a category share a root cause and usually a fix. Expanding one section and clearing it end to end beats bouncing across a flat list.
-  </Accordion>
+## Troubleshoot Data issues
 
-  <Accordion title="Dismiss only intentional configurations">
-    Dismiss is for findings that describe deliberate choices (a SKU you intentionally don't stock somewhere). If a finding re-appears each solve and isn't intentional, fix the data instead.
-  </Accordion>
-
-  <Accordion title="Watch the new-since-last-plan badge">
-    New findings after a configuration change are the fastest signal that the change had unintended structural side effects.
-  </Accordion>
-</AccordionGroup>
-
-## Troubleshooting
-
-| Issue | Cause | Solution |
+| Symptom | Cause | Fix |
 |-------|-------|----------|
 | "No structural issues detected in the latest solve" | The audit found nothing — or no solve has produced findings yet | Nothing to do; run a solve if the plan is new |
 | A dismissed finding came back | The next solve re-flagged the same condition | The underlying data problem persists — fix it rather than re-dismissing |
 | The page is slow with very large audits | Thousands of findings render lazily per section | Keep sections collapsed and filter by severity or category before expanding |
 | A SKU/location filter disappeared | Its last finding was dismissed or filtered out | The filter clears itself automatically; re-add it if findings return |
-| An entity shows as a raw ID | The audit couldn't resolve a display name for it | Check the entity still exists in [Products](/principal-catalog/overview) |
+| An entity shows as a raw ID | The audit couldn't resolve a display name for it | Check the entity still exists under [Products](/principal-catalog/overview) |
+
+## Related to Data issues
+
+- [Connected Planning](/supply-planning/connected-planning): rerun the plan after a fix.
+- [Policies](/supply-planning/policies): the coverage map and policy setup.
+- [Why no recommendation?](/supply-planning/why-no-recommendation)
+- [Supply planning settings](/supply-planning/settings)

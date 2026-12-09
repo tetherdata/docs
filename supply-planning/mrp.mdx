@@ -1,15 +1,28 @@
 ---
 title: MRP
-description: Material requirements for your committed production runs
+description: "Supply Chain → MRP: material requirements for your committed production runs. See which components are short this week, stage or order the buys, fill each run's shortages with a transfer or purchase, and read the full material worksheet."
+keywords: ["material requirements planning", "MRP", "components short", "raw materials", "needs action", "production gap", "stage purchase", "order now", "expedite", "component shortage", "committed runs"]
+nav_path: "Supply Chain → MRP"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # MRP
 
-MRP (material requirements planning) answers a committed-only question: given the production runs you've committed to, which components do you have, which are short, and what should you do about it this week? It works entirely from your committed plan — no solver recommendations are mixed in.
+MRP (material requirements planning) answers a committed-only question: given the production runs you've committed to, which components do you have, which are short, and what should you do about it this week? It's at **Supply Chain → MRP**, and works entirely from your committed plan, with no solver recommendations mixed in. Your organization may show this page under another name.
 
-Navigate to **MRP** under the Supply Chain group in the sidebar. The page header shows the plan freshness indicator, and a footer stamps when the worksheet data was captured.
+The page header shows the plan freshness indicator, and a footer stamps when the worksheet data was captured.
 
-## Tabs
+## What you can do on MRP
+
+- [Find components that need action this week](#find-components-that-need-action-this-week)
+- [Fill a committed run's component shortages](#fill-a-committed-runs-component-shortages)
+- [Read the full MRP worksheet](#read-the-full-mrp-worksheet)
+- [Refresh the MRP numbers](#refresh-the-mrp-numbers)
+
+## MRP reference
+
+**Supply Chain → MRP.**
 
 | Tab | Purpose |
 |-----|---------|
@@ -19,7 +32,9 @@ Navigate to **MRP** under the Supply Chain group in the sidebar. The page header
 
 Organizations with the approval flow also see the **Review staged (N)** button here — see [Recommendations](/supply-planning/recommendations).
 
-## Shared controls
+## Refresh the MRP numbers
+
+**Supply Chain → MRP → Needs action or Production gap → Refresh.**
 
 On the Needs action and Production gap tabs:
 
@@ -29,7 +44,9 @@ On the Needs action and Production gap tabs:
 
 If no worksheet exists for the current plan yet, the page offers **Compute live** to build one.
 
-## Needs action
+## Find components that need action this week
+
+**Supply Chain → MRP → Needs action.**
 
 The component list, bucketed by urgency, with per-row actions:
 
@@ -39,56 +56,47 @@ The component list, bucketed by urgency, with per-row actions:
 
 Staged lines land on the [Supply Plan](/supply-planning/execution-plan) (formerly Execution plan); the worksheet refreshes so the triage list stays current.
 
-## Production gap
+## Fill a committed run's component shortages
+
+**Supply Chain → MRP → Production gap → a shortage → fill.**
 
 The run-centric view: a summary line ("N of M committed run(s) short in next Xd") above each short run's component shortages. Each shortage carries a **fill** action that opens the shared movement create drawer:
 
 - A **transfer fill** when another location holds the component — prefilled with source, destination, and the run's period.
 - A **purchase fill** otherwise — prefilled with supplier, the placeable quantity, a landing date aligned to the run start, and an order-by date clamped so overdue gaps still read "order today" rather than a past date.
 
-<Warning>
-  If some committed runs' BOMs can't be resolved, a warning banner lists them: "N committed run(s) aren't reflected." The worksheet understates material need until those BOMs are fixed — see [BOMs](/principal-catalog/boms).
-</Warning>
+If some committed runs' BOMs can't be resolved, a warning banner lists them: "N committed run(s) aren't reflected." The worksheet understates material need until those BOMs are fixed. See [BOMs](/principal-catalog/boms).
 
-## Worksheet
+## Read the full MRP worksheet
+
+**Supply Chain → MRP → Worksheet.**
 
 The Worksheet tab is self-contained: it brings its own filter bar, settings popover, and committed-only flow statement. Use it when you need the full per-component picture rather than the triage or gap framing.
 
-## Stale suggestions
+## MRP suggestions that predate your edits
+
+**Supply Chain → MRP → Needs action.**
 
 If you edit a committed purchase after the last solve, the resurfaced buy suggestion for that component predates your edit and is suppressed here until the next solve — the same stale-recommendation rule used across planning.
 
-## Best practices
+## What MRP doesn't do
 
-<AccordionGroup>
-  <Accordion title="Run Needs action weekly at a short horizon">
-    A 7–14 day horizon keeps the triage list to what genuinely needs a decision this week. Widen the horizon for a monthly buying pass.
-  </Accordion>
+- MRP doesn't show solver recommendations. It's committed-only; recommendations are on [Purchases](/supply-planning/purchases) and the other planning pages.
+- MRP doesn't count runs whose BOM can't be resolved. They're listed in the warning banner.
+- MRP doesn't approve or place staged buys. Those go to the [Supply Plan](/supply-planning/execution-plan).
+- MRP doesn't plan production. Use [Production](/supply-planning/production).
 
-  <Accordion title="Prefer Stage over Order now when review matters">
-    Stage puts the buy on the execution plan (and through the approval flow, where enabled) with an editable form; Order now mints the PO immediately for the net shortfall. Use Order now for genuine emergencies.
-  </Accordion>
+## Troubleshoot MRP
 
-  <Accordion title="Fix unresolved-BOM banners before trusting the numbers">
-    Every run in the banner is missing from the material math. Resolve the BOM, refresh, and re-check before placing component orders.
-  </Accordion>
-
-  <Accordion title="Scope the gap view through the filter bar">
-    Filtering to a finished good's components narrows the Production gap view to the runs that draw those materials — the fastest way to answer "can this product's schedule actually run?"
-  </Accordion>
-</AccordionGroup>
-
-## Troubleshooting
-
-| Issue | Cause | Solution |
+| Symptom | Cause | Fix |
 |-------|-------|----------|
 | "No worksheet for the current plan yet" | The MRP snapshot hasn't been computed for this plan | Click **Compute live** |
 | Numbers look outdated after staging a line | The worksheet snapshot predates the change | Click **Refresh** to recompute live |
-| A run you committed isn't reflected | Its BOM couldn't be resolved (see the warning banner) | Fix the BOM in the [Principal Catalog](/principal-catalog/boms), then refresh |
+| A run you committed isn't reflected | Its BOM couldn't be resolved (see the warning banner) | Fix the BOM under [Products → BOMs](/principal-catalog/boms), then refresh |
 | Expedite lands on the transactions list, not a specific PO | The inbound order doesn't carry a transaction deep link | Search the list for the covering PO by supplier or SKU |
 | No solver suggestions on this page | MRP is committed-only by design | Solver recommendations live on [Purchases](/supply-planning/purchases) and the other planning pages |
 
-## Next Steps
+## Related to MRP
 
 <CardGroup cols={2}>
   <Card title="Production" icon="industry" href="/supply-planning/production">
