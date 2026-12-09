@@ -6,7 +6,7 @@ Tether's in-app agent answers user questions by searching this site, so these pa
 
 ## Writing a page
 
-Read [AGENTS.md](AGENTS.md) first. It covers the page structure (a `Where:` line in every how-to section), the current app terms, and how to move or remove a page safely. Screen names and button labels come from the app's code, not from memory.
+Read [AGENTS.md](AGENTS.md) first. It covers the page template (feature-named headings, each section opening with its literal menu path, a "What X doesn't do" section, and the `keywords`, `nav_path`, `applies_to` and `last_verified` frontmatter), the current app terms, and how to move or remove a page safely. Screen names and button labels come from the app's code, not from memory.
 
 ## Preview and check
 
@@ -18,7 +18,7 @@ mint broken-links   # must pass before a PR
 
 ## Keeping the docs current
 
-Each week's release notes name the docs page for each shipped feature, the wording it replaces, and the questions users will ask about it. One docs PR per week brings the pages up to date. Before that PR merges, each of those questions, searched on the docs site, should return the right page in the top three results.
+Each week's release notes name the docs page for each shipped feature, the wording it replaces, and the questions users will ask about it. One docs PR per week brings the pages up to date. Each of those questions goes into `evals/golden.yaml` with the page that should answer it, so the golden-question check can tell when a change pushes the right page out of the search results.
 
 ## Help
 
