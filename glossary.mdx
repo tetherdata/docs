@@ -1,0 +1,131 @@
+---
+title: Glossary
+description: "What Tether's terms mean and where each one is in the app: SKU, SKU group, BOM, location, policy, Coverage Target, Built to order, recommendation, Supply Plan, Engine runs, Default cost, Standard cost, Held by Tether, Unknown codes and more."
+keywords: ["glossary", "terms", "definitions", "what does this mean", "what is a SKU group", "what is built to order", "zero-day coverage", "what is standard cost", "what is held by tether", "execution plan", "principal catalog", "warehouses", "nodes", "collections", "unit cost", "suggestion"]
+nav_path: "n/a"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Glossary
+
+This glossary gives the meaning of each term Tether shows, and where to find it in the app. Your organization may use its own words for some of these terms (set in **Settings → General → Terminology**), and may show some pages under another name.
+
+## What you can find in the Tether glossary
+
+- [Tether glossary: products](#tether-glossary-products)
+- [Tether glossary: locations and policies](#tether-glossary-locations-and-policies)
+- [Tether glossary: supply planning](#tether-glossary-supply-planning)
+- [Tether glossary: costs and prices](#tether-glossary-costs-and-prices)
+- [Tether glossary: orders](#tether-glossary-orders)
+- [Tether glossary: demand](#tether-glossary-demand)
+- [Tether glossary: agent, Inbox and custom views](#tether-glossary-agent-inbox-and-custom-views)
+- [Tether glossary: integrations](#tether-glossary-integrations)
+- [Tether glossary: general inventory terms](#tether-glossary-general-inventory-terms)
+
+## Tether glossary: products
+
+**Products** in the sidebar (formerly called "Principal Catalog").
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **SKU** | One sellable or stockable item, such as a T-shirt in one size and color. Always written in capitals. | **Products → SKUs** |
+| **SKU group** | A family of related SKUs, such as a style or product line. Formerly called a collection. | **Products → SKU Groups** |
+| **BOM** | Bill of materials: the components and quantities that make a SKU. | **Products → BOMs** |
+| **Attribute** | A property SKUs vary by, such as size or color. Formerly called a dimension. | **Products → Attributes** |
+
+## Tether glossary: locations and policies
+
+**Supply Chain → Locations** and **Supply Chain → Policies.**
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **Location** | Any place in your supply network: a warehouse, supplier, factory, 3PL or sales channel. Formerly shown as Warehouses and Suppliers. | **Supply Chain → Locations** |
+| **Policy** | A planning rule set on a location, SKU or SKU group, such as a Coverage Target, an MOQ or a lead time. Recommendations follow your policies. | **Supply Chain → Policies** |
+| **Coverage Target** | The policy that says how much stock to hold: target and safety stock in days of cover or in units, or **Built to order**. | **Supply Chain → Policies → Create Policy → Coverage Target**, or a location's **Storage** settings |
+| **Built to order** | A Coverage Target basis meaning "made for open orders, with no stock held ahead of them". A solver plan still makes to the forecast. It replaces the older workaround of setting safety days to zero, which Tether no longer accepts. | **Coverage Target → Built to order** |
+| **Lead time** | How long from placing an order until the goods can be used. A supplier's **Lead** covers order to ship; the transit time between two locations is set on the connection between them. | A location's **Connections**, and **Supply Chain → Policies** |
+
+## Tether glossary: supply planning
+
+**Supply Chain** in the sidebar.
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **Recommendation** | A purchase, transfer or production run Tether suggests. You accept, change or reject it. | **Supply Chain → Purchase**, **Transfer** or **Production** |
+| **Reject** | Turning down a recommendation, with a reason. A rejected recommendation can come back after a set number of days, or never, from the **Never list**. | The recommendation's **Reject** button |
+| **Supply Plan** | The plan of orders you've committed to. Formerly called the Execution plan. | **Supply Chain → Supply Plan** |
+| **Connected Planning** | Planning demand and supply together on one page. | **Supply Chain → Connected Planning** |
+| **Engine runs** | When the planning engines ran, and what each run produced, for organizations that take an order type from an engine. | **Settings → Administration → Supply planning → Engine runs** |
+| **Never list** | Recommendations rejected for good, and where to lift them. | **Settings → Administration → Supply planning → Never list** |
+
+## Tether glossary: costs and prices
+
+**Products → SKUs → a SKU → Cost & price.**
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **Default cost** | What one unit of a SKU costs when no supplier or site has its own price. | **Cost & price** |
+| **Standard cost** | The cost Tether works out for a SKU: the purchase price for bought SKUs, and components plus production cost for made ones. | **Cost & price** |
+| **Sales price** | What a SKU sells for. | **Cost & price** |
+
+## Tether glossary: orders
+
+**Transactions** and **Sales → Orders** in the sidebar.
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **Purchase Order**, **Transfer Order**, **Production Order** | The three kinds of order that move stock: buying from a supplier, moving between your locations, and making goods. | **Transactions → Transactions** |
+| **Sales order** | A customer's order. | **Sales → Orders** |
+| **Held by Tether** | A sales order status: Tether hasn't sent the order to the warehouse yet. | **Sales → Orders → Status** filter |
+| **Receiving** | Checking in goods that arrived against an order. | **Transactions → Transactions → Receiving** |
+| **Shipment** | Goods in transit for one or more orders. | **Transactions → Shipments**, if your organization has shipments turned on |
+| **Lot** | A batch of stock with its own lot code and dates. | **Inventory → Lots**, if your organization has lot tracking turned on |
+
+## Tether glossary: demand
+
+**Demand** in the sidebar.
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **Demand plan** | The demand planning grid, if your organization has it turned on. **Demand → Dashboard** opens it, and the older forecast grid moves to **Demand → Classic Dashboard**. | **Demand → Dashboard** |
+| **Events** | Dated notes on the demand plan, such as a promotion or a stockout, shown on week and month column headers. Connected systems and plugins add them; you can't add one on the plan itself. | **Demand → Dashboard** (demand plan) |
+| **MAPE** | Mean absolute percentage error: the average size of the forecast's misses, as a percentage of what actually sold. | **Demand → Comparison → Accuracy / vs Actuals**, if your organization has forecast accuracy turned on |
+
+## Tether glossary: agent, Inbox and custom views
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **Inbox** | Alerts and reports waiting for you. Formerly searched for as notifications. | **Inbox**, near the top of the sidebar |
+| **Standing reports** | Reports the agent runs on a schedule. | **Agent → Standing reports** |
+| **Custom view** | A page built for your organization as a plugin, such as a team report or planner. | **Inventory → Custom views**, or wherever Tether has placed it |
+
+## Tether glossary: integrations
+
+**Settings → Integrations.**
+
+| Term | Meaning | Where |
+|------|---------|-------|
+| **Integration** | A connection that brings data from another system (a store, an ERP, a 3PL) into Tether. | **Settings → Integrations → Data Ingestion** |
+| **Unknown codes** | Codes a connection sent that match nothing in Tether, such as an unrecognized SKU or warehouse code. They hold up the records that use them until linked or created. | **Settings → Integrations → Unknown codes** |
+
+## Tether glossary: general inventory terms
+
+| Term | Meaning |
+|------|---------|
+| **Stockout** | Running out of stock. One word. |
+| **Overstock** | Holding more stock than needed. One word. |
+| **Safety stock** | The minimum stock you hold to cover surprises, set as safety days or units on a Coverage Target. |
+| **Reorder** | Placing a new order for a SKU. |
+
+## What the Tether glossary doesn't cover
+
+- The glossary doesn't explain how to use each feature. Follow the **Where** path, or search the docs for the feature's page.
+- It lists Tether's default words. If your organization renamed a term in **Settings → General → Terminology**, your app shows your word instead.
+
+## Related to the Tether glossary
+
+- [Terminology](/administration/terminology): rename Tether's words for your organization.
+- [Navigation & interface](/navigation): where every page is.
+- [Products overview](/principal-catalog/overview): SKUs, SKU groups, BOMs and attributes.
+- [Supply planning overview](/supply-planning/overview): how recommendations are made.
