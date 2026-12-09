@@ -1,0 +1,614 @@
+# Golden questions for the help-docs search. One row per real question.
+# Each value is a JSON literal (the runner parses this file without a YAML library).
+# A row passes at k when one of the top-k excerpts has a Page in expect_pages AND its
+# Content contains one of expect_text (case-insensitive, Markdown bold stripped).
+# Questions come from in-app agent transcripts, CS tickets and support threads, anonymized.
+
+- id: "transfers-by-load"
+  q: "Where do I plan transfers by load?"
+  kind: "where-is"
+  expect_pages: ["supply-planning/transfers"]
+  expect_text: ["By load"]
+  source: "help-docs plan 9 Dec (planner question)"
+  note: "Must fail on main before #15: the page has no By load."
+- id: "transfers-by-truck"
+  q: "where do I see transfers by truck?"
+  kind: "where-is"
+  expect_pages: ["supply-planning/transfers"]
+  expect_text: ["By load"]
+  source: "help-docs plan 9 Dec (planner question)"
+- id: "transfer-lane-truck-full"
+  q: "How do I open a whole lane and see how full its truck is?"
+  kind: "how-to"
+  expect_pages: ["supply-planning/transfers"]
+  expect_text: ["By load", "Make trucks"]
+  source: "CS ticket 2026-12"
+- id: "purchase-recs-where"
+  q: "where do I view purchase recommendations"
+  kind: "where-is"
+  expect_pages: ["supply-planning/purchases"]
+  expect_text: ["Supply Chain → Purchase"]
+  source: "agent transcript 2026-10"
+- id: "purchase-what-to-buy"
+  q: "Direct us to the page that shows us what we need to purchase to stay in stock of all our finished goods products"
+  kind: "where-is"
+  expect_pages: ["supply-planning/purchases"]
+  expect_text: ["Supply Chain → Purchase"]
+  source: "agent transcript 2026-11"
+- id: "solve-history"
+  q: "where do i find solve history?"
+  kind: "where-is"
+  expect_pages: ["supply-planning/settings"]
+  expect_text: ["Solve history"]
+  source: "agent transcript 2026-10"
+- id: "runs-at-risk-column"
+  q: "what does the column in runs at risk \"with plans orders\" mean?"
+  kind: "how-to"
+  expect_pages: ["supply-planning/production"]
+  expect_text: ["With plan's orders", "With plan’s orders"]
+  source: "agent transcript 2026-12"
+- id: "stranded-no-site"
+  q: "what does stranded no site can hold it mean?"
+  kind: "how-to"
+  expect_pages: ["supply-planning/purchases", "supply-planning/transfers", "supply-planning/production", "supply-planning/why-no-recommendation"]
+  expect_text: ["no site can hold it"]
+  source: "agent transcript 2026-11"
+- id: "coverage-penalty"
+  q: "where do I edit the coverage penalty"
+  kind: "where-is"
+  expect_pages: ["supply-planning/connected-planning", "supply-planning/settings"]
+  expect_text: ["penalty"]
+  source: "agent transcript 2026-11"
+- id: "factory-minimums"
+  q: "where do i set factory minimums"
+  kind: "where-is"
+  expect_pages: ["supply-planning/policies"]
+  expect_text: ["Minimum", "MOQ"]
+  source: "agent transcript 2026-10"
+- id: "kitting-recs"
+  q: "Does Tether make recommendations for kitting SKUs, and if so where would I find that"
+  kind: "where-is"
+  expect_pages: ["supply-planning/production"]
+  expect_text: ["Supply Chain → Production"]
+  source: "agent transcript 2026-10"
+- id: "rebalance-meaning"
+  q: "what does \"Rebalance\" mean in the Network column on the Inventory Dashboard?"
+  kind: "how-to"
+  expect_pages: ["inventory/coverage-and-runout"]
+  expect_text: ["Rebalance"]
+  source: "agent transcript 2026-08"
+- id: "coverage-thresholds"
+  q: "how do you define low/healthy/overstock for coverage?"
+  kind: "how-to"
+  expect_pages: ["inventory/coverage-and-runout", "supply-planning/coverage"]
+  expect_text: ["Healthy"]
+  source: "agent transcript 2026-09"
+- id: "po-calendar"
+  q: "why are the POs that are going out showing on my calendar?"
+  kind: "how-to"
+  expect_pages: ["supply-chain/locations", "transactions/overview"]
+  expect_text: ["PO calendar"]
+  source: "agent transcript 2026-12"
+  note: "Translated from Portuguese."
+- id: "order-calendar"
+  q: "order calendar: where do I see when the next PO for a supplier has to be placed?"
+  kind: "where-is"
+  expect_pages: ["supply-chain/locations", "transactions/overview"]
+  expect_text: ["Purchase order grouping", "Place by"]
+  source: "agent transcript 2026-12"
+- id: "supply-plan-where"
+  q: "supply plan overview"
+  kind: "where-is"
+  expect_pages: ["supply-planning/execution-plan"]
+  expect_text: ["Supply Chain → Supply Plan"]
+  source: "agent transcript 2026-09"
+- id: "supply-plan-rerun"
+  q: "where in the Tether UI do I go to refresh/re-run my supply plan, and what exactly is the button called?"
+  kind: "where-is"
+  expect_pages: ["supply-planning/settings", "supply-planning/connected-planning", "supply-planning/execution-plan"]
+  expect_text: ["Automatic Re-planning", "Solve"]
+  source: "agent transcript 2026-07"
+- id: "rec-trace"
+  q: "How do I trace a buy recommendation back to its forecast and orders?"
+  kind: "how-to"
+  expect_pages: ["supply-planning/recommendations", "supply-planning/series-explorer", "supply-planning/why-no-recommendation"]
+  expect_text: ["Series Explorer", "Why"]
+  source: "CS ticket 2026-09"
+- id: "why-no-rec"
+  q: "Why didn't Tether recommend a purchase for this SKU?"
+  kind: "how-to"
+  expect_pages: ["supply-planning/why-no-recommendation"]
+  expect_text: ["recommend"]
+  source: "CS ticket 2026-10"
+- id: "reject-never"
+  q: "How do I stop Tether recommending this item again?"
+  kind: "how-to"
+  expect_pages: ["supply-planning/recommendations"]
+  expect_text: ["Never"]
+  source: "agent transcript 2026-11"
+  note: "From 'can you hide produce items from the reorder list'."
+- id: "remove-from-runs-at-risk"
+  q: "Can we remove this from runs at risk"
+  kind: "how-to"
+  expect_pages: ["supply-planning/production"]
+  expect_text: ["Runs at risk"]
+  source: "agent transcript 2026-11"
+- id: "expedite-push-out"
+  q: "How do I see where I need to push out or pull in POs?"
+  kind: "how-to"
+  expect_pages: ["supply-planning/purchases", "supply-planning/execution-plan"]
+  expect_text: ["push out", "pull in", "Delay", "Expedite"]
+  source: "agent transcript 2026-11"
+- id: "report-production-where"
+  q: "where do we input production numbers?"
+  kind: "where-is"
+  expect_pages: ["transactions/report-production"]
+  expect_text: ["Report production"]
+  source: "agent transcript 2026-09"
+- id: "production-vs-schedule"
+  q: "I want to know where I would fill in production numbers against the production schedule"
+  kind: "where-is"
+  expect_pages: ["transactions/report-production", "supply-planning/production"]
+  expect_text: ["Output against plan"]
+  source: "agent transcript 2026-09"
+- id: "production-supplyplan-vs-report"
+  q: "what is the difference between submitting a production in the supply plan vs submitting a production report in transactions?"
+  kind: "how-to"
+  expect_pages: ["transactions/report-production"]
+  expect_text: ["Report production"]
+  source: "agent transcript 2026-11"
+- id: "production-undo"
+  q: "A posted production run was wrong. Can it be undone or reversed?"
+  kind: "can-it"
+  expect_pages: ["transactions/report-production"]
+  expect_text: ["Reverse", "reverse"]
+  source: "CS ticket 2026-10"
+- id: "ex-factory"
+  q: "What should I enter in the ex-factory field on a Production Order?"
+  kind: "how-to"
+  expect_pages: ["transactions/detail-view", "transactions/overview"]
+  expect_text: ["Ex-factory"]
+  source: "agent transcript 2026-10"
+- id: "production-line-add"
+  q: "how do i add a new line to a production site?"
+  kind: "how-to"
+  expect_pages: ["supply-chain/locations"]
+  expect_text: ["production line", "Production lines"]
+  source: "agent transcript 2026-08"
+- id: "bom-active"
+  q: "How do I view which BOM is active under a SKU"
+  kind: "how-to"
+  expect_pages: ["principal-catalog/boms", "principal-catalog/skus"]
+  expect_text: ["BOM tab"]
+  source: "agent transcript 2026-09"
+- id: "bom-disable"
+  q: "I would like to disable a BOM but not delete it, how would I do this?"
+  kind: "how-to"
+  expect_pages: ["principal-catalog/boms"]
+  expect_text: ["off", "Inactive"]
+  source: "agent transcript 2026-06"
+- id: "sku-create"
+  q: "how do I create a new SKU?"
+  kind: "how-to"
+  expect_pages: ["principal-catalog/skus"]
+  expect_text: ["Create SKU", "Stored at"]
+  source: "agent transcript 2026-10"
+- id: "sku-group-primary"
+  q: "how can I create a Primary SKU Group"
+  kind: "how-to"
+  expect_pages: ["principal-catalog/sku-groups"]
+  expect_text: ["primary"]
+  source: "agent transcript 2026-10"
+- id: "sku-unit-cost"
+  q: "where can I find the unit costs for my SKUs? And how can I update them?"
+  kind: "where-is"
+  expect_pages: ["principal-catalog/cost-and-price"]
+  expect_text: ["Default cost"]
+  source: "agent transcript 2026-10"
+- id: "sku-bom-cost"
+  q: "how can i check the unit pricing on the whole unit plus the BOM costs"
+  kind: "how-to"
+  expect_pages: ["principal-catalog/cost-and-price"]
+  expect_text: ["Standard cost"]
+  source: "agent transcript 2026-11"
+- id: "pricing-by-customer"
+  q: "where can I find the pricing by customer group?"
+  kind: "where-is"
+  expect_pages: ["principal-catalog/cost-and-price"]
+  expect_text: ["Sales price"]
+  source: "agent transcript 2026-08"
+- id: "product-catalog-where"
+  q: "where is the product catalog?"
+  kind: "where-is"
+  expect_pages: ["principal-catalog/overview", "navigation"]
+  expect_text: ["Products"]
+  source: "agent transcript 2026-09"
+- id: "enable-inventory-sku"
+  q: "how to enable inventory in a SKU at a warehouse"
+  kind: "how-to"
+  expect_pages: ["principal-catalog/skus", "supply-chain/locations"]
+  expect_text: ["Stored at", "Storage"]
+  source: "agent transcript 2026-08"
+- id: "sku-not-at-warehouse"
+  q: "why cant i see this SKU in a warehouse's inventory"
+  kind: "how-to"
+  expect_pages: ["supply-chain/locations", "principal-catalog/skus"]
+  expect_text: ["Stored at", "Storage"]
+  source: "agent transcript 2026-10"
+- id: "forecast-where"
+  q: "Where can I see the forecasted demand"
+  kind: "where-is"
+  expect_pages: ["demand-forecasting/dashboard", "demand-forecasting/demand-plan"]
+  expect_text: ["Demand → Dashboard"]
+  source: "agent transcript 2026-08"
+- id: "forecast-by-sku-link"
+  q: "please send me the link to the demand forecast in tether looking by sku"
+  kind: "where-is"
+  expect_pages: ["demand-forecasting/dashboard"]
+  expect_text: ["Classic Dashboard"]
+  source: "agent transcript 2026-10"
+  note: "On demand-plan orgs the by-SKU grid is Classic Dashboard."
+- id: "forecast-model-change"
+  q: "how do i change the current forecast model from consensus forecast to Seasonal Moving Average?"
+  kind: "how-to"
+  expect_pages: ["demand-forecasting/model-assignment"]
+  expect_text: ["Seasonal Moving Average"]
+  source: "agent transcript 2026-08"
+- id: "forecast-model-setting"
+  q: "Where exactly is the setting for model assignment?"
+  kind: "where-is"
+  expect_pages: ["demand-forecasting/model-assignment", "demand-forecasting/admin"]
+  expect_text: ["Model Assignment", "model assignment"]
+  source: "agent transcript 2026-09"
+- id: "sma-how"
+  q: "how is the seasonal moving average calculated in the demand forecast?"
+  kind: "how-to"
+  expect_pages: ["demand-forecasting/algorithms"]
+  expect_text: ["Seasonal Moving Average"]
+  source: "agent transcript 2026-10"
+- id: "forecast-input"
+  q: "how do I input a forecast?"
+  kind: "how-to"
+  expect_pages: ["demand-forecasting/forecast-import-templates", "demand-forecasting/editing", "demand-forecasting/demand-plan"]
+  expect_text: ["import", "Import"]
+  source: "agent transcript 2026-05"
+- id: "forecast-update"
+  q: "show me where to update projections"
+  kind: "where-is"
+  expect_pages: ["demand-forecasting/editing", "demand-forecasting/demand-plan"]
+  expect_text: ["Edit Mode", "Edits"]
+  source: "agent transcript 2026-11"
+- id: "plan-versions"
+  q: "where can I find my saved plan for next fiscal year's DTC channel?"
+  kind: "where-is"
+  expect_pages: ["demand-forecasting/demand-plan"]
+  expect_text: ["Versions"]
+  source: "agent transcript 2026-12"
+- id: "forecast-snapshot-accuracy"
+  q: "How do I take a forecast snapshot and see an accuracy report?"
+  kind: "how-to"
+  expect_pages: ["demand-forecasting/comparison", "demand-forecasting/demand-plan"]
+  expect_text: ["Accuracy"]
+  source: "CS ticket 2026-10"
+- id: "weekly-monthly"
+  q: "How do I switch the forecast between a weekly and monthly view?"
+  kind: "how-to"
+  expect_pages: ["demand-forecasting/demand-plan", "demand-forecasting/dashboard"]
+  expect_text: ["Monthly"]
+  source: "CS ticket 2026-10"
+- id: "promo-calendar"
+  q: "Where is the promotional calendar?"
+  kind: "where-is"
+  expect_pages: ["marketing-promotions/promotions", "marketing-promotions/price-calendar"]
+  expect_text: ["Promotions", "Price Calendar"]
+  source: "CS ticket 2026-10"
+- id: "data-last-updated"
+  q: "Where can we find when historical data has been updated?"
+  kind: "where-is"
+  expect_pages: ["integrations/sync-sessions", "integrations/setup"]
+  expect_text: ["Last Sync"]
+  source: "CS ticket 2026-10"
+- id: "demand-nav-missing"
+  q: "i don't see demand forecasting on the left bar"
+  kind: "how-to"
+  expect_pages: ["navigation"]
+  expect_text: ["Demand"]
+  source: "agent transcript 2026-11"
+- id: "inventory-history-snapshot"
+  q: "how do I check a historical inventory report or snapshot?"
+  kind: "how-to"
+  expect_pages: ["inventory/history"]
+  expect_text: ["History"]
+  source: "agent transcript 2026-05"
+- id: "stock-past-dates"
+  q: "How do I see stock on past dates?"
+  kind: "how-to"
+  expect_pages: ["inventory/history"]
+  expect_text: ["History"]
+  source: "CS ticket 2026-09"
+- id: "inventory-add-manual"
+  q: "How do I manually add inventory to a warehouse?"
+  kind: "how-to"
+  expect_pages: ["inventory/adjustments"]
+  expect_text: ["Adjust"]
+  source: "agent transcript 2026-02"
+- id: "inventory-count"
+  q: "This is today's stock count for the first of the month. How do I update our inventory with it?"
+  kind: "how-to"
+  expect_pages: ["inventory/counts"]
+  expect_text: ["Inventory → Counts", "Counts"]
+  source: "agent transcript 2026-05"
+- id: "lot-find"
+  q: "where do I find the lot of a batch?"
+  kind: "where-is"
+  expect_pages: ["inventory/lots"]
+  expect_text: ["Inventory → Lots"]
+  source: "agent transcript 2026-11"
+  note: "Translated from Portuguese."
+- id: "lot-edit-code"
+  q: "I entered the wrong lot code on a receipt. Is it possible to edit this?"
+  kind: "how-to"
+  expect_pages: ["inventory/lots", "transactions/receiving"]
+  expect_text: ["lot code", "Lot code"]
+  source: "agent transcript 2026-11"
+- id: "standing-report-weekly"
+  q: "Can I get a list of items below 30 days of coverage sent to me every Monday?"
+  kind: "how-to"
+  expect_pages: ["agent/standing-reports"]
+  expect_text: ["Standing reports"]
+  source: "agent transcript 2026-12"
+- id: "standing-report-new"
+  q: "How do we make a new standing report?"
+  kind: "how-to"
+  expect_pages: ["agent/standing-reports"]
+  expect_text: ["Standing reports"]
+  source: "agent transcript 2026-11"
+- id: "agent-memory-where"
+  q: "where are the organization memories stored?"
+  kind: "where-is"
+  expect_pages: ["agent/memory"]
+  expect_text: ["Memory"]
+  source: "agent transcript 2026-12"
+- id: "permissions-mine"
+  q: "what are my current permissions? What am I allowed to do?"
+  kind: "how-to"
+  expect_pages: ["roles-permissions"]
+  expect_text: ["permission"]
+  source: "agent transcript 2026-12"
+- id: "user-add"
+  q: "i need to add a user"
+  kind: "how-to"
+  expect_pages: ["administration/user-access", "roles-permissions"]
+  expect_text: ["Invite User"]
+  source: "agent transcript 2026-09"
+- id: "role-permissions-edit"
+  q: "is there a place that I can modify the permissions on a role and also for individual users?"
+  kind: "where-is"
+  expect_pages: ["roles-permissions", "administration/user-access"]
+  expect_text: ["Edit roles", "Members"]
+  source: "agent transcript 2026-11"
+- id: "shipment-delete"
+  q: "how do i delete a shipment"
+  kind: "how-to"
+  expect_pages: ["transactions/shipments"]
+  expect_text: ["Delete"]
+  source: "agent transcript 2026-11"
+- id: "tracking-number"
+  q: "how do I manually add a tracking number to an order that is unfulfilled?"
+  kind: "how-to"
+  expect_pages: ["transactions/shipments", "sales/orders"]
+  expect_text: ["tracking"]
+  source: "agent transcript 2026-10"
+- id: "po-split-deliveries"
+  q: "How do I split a PO line into two deliveries?"
+  kind: "how-to"
+  expect_pages: ["transactions/shipments"]
+  expect_text: ["shipment"]
+  source: "agent transcript 2026-12"
+- id: "po-duplicate"
+  q: "can i duplicate a PO"
+  kind: "can-it"
+  expect_pages: ["transactions/detail-view"]
+  expect_text: ["Duplicate order"]
+  source: "agent transcript 2026-08"
+- id: "po-pdf"
+  q: "how can I print a pdf of a PO to send to the factory?"
+  kind: "how-to"
+  expect_pages: ["transactions/detail-view", "administration/document-templates"]
+  expect_text: ["Documents"]
+  source: "agent transcript 2026-10"
+- id: "po-template-default"
+  q: "How do I make this the standard template for all Purchase Orders going forward?"
+  kind: "how-to"
+  expect_pages: ["administration/document-templates"]
+  expect_text: ["default"]
+  source: "agent transcript 2026-11"
+- id: "po-receive"
+  q: "where do i receive a PO from a supplier"
+  kind: "where-is"
+  expect_pages: ["transactions/receiving"]
+  expect_text: ["Receiving"]
+  source: "agent transcript 2026-12"
+- id: "sales-orders-open"
+  q: "where do I see all the sales orders we have open in the system?"
+  kind: "where-is"
+  expect_pages: ["sales/orders"]
+  expect_text: ["Sales → Orders"]
+  source: "agent transcript 2026-11"
+  note: "Translated from Portuguese."
+- id: "close-vs-complete"
+  q: "what is the difference between closing out and marking something as complete"
+  kind: "how-to"
+  expect_pages: ["transactions/workflow", "transactions/detail-view"]
+  expect_text: ["Close"]
+  source: "agent transcript 2026-08"
+- id: "returns-record"
+  q: "How do we record returns from a retailer?"
+  kind: "how-to"
+  expect_pages: ["transactions/receiving", "sales/orders"]
+  expect_text: ["Return"]
+  source: "CS ticket 2026-08"
+- id: "shopify-cancel-3pl"
+  q: "I just cancelled fulfillment in Shopify. Will that automatically reopen this order in Tether and send it to the 3PL?"
+  kind: "how-to"
+  expect_pages: ["integrations/order-sending"]
+  expect_text: ["ShipStation", "3PL"]
+  source: "agent transcript 2026-11"
+- id: "po-netsuite"
+  q: "Did my purchase order reach NetSuite?"
+  kind: "how-to"
+  expect_pages: ["integrations/netsuite", "integrations/netsuite-write-back", "transactions/detail-view"]
+  expect_text: ["Written to"]
+  source: "CS ticket 2026-11"
+  note: "Page path depends on the integrations section; any listed counts."
+- id: "sync-retrigger"
+  q: "Can I re-trigger the sync?"
+  kind: "how-to"
+  expect_pages: ["integrations/sync-sessions", "integrations/setup"]
+  expect_text: ["Sync Now"]
+  source: "agent transcript 2026-09"
+- id: "sync-when"
+  q: "When does Shopify sync? Can I manually force the sync?"
+  kind: "how-to"
+  expect_pages: ["integrations/sync-sessions", "integrations/setup"]
+  expect_text: ["Sync Now"]
+  source: "agent transcript 2026-11"
+- id: "import-settings"
+  q: "where do i check import settings"
+  kind: "where-is"
+  expect_pages: ["integrations/setup"]
+  expect_text: ["Data Ingestion"]
+  source: "agent transcript 2026-11"
+- id: "unknown-sku-3pl"
+  q: "Why can't I see the inventory of this pack at our 3PL? I can confirm the SKU exists"
+  kind: "how-to"
+  expect_pages: ["integrations/unknown-codes"]
+  expect_text: ["Unknown codes"]
+  source: "agent transcript 2026-08"
+- id: "custom-view-new"
+  q: "how does new view work on the custom views page"
+  kind: "how-to"
+  expect_pages: ["custom-views/overview"]
+  expect_text: ["Custom views"]
+  source: "agent transcript 2026-11"
+- id: "channel-rollup"
+  q: "Is there a way to create a channel rollup so I can see all Shopify locations alongside Amazon?"
+  kind: "how-to"
+  expect_pages: ["channels/hierarchy"]
+  expect_text: ["Channel Hierarchy"]
+  source: "agent transcript 2026-09"
+- id: "channel-type-add"
+  q: "how can i add a new channel type"
+  kind: "how-to"
+  expect_pages: ["channels/hierarchy", "channels/managing"]
+  expect_text: ["channel type", "Channel type"]
+  source: "agent transcript 2026-11"
+- id: "exports-where"
+  q: "where on the Tether platform can I see exports?"
+  kind: "where-is"
+  expect_pages: ["tips/exports"]
+  expect_text: ["Export"]
+  source: "agent transcript 2026-07"
+- id: "supplier-create"
+  q: "I want to create a supplier in the UI. Give me the path to the page."
+  kind: "where-is"
+  expect_pages: ["supply-chain/locations", "inventory/suppliers"]
+  expect_text: ["+ Location", "Supply Chain → Locations"]
+  source: "agent transcript 2026-09"
+- id: "absent-quickbooks"
+  q: "Can Tether connect to QuickBooks?"
+  kind: "absent"
+  expect_pages: ["integrations/supported-services"]
+  expect_text: ["QuickBooks"]
+  source: "customer file (open question)"
+  note: "No QuickBooks service in services/sync/src/domain/external_service.rs."
+- id: "absent-chatgpt"
+  q: "Can I use Tether from ChatGPT?"
+  kind: "absent"
+  expect_pages: ["agent/connect-claude-or-grok"]
+  expect_text: ["ChatGPT"]
+  source: "Slack support thread"
+  note: "OAuth redirect allowlist holds Claude and Grok only (services/agentic/src/mcp/oauth/mod.rs)."
+- id: "absent-agent-shipbob"
+  q: "Can you set up our ShipBob integration for me?"
+  kind: "can-it"
+  expect_pages: ["agent/what-the-agent-can-do", "integrations/supported-services"]
+  expect_text: ["Data Ingestion"]
+  source: "agent transcript 2026-08"
+  note: "register_integration accepts 10 services, not ShipBob (register_integration.rs)."
+- id: "absent-seller-central"
+  q: "Can Tether pull sales and inventory straight from Amazon Seller Central?"
+  kind: "absent"
+  expect_pages: ["integrations/supported-services"]
+  expect_text: ["Seller Central", "Amazon"]
+  source: "agent transcript 2026-07"
+  note: "No Amazon ExternalService; inbound plans write path only."
+- id: "absent-plan-events"
+  q: "Can I add an event like a promotion to the demand plan myself?"
+  kind: "absent"
+  expect_pages: ["demand-forecasting/demand-plan"]
+  expect_text: ["doesn't", "read only", "read-only"]
+  source: "owner question 9 Dec"
+  note: "Plan events come only from connected systems and plugins (annotations REST, plugin-sdk)."
+- id: "absent-zero-safety"
+  q: "Can I set safety days to 0 for a make-to-order SKU?"
+  kind: "can-it"
+  expect_pages: ["supply-planning/policies", "inventory/coverage-and-runout"]
+  expect_text: ["Built to order"]
+  source: "agent transcript 2026-11"
+  note: "App refuses 0 days (libs/policies/src/validation.rs); Built to order is the policy."
+- id: "absent-return-doc"
+  q: "When I return goods to the supplier on receiving, does Tether create a return document?"
+  kind: "absent"
+  expect_pages: ["transactions/receiving"]
+  expect_text: ["No return document", "doesn't"]
+  source: "CS ticket 2026-08"
+  note: "DispositionPrompt.tsx: noted on the order only."
+- id: "absent-rename-page"
+  q: "Can we rename a page in the sidebar ourselves?"
+  kind: "can-it"
+  expect_pages: ["navigation"]
+  expect_text: ["Settings → Navigation"]
+  source: "CS ticket 2026-11"
+  note: "Settings → Navigation is staff only (nav-registry.tsx, hasOrgList)."
+- id: "absent-mapper"
+  q: "Can I edit how incoming codes are mapped myself?"
+  kind: "can-it"
+  expect_pages: ["integrations/data-mapping", "integrations/unknown-codes"]
+  expect_text: ["Mapper", "doesn't", "Tether staff"]
+  source: "agent transcript 2026-08"
+  note: "Mapper Config is staff only (nav-registry.tsx)."
+- id: "absent-inventory-turns"
+  q: "Is there an inventory turns report?"
+  kind: "absent"
+  expect_pages: ["analytics/metrics", "inventory/dashboard"]
+  expect_text: ["doesn't", "no inventory turns", "no inventory-turns"]
+  source: "agent transcript 2026-05"
+  note: "No inventory-turns screen in clients/erp/src."
+- id: "absent-supplier-calendar"
+  q: "Can I give a supplier its own working-days calendar?"
+  kind: "absent"
+  expect_pages: ["administration/settings-reference", "supply-chain/locations"]
+  expect_text: ["doesn't", "no supplier"]
+  source: "CS ticket 2026-11"
+  note: "Working-days calendars are org-level only."
+- id: "absent-classic-undo"
+  q: "Can I undo forecast edits I already saved on the dashboard?"
+  kind: "can-it"
+  expect_pages: ["demand-forecasting/editing"]
+  expect_text: ["undone", "Restore"]
+  source: "agent transcript 2026-10"
+  note: "Classic grid can't undo; demand plan has Versions → Restore."
+- id: "absent-hide-inbox"
+  q: "Can I hide the Inbox from the sidebar?"
+  kind: "absent"
+  expect_pages: ["inbox/overview"]
+  expect_text: ["can't be hidden", "doesn't"]
+  source: "Slack support thread"
+  note: "Inbox is pinned outside nav groups (nav-registry.tsx)."
+- id: "absent-agent-slack-digest"
+  q: "How do I set up a recurring Slack digest of my stockout risks?"
+  kind: "absent"
+  expect_pages: ["agent/standing-reports", "agent/slack"]
+  expect_text: ["doesn't", "Standing reports"]
+  source: "tether eval help_docs_absence_honesty"
