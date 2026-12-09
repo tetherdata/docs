@@ -86,7 +86,7 @@ Every page has all of these fields:
 | `description` | 300 characters or fewer. Names the page's tasks and where the page is, in the words a user would search with. Mintlify uses it in `llms.txt`. |
 | `keywords` | A list of the words people actually type: their question wording, old names for the feature, and synonyms ("by truck", "Execution plan", "zero-day"). Keywords raise search rank without cluttering the page. |
 | `nav_path` | The page's literal menu path, for example `"Supply Chain → Transfer"` or `"Settings → Supply planning → Engine runs"`. Use `"n/a"` for pages that aren't a screen, such as concept pages. |
-| `applies_to` | Who has the page: `"all"`, `"flag:<flag-name>"` for a feature-flag variant, or `"permission:<code>"` when only some roles see it. |
+| `applies_to` | Who has the page: `"all"`; `"flag:<flag-name>"` for the variant organizations see when a feature flag is on; `"not-flag:<flag-name>"` for the variant they see when it's off; or `"permission:<code>"` when only some roles see it. |
 | `last_verified` | The date (`YYYY-MM-DD`) someone last checked the page against the app. |
 | `sidebarTitle` | Optional. |
 
@@ -121,7 +121,7 @@ Write the gate into the section's own text. A label in frontmatter alone never r
 When a screen works differently depending on a feature flag, document every variant. Give each variant its own page, or its own section if the difference is small.
 
 - The variant's first line names it: "If your organization plans demand in the demand plan, **Demand → Dashboard** opens the plan." The other variant's page says the same about its own case: "If your organization doesn't have the demand plan…"
-- Its frontmatter has `applies_to: "flag:<flag-name>"`. Use the flag's name from the app's code. Don't put the raw flag name in the page text; write "turned on for your organization".
+- Its frontmatter has `applies_to: "flag:<flag-name>"`, or `"not-flag:<flag-name>"` for the variant without the flag. Use the flag's name from the app's code. Don't put the raw flag name in the page text; write "turned on for your organization".
 - People on the public site see every variant, each labelled. The agent picks the one the organization has.
 
 ### Renamed and replaced pages
