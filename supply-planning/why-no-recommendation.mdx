@@ -1,47 +1,75 @@
 ---
 title: "Why didn't Tether recommend a purchase, transfer or production run?"
 sidebarTitle: Why no recommendation?
-description: "Checklist for a missing or disappeared recommendation: why Tether didn't recommend a PO for a SKU, why there's no transfer to a warehouse, why no production is scheduled, why a recommendation disappeared. Covers rejected and Never-listed recommendations, Engine run vs Tether's plan, coverage policy Not set, missing supplier, lane or storage policies, lead time and horizon, Data issues, and recommendations that predate your edits."
+description: "Checklist for a missing or disappeared recommendation: rejected or Never-listed, Engine run vs Tether's plan, N not bought, coverage Not set or Built to order, no supplier, lane or storage, lead time past the horizon, Data issues, and why production isn't scheduled."
+keywords: ["no recommendation", "why no PO", "missing recommendation", "recommendation disappeared", "why isn't tether buying", "no transfer", "no production scheduled", "not bought", "no supplier permitted", "not producing", "no production", "why it isn't made", "rejected recommendation", "never list"]
+nav_path: "n/a"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-Tether recommends a purchase, transfer or production run only when the plan needs one, the network allows one, and nobody has hidden it. When you expect a recommendation and don't see one, work down this checklist. Each section says where to look.
+# Why didn't Tether recommend a purchase, transfer or production run?
 
-You can also ask the [agent](/agent/chat): "Why isn't there a recommendation to buy SKU ABC-123?" It can check whether the latest solve plans anything for the SKU, which policies govern it, and what a policy change would do.
+Tether recommends a purchase, transfer or production run only when the plan needs one, the network allows one, and nobody has hidden it. When you expect a recommendation on **Supply Chain → Purchase**, **Transfer** or **Production** and don't see one, work down this checklist. Each section says where to look.
 
-## 1. Was it rejected, or put on the Never list?
+You can also ask the [agent](/agent/chat): "Why isn't there a recommendation to buy SKU100?" It can check whether the latest solve plans anything for the SKU, which policies govern it, and what a policy change would do.
 
-**Where:** Settings → Supply planning → **Never list**, and the rejected rows on [Purchases](/supply-planning/purchases), [Transfers](/supply-planning/transfers) or [Production](/supply-planning/production).
+## What you can check for a missing recommendation
 
-A rejected recommendation stays hidden for a while, depending on the reason chosen:
+- [Check whether the recommendation was rejected or put on the Never list](#check-whether-the-recommendation-was-rejected-or-put-on-the-never-list)
+- [Check whether you're looking at Engine run or Tether's plan](#check-whether-youre-looking-at-engine-run-or-tethers-plan)
+- [Find purchases the engine couldn't buy](#find-purchases-the-engine-couldnt-buy)
+- [Check the SKU's coverage policy](#check-the-skus-coverage-policy)
+- [Check whether the SKU can be bought, made or moved there](#check-whether-the-sku-can-be-bought-made-or-moved-there)
+- [Check whether the lead time pushes the order past the horizon](#check-whether-the-lead-time-pushes-the-order-past-the-horizon)
+- [Check whether an open order already covers the need](#check-whether-an-open-order-already-covers-the-need)
+- [Check Data issues for the SKU](#check-data-issues-for-the-sku)
+- [Find out why production isn't scheduled](#find-out-why-production-isnt-scheduled)
+- [Find out why a recommendation disappeared](#find-out-why-a-recommendation-disappeared)
 
-| Reject reason | What happens to the recommendation |
-|---|---|
-| **Not this time** | Hidden until its Ask again date, together with the same SKU at the same receiving site from any supplier or week. It comes back early if the shortfall gets worse. |
-| **Done another way** | Hidden until its Ask again date, the same as Not this time. |
-| **Never** | Hidden for good, wherever it comes from, until someone lifts it from the Never list. |
-| **Wrong number**, **Wrong cost**, **Wrong date** | Not hidden. It stays on the list, marked under review. |
+## Check whether the recommendation was rejected or put on the Never list
 
-The default Ask again period is set in [Supply planning settings](/supply-planning/settings#change-how-long-rejected-recommendations-stay-hidden). To bring back a Never recommendation, open the **Never list** and click **Lift** (you need approval rights). It can come back on the next read.
+**Supply Chain → Purchase → List → Rejected**, and **Settings → Supply planning → Never list.**
 
-## 2. Are you looking at the right plan: Engine run or Tether's plan?
+A rejected recommendation stays hidden for a while, depending on the reason chosen. **Not this time** and **Done another way** hide it until its Ask again date; **Never** hides it until someone lifts it from the Never list. The reasons and what each does are in [Reject a recommendation](/supply-planning/recommendations#reject-a-recommendation).
 
-**Where:** a planning page → **Table settings** → **Recommendations** (Purchases) or **Scenario** (other planning pages).
+- To bring back a rejected purchase, open **Supply Chain → Purchase → List → Rejected** and click **Restore**. It goes back under **Suggested**.
+- To bring back a Never recommendation, open **Settings → Supply planning → Never list** and click **Lift**. Lifting needs approval rights. A policy can still block the item after it's lifted.
 
-Some organizations take purchase or transfer recommendations from a recommendation engine instead of from Tether's solve. On those, the planning pages can show either **Engine run** or **Tether's plan**, and the two can differ. An engine also acts only on the orders for its decision week; later weeks are projection. See [Engine runs](/supply-planning/engine-runs).
+## Check whether you're looking at Engine run or Tether's plan
 
-Also check the **Plan status** button (the info icon at the top of each planning page). It tells you how old the plan is, whether edits have landed since, and whether an engine's recommendations are out of date ("Purchase recs not updated since …").
+**Supply Chain → Purchase → Table settings → Advanced settings → Recommendations; other planning pages: Table settings → Advanced settings → Scenario.** Shown if your organization uses engines.
 
-## 3. Is a coverage policy set for this SKU and location?
+Some organizations take production, purchase or transfer recommendations from a recommendation engine instead of from Tether's solve. On those, the planning pages can show either **Engine run** or **Tether's plan**, and the two can differ. An engine acts only on the orders for its decision week; later weeks are projection. See [Engine runs](/supply-planning/engine-runs).
 
-**Where:** Supply Chain → **Policies** → filter by the SKU and location → look for a **Coverage Target**. Or the SKU's coverage on the planning page.
+Also check **Plan status** (the info icon at the top of each planning page). It tells you how old the plan is, whether edits have landed since, and whether an engine's recommendations are out of date ("Purchase recs not updated since …").
 
-A SKU-location with no coverage target shows **Not set**: no coverage policy is authored there, so its stock is deliberately not judged and nothing is recommended to keep it at a target. Add a Coverage Target (target, safety and max days of supply) with [Policies → Quick Add](/supply-planning/policies#quick-add-for-common-rules).
+## Find purchases the engine couldn't buy
 
-**No demand** and **No forecast** are different: there is nothing to cover, or no forward forecast to measure cover against. Check the forecast for that SKU and location.
+**Supply Chain → Purchase → Schedule**, under the **(No supplier)** row. Shown if your organization takes purchases from an engine.
 
-## 4. Can the SKU be bought, made or moved there?
+When the purchase engine needs stock it can't buy, the Schedule shows a marker such as **250K not bought** in the week the order should be placed, on a row under **(No supplier)** with a **No supplier permitted** chip. Hover the marker for the engine's reason, the quantity, the order-by and needed dates and the lead time it used. Reasons include:
 
-**Where:** Supply Chain → Policies → **Coverage map** tab → select the SKU.
+- "no supplier permitted": no supplier is allowed to sell the SKU there;
+- "no purchase lead": no supplier has a purchase lead time for it;
+- "no location or supplier has a lane to the location";
+- "would land after the horizon";
+- "no order day lands it in time";
+- "its minimum is in another unit".
+
+Click the marker to open a new purchase for the need, with the supplier left blank for you to fill in. A purchase you place now is counted on the engine's next run. To fix the cause, add the missing policy on **Supply Chain → Policies**.
+
+## Check the SKU's coverage policy
+
+**Supply Chain → Policies → filter by the SKU and location → Coverage Target.**
+
+- **Not set**: no Coverage Target reaches that SKU and location, so its stock isn't judged and nothing is recommended to keep it at a target. Add one with **Create Policy → Set Coverage Target**, or with **Quick Add → Coverage Target** for every SKU at a location. See [Policies](/supply-planning/policies#set-safety-stock-days-for-a-location).
+- **Built to order**: the item is made for open orders, with no stock held ahead of them. With no open orders, nothing is recommended. A solver plan still makes to the forecast. See [Make a SKU built to order](/supply-planning/policies#make-a-sku-built-to-order).
+- **No demand** and **No forecast**: there's nothing to cover, or no forward forecast to measure cover against. Check the SKU's forecast for that location.
+
+## Check whether the SKU can be bought, made or moved there
+
+**Supply Chain → Policies → Coverage map → select the SKU.**
 
 A recommendation needs a route. Check that the SKU has:
 
@@ -50,51 +78,78 @@ A recommendation needs a route. Check that the SKU has:
 - **Storage at the location**: an **Allow Storage** policy.
 - **For production**: an **Assign Production** policy putting it on a line or co-man, an active BOM, and inputs that can reach that site.
 
-The Coverage map shows each step and links to the policy behind it. See [Policies](/supply-planning/policies#common-rules-and-the-policy-type-that-sets-each).
+The Coverage map shows each step and links to the policy behind it. See [Policies reference](/supply-planning/policies#policies-reference).
 
-## 5. Does the lead time push it past the planning horizon?
+## Check whether the lead time pushes the order past the horizon
 
-**Where:** Supply Chain → Policies → filter by the SKU → **Purchase Lead**, **Production Lead Time** and **Staging Lead**.
+**Supply Chain → Policies → filter by the SKU → Purchase Lead, Production Lead Time and Staging Lead.**
 
 The plan covers a fixed number of weeks. If the supplier's lead time plus transit means an order placed today can't arrive inside the horizon, or the need falls after the horizon, there's nothing to recommend yet. A **Production Fence** also blocks new production within its number of days.
 
-## 6. Is it already covered by an open or committed order?
+## Check whether an open order already covers the need
 
-**Where:** the SKU's row on the planning page, with the scenario on **Follow my plan** (committed) or **Do nothing** (in progress); or the [Supply Plan](/supply-planning/execution-plan).
+**The SKU's row on Supply Chain → Purchase, Transfer or Production, with Table settings → Advanced settings → Scenario on Follow my plan (committed) or Do nothing (in progress); or Supply Chain → Supply Plan.**
 
-An open PO, an in-transit transfer or a production run you've already committed counts as supply. If it covers the need, no new recommendation appears. Minimum order and order-increment policies can also mean one larger order covers several weeks.
+An open purchase order, an in-transit transfer or a production run you've already committed counts as supply. If it covers the need, no new recommendation appears. Minimum order and order-increment policies can also mean one larger order covers several weeks. See [Supply Plan](/supply-planning/execution-plan).
 
-## 7. Does Data issues flag the SKU?
+## Check Data issues for the SKU
 
-**Where:** Settings → Supply planning → **Data issues**.
+**Settings → Supply planning → Data issues.**
 
 The data audit flags things that stop the planner from recommending supply, such as a missing supplier, a SKU with no way to reach a site, or demand left unmet beside idle stock. Filter by the SKU or location. See [Data issues](/supply-planning/data-issues).
 
-## Why isn't production scheduled for this item?
+## Find out why production isn't scheduled
 
-**Where:** Supply Chain → **Production** → **Schedule** tab → the indicator on an empty week's cell; or the **List** tab → **Not producing** section.
+**Supply Chain → Production → Schedule → the indicator on an empty week's cell; or Production → List → the Not producing section.**
 
-Production has its own explanation drawer. It says why the plan scheduled no production at that site that week:
+Production has its own explanation drawer. It says why the plan scheduled no production at that site that week.
+
+If production comes from Tether's solve, the band reads **Not producing** and the drawer gives one of these causes:
 
 - **An input was short**: a component the build needs was short upstream, or had no way to reach the site. The drawer names the component, when its next supply arrives, and whether there's a supplier or lane at all ("No supplier anywhere in the network", "Supplied elsewhere, but no lane reaches this site").
 - **The line is saturated**: the assigned line has no spare capacity.
 
-The **Not producing** section on the List tab lists products the plan makes nowhere, with the blocking cause and a link to the Data issues behind it. To schedule a run anyway, click **Create run anyway** in the drawer.
+To schedule a run anyway, click **Create run anyway** in the drawer.
 
-## Why did a recommendation disappear?
+If your organization's production comes from an engine, the band reads **No production**, and the drawer's **Why it isn't made** gives the engine's reason. There's no **Create run anyway** for engine production; add the run on **Supply Chain → Production** yourself if you want it.
 
-**Where:** Settings → Supply planning → **Never list**, **Solve history** and **Current plan**; Supply Chain → **Supply Plan**.
+The **Not producing** section on the List tab lists products the plan makes nowhere, with the blocking cause and a link to the Data issues behind it.
+
+## Find out why a recommendation disappeared
+
+**Settings → Supply planning → Never list, Solve history and Current plan; Supply Chain → Supply Plan.**
 
 A recommendation you saw yesterday can be gone today because:
 
-- **Someone rejected it** or put it on the Never list (step 1).
+- **Someone rejected it** or put it on the Never list. Check **Supply Chain → Purchase → List → Rejected**.
 - **A new solve ran** and no longer needs it: demand, inventory, an open order or a policy changed. See when the planner last ran in [Solve history](/supply-planning/settings#see-when-the-planner-last-ran).
 - **A newer engine run replaced it**, on organizations that use recommendation engines. See [Engine runs](/supply-planning/engine-runs).
-- **Someone chose an earlier plan** under Settings → Supply planning → **Current plan**.
+- **Someone chose an earlier plan** in **Settings → Supply planning → Current plan**.
 - **It was accepted** and is now a committed row on the [Supply Plan](/supply-planning/execution-plan).
 
-## Recommendations that predate your edits
+If you edited or committed orders after the last solve, **Plan status** says "N edits since" and "recs for N rows predate your edits". Those recommendations stay visible but de-emphasized until the next solve refreshes them. On organizations that require approval, the solve keeps passing over unapproved edits until they're approved.
 
-**Where:** a planning page → **Plan status** (info icon).
+## What recommendations don't do
 
-If you edited or committed orders after the last solve, the Plan status panel says "N edits since" and "recs for N rows predate your edits". Those recommendations stay visible but de-emphasized until the next solve refreshes them. On organizations that require approval, the solve keeps passing over unapproved edits until they're approved.
+- Tether doesn't recommend an order for a SKU and location with no Coverage Target. Add one on **Supply Chain → Policies**.
+- Tether doesn't recommend buying from a supplier no **Allow Purchase** policy permits, or moving stock along a lane no **Allow Flow** policy allows.
+- Engine production has no **Create run anyway**. Add the run on **Supply Chain → Production**.
+- The app has no button to re-run a recommendation engine. Ask Tether.
+- The agent can explain a missing recommendation, but it can't read the engine's "not bought" or "not made" reasons. Check the Schedule markers and drawers.
+
+## Troubleshoot missing recommendations
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **Not set** on the planning page | No Coverage Target reaches the SKU and location | Add a Coverage Target on **Supply Chain → Policies** |
+| **250K not bought** on Purchase → Schedule | The purchase engine couldn't buy the need; hover for its reason | Add the missing supplier or lead-time policy, or click the marker to buy it by hand |
+| "Supplied elsewhere, but no lane reaches this site" | No **Allow Flow** policy to the site | Add the lane on **Supply Chain → Locations → a location → Connections** |
+| **No production** band on Production → Schedule | Your organization's production engine didn't make it | Open **Why it isn't made** for the reason |
+| A rejected purchase never came back | It was rejected as **Never**, or its Ask again date hasn't passed | Restore it from **Purchase → List → Rejected**, or lift it from the Never list |
+
+## Related to missing recommendations
+
+- [Recommendations](/supply-planning/recommendations): accept, change or reject one.
+- [Policies](/supply-planning/policies)
+- [Engine runs](/supply-planning/engine-runs)
+- [Data issues](/supply-planning/data-issues)
