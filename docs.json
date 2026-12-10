@@ -60,7 +60,6 @@
               "demand-forecasting/comparison",
               "demand-forecasting/admin",
               "demand-forecasting/forecast-import-templates",
-              "demand-forecasting/season-plan",
               "demand-forecasting/algorithms"
             ]
           },
@@ -68,8 +67,7 @@
             "group": "Marketing & Promotions",
             "pages": [
               "marketing-promotions/drivers",
-              "marketing-promotions/promotions",
-              "marketing-promotions/price-calendar"
+              "marketing-promotions/promotions"
             ]
           },
           {
