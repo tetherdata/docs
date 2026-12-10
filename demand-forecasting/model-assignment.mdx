@@ -1,178 +1,31 @@
 ---
 title: "Model assignment"
 sidebarTitle: "Model assignment"
-description: "Use a different forecast model for one SKU on one channel, see which model produces a forecast grid row, assign models in bulk on the grid or Demand → Admin → Assignments, and work stale overrides."
-keywords: ["assign forecast model", "different model per SKU", "model per channel", "source model", "org default model", "stale overrides", "override drift", "re-affirm override"]
-nav_path: "Demand → Dashboard → Table Settings → Show source model"
+description: "Use a different forecast model for some SKUs and channels on Demand → Admin → Assignments: filter pairings, set a model for the selection or reset it to the organization default, and save."
+keywords: ["assign forecast model", "different model per SKU", "model per channel", "source model", "org default model", "set model for selection", "Assignments tab"]
+nav_path: "Demand → Admin → Assignments"
 applies_to: "all"
 last_verified: 2026-12-10
 ---
 
 # Model assignment
 
-Beyond selecting one organization-wide forecast model, Tether lets you assign a different forecast model to individual SKU-channel pairings directly from the forecast grid (**Demand → Dashboard**, or **Demand → Classic Dashboard** if your organization has the demand plan). Your organization may show this page under another name. Pairings without an assignment inherit the organization default model. This page covers per-row and bulk model assignment, and the stale-override exception worklist that flags manual edits whose underlying model output has since drifted.
-
-Model chips, row checkboxes and the stale-overrides worklist show only if your organization has per-pairing model assignment turned on. If you don't see them, ask Tether.
+Every SKU and channel pairing uses your organization's default forecast model unless you assign it another. Assign models on **Demand → Admin → Assignments**. Your organization may show this page under another name.
 
 ## What you can do with model assignment
 
-- [See which model produces a forecast grid row](#see-which-model-produces-a-forecast-grid-row)
-- [Use a different forecast model for one SKU on one channel](#use-a-different-forecast-model-for-one-sku-on-one-channel)
-- [Assign a model to many forecast grid rows at once](#assign-a-model-to-many-forecast-grid-rows-at-once)
 - [Assign models on Forecast Admin's Assignments tab](#assign-models-on-forecast-admins-assignments-tab)
-- [Work the stale-override worklist](#forecast-grid-stale-override-exceptions)
-
-## See which model produces a forecast grid row
-
-**Demand → Dashboard → Table Settings → Show source model**. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
-
-If your organization has per-pairing model assignment turned on, each row of the forecast grid can display a **source model chip** showing which forecast model produces that row's values.
-
-<Steps>
-  <Step title="Open table settings">
-    On the forecast grid, open **Table Settings** in the toolbar.
-  </Step>
-
-  <Step title="Enable Show source model">
-    Toggle **Show source model**. A chip appears at the end of each row.
-  </Step>
-</Steps>
-
-The chip's appearance tells you where the model comes from:
-
-| Chip | Meaning |
-|------|---------|
-| Solid chip with the model name and algorithm | The pairing has an **assigned** model |
-| Dashed chip labeled "org default" | The pairing **inherits** the organization default model |
-| Muted chip labeled "Mixed · N models" | A group row whose descendant pairings resolve to different models |
-
-## Use a different forecast model for one SKU on one channel
-
-**Demand → Dashboard → Show source model** → click the row's model chip. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
-
-Filter or group the forecast grid so the row for that SKU and channel (for example Amazon) shows, then:
-
-<Steps>
-  <Step title="Click the chip">
-    Click a row's source model chip to open the model picker popover. The header shows which pairing (or how many pairings) the choice applies to.
-  </Step>
-
-  <Step title="Pick a model">
-    Search by model name or algorithm and click a model to assign it. A checkmark marks the pairing's currently assigned model.
-  </Step>
-
-  <Step title="Or reset to the org default">
-    Click **Reset to org default** to clear the assignment so the pairing inherits the organization default model again.
-  </Step>
-</Steps>
-
-Clicking the chip on a **group row** (for example, a SKU grouped across channels) applies the choice to every descendant pairing in that group.
-
-## Assign a model to many forecast grid rows at once
-
-**Demand → Dashboard** → row checkboxes (**Demand → Classic Dashboard** on organizations with the demand plan), if your organization has per-pairing model assignment turned on. Admins can also use **Demand → Admin → Assignments**.
-
-To change the model for many pairings at once, use row selection:
-
-<Steps>
-  <Step title="Select rows">
-    Check the row checkboxes for the pairings you want to change. Selecting a group row contributes all of its descendant pairings.
-  </Step>
-
-  <Step title="Open the selection bar">
-    A bar appears above the grid showing "N pairings selected".
-  </Step>
-
-  <Step title="Click Assign model to selection">
-    Choose a model from the picker, or click **Reset to org default** to clear the selected pairings' assignments. Applying the choice regenerates the selected cells with the new model's output.
-  </Step>
-</Steps>
-
-Click **Clear selection** to dismiss the bar without changing anything.
-
-<Note>
-  Assigning a model regenerates forecast values only for the affected pairings — it does not trigger a full forecast generation run. See [Forecast Admin](/demand-forecasting/admin) for organization-wide generation.
-</Note>
 
 ## Assign models on Forecast Admin's Assignments tab
 
 **Demand → Admin → Assignments** tab (admins).
 
-The **Assignments** tab lists every SKU × channel pairing with its forecast state and **Model**, so you can work through assignments without the forecast grid. Filter by channel, **Model**, **Rule**, SKU type or SKU group; tick rows (or **Select all … matching**); click **Set model for selection** and pick a model or reset to the org default; then **Save All**. The same bar turns forecasting on or off per pairing. Details: [Forecast Admin → Assignments](/demand-forecasting/admin#turn-forecasting-on-or-off-for-many-skus-on-forecast-admin).
-
-## Forecast grid: stale-override exceptions
-
-A stale override is a manual forecast edit whose underlying model number has since moved a lot, so the edit may no longer make sense.
-
-**Demand → Dashboard** → the **… stale overrides** badge, or `/demand-forecast/stale-overrides`. The drift threshold is set in **Settings** → **Forecast Edit Log** → **Override Staleness Thresholds**. On organizations with the demand plan, this is under **Demand → Classic Dashboard**.
-
-When you manually override a forecast value, Tether records the model baseline at the time of the edit. If the model's baseline later drifts past your organization's threshold — or the pairing's model is reassigned — the override is flagged as **stale** so you can decide whether the number still stands.
-
-### Open the stale-override worklist
-
-When stale overrides exist, a warning badge appears in the forecast grid toolbar (for example, "3 stale overrides"). Click it to open the **Stale-override exceptions** worklist at `/demand-forecast/stale-overrides`.
-
-### Re-affirm or clear stale overrides
-
-The worklist has two groups:
-
-- **Stale — baseline drifted ≥ N% or model reassigned** — overrides whose captured baseline has drifted past the org threshold, or whose source model changed. Each row shows the override value, the old baseline, the new baseline, and either the signed drift percentage or a "model reassigned" badge.
-- **Baseline unknown — overrides from before drift tracking** — older overrides with no captured baseline.
-
-For each row, choose:
-
-| Action | Effect |
-|--------|--------|
-| **Re-affirm** | Keeps your override value and resets the drift clock against the current baseline |
-| **Clear** | Removes the override and restores the model value |
-
-Select multiple rows with the checkboxes and use **Re-affirm selected** or **Clear selected** to resolve them in bulk.
-
-<Tip>
-  Re-affirming a baseline-unknown item captures today's model value as its baseline, so it joins the normal fresh/stale lifecycle going forward.
-</Tip>
-
-### Scope the stale-override worklist to one SKU or channel
-
-The worklist can be scoped to a single SKU and/or channel. When a scope is active, a **Scope** chip shows the SKU and channel; click it to remove the scope and see all flagged overrides.
+The **Assignments** tab lists every SKU × channel pairing with its forecast state and **Model**. Filter by channel, **Model**, **Rule**, SKU type or SKU group; tick rows (or **Select all … matching**); click **Set model for selection** and pick a model or reset to the org default; then **Save All**. The same bar turns forecasting on or off per pairing. Details: [Forecast Admin → Assignments](/demand-forecasting/admin#turn-forecasting-on-or-off-for-many-skus-on-forecast-admin).
 
 ## What model assignment doesn't do
 
 - Assigning a model doesn't run a full forecast generation. It regenerates only the pairings you changed. Run generation from **Demand → Admin → Admin**.
 - Model assignment doesn't apply to the [demand plan](/demand-forecasting/demand-plan). Tether sets up which model forecast a plan shows beside **Live**.
-- A stale override isn't changed for you. It stays until you **Re-affirm** or **Clear** it.
-
-## Troubleshoot model assignment
-
-### No model chips on the forecast grid
-
-**Possible causes:**
-- **Show source model** is toggled off in table settings.
-- The feature is not enabled for your organization.
-
-**Solutions:**
-1. Open table settings and enable **Show source model**.
-2. Contact your Tether administrator about feature availability.
-
-### The model bulk-assign bar doesn't appear
-
-**Possible causes:**
-- No rows are checkbox-selected.
-- The feature is not enabled for your organization — row selection is only offered where bulk assignment can be applied.
-
-**Solutions:**
-1. Select at least one row with the checkboxes.
-2. Contact your Tether administrator about feature availability.
-
-### A forecast override keeps coming back as stale
-
-**Possible causes:**
-- The model baseline continues to drift with each generation run.
-- The pairing's model was reassigned again.
-
-**Solutions:**
-1. Re-affirm resets the drift clock against the *current* baseline — repeated flags mean the baseline keeps moving. Consider clearing the override or revisiting the value.
-2. Check the pairing's source model chip to confirm which model now drives it.
 
 ## Related to model assignment
 
@@ -185,8 +38,5 @@ The worklist can be scoped to a single SKU and/or channel. When a scope is activ
   </Card>
   <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
     Compare models before you switch
-  </Card>
-  <Card title="Edit Log" icon="clock-rotate-left" href="/demand-forecasting/edit-log">
-    Drift thresholds for stale overrides
   </Card>
 </CardGroup>
