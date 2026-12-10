@@ -52,12 +52,14 @@
             "group": "Demand Forecasting",
             "pages": [
               "demand-forecasting/dashboard",
+              "demand-forecasting/demand-plan",
               "demand-forecasting/filtering",
               "demand-forecasting/editing",
               "demand-forecasting/model-assignment",
               "demand-forecasting/edit-log",
               "demand-forecasting/comparison",
               "demand-forecasting/admin",
+              "demand-forecasting/forecast-import-templates",
               "demand-forecasting/algorithms"
             ]
           },
@@ -231,6 +233,10 @@
     {
       "source": "/inventory/forecasts-flow",
       "destination": "/supply-planning/overview"
+    },
+    {
+      "source": "/demand-forecasting/import-templates",
+      "destination": "/demand-forecasting/forecast-import-templates"
     },
     {
       "source": "/demand-forecasting/promotions",

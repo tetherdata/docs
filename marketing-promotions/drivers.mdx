@@ -1,23 +1,26 @@
 ---
-title: Demand drivers
-description: Track spend, events, and promo calendars as driver series that inform forecasts
+title: "Demand drivers"
+sidebarTitle: "Drivers"
+description: "Marketing & Promotions → Drivers, if your organization has drivers turned on. Track ad spend, events and promo calendars as driver series, import them by CSV, and preview What-If scenarios that change a driver-based forecast."
+keywords: ["demand drivers", "ad spend forecast", "marketing spend", "driver series", "what-if scenario", "import driver csv", "driver regression"]
+nav_path: "Marketing & Promotions → Drivers"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Demand drivers
 
 Demand drivers are time series — marketing spend, events, promo calendars — that your organization tracks alongside sales. Driver-aware forecast models use the fitted relationship between a driver and demand, so changing a driver's projected values changes the forecast. The drivers surface lets you maintain each series, import data by CSV, and preview What-If scenarios before committing them.
 
-<Info>
-  Demand drivers are feature-flagged and enabled per organization. If you don't see **Marketing & Promotions** → **Drivers** in the sidebar, the feature is not switched on for your organization.
-</Info>
+Drivers are at **Marketing & Promotions → Drivers**, if your organization has demand drivers turned on. If you don't see it in the sidebar, ask Tether. Your organization may show this page under another name.
 
-## Drivers list
+## Open the drivers list
 
-Navigate to **Marketing & Promotions** → **Drivers** (`/marketing-promotions/drivers`). The list shows every driver with its name, kind, unit, and aggregation. Click a driver's name to open its detail page.
+**Marketing & Promotions → Drivers**, if your organization has demand drivers turned on. The list shows every driver with its name, kind, unit, and aggregation. Click a driver's name to open its detail page.
 
 To add a driver, click **New driver** and fill in the create dialog: name, kind, unit, and aggregation.
 
-## Driver detail page
+## Read a driver's detail page
 
 Each driver's detail page shows:
 
@@ -25,9 +28,9 @@ Each driver's detail page shows:
 - **Series chart** — a solid line for actual observed values, a dashed line for the editable projection, and a dashed vertical "today seam" separating them.
 - **Points table** — every point in the series. Projection rows are inline-editable, and a manual add-point row appends new projection points. Actual points are read-only — corrections come via re-upload.
 
-The page's actions are **Import CSV** (opens the upload wizard), **What-if** (opens the scenario drawer), and **Configure model** (links to **Settings** → **Forecast Admin** → **Models**, where a driver's consuming models are configured).
+The page's actions are **Import CSV** (opens the upload wizard), **What-if** (opens the scenario drawer), and **Configure model** (links to **Settings** → **Forecast Admin** → **Models**, where a driver's consuming models are configured). A model consumes drivers through the [Driver Regression](/demand-forecasting/algorithms#driver-regression) algorithm.
 
-## Importing driver data
+## Import driver data from CSV
 
 Click **Import CSV** to open the upload wizard, which walks through four stages:
 
@@ -53,7 +56,7 @@ Click **Import CSV** to open the upload wizard, which walks through four stages:
   Uploads are how actual values enter and get corrected — the points table never edits actuals directly.
 </Note>
 
-## What-If scenarios
+## Preview a driver What-If scenario
 
 The **What-if** drawer answers "what happens to demand if this driver changes?" without touching the committed forecast. It re-runs the assigned driver model on a perturbed value using the same fitted relationship the committed forecast uses — and nothing is saved until you commit.
 
@@ -75,7 +78,7 @@ The **What-if** drawer answers "what happens to demand if this driver changes?" 
   </Step>
 </Steps>
 
-## Best practices
+## Demand drivers: tips for useful driver series
 
 <AccordionGroup>
   <Accordion title="Keep actuals flowing">
@@ -95,7 +98,12 @@ The **What-if** drawer answers "what happens to demand if this driver changes?" 
   </Accordion>
 </AccordionGroup>
 
-## Troubleshooting
+## What demand drivers don't do
+
+- A driver doesn't change the forecast unless a forecast model reads it through the [Driver Regression](/demand-forecasting/algorithms#driver-regression) algorithm.
+- You can't edit a driver's actual points in the table. Correct them by re-uploading the CSV.
+
+## Troubleshoot demand drivers
 
 ### Drivers pages are not visible
 
@@ -105,7 +113,7 @@ The **What-if** drawer answers "what happens to demand if this driver changes?" 
 **Solutions:**
 1. Contact your Tether administrator about feature availability.
 
-### What-If preview shows no response
+### Driver What-If preview shows no response
 
 **Possible causes:**
 - No driver-aware model is assigned to consume this driver.
@@ -115,7 +123,7 @@ The **What-if** drawer answers "what happens to demand if this driver changes?" 
 1. Click **Configure model** to check the driver's consuming models in Forecast Admin.
 2. Change the perturbed value and preview again.
 
-### Cannot edit a point in the table
+### Can't edit a point in the driver table
 
 **Possible causes:**
 - The point is an actual — actuals are read-only.
@@ -123,7 +131,7 @@ The **What-if** drawer answers "what happens to demand if this driver changes?" 
 **Solutions:**
 1. Correct actual values by re-uploading via **Import CSV**. Only projection points are editable inline.
 
-## Next Steps
+## Related to demand drivers
 
 <CardGroup cols={2}>
   <Card title="Promotions" icon="tag" href="/marketing-promotions/promotions">

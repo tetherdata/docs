@@ -1,241 +1,134 @@
 ---
-title: Forecast Dashboard
-description: View and manage demand forecasts in Tether
+title: "Demand Dashboard (forecast grid)"
+sidebarTitle: "Dashboard / Classic Dashboard"
+description: "The forecast grid: Demand → Dashboard, or Demand → Classic Dashboard if your organization has the demand plan. See the forecast by SKU and channel, switch to weekly or monthly, show promotions, group, filter and edit."
+keywords: ["demand forecast", "forecast dashboard", "classic dashboard", "old dashboard", "forecast grid", "Demand Forecast page", "where is the forecast", "weekly forecast", "monthly forecast", "promo overlay"]
+nav_path: "Demand → Dashboard (Demand → Classic Dashboard with the demand plan)"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Forecast Dashboard
+# Demand Dashboard (forecast grid)
 
-The Demand Forecast Dashboard is where you view, analyze, and adjust demand predictions for your products. Accurate forecasts are essential for inventory planning and supply chain efficiency.
+The forecast grid shows the forecast for every SKU and channel by period, and is where you edit it. Organizations without the demand plan open it at **Demand → Dashboard**; organizations with the demand plan open it at **Demand → Classic Dashboard**. Your organization may show this page under another name.
 
-## Accessing the Dashboard
+## Which Demand Dashboard does your organization have?
 
-Navigate to **Demand Forecast** in the sidebar.
+**Demand → Dashboard.** What this sidebar entry opens depends on whether your organization has the demand plan turned on:
 
-<Note>
-  Both Admin and Sales Rep users can access the forecast dashboard. Editing capabilities may vary by role.
-</Note>
+| Your organization | **Demand → Dashboard** opens | The forecast grid is at |
+|---|---|---|
+| Doesn't have the demand plan | The forecast grid described on this page. The page title is **Demand Forecast**, or your organization's word for forecast. | **Demand → Dashboard** |
+| Has the demand plan | The [demand plan](/demand-forecasting/demand-plan): a settings bar across the top, **Live** and saved versions, no **Edit Mode** button. | **Demand → Classic Dashboard**, until your organization retires it from its sidebar |
 
-## Dashboard Layout
+If you see **Table Settings** and **Edit Mode** in the toolbar, you're on the forecast grid. If you see a settings bar and a **Versions** control, you're on the demand plan.
 
-The forecast dashboard consists of:
+## What you can do on the Demand Dashboard (forecast grid)
 
-1. **Filter Panel** (left) - Narrow down the data
-2. **Toolbar** (top) - Actions, grouping, and view options
-3. **Data Table** (center) - Forecast values by period
-4. **Summary Bar** (bottom) - Aggregate totals
+- [See the demand forecast by SKU and channel](#see-the-demand-forecast-by-sku-and-channel)
+- [Switch the forecast grid to weekly or monthly](#switch-the-forecast-grid-to-weekly-or-monthly)
+- [Change the dates on the forecast grid](#change-the-dates-on-the-forecast-grid)
+- [Show promotions on the forecast grid](#show-promotions-on-the-forecast-grid)
+- [See which model produced a forecast row](#see-which-model-produced-a-forecast-row)
+- [Group and filter the forecast grid](#group-and-filter-the-forecast-grid)
+- [Work the stale overrides on the forecast grid](#work-the-stale-overrides-on-the-forecast-grid)
+- [Edit the forecast on the forecast grid](#edit-the-forecast-on-the-forecast-grid)
 
-## Understanding the Data Table
+## See the demand forecast by SKU and channel
 
-The data table shows forecasts in a grid format:
+**Demand → Dashboard** (**Demand → Classic Dashboard** if your organization has the demand plan).
 
-### Rows
+- Rows are SKU × channel pairings, grouped by the grouping you choose. Columns are periods.
+- You need demand read access (`demand:read`) to see the **Demand** group. Editing needs forecast write access.
 
-Each row represents a unique combination of:
-- SKU
-- Channel
-- Other grouping dimensions
+## Switch the forecast grid to weekly or monthly
 
-### Columns
+**Demand → Dashboard → Table Settings → View Type.** On organizations with the demand plan, use **Demand → Classic Dashboard → Table Settings → View Type**.
 
-Columns represent time periods:
-- Days (for short-term view)
-- Weeks (for medium-term)
-- Months (for longer horizons)
+1. Click **Table Settings** in the toolbar.
+2. Under **View Type**, pick **Daily**, **Weekly** or **Monthly**. **Custom Periods** appears when your organization uses its own fiscal periods.
 
-### Cell Values
+The grid redraws at the bucket you picked. The same menu has **Density**, **Show all filters**, **Hide 0s**, **Show SKU name**, and an option to download the table.
 
-Each cell shows the forecasted quantity for that SKU/channel/period combination.
+## Change the dates on the forecast grid
 
-| Cell State | Meaning |
-|------------|---------|
-| **Number** | Forecasted units |
-| **-** | No forecast (zero or null) |
-| **Highlighted** | Recently edited |
-| **Grayed** | Historical (past period) |
+**Demand → Dashboard → Date Range.** On organizations with the demand plan, use **Demand → Classic Dashboard → Date Range**.
 
-## Time Period Selection
+Click the **Date Range** chip at the left of the toolbar, set the range, and apply. Remove the chip to go back to the default range.
 
-Control which periods are displayed:
+## Show promotions on the forecast grid
 
-### Date Range Picker
+**Demand → Dashboard → Table Settings → Show promo overlay.** On organizations with the demand plan, use **Demand → Classic Dashboard**.
 
-1. Click the date range selector
-2. Choose start and end dates
-3. Apply to update the view
+**Show promo overlay** is on by default. It marks the forecast cells your [promotions](/marketing-promotions/promotions) lift. Untick it to hide the marks. Promotions are created under **Marketing & Promotions → Promotions**.
 
-### Quick Presets
+## See which model produced a forecast row
 
-| Preset | Shows |
-|--------|-------|
-| **This Week** | Current week days |
-| **This Month** | Current month |
-| **This Quarter** | Current 3 months |
-| **This Year** | Full current year |
-| **Next 30 Days** | Coming month |
-| **Next 90 Days** | Coming quarter |
+**Demand → Dashboard → Table Settings → Show source model.** On organizations with the demand plan, use **Demand → Classic Dashboard**.
 
-### Aggregation Levels
+**Show source model** appears for organizations with per-pairing model assignment turned on. It adds a chip on each row naming the model behind that pairing's forecast. See [Model assignment](/demand-forecasting/model-assignment).
 
-Choose how to aggregate periods:
+## Group and filter the forecast grid
 
-| Level | View |
-|-------|------|
-| **Daily** | Each day as a column |
-| **Weekly** | Each week as a column |
-| **Monthly** | Each month as a column |
+**Demand → Dashboard → Grouping**, and the filter chips in the toolbar. On organizations with the demand plan, use **Demand → Classic Dashboard**.
 
-<Tip>
-  Use daily for operational planning, weekly for near-term, and monthly for strategic views.
-</Tip>
+- **Grouping** opens **Configure Grouping**. Move levels (channel, channel hierarchy levels, SKU group, product hierarchy levels, SKU, and your attributes) from **Available Options** into **Selected Grouping Order**, then click **Save Grouping**.
+- Filter chips narrow the rows by channel, SKU group, SKU, hierarchy level or attribute.
+- Save the layout as a view from **Saved views**.
 
-## Metrics Displayed
+Details: [Filtering & grouping the forecast grid](/demand-forecasting/filtering).
 
-Toggle which metrics appear in the table:
+## Work the stale overrides on the forecast grid
 
-### Available Metrics
+**Demand → Dashboard → … stale overrides** badge in the toolbar, shown only when there are some. On organizations with the demand plan, use **Demand → Classic Dashboard**.
 
-| Metric | Description |
-|--------|-------------|
-| **Forecast** | Predicted future demand |
-| **Sales History** | Actual historical sales |
-| **Actuals** | Confirmed current period data |
+The badge counts manual forecast edits whose model output has since moved a lot. Click it to open the stale-overrides worklist. See [Model assignment: stale-override exceptions](/demand-forecasting/model-assignment#forecast-grid-stale-override-exceptions).
 
-### Toggling Metrics
+## Edit the forecast on the forecast grid
 
-1. Click the metrics toggle in the toolbar
-2. Check/uncheck metrics to show/hide
-3. View updates immediately
+**Demand → Dashboard → Edit Mode.** On organizations with the demand plan, use **Demand → Classic Dashboard → Edit Mode**.
 
-### Comparing Forecast vs. Actuals
+Click **Edit Mode**, type new numbers (or switch the **#** / **%** toggle to adjust by percent), then **Save Changes**. **Exit Edit Mode** asks whether to save or discard. Full rules: [Editing forecasts on the forecast grid](/demand-forecasting/editing).
 
-Show both metrics to compare:
-- How accurate are forecasts?
-- Where are significant variances?
-- Which products need forecast adjustment?
+## Demand pages reference
 
-## Grouping Options
+| Sidebar entry | What it's for |
+|---------------|---------------|
+| **Demand → Dashboard** | The demand plan if your organization has it, otherwise the forecast grid on this page. |
+| **Demand → Classic Dashboard** | The forecast grid, on organizations with the demand plan. |
+| **Demand → Comparison** | Compare forecast models, versions, baselines and actuals; forecast accuracy where turned on. [Forecast Comparison](/demand-forecasting/comparison) |
+| **Demand → Edit Log** | Who changed the forecast grid, when, why, and by how much. [Edit Log](/demand-forecasting/edit-log) |
+| **Demand → Admin** | Forecast models, generation, uploads and assignments (forecast admins only). [Forecast Admin](/demand-forecasting/admin) |
+| **Sales → Sales History** | Actual sales by period and the orders behind them. [Sales History](/demand-forecasting/sales-history) |
 
-Organize the data by different hierarchies:
+## What the Demand Dashboard (forecast grid) doesn't do
 
-### Standard Groupings
+- The forecast grid can't put back an earlier version's numbers. On the [demand plan](/demand-forecasting/demand-plan), for organizations that have it, **Versions → Restore** does. On the forecast grid, ask the agent to snapshot the consensus forecast before a big change, so it can copy the snapshot back later.
+- The forecast grid doesn't show plan events (promotions, holidays and stockouts recorded by connected systems). Those show on the [demand plan](/demand-forecasting/demand-plan).
+- The forecast grid doesn't create promotions. Use **Marketing & Promotions → Promotions → Create Promotion**.
+- The forecast grid doesn't show forecast accuracy. Use **Demand → Comparison**, where your organization has accuracy turned on, or ask the agent.
 
-| Grouping | Organization |
-|----------|--------------|
-| **By SKU** | One row per SKU |
-| **By Channel** | Grouped by sales channel |
-| **By Collection** | Grouped by product collection |
-| **By Hierarchy** | Product hierarchy levels |
-
-### Custom Grouping
-
-Create custom grouping configurations:
-
-1. Click **Grouping** in the toolbar
-2. Select primary, secondary, tertiary groups
-3. Apply the configuration
-4. Data reorganizes accordingly
-
-### Expanding/Collapsing Groups
-
-- Click the arrow (▶) to expand a group
-- Click (▼) to collapse
-- Use "Expand All" / "Collapse All" for bulk control
-
-## Reading Forecast Data
-
-### Interpreting Values
-
-| Pattern | Indicates |
-|---------|-----------|
-| Steady numbers | Stable demand |
-| Increasing trend | Growing demand |
-| Decreasing trend | Declining demand |
-| Spikes | Promotional or seasonal peaks |
-| Zeros | No expected demand |
-
-### Color Coding
-
-Cells may be color-coded:
-
-| Color | Meaning |
-|-------|---------|
-| **White/Default** | Standard forecast |
-| **Yellow** | User-edited value |
-| **Blue** | System-generated |
-| **Gray** | Historical period |
-
-## Dashboard Actions
-
-### Export Data
-
-Export the current view:
-
-1. Click **Export**
-2. Choose format (CSV, Excel)
-3. Download includes current filters and grouping
-
-### Quick Edit
-
-Make fast inline edits:
-
-1. Click on a cell
-2. Enter new value
-3. Press Enter to save
-
-See [Editing Forecasts](/demand-forecasting/editing) for more detail.
-
-### View Edit Log
-
-Access the audit trail:
-
-1. Click **Edit Log** or navigate to the edit log page
-2. See all changes with timestamps and users
-
-## Performance Tips
-
-For large datasets:
-
-<AccordionGroup>
-  <Accordion title="Use Filters">
-    Filter to specific collections or channels instead of viewing all data at once.
-  </Accordion>
-
-  <Accordion title="Limit Date Range">
-    Show only the periods you're actively working with.
-  </Accordion>
-
-  <Accordion title="Use Appropriate Aggregation">
-    Monthly view loads faster than daily for long time ranges.
-  </Accordion>
-
-  <Accordion title="Collapse Groups">
-    Keep groups collapsed when not actively reviewing details.
-  </Accordion>
-</AccordionGroup>
-
-## Dashboard vs. Other Views
-
-| View | Best For |
-|------|----------|
-| **Dashboard** | Daily operations, editing forecasts |
-| **Sales History** | Viewing actual historical performance |
-| **Forecast Comparison** | Comparing forecast models |
-| **Forecast Admin** | Configuration and uploads |
-| **[Algorithms](/demand-forecasting/algorithms)** | Understanding how forecasts are generated |
-
-## Next Steps
+## Troubleshoot the Demand Dashboard
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **Demand → Dashboard** shows a settings bar and **Versions**, not **Table Settings** and **Edit Mode** | Your organization has the demand plan, so Dashboard opens the plan | Open **Demand → Classic Dashboard** for the forecast grid, or see [Demand plan](/demand-forecasting/demand-plan) |
+| No **Classic Dashboard** under **Demand** | Your organization doesn't have the demand plan (the grid is at **Demand → Dashboard**), or it has retired the classic grid from its sidebar | Use **Demand → Dashboard**; ask your admin or Tether if the classic grid was retired |
+| No **Demand** group in the sidebar | You don't have `demand:read` | Ask your admin for demand access |
+
+## Related to the Demand Dashboard
 
 <CardGroup cols={2}>
-  <Card title="Filtering Forecasts" icon="filter" href="/demand-forecasting/filtering">
-    Learn to filter and group forecast data
+  <Card title="Demand plan" icon="layer-group" href="/demand-forecasting/demand-plan">
+    The plan that Demand → Dashboard opens on organizations that have it
   </Card>
-  <Card title="Editing Forecasts" icon="pen" href="/demand-forecasting/editing">
-    Make adjustments to forecast values
+  <Card title="Editing forecasts" icon="pen" href="/demand-forecasting/editing">
+    How edits spread across SKUs, channels and days on the forecast grid
   </Card>
-  <Card title="Sales History" icon="clock" href="/demand-forecasting/sales-history">
-    View historical sales data
+  <Card title="Filtering & grouping" icon="filter" href="/demand-forecasting/filtering">
+    Group the forecast grid by channel, SKU group or attribute
   </Card>
-  <Card title="Forecast Algorithms" icon="function" href="/demand-forecasting/algorithms">
-    Learn how forecast models work
+  <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
+    Compare models and check forecast accuracy
   </Card>
 </CardGroup>

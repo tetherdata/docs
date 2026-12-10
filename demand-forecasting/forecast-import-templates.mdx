@@ -1,0 +1,95 @@
+---
+title: "Forecast import templates"
+sidebarTitle: "Forecast import templates"
+description: "Load your own forecast workbook (a downside scenario, a budget, a monthly reforecast) through the agent with a saved import template. Tether remembers the layout; each run asks which baseline the numbers go into."
+keywords: ["upload forecast workbook", "import forecast spreadsheet", "downside scenario", "upside scenario", "load budget forecast", "monthly reforecast", "forecast template", "load it like last month"]
+nav_path: "Agent → Chat Sessions"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Forecast import templates
+
+A forecast import template tells Tether how to read *your* forecast workbook: which tabs and columns hold which numbers, which retailer column is which channel, and whether each part goes into the consensus forecast or a baseline. Once saved, the agent loads that workbook the same way every time. You work with templates in the agent chat, at **Agent → Chat Sessions** or the in-app chat.
+
+This is different from **Demand → Admin → Upload**, which takes one CSV in Tether's own template (see [Forecast Admin](/demand-forecasting/admin#upload-a-forecast-file-on-forecast-admin)). Use an import template when your file is your own spreadsheet layout and you'll send it again.
+
+## Load a downside forecast scenario with an import template
+
+**Agent → Chat Sessions** (or the in-app chat) → attach the workbook → ask the agent to load the forecast.
+
+1. Attach the workbook in the agent chat and say what it is, for example "load our downside scenario".
+2. The agent looks for a saved template that matches the file's tabs and headers (never its file name).
+   - **Matches:** the agent previews the load (step 4).
+   - **Close match:** the agent shows you each difference from the saved layout. It won't work around them; confirm whether the layout changed.
+   - **No match:** the agent drafts a new template with you (see [Save a forecast workbook layout as a template](#save-a-forecast-workbook-layout-as-a-template)).
+3. The agent asks which baseline the scenario goes into (see [Which baseline will my imported forecast go into?](#choose-which-baseline-an-imported-forecast-goes-into)).
+4. It shows a preview: where each write goes, how much changed since the last run into the same place, SKUs it will drop because they're gone from a retailer's rows, and every warning. Nothing is written yet.
+5. Approve once. The agent writes the whole file, reads it back, and reports totals per source and per SKU, with every warning.
+
+The preview stops if a tab, header or cell isn't recognized, a channel has changed, or two writes would land on the same channel and destination.
+
+## Save a forecast workbook layout as a template
+
+**Agent → Chat Sessions** (or the in-app chat) → "save this as a template".
+
+When no template matches a file you'll send again, ask the agent to save one. It checks the template against your sample file and shows per-source totals, any problems, and the mapping (retailers to channels, and whether each part goes to consensus or a baseline) for you to verify.
+
+- Saving adds a new template version. It becomes active right away only if the person approving has permission to manage the agent's memory; otherwise it's saved as a draft for an admin to approve.
+- Don't save a template for a one-off file.
+- If your layout changes, the agent proposes a revised version instead of patching the file by hand.
+
+## Choose which baseline an imported forecast goes into
+
+**Agent → Chat Sessions** (or the in-app chat) → the baseline question during a template run.
+
+You choose on every run. A template fixes whether each part of the file goes to consensus or to a baseline, but not *which* baseline, so one layout can load a downside, an upside and a budget.
+
+- The agent lists your existing baselines and suggests a default.
+- Pick one, or name a new baseline. A new name is created only after you confirm it, so a typo can't silently create a baseline nothing reads.
+
+A baseline is a stored, labelled forecast dataset. Forecast models (such as **Static Baseline**) and [Forecast Comparison](/demand-forecasting/comparison) can read it; baselines are also listed on **Demand → Admin → Upload**.
+
+## Load a forecast workbook the same way every month
+
+**Agent → Chat Sessions** (or the in-app chat) → attach this month's file → "load it like last month".
+
+A saved template does this. Attach the new file each month; the agent matches it to the template, asks for the baseline, previews, and loads it with one approval. The preview flags drift since the last run into the same baseline.
+
+## Forecast import templates: overlays (one tab replacing part of another)
+
+Overlays are set in the forecast import template and applied on every run.
+
+A template can layer several tabs onto one channel, for example a monthly tab with a weekly overlay for the next few weeks. Each tab's period totals are spread evenly over the period's days; a later tab replaces the earlier ones on the days it covers, for the SKUs it carries. The channel is written and reconciled once, and no day is written that the file says nothing about.
+
+## What forecast import templates don't do
+
+- A forecast import template doesn't write to the [demand plan](/demand-forecasting/demand-plan)'s versions. It writes to the consensus forecast or a baseline.
+- There's no screen for templates. You save, run and revise them through the agent.
+- The agent doesn't patch a file that no longer matches the template. It shows each difference and asks whether the layout changed.
+
+## Troubleshoot forecast import templates
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The agent reports a close match and lists differences | The workbook's tabs or headers changed since the template was saved | Confirm the new layout; the agent proposes a revised template |
+| A saved template isn't used yet | It was saved as a draft by someone without permission to manage the agent's memory (`agent_memory:write`) | An admin approves it |
+| The preview stops | A tab, header or cell isn't recognized, a channel changed, or two writes land on the same channel and destination | Fix the file or ask the agent to revise the template |
+
+
+## Related to forecast import templates
+
+<CardGroup cols={2}>
+  <Card title="Forecast Admin" icon="gear" href="/demand-forecasting/admin">
+    Upload a CSV in Tether's own template
+  </Card>
+  <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
+    Compare an imported baseline with other forecasts
+  </Card>
+  <Card title="Agent chat" icon="comments" href="/agent/chat">
+    Where you work with templates
+  </Card>
+  <Card title="Forecast algorithms" icon="chart-line" href="/demand-forecasting/algorithms">
+    Static Baseline and other models that read baselines
+  </Card>
+</CardGroup>

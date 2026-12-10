@@ -1,0 +1,192 @@
+---
+title: "Demand plan"
+sidebarTitle: "Demand plan"
+description: "If your organization has the demand plan, Demand → Dashboard opens it. Group the plan by account and license, show actuals and last year, save edits to Live or a version, compare any number of versions, see plan events, and restore a version."
+keywords: ["demand plan", "multi-hierarchy plan", "compare versions", "compare more than two versions", "budget version", "save edits to a version", "restore a version", "plan events", "annotations", "model forecast beside live", "Tether Agent forecast", "quarterly", "yearly", "last year"]
+nav_path: "Demand → Dashboard"
+applies_to: "flag:demand-multi-hierarchy"
+last_verified: 2026-12-10
+---
+
+# Demand plan
+
+If your organization has the demand plan turned on, **Demand → Dashboard** opens the demand plan: a planning grid over your own hierarchies (for example **Account → License → items**), with the live plan, saved versions, actuals and last year side by side. Organizations without it open the [forecast grid](/demand-forecasting/dashboard) at **Demand → Dashboard** instead. Your organization may show this page under another name.
+
+## What you can do on the demand plan
+
+- [Tell whether your Dashboard opens the demand plan](#tell-whether-your-dashboard-opens-the-demand-plan)
+- [Group the demand plan by account and then license](#group-the-demand-plan-by-account-and-then-license)
+- [Change the weeks, months, quarters or years the demand plan shows](#change-the-weeks-months-quarters-or-years-the-demand-plan-shows)
+- [Show actuals and last year on the demand plan](#show-actuals-and-last-year-on-the-demand-plan)
+- [Show a model's forecast beside Live on the demand plan](#show-a-models-forecast-beside-live-on-the-demand-plan)
+- [Save demand plan edits to Live or a version](#save-demand-plan-edits-to-live-or-a-version)
+- [Type a number into an empty demand plan cell](#type-a-number-into-an-empty-demand-plan-cell)
+- [Compare the demand plan to one or more saved versions](#compare-the-demand-plan-to-one-or-more-saved-versions)
+- [Compare two demand plan versions against each other](#compare-two-demand-plan-versions-against-each-other)
+- [See plan events on the demand plan](#see-plan-events-on-the-demand-plan)
+- [Restore a saved version of the demand plan](#restore-a-saved-version-of-the-demand-plan)
+- [See who changed the demand plan](#see-who-changed-the-demand-plan)
+- [Download or copy the demand plan](#download-or-copy-the-demand-plan)
+
+## Tell whether your Dashboard opens the demand plan
+
+**Demand → Dashboard.** If your organization has the demand plan turned on, this entry opens the plan: a settings bar across the top, **Live** and saved versions, and no **Edit Mode** button. If you see **Table Settings** and **Edit Mode**, your organization doesn't have the demand plan, and you're on the [forecast grid](/demand-forecasting/dashboard).
+
+Organizations with the demand plan keep the old forecast grid at **Demand → Classic Dashboard** until they retire it from their sidebar. Ask Tether if you'd like the demand plan turned on.
+
+## Group the demand plan by account and then license
+
+**Demand → Dashboard → Rows** (heading **Group Rows By**), or **Group by** in the settings bar, on organizations with the demand plan.
+
+1. Open **Rows** or **Group by**.
+2. Pick a grouping, such as Account → License. With **Rows** you can also build the order yourself, choose how far the rows open (**Open Down To**: the total row, a level, or **Items**), and sort by **Plan Order**, **Name** or **Largest First**.
+3. To narrow the plan to one account or license, use **Filter** (heading **Filter Rows**) or the filter named for that level.
+
+The grid regroups. A grouping you pick from **Group by** opens on its total row, collapsed. Open it with **Open Down To** or the row arrows; **Expand All** and **Collapse All** at the end of the bar open or close every group.
+
+Tether configures which controls your plan's settings bar has. You see either the standard set (**Rows**, **Filter**, **Time**, **Measures**, **Versions**) or your plan's own (for example **Group by**, **Dates**, **Show**, **Weeks**, **Open Down To**, **Compare In**, **Save Edits To**, **Variance Rows**, plus filters named for your hierarchy levels).
+
+## Change the weeks, months, quarters or years the demand plan shows
+
+**Demand → Dashboard → Time** (or **Dates**, **Show** and **Weeks**) in the settings bar, on organizations with the demand plan.
+
+- With **Time**, choose the bucket: **Year**, **Half-Year**, **Quarter**, **Month**, **Week** or **Week-Part**. At week grain, set **Weeks Back** (0, 1, 2, 4 or 8) and **Weeks Forward** (4, 6, 8 or 13). At coarser grains, pick the **Year**.
+- With **Dates**, pick a date range or a preset, and choose **Weekly**, **Monthly**, **Quarterly** or **Yearly**.
+- Some plans also let you pick the calendar, for example your retail calendar.
+
+## Show actuals and last year on the demand plan
+
+**Demand → Dashboard → Measures** in the settings bar (also in the table settings menu), on organizations with the demand plan.
+
+Tick the lines to show under each row: **Actuals**, **Last Year**, **Committed Orders** (open orders), **Left to Forecast** and **Live vs. Last Year**. Where prices are loaded, you can also show dollars (**Revenue**, **ASP**). A line with nothing loaded says so, for example "This plan has no actual sales loaded yet."
+
+**Last Year** is recorded sales. For days that haven't been sold yet, it reads the live plan, its dollars stay blank, and you can't type into it.
+
+## Show a model's forecast beside Live on the demand plan
+
+**Demand → Dashboard → Measures** (or the table settings menu), on organizations with the demand plan, where Tether has added a model's forecast to your plan.
+
+Tether can add a forecast model's numbers to your plan as read-only lines under **Live**, labelled by the model: for example **Units · Tether Agent** and, where the plan has prices, **Revenue · Tether Agent**. The lines show the model's newest run. Revenue is the model's units at your plan's prices. You can't type into these lines; type into **Live** to change the plan. Ask Tether to add a model's forecast to your plan.
+
+## Save demand plan edits to Live or a version
+
+**Demand → Dashboard** → type in a cell → **Save To** → **Save**, on organizations with the demand plan.
+
+1. Click a cell in the plan and type the new number. Typed numbers are held as unsaved changes, and the settings fold into a **Stop Editing** chip while you have any.
+2. In the bar that appears, choose **Save To**: **Live**, or one of the plan's unlocked versions. **Save Edits To** in the settings bar sets the same choice before you start.
+3. Type why in **Why are these numbers changing?** and click **Save**. **Discard** throws the unsaved changes away.
+
+The cell shows the saved number, and the edit appears in the plan's **Edits** panel. A number typed on a total row is spread across the rows under it by their current share.
+
+You can't save to a **Locked** version. If you can't edit the plan, **Save Edits To** doesn't appear.
+
+## Type a number into an empty demand plan cell
+
+**Demand → Dashboard** → type in a cell that holds no forecast, on organizations with the demand plan.
+
+A number typed on a cell with no forecast is split evenly across its SKUs by day. The save message says "split evenly by days, since it held no forecast", and the **Edits** panel reads "Even across its SKUs (was empty)". A cell at 0 is split evenly too ("since it was at 0").
+
+## Demand plan reference: why a cell won't take a number
+
+**Demand → Dashboard**, on organizations with the demand plan. When the plan can't take a number, it says why. Most messages start "Couldn't change" and the cell's name:
+
+| Message | What it means | What to do |
+|---|---|---|
+| "none of this plan's SKUs sit under it, so there's nothing to put the number on." | No item in the plan sits under that row. Your organization's word for SKUs may appear in place of "SKUs". | Type the number on a row that has items under it. |
+| "it's outside the weeks this plan covers" | The column is before or after the plan's dates. | Type within the plan's dates. |
+| "nothing there has units or a price yet. Set an ASP there first, then the revenue edit applies." | You typed revenue where there are no units and no price. | Set an ASP on that cell first, then type the revenue. |
+| "the plan has no prices loaded to set an ASP or revenue by." | The plan has no prices. | Type units, or ask Tether to load prices. |
+| "This row is a total above License: its numbers are the sum of the rows under it. Edit at License or below." (your plan's level name in place of License) | Your plan only takes edits at a set level or below. | Open the row to that level and type there. |
+
+A **Locked** version can't take a number either.
+
+## Compare the demand plan to one or more saved versions
+
+**Demand → Dashboard → Versions** in the settings bar, on organizations with the demand plan.
+
+1. Open **Versions** and tick every saved version you want to see, as many as you like (for example your budget and last quarter's forecast). Each shows a badge for how it was made, **Saved**, **Quarterly** or **Imported**, and **Locked** if it can't be changed.
+2. Under **Show**, pick **Each Version Under Live**. Each version's line sits under the live plan.
+3. Tick **Variance From Live** to add a Live − version line for each. In the table settings menu, the same switch reads **Live vs** the version's name with one version ticked, or **Live vs each version** with several.
+4. **Compare In** sets whether the variances read in **Units**, **Revenue** or **ASP**, when prices are loaded.
+5. Under **Roll Versions Up By**, **Assignments When Saved** groups a version's numbers the way accounts and licenses were assigned when it was saved. **Today's Assignments** regroups them under today's assignments.
+
+The grid shows the versions you ticked under each row. If a version is too large to load, a notice above the grid names it: "One version couldn't be shown, so its numbers read blank: …. The rest of the view is shown." Its lines read blank; the rest of the view still shows.
+
+## Compare two demand plan versions against each other
+
+**Demand → Dashboard → Versions → Show → Compare Two**, on organizations with the demand plan.
+
+1. Open **Versions** and tick the versions you need.
+2. Under **Show**, pick **Compare Two**.
+3. Pick the two sides in **Compare** and **Against**. Either side can be **Live** or a saved version.
+
+The grid shows the two sides and their difference. Some plans also have a **Time** / **Versions** switch. Its **Versions** tab shows a side-by-side table of versions over a date range you pick, which you can download. Your organization may call this tab something other than **Versions**.
+
+## See plan events on the demand plan
+
+**Demand → Dashboard**, on organizations with the demand plan, with **Show events** on in the table settings menu.
+
+Plan events are dated notes on the plan, such as a promotion, a holiday, a stockout or a one-off. Your connected systems send them to Tether, and plugins can add them. On the grid:
+
+- A column header with events carries a badge. Hover it for the list, or click it to see all of them, with last year's events for the same days ("No events recorded" if there were none).
+- **Units** rows that an event applies to show an event icon in that column.
+- A cell's note lists **Edits**, then **Events**, when it has both.
+- **Last Year** lines show last year's events.
+
+To hide them, untick **Show events** in the table settings menu. The plan then shows "Events hidden in this view." with a **Show events** link to turn them back on.
+
+## Restore a saved version of the demand plan
+
+**Demand → Dashboard → Versions → Restore**, beside the version, on organizations with the demand plan.
+
+1. Filter or group the plan to the slice you want to put back, for example one account.
+2. Open **Versions** and click **Restore** beside the saved version.
+3. The **Restore** dialog, titled with the version's name, names the slice and dates, previews what will change, and asks for a **Reason** ("Why go back to these numbers?"). Confirm.
+
+**Live** takes the version's units for that slice. Weeks that have ended keep their numbers, and prices stay as they are. The restore appears in the **Edits** panel, for example "From October consensus: 30, was 100", and earlier edits stay in the log. If **Restore** is greyed out, hover it to see why (for example, the view is still loading).
+
+## See who changed the demand plan
+
+**Demand → Dashboard → Edits**, the button at the end of the settings bar, on organizations with the demand plan.
+
+**Edits** opens the plan's edit log beside the grid, newest first. Each entry says who changed what, where and when, with the total before and after, for example "set to 1,200, was 900". Click **Show in Grid** on an edit to jump to that cell, and **Show earlier edits** to load more. Demand plan edits are here, not on **Demand → Edit Log**, which logs the forecast grid.
+
+## Download or copy the demand plan
+
+**Demand → Dashboard** → the table settings menu at the end of the settings bar, on organizations with the demand plan.
+
+Use **Download CSV** to download the view, or **Copy as Text** to paste it elsewhere.
+
+## What the demand plan doesn't do
+
+- You can't add, edit or delete a plan event in the app, and the agent can't create one. Events come from your connected systems and from plugins. Ask Tether to connect the system that holds your promotions or events.
+- You can't type into **Last Year**, **Actuals**, or a model's forecast line such as **Units · Tether Agent**. Type into **Live** or an unlocked version.
+- The demand plan has no **Edit Mode**, **Table Settings → View Type** or **Grouping** button. Those are on the [forecast grid](/demand-forecasting/dashboard), at **Demand → Classic Dashboard** on organizations with the demand plan.
+- Restoring a version doesn't change weeks that have ended, or prices.
+
+## Troubleshoot the demand plan
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| "One version couldn't be shown, so its numbers read blank" | That version is too large to load just now | Narrow the view with **Filter**, or untick other versions |
+| "Events hidden in this view." | **Show events** is off | Click **Show events** |
+| **Save Edits To** isn't in the settings bar | You don't have permission to edit the plan | Ask your admin for edit access |
+| A version can't be picked in **Save To** | The version is **Locked** | Save to **Live** or an unlocked version |
+| **Restore** is greyed out | For example, the view is still loading | Hover **Restore** to see the reason |
+
+## Related to the demand plan
+
+<CardGroup cols={2}>
+  <Card title="Demand Dashboard (forecast grid)" icon="table" href="/demand-forecasting/dashboard">
+    The forecast grid, at Demand → Classic Dashboard on organizations with the demand plan
+  </Card>
+  <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
+    Compare forecast models and check accuracy
+  </Card>
+  <Card title="Promotions" icon="tag" href="/marketing-promotions/promotions">
+    Promotions and their lift
+  </Card>
+  <Card title="Forecast import templates" icon="file-import" href="/demand-forecasting/forecast-import-templates">
+    Load your own forecast file through the agent
+  </Card>
+</CardGroup>
