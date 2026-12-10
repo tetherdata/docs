@@ -238,21 +238,20 @@
 - id: "forecast-where"
   q: "Where can I see the forecasted demand"
   kind: "where-is"
-  expect_pages: ["demand-forecasting/dashboard", "demand-forecasting/demand-plan"]
+  expect_pages: ["demand-forecasting/demand-plan"]
   expect_text: ["Demand → Dashboard"]
   source: "agent transcript 2026-08"
 - id: "forecast-by-sku-link"
   q: "please send me the link to the demand forecast in tether looking by sku"
   kind: "where-is"
-  expect_pages: ["demand-forecasting/dashboard"]
-  expect_text: ["Classic Dashboard"]
+  expect_pages: ["demand-forecasting/demand-plan"]
+  expect_text: ["Demand → Dashboard"]
   source: "agent transcript 2026-10"
-  note: "On demand-plan orgs the by-SKU grid is Classic Dashboard."
 - id: "forecast-model-change"
   q: "how do i change the current forecast model from consensus forecast to Seasonal Moving Average?"
   kind: "how-to"
-  expect_pages: ["demand-forecasting/model-assignment"]
-  expect_text: ["Seasonal Moving Average"]
+  expect_pages: ["demand-forecasting/model-assignment", "demand-forecasting/admin"]
+  expect_text: ["Set model for selection", "Seasonal Moving Average"]
   source: "agent transcript 2026-08"
 - id: "forecast-model-setting"
   q: "Where exactly is the setting for model assignment?"
@@ -269,14 +268,14 @@
 - id: "forecast-input"
   q: "how do I input a forecast?"
   kind: "how-to"
-  expect_pages: ["demand-forecasting/forecast-import-templates", "demand-forecasting/editing", "demand-forecasting/demand-plan"]
+  expect_pages: ["demand-forecasting/forecast-import-templates", "demand-forecasting/demand-plan"]
   expect_text: ["import", "Import"]
   source: "agent transcript 2026-05"
 - id: "forecast-update"
   q: "show me where to update projections"
   kind: "where-is"
-  expect_pages: ["demand-forecasting/editing", "demand-forecasting/demand-plan"]
-  expect_text: ["Edit Mode", "Edits"]
+  expect_pages: ["demand-forecasting/demand-plan"]
+  expect_text: ["Live", "Edits"]
   source: "agent transcript 2026-11"
 - id: "plan-versions"
   q: "where can I find my saved plan for next fiscal year's DTC channel?"
@@ -293,14 +292,14 @@
 - id: "weekly-monthly"
   q: "How do I switch the forecast between a weekly and monthly view?"
   kind: "how-to"
-  expect_pages: ["demand-forecasting/demand-plan", "demand-forecasting/dashboard"]
+  expect_pages: ["demand-forecasting/demand-plan"]
   expect_text: ["Monthly"]
   source: "CS ticket 2026-10"
 - id: "promo-calendar"
   q: "Where is the promotional calendar?"
   kind: "where-is"
-  expect_pages: ["marketing-promotions/promotions"]
-  expect_text: ["Promotions"]
+  expect_pages: ["demand-forecasting/demand-plan"]
+  expect_text: ["plan events", "Promotions"]
   source: "CS ticket 2026-10"
 - id: "data-last-updated"
   q: "Where can we find when historical data has been updated?"
@@ -600,10 +599,10 @@
 - id: "absent-classic-undo"
   q: "Can I undo forecast edits I already saved on the dashboard?"
   kind: "can-it"
-  expect_pages: ["demand-forecasting/editing"]
-  expect_text: ["undone", "Restore"]
+  expect_pages: ["demand-forecasting/demand-plan"]
+  expect_text: ["Restore"]
   source: "agent transcript 2026-10"
-  note: "Classic grid can't undo; demand plan has Versions → Restore."
+  note: "Demand plan: Versions → Restore."
 - id: "absent-hide-inbox"
   q: "Can I hide the Inbox from the sidebar?"
   kind: "absent"

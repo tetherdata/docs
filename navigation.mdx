@@ -45,8 +45,7 @@ The **Settings** link appears when your role can open at least one settings page
 | **Overview** | Overview | Only when Tether has set up an Overview for your organization. See [Overview page](/analytics/overview). |
 | **Inbox** | Inbox, with a count of items that need you | Everyone. It can't be hidden. See [Inbox](/inbox/overview). |
 | **Agent** | Chat Sessions, Standing reports | Anyone who can use the agent. |
-| **Demand** | Dashboard, Classic Dashboard, Comparison, Edit Log, Admin | If your organization plans demand in the demand plan, **Dashboard** opens the demand plan and the older forecast grid stays under **Classic Dashboard**. Otherwise **Dashboard** opens the forecast grid and there is no Classic Dashboard. Admin appears only for forecast admins. |
-| **Marketing & Promotions** | Drivers, Promotions | Only if your organization has Marketing & Promotions turned on. |
+| **Demand** | Dashboard, Comparison, Admin | **Dashboard** opens the demand plan. Organizations still on the older forecast grid also see **Classic Dashboard** and **Edit Log**, which are retiring. |
 | **Inventory** | Dashboard, Lots, Custom views, plus any custom views placed here. | Lots appears only if your organization has lot tracking turned on. Custom views appears for anyone allowed to read them. |
 | **Transactions** | Transactions, Review lists, Shipments | Review lists and Shipments appear only if your organization has them turned on. |
 | **Supply Chain** | Locations, Policies, Connected Planning, Series Explorer, Transfer, Production, Purchase, MRP, Supply Plan | Organizations on the supply network. Planning pages need planning access. Series Explorer appears only if your organization has it turned on. |
@@ -72,7 +71,7 @@ The **Settings** link appears when your role can open at least one settings page
 
 **Sidebar.** A page is missing for one of three reasons:
 
-1. **It isn't turned on for your organization.** Shipments, Review lists, Series Explorer, Lots and Marketing & Promotions show only to organizations that have them. Ask Tether to turn one on.
+1. **It isn't turned on for your organization.** Shipments, Review lists, Series Explorer and Lots show only to organizations that have them. Ask Tether to turn one on.
 2. **Your role can't open it.** For example, **Demand → Admin** needs `settings:forecast-admin:access`, and **Sales → Orders** needs `sales_orders:read`. Ask Tether which role includes a permission. An Admin can change your role in [Members](/administration/user-access).
 3. **Your organization's sidebar hides, moves or renames it.** Tether sets this up for your organization in **Settings → Administration → Navigation**. **Inbox** is the exception: it always shows.
 
@@ -102,7 +101,7 @@ Each person can collapse a section by clicking its heading, or switch the whole 
 |-------|---------|
 | **General** | Profile, Theme, Terminology, Documents, Default Columns |
 | **Catalog** | SKU Group Hierarchy, Channel Hierarchy, Channel Bindings, Units, Transaction types, Shipments, Sales orders, Production, Lot Tracking |
-| **Forecasting** | Forecast Admin, Period Management, Forecast Edit Log, Order Grouping, Automatic Re-planning |
+| **Forecasting** | Forecast Admin, Period Management, Order Grouping, Automatic Re-planning |
 | **Integrations** | Data Ingestion, Unknown codes, Stock Owners, BigQuery, API Keys, MCP |
 | **Agent** | Agent Settings, Agent Files |
 | **Plugins** | Plugin fuel |

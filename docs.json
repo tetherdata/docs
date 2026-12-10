@@ -59,23 +59,12 @@
           {
             "group": "Demand Forecasting",
             "pages": [
-              "demand-forecasting/dashboard",
               "demand-forecasting/demand-plan",
-              "demand-forecasting/filtering",
-              "demand-forecasting/editing",
               "demand-forecasting/model-assignment",
-              "demand-forecasting/edit-log",
               "demand-forecasting/comparison",
               "demand-forecasting/admin",
               "demand-forecasting/forecast-import-templates",
               "demand-forecasting/algorithms"
-            ]
-          },
-          {
-            "group": "Marketing & Promotions",
-            "pages": [
-              "marketing-promotions/drivers",
-              "marketing-promotions/promotions"
             ]
           },
           {
@@ -274,7 +263,7 @@
     },
     {
       "source": "/demand-forecasting/promotions",
-      "destination": "/marketing-promotions/promotions"
+      "destination": "/demand-forecasting/demand-plan"
     },
     {
       "source": "/inventory/suppliers",
@@ -287,6 +276,30 @@
     {
       "source": "/administration/inventory-settings",
       "destination": "/supply-planning/policies"
+    },
+    {
+      "source": "/marketing-promotions/promotions",
+      "destination": "/demand-forecasting/demand-plan"
+    },
+    {
+      "source": "/marketing-promotions/drivers",
+      "destination": "/demand-forecasting/demand-plan"
+    },
+    {
+      "source": "/demand-forecasting/dashboard",
+      "destination": "/demand-forecasting/demand-plan"
+    },
+    {
+      "source": "/demand-forecasting/filtering",
+      "destination": "/demand-forecasting/demand-plan"
+    },
+    {
+      "source": "/demand-forecasting/editing",
+      "destination": "/demand-forecasting/demand-plan"
+    },
+    {
+      "source": "/demand-forecasting/edit-log",
+      "destination": "/demand-forecasting/demand-plan"
     }
   ],
   "logo": {

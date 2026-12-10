@@ -1,8 +1,8 @@
 ---
 title: "Forecast algorithms"
 sidebarTitle: "Algorithms"
-description: "The forecast methods you can pick on Demand → Admin → Models → Create Model: which to use for stable, seasonal, trending or intermittent products, how a Driver Regression model works, and parameter optimization."
-keywords: ["forecast algorithm", "forecast method", "which forecast model", "seasonal forecast", "intermittent demand", "Holt-Winters", "SARIMA", "rolling average", "EWMA", "driver regression", "auto-tune", "optimize parameters"]
+description: "The forecast methods you can pick on Demand → Admin → Models → Create Model: which to use for stable, seasonal, trending or intermittent products, and parameter optimization."
+keywords: ["forecast algorithm", "forecast method", "which forecast model", "seasonal forecast", "intermittent demand", "Holt-Winters", "SARIMA", "rolling average", "EWMA", "auto-tune", "optimize parameters"]
 nav_path: "Demand → Admin → Models → Create Model"
 applies_to: "permission:settings:forecast-admin:access"
 last_verified: 2026-12-10
@@ -31,7 +31,6 @@ Tether generates demand forecasts using **13 algorithms**. A forecast admin pick
 | [Holt-Winters](#holt-winters-triple-exponential-smoothing) | Complex seasonal patterns with trends | Yes | 365 days |
 | [SARIMA](#sarima) | Complex time series with strong seasonality | Yes | 365 days |
 | [Blended Median](#blended-median) | Intermittent demand (items that don't sell every day) | — | — |
-| [Driver Regression](#driver-regression) | Demand that follows ad spend or other drivers | — | 60 aligned days |
 | [Static Baseline](#static-baseline) | External or manual forecasts | No | N/A |
 
 In addition, the [Consensus Model](#consensus-model) is a special model type where forecast values are entirely user-defined rather than algorithm-generated.
@@ -335,25 +334,6 @@ Blends the median of a short window with the median of a long window. By default
 
 ---
 
-## Driver Regression
-
-On screen: **Driver Regression**. Type ID: `driver_regression`.
-
-How does a driver-based forecast model work? It fits a straight-line relationship between one or more **driver** series (ad spend, an event calendar, …) and your sales over a training window, then projects demand forward from the drivers' planned (projected) values.
-
-**How it works:**
-1. When you create the model, pick the driver series it consumes. Drivers are set up under [Marketing & Promotions → Drivers](/marketing-promotions/drivers); each driver's **Configure model** link opens the models that use it.
-2. Tether fits the drivers to demand over up to the last 365 days of aligned data. The model shows the fit (**R²**, **Intercept**, days trained).
-3. Forecasts come from the drivers' forward projections.
-
-**Two fallbacks keep it honest:**
-- **Too little history:** with fewer than 60 days where driver actuals and sales line up, the pairing falls back to the organization's default model.
-- **Projection ends early:** where the driver's projection doesn't cover the whole forecast horizon, the uncovered tail falls back to the default model.
-
-**Use it for:** products whose demand follows marketing spend or other planned drivers. Assign it only to the pairings the driver affects ([Model assignment](/demand-forecasting/model-assignment)).
-
----
-
 ## Static Baseline
 
 Static Baseline directly uses uploaded forecast values without any calculation or algorithmic adjustment. It is not a forecasting algorithm in the traditional sense — it is a mechanism for importing external forecasts into Tether.
@@ -386,7 +366,7 @@ The Consensus Model is a special model type where **all forecast values are ente
 
 The Consensus Model is typically used for collaborative demand planning where human judgment drives the final forecast numbers. You can enter values at any level of the product or time hierarchy, and the system distributes edits to individual SKU-time cells following the [edit distribution rules](/demand-forecasting/editing).
 
-For details on how to enter and adjust Consensus Model values, see [Forecast editing](/demand-forecasting/editing).
+To load consensus values from a file, use **Demand → Admin → Upload** or a [forecast import template](/demand-forecasting/forecast-import-templates).
 
 ---
 
@@ -484,7 +464,7 @@ Use this guide to choose the right algorithm based on your data patterns.
 
 ## What forecast algorithms don't do
 
-- A forecast algorithm forecasts each SKU and channel on its own history. It doesn't pool history across SKUs or channels, except **Driver Regression**, which reads the driver series you pick.
+- A forecast algorithm forecasts each SKU and channel on its own history. It doesn't pool history across SKUs or channels.
 - Choosing an algorithm doesn't change the forecast until forecasts are generated. Run **Generate Forecasts** on **Demand → Admin → Admin**.
 - Forecast algorithms don't produce the [demand plan](/demand-forecasting/demand-plan)'s numbers. Tether can show a model's forecast beside **Live** on the plan.
 
@@ -499,8 +479,5 @@ Use this guide to choose the right algorithm based on your data patterns.
   </Card>
   <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
     Compare models and check accuracy
-  </Card>
-  <Card title="Demand drivers" icon="chart-mixed" href="/marketing-promotions/drivers">
-    The driver series Driver Regression reads
   </Card>
 </CardGroup>

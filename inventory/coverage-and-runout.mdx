@@ -239,7 +239,7 @@ The ordering surfaces still apply minimum order quantity and case-pack rounding 
 | Saving a Coverage Target with **Safety days** 0 fails | Days of Supply needs target and safety above 0, and target above safety | Use the **Built to order** basis instead |
 | A cell reads **52+ wk** instead of a day count | The position outlives every bit of forecast demand in the horizon | Nothing is wrong; no honest day count exists past the horizon |
 | A SKU reads **Overstock** because of a supplier minimum | Health is lot-size blind by design | Expected. Ordering surfaces still apply minimum order quantity rounding |
-| A cell reads **No forecast** | Recent sales exist but there is no forward forecast | Check the SKU's forecast and channel setup in [Demand Forecasting](/demand-forecasting/dashboard) |
+| A cell reads **No forecast** | Recent sales exist but there is no forward forecast | Check the SKU's forecast and channel setup in [Forecast Admin](/demand-forecasting/admin) |
 | The network says **Rebalance** but every location looks fine | At least one location is below its requirement | Check the per-location rows; the shortfall is somewhere specific |
 | A cell reads **No coverage reading** | The plan carries no verdict for this position, usually because it predates the current coverage model or the verdict sits on another row | Nothing is wrong; a later plan may carry a verdict |
 

@@ -1,16 +1,16 @@
 ---
 title: "Demand plan"
 sidebarTitle: "Demand plan"
-description: "If your organization has the demand plan, Demand → Dashboard opens it. Group the plan by account and license, show actuals and last year, save edits to Live or a version, compare any number of versions, see plan events, and restore a version."
-keywords: ["demand plan", "multi-hierarchy plan", "compare versions", "compare more than two versions", "budget version", "save edits to a version", "restore a version", "plan events", "annotations", "model forecast beside live", "Tether Agent forecast", "quarterly", "yearly", "last year"]
+description: "Demand → Dashboard opens the demand plan. Group the plan by account and license, show actuals and last year, save edits to Live or a version, compare any number of versions, see plan events, and restore a version."
+keywords: ["demand plan", "demand dashboard", "where is the forecast", "forecast by SKU", "update projections", "edit the forecast", "edit log", "classic dashboard", "forecast grid", "multi-hierarchy plan", "compare versions", "compare more than two versions", "budget version", "save edits to a version", "restore a version", "plan events", "annotations", "notes", "promotions", "promotional calendar", "promo calendar", "where are promotions", "Marketing & Promotions", "model forecast beside live", "Tether Agent forecast", "quarterly", "yearly", "last year"]
 nav_path: "Demand → Dashboard"
-applies_to: "flag:demand-multi-hierarchy"
+applies_to: "all"
 last_verified: 2026-12-10
 ---
 
 # Demand plan
 
-If your organization has the demand plan turned on, **Demand → Dashboard** opens the demand plan: a planning grid over your own hierarchies (for example **Account → License → items**), with the live plan, saved versions, actuals and last year side by side. Organizations without it open the [forecast grid](/demand-forecasting/dashboard) at **Demand → Dashboard** instead. Your organization may show this page under another name.
+**Demand → Dashboard** opens the demand plan: a planning grid over your own hierarchies (for example **Account → License → items**), with the live plan, saved versions, actuals and last year side by side. Your organization may show this page under another name.
 
 ## What you can do on the demand plan
 
@@ -30,9 +30,7 @@ If your organization has the demand plan turned on, **Demand → Dashboard** ope
 
 ## Tell whether your Dashboard opens the demand plan
 
-**Demand → Dashboard.** If your organization has the demand plan turned on, this entry opens the plan: a settings bar across the top, **Live** and saved versions, and no **Edit Mode** button. If you see **Table Settings** and **Edit Mode**, your organization doesn't have the demand plan, and you're on the [forecast grid](/demand-forecasting/dashboard).
-
-Organizations with the demand plan keep the old forecast grid at **Demand → Classic Dashboard** until they retire it from their sidebar. Ask Tether if you'd like the demand plan turned on.
+**Demand → Dashboard.** The demand plan has a settings bar across the top, **Live** and saved versions, and no **Edit Mode** button. If you see **Table Settings** and **Edit Mode** instead, your organization is still on the older forecast grid, which Tether is retiring. **Demand → Classic Dashboard** and **Demand → Edit Log** are that older grid and its log, and are retiring too. Ask Tether to move your organization to the demand plan.
 
 ## Group the demand plan by account and then license
 
@@ -126,7 +124,7 @@ The grid shows the two sides and their difference. Some plans also have a **Time
 
 **Demand → Dashboard**, on organizations with the demand plan, with **Show events** on in the table settings menu.
 
-Plan events are dated notes on the plan, such as a promotion, a holiday, a stockout or a one-off. Your connected systems send them to Tether, and plugins can add them. On the grid:
+Plan events are dated notes on the plan, such as a promotion, a holiday, a stockout or a one-off. Promotions are recorded here, as plan events; the **Marketing & Promotions** section is no longer used. Your connected systems send them to Tether, and plugins can add them. On the grid:
 
 - A column header with events carries a badge. Hover it for the list, or click it to see all of them, with last year's events for the same days ("No events recorded" if there were none).
 - **Units** rows that an event applies to show an event icon in that column.
@@ -149,7 +147,7 @@ To hide them, untick **Show events** in the table settings menu. The plan then s
 
 **Demand → Dashboard → Edits**, the button at the end of the settings bar, on organizations with the demand plan.
 
-**Edits** opens the plan's edit log beside the grid, newest first. Each entry says who changed what, where and when, with the total before and after, for example "set to 1,200, was 900". Click **Show in Grid** on an edit to jump to that cell, and **Show earlier edits** to load more. Demand plan edits are here, not on **Demand → Edit Log**, which logs the forecast grid.
+**Edits** opens the plan's edit log beside the grid, newest first. Each entry says who changed what, where and when, with the total before and after, for example "set to 1,200, was 900". Click **Show in Grid** on an edit to jump to that cell, and **Show earlier edits** to load more. **Demand → Edit Log** logs only the older forecast grid, which Tether is retiring.
 
 ## Download or copy the demand plan
 
@@ -161,7 +159,7 @@ Use **Download CSV** to download the view, or **Copy as Text** to paste it elsew
 
 - You can't add, edit or delete a plan event in the app, and the agent can't create one. Events come from your connected systems and from plugins. Ask Tether to connect the system that holds your promotions or events.
 - You can't type into **Last Year**, **Actuals**, or a model's forecast line such as **Units · Tether Agent**. Type into **Live** or an unlocked version.
-- The demand plan has no **Edit Mode**, **Table Settings → View Type** or **Grouping** button. Those are on the [forecast grid](/demand-forecasting/dashboard), at **Demand → Classic Dashboard** on organizations with the demand plan.
+- The demand plan has no **Edit Mode**, **Table Settings → View Type** or **Grouping** button. Those belonged to the older forecast grid, which Tether is retiring. Group with **Filter** and the plan's hierarchy, and edit by typing into **Live** or a version.
 - Restoring a version doesn't change weeks that have ended, or prices.
 
 ## Troubleshoot the demand plan
@@ -177,14 +175,8 @@ Use **Download CSV** to download the view, or **Copy as Text** to paste it elsew
 ## Related to the demand plan
 
 <CardGroup cols={2}>
-  <Card title="Demand Dashboard (forecast grid)" icon="table" href="/demand-forecasting/dashboard">
-    The forecast grid, at Demand → Classic Dashboard on organizations with the demand plan
-  </Card>
   <Card title="Forecast Comparison" icon="code-compare" href="/demand-forecasting/comparison">
     Compare forecast models and check accuracy
-  </Card>
-  <Card title="Promotions" icon="tag" href="/marketing-promotions/promotions">
-    Promotions and their lift
   </Card>
   <Card title="Forecast import templates" icon="file-import" href="/demand-forecasting/forecast-import-templates">
     Load your own forecast file through the agent
