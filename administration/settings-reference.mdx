@@ -1,7 +1,7 @@
 ---
 title: Settings reference
-description: "What each entry in Tether's Settings menu does and which permission it needs: default columns, units, working days, PO PDF templates, arrival dates from lead times, integrations, plugins, access and administration."
-keywords: ["settings", "where is settings", "default columns", "pallet unit", "case unit", "units per case", "working days", "holidays", "PO PDF", "purchase order template", "letterhead", "arrival dates", "lead times", "plugin fuel", "stock owners", "permissions"]
+description: "What each entry in Tether's Settings menu does and which permission it needs: default columns, units, PO PDF templates, arrival dates from lead times, integrations, plugins, access and administration."
+keywords: ["settings", "where is settings", "default columns", "pallet unit", "case unit", "units per case", "PO PDF", "purchase order template", "letterhead", "arrival dates", "lead times", "plugin fuel", "stock owners", "permissions"]
 nav_path: "Settings"
 applies_to: "all"
 last_verified: 2026-12-10
@@ -18,7 +18,6 @@ In the tables on this page, *Staff* marks entries for Tether's team, and *if tur
 - [Set default table columns for everyone](#set-default-table-columns-for-everyone)
 - [Add a pallet or case unit](#add-a-pallet-or-case-unit)
 - [Set a SKU's units per case](#set-a-skus-units-per-case)
-- [Set up working days](#set-up-working-days)
 - [Change what's on your purchase order PDF](#change-whats-on-your-purchase-order-pdf)
 - [Fill arrival dates on new orders from lead times](#fill-arrival-dates-on-new-orders-from-lead-times)
 - [Check your setup in Setup & Health](/administration/setup-health)
@@ -50,16 +49,6 @@ In the tables on this page, *Staff* marks entries for Tether's team, and *if tur
 **Products → SKUs → a SKU → Units → Add conversion.** Units per case belongs to each SKU, not to Settings.
 
 On the SKU's **Units** tab, click **Add conversion**, pick the **Unit** (for example a case from your unit catalog), and enter the **Ratio**: the number of base units in one of that unit. A case of 12 has a ratio of 12. You can also enter the case's volume (CBM) and weight (kg), which shipments use to count cartons, volume and weight.
-
-## Set up working days
-
-**Settings → Catalog → Working-days Calendars.**
-
-The page has an **Organization calendar** (your workdays and holidays) and per-location overrides for production locations. It feeds production scheduling.
-
-<Warning>
-  Working-days Calendars is a preview. It shows "Preview: changes are local-only", which means what you enter isn't saved yet. Ask Tether before relying on it.
-</Warning>
 
 ## Change what's on your purchase order PDF
 
@@ -100,7 +89,6 @@ Turn on **Fill arrival dates from lead times**. Each line of a new purchase orde
 | **SKU Group Hierarchy** | Up to five levels that classify SKU groups, named for your organization's word for SKU groups | `settings:product-hierarchy:access` |
 | **Channel Hierarchy** | Hierarchy fields for channels (such as region), used for reporting and [channel access rules](/roles-permissions#limit-a-sales-rep-to-certain-channels) | `settings:channel-hierarchy:access` |
 | **Channel Bindings** | Maps the channel codes your systems send to your channels, and lists **Unresolved values** that matched nothing | `settings:channel-bindings:access` |
-| **Working-days Calendars** | Organization workdays and holidays (a preview). See [Set up working days](#set-up-working-days). | `settings:working-days:access` |
 | **Units** | Unit catalog: trucks, pallets, cases. See [Add a pallet or case unit](#add-a-pallet-or-case-unit). | `settings:pack-units:access` |
 | **Transaction types** | Your order types: name, what kind of order each is, default origin and destination, Incoterms, usual shipping mode, which template it **Prints as**, and whether it ships in full | `orders:edit`; *if turned on* |
 | **Shipments** | Whether orders follow their shipment's status, and whether search matches by SKU only | `orders:edit`; *if turned on* (only if your organization uses shipments) |
@@ -180,7 +168,7 @@ Turn on **Fill arrival dates from lead times**. Each line of a new purchase orde
 
 ## What Tether Settings doesn't do
 
-- Tether has no working-days calendar for suppliers. **Working-days Calendars** covers your organization and production locations only, and is a preview. To allow for a supplier's shutdown, adjust its lead time, or ask Tether.
+- Tether doesn't plan around a supplier's working days or holidays. To allow for a supplier's shutdown, adjust its lead time on **Supply Chain → Locations → the supplier**.
 - Settings doesn't change passwords or sign-in. Your login provider handles those.
 - You can't grant a permission to a role yourself. Tether manages which permissions each role holds.
 
@@ -190,7 +178,6 @@ Turn on **Fill arrival dates from lead times**. Each line of a new purchase orde
 |---------|-------|-----|
 | No **Settings** link in the sidebar | Your role can open no settings page besides Profile and Theme | Ask an Admin to check your role in [Members](/administration/user-access). |
 | A Settings entry from this page is missing | Your role lacks its permission, or the feature isn't turned on for your organization | Ask Tether which role includes the permission in the tables on this page. |
-| Working-days Calendars shows "Preview: changes are local-only" | The page is a preview and doesn't save | Ask Tether before relying on it. |
 
 ## Related to Tether Settings
 
