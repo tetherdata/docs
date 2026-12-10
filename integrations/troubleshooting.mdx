@@ -71,7 +71,7 @@ The source sent product codes Tether doesn't recognize, so those lines didn't sa
 Tether then re-reads the sales that were waiting on the code, where the connected system allows it. Stock counts come in with the next inventory sync. You need the `entity_gaps:read` permission to see the page and `entity_gaps:write` to fix codes.
 
 <Note>
-Unmapped SKUs on Shopify **Fulfillment** events are mapped under **Settings → Inventory & Forecast → Fulfillment Mappings**.
+Unmapped SKUs on Shopify **Fulfillment** events are fixed in fulfillment mappings. If your Settings menu has **Inventory & Forecast**, they're on its **Fulfillment Mappings** tab; otherwise email help@tetherdata.io to have them mapped.
 </Note>
 
 ## Fix an unmapped SKU without Unknown codes
@@ -111,7 +111,7 @@ Yes. Filter **Status** to Failed (or click a red error badge), click **Details**
 - **Replay Event** — processes the event again.
 - **Resolve** — marks it handled without processing it, when you fixed it another way.
 
-Both appear only on failed or skipped events. A SKU error hint points to **Settings → Inventory & Forecast → Fulfillment Mappings**; a WMS or connection error points to **Warehouse Configuration** on the same integration page.
+Both appear only on failed or skipped events. A SKU error hint says "Check SKU mappings in Settings > Inventory & Forecast > Fulfillment Mappings" (if your Settings menu has no **Inventory & Forecast**, email help@tetherdata.io); a WMS or connection error points to **Warehouse Configuration** on the same integration page.
 
 ## Retry a failed fulfillment backfill
 
