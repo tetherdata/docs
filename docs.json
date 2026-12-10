@@ -133,6 +133,7 @@
               "integrations/setup",
               "integrations/order-sending",
               "integrations/netsuite-write-back",
+              "integrations/sap-write-back",
               "integrations/amazon-inbound-plans",
               "integrations/shipbob-receiving-orders",
               "integrations/sync-sessions",

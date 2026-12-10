@@ -1,7 +1,7 @@
 ---
 title: NetSuite write-back
 description: "If your organization writes orders back to NetSuite: check whether a purchase order, transfer or production order reached NetSuite, what Queued, Held, Sending, Written and Failed mean, Resend or Send now, held reads and held lines, and the item receipt badge."
-keywords: ["did my PO reach NetSuite", "NetSuite sync status", "written to NetSuite", "held not sent to NetSuite", "failed at NetSuite", "resend to ERP", "item receipt", "write-back", "ERP sync", "SAP GRPO", "send now"]
+keywords: ["did my PO reach NetSuite", "NetSuite sync status", "written to NetSuite", "held not sent to NetSuite", "failed at NetSuite", "resend to ERP", "item receipt", "write-back", "ERP write-back", "write orders to ERP", "ERP sync", "send now"]
 nav_path: "Transactions → Transactions → an order"
 applies_to: "all"
 last_verified: 2026-12-10
@@ -9,7 +9,7 @@ last_verified: 2026-12-10
 
 # NetSuite write-back
 
-If your organization has NetSuite write-back set up, Tether writes the orders you place (purchase orders, transfers and production orders) to NetSuite, and writes a receipt to NetSuite when you receive goods. Each order's page shows how far that got, with badges in its header. Tether sets write-back up for your organization. The same badges appear for other ERPs Tether writes to, such as SAP, with that system's name.
+If your organization has NetSuite write-back set up, Tether writes the orders you place (purchase orders, transfers and production orders) to NetSuite, and writes a receipt to NetSuite when you receive goods. Each order's page shows how far that got, with badges in its header. Tether sets write-back up for your organization. Tether also writes orders to SAP Business One; see [SAP Business One write-back](/integrations/sap-write-back).
 
 ## What you can do with NetSuite write-back
 
@@ -79,8 +79,6 @@ When you receive goods, Tether writes an item receipt to NetSuite. The badge rea
 | **NetSuite goods receipt incomplete** | It was written, but carries only some of the receipts. |
 | **Goods receipt not sent to NetSuite** | The connection leaves these receipts out on purpose. |
 
-On SAP, the same badge names a GRPO.
-
 ## What NetSuite write-back doesn't do
 
 - There's no self-serve screen to switch write-back on or choose what's written. Tether sets it up. Email help@tetherdata.io.
@@ -112,5 +110,8 @@ On SAP, the same badge names a GRPO.
   </Card>
   <Card title="Sending orders to your warehouse" icon="truck-fast" href="/integrations/order-sending">
     Sales orders going to a 3PL
+  </Card>
+  <Card title="SAP Business One write-back" icon="arrow-right-arrow-left" href="/integrations/sap-write-back">
+    The same badges for orders written to SAP
   </Card>
 </CardGroup>
