@@ -1,98 +1,93 @@
 ---
 title: "Attributes"
-description: "Define product attributes like Size and Color, manage their values, and control display order"
+description: "Products → Attributes: create attributes such as Size and Color, add a new size or color value, reorder values (S, M, L), see which SKUs use a value, and delete a value or an attribute. Attributes were formerly called dimensions."
+keywords: ["dimensions", "add a new size", "add a new color", "size run", "variant options", "reorder sizes", "attribute values", "delete a color", "SKU code for a value"]
+nav_path: "Products → Attributes"
+applies_to: "permission:attribute:read"
+last_verified: 2026-12-10
 ---
 
 # Attributes
 
-Attributes are named dimensions — such as Size, Color, or Fit — that describe your SKUs. Each attribute holds an ordered list of values, and each value carries a short SKU code used when generating variant SKU codes. Manage attributes at `/principal/attributes` in the **Principal Catalog** section.
+Attributes, such as Size, Color, Material or Fit, describe your SKUs. Each attribute holds an ordered list of values, and each value carries a short code used when Bulk Create SKUs builds variant SKU codes. Manage them under **Products → Attributes**, shown if you have `attribute:read`. Attributes were formerly called dimensions. Your organization may show this page under another name; administrators can rename "Attribute" in **Settings → Terminology**.
 
-<Note>
-Your organization may use a different name for attributes. Administrators can rename this and other catalog terms in **Settings** → **Terminology**. See [Terminology](/administration/terminology).
-</Note>
+## What you can do on Attributes
 
-## Attributes list
+- [Find an attribute](#find-an-attribute)
+- [Create an attribute](#create-an-attribute)
+- [Add a new value to an attribute](#add-a-new-value-to-an-attribute)
+- [Rename, reorder or remove attribute values](#rename-reorder-or-remove-attribute-values)
+- [See which SKUs use an attribute value](#see-which-skus-use-an-attribute-value)
+- [Delete an attribute](#delete-an-attribute)
 
-The list page shows every attribute with its position, **Name**, **Description**, and a **Values** count. Use the search box to filter by name or description, and the table settings menu to export the list to CSV.
+## Find an attribute
 
-- Click a row to open the attribute's detail page.
-- Click **New attribute** to create one.
+**Products → Attributes.** The Attributes list shows every attribute with its position, **Name**, **Description** and a **Values** count. Search by name or description. Export the list to CSV from the table settings menu. Click a row to open the attribute's page, which has a **Metadata** section (**Name** and **Description**) and a **Values** section.
 
-## Creating an attribute
+## Create an attribute
+
+**Products → Attributes → New attribute.** You need `catalog:write`.
 
 <Steps>
-  <Step title="Open the dialog">
-    Click **New attribute** on the attributes list page.
+  <Step title="Open the New attribute dialog">
+    Click **New attribute** on the Attributes list.
   </Step>
-  <Step title="Name and describe it">
-    Enter a **Name** (for example, Size, Color, or Fit) and an optional **Description** for context.
+  <Step title="Name and describe the attribute">
+    Enter a **Name** (for example Size, Color or Fit) and an optional **Description**.
   </Step>
-  <Step title="Add values">
-    Click **Add value** for each value. Give each a display name (for example, Small) and a short code (for example, SM). Codes are limited to 4 characters, uppercase letters and numbers only, and auto-generate from the name until you edit them.
+  <Step title="Add the attribute's values">
+    Click **Add value** for each value. Give each a display name (for example Small) and a short code (for example SM). Codes are up to 4 characters, uppercase letters and numbers only, and fill in from the name until you edit them.
   </Step>
-  <Step title="Save">
-    Click **Create attribute**.
+  <Step title="Create the attribute">
+    Click **Create attribute**. The attribute shows in the Attributes list.
   </Step>
 </Steps>
 
-When editing an existing attribute from the dialog, only the name and description are editable there — follow the **Open detail page to edit values** link to manage values.
+## Add a new value to an attribute
 
-## Attribute detail page
+**Products → Attributes → an attribute → Values → Add value.** For example, to add a new size, open Size and click **Add value**. Fill in the name and code (up to 4 characters, uppercase letters and numbers only), then click **Save all**. Drag the row to reorder it among the other values.
 
-The detail page has two sections:
+## Rename, reorder or remove attribute values
 
-- **Metadata** — edit the attribute's **Name** and **Description**.
-- **Values** — the full value list, with columns for the value name, its SKU code, a filter link, and actions.
+**Products → Attributes → an attribute → Values.** Changes on the attribute's page are staged: a bar at the bottom counts unsaved changes, with **Discard** and **Save all**.
 
-### Managing values
+- **Rename a value or change its code:** edit the row in place.
+- **Reorder values:** drag a row by its handle. The order is used wherever the values are shown or grouped.
+- **Remove a value:** click the trash icon and confirm with **Mark for removal**. The row shows struck through with **Restore**, and is removed when you click **Save all**. If any SKU still carries the value, the removal fails, so no SKU is left with a missing value.
 
-- **Add a value** — click **Add value** and fill in the name and code. Codes follow the same rules as in the create dialog: up to 4 characters, uppercase, letters and numbers only.
-- **Rename a value or change its code** — edit the row inline.
-- **Reorder values** — drag a row by its handle. The display order is used wherever the values are shown or grouped, and saves as you drop.
-- **Remove a value** — click the trash icon. The row is marked for removal (shown struck through with a **Restore** option) and the removal becomes permanent when you click **Save all**. Removal can fail server-side if any SKUs still reference the value.
-- **See which SKUs use a value** — click the **View skus** link in the row to open the SKU list filtered to that value.
+**Save all** applies additions first, then edits, then removals, and stops at the first failure. Whatever didn't save stays staged.
 
-Edits are staged: a sticky bar tracks unsaved changes (added, edited, removed, metadata) with **Discard** and **Save all** buttons. Saving applies additions first, then edits, then removals, and stops at the first failure.
+The **Edit attribute** dialog on the Attributes list changes only the name and description. Follow **Open detail page to edit values** for the values.
 
-## Best practices
+## See which SKUs use an attribute value
 
-<AccordionGroup>
-  <Accordion title="Keep value codes short and meaningful">
-    Value codes (up to 4 characters) are joined together when generating variant SKU codes — for example, NVY and M can become part of TSHIRT-NVY-M. Pick codes your team recognizes at a glance.
-  </Accordion>
-  <Accordion title="Set the value order deliberately">
-    Value order on the detail page controls how values appear wherever they are shown or grouped — filters, columns, and generated variants. Drag sizes into S, M, L order rather than leaving them alphabetical.
-  </Accordion>
-  <Accordion title="Check usage before removing a value">
-    Use the row's **View skus** link to see which SKUs carry a value before removing it. Removal fails if SKUs still reference the value.
-  </Accordion>
-  <Accordion title="Use descriptions to record intent">
-    A short description ("Garment size, US sizing") helps teammates pick the right attribute when several look similar.
-  </Accordion>
-</AccordionGroup>
+**Products → Attributes → an attribute → Values → View skus.** Click **View skus** on a value's row. The SKU list opens, filtered to SKUs with that value.
 
-## Troubleshooting
+## Delete an attribute
 
-| Issue | Cause | Solution |
+**Products → Attributes → an attribute → Delete attribute** (top right). You need `catalog:write` to see the button.
+
+Deleting an attribute permanently deletes it and all its values. Every SKU carrying one of those values loses it, and the attribute is removed from any SKU groups using it. Before you confirm, the dialog lists the SKUs that will lose the attribute, with their values, and warns if you have unsaved edits on the page. Click **Delete attribute** to confirm. This can't be undone.
+
+## What Attributes doesn't do
+
+- Removing an attribute value doesn't change SKUs that carry it: the removal is refused until no SKU has the value. Change those SKUs first.
+- Adding a value doesn't create SKUs for it. Use **Bulk Create SKUs** on the product's primary SKU group.
+- A deleted attribute can't be restored.
+- Value codes can't be longer than 4 characters or contain lowercase letters or symbols.
+
+## Troubleshoot Attributes
+
+| Symptom | Cause | Fix |
 |-------|-------|----------|
-| A value can't be saved | The SKU code is missing, longer than 4 characters, lowercase, or contains symbols | Use up to 4 uppercase letters and numbers |
-| Removing a value fails on save | SKUs still reference the value | Reassign or clear the value on those SKUs first, then remove it |
-| **Save all** stopped partway | Changes apply in order (adds, then edits, then removals) and stop at the first failure | Fix the reported error and click **Save all** again — remaining changes are still staged |
-| Values can't be edited in the edit dialog | The dialog edits only name and description | Follow **Open detail page to edit values** to manage values |
+| A value can't be saved | Its code is missing, longer than 4 characters, lowercase, or contains symbols | Use up to 4 uppercase letters and numbers |
+| Removing a value fails on **Save all** | SKUs still carry the value | Click **View skus**, change those SKUs' value, then remove it |
+| **Save all** stopped partway | Changes apply in order (adds, then edits, then removals) and stop at the first failure | Fix the reported error and click **Save all** again |
+| Values can't be edited in the **Edit attribute** dialog | The dialog edits only name and description | Follow **Open detail page to edit values** |
+| No **Attributes** in the Products sidebar | You don't have `attribute:read` | Ask an administrator |
 
-## Next Steps
+## Related to Attributes
 
-<CardGroup cols={2}>
-  <Card title="SKUs" icon="boxes-stacked" href="/principal-catalog/skus">
-    Assign attribute values to SKUs and filter the catalog by them
-  </Card>
-  <Card title="SKU groups" icon="layer-group" href="/principal-catalog/sku-groups">
-    Attach attributes to primary groups and bulk-generate variants
-  </Card>
-  <Card title="Principal catalog overview" icon="book-open" href="/principal-catalog/overview">
-    How attributes fit into the master catalog
-  </Card>
-  <Card title="Terminology" icon="language" href="/administration/terminology">
-    Rename "Attribute" to match your organization's vocabulary
-  </Card>
-</CardGroup>
+- [SKU groups](/principal-catalog/sku-groups): Bulk Create SKUs uses attribute values
+- [SKUs](/principal-catalog/skus): a SKU's attribute values
+- [SKU group hierarchy](/principal-catalog/hierarchy): categories rather than variants

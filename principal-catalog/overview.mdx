@@ -1,96 +1,78 @@
 ---
-title: "Principal catalog overview"
-description: "Understand the principal catalog — your organization's master catalog of attributes, SKUs, SKU groups, and BOMs"
+title: "Products"
+sidebarTitle: "Products overview"
+description: "The Products section of the sidebar (SKUs, SKU Groups, BOMs, Attributes): where you manage what you make, buy and sell, who can see and edit it, and why you might not see it. Formerly called the principal catalog."
+keywords: ["catalog", "principal catalog", "product catalog", "where do I manage products", "item master", "who can edit SKUs", "I don't see Products", "collections"]
+nav_path: "Products"
+applies_to: "permission:catalog:access"
+last_verified: 2026-12-10
 ---
 
-# Principal catalog overview
+# Products
 
-The principal catalog is your organization's master catalog: the single source of truth for the products you make and sell, the attributes that describe them, the groups that organize them, and the bills of materials (BOMs) that define how they are built. It lives under the **Principal Catalog** section in the sidebar, with pages at `/principal/attributes`, `/principal/skus`, `/principal/sku-groups`, and `/principal/boms`.
+**Products** is the sidebar section where you manage everything you make, buy and sell: your SKUs, the SKU groups that organize them, their bills of materials (BOMs), and the attributes (Size, Color) that describe them. Earlier versions of these docs called it the "Principal Catalog".
 
-<Info>
-The **Principal Catalog** section appears only for organizations that are on the principal catalog. Nav labels in this section — **SKU**, **SKU Group**, **BOM**, **Attribute**, and related terms like **Location** and **Policy** — are customizable per organization. Administrators can rename them in **Settings** → **Terminology**, so your sidebar may show different names. See [Terminology](/administration/terminology).
-</Info>
+## What you can do in Products
 
-## What the principal catalog contains
+- [Find a Products page](#products-sidebar-pages)
+- [Get access to Products](#get-access-to-products)
+- [SKUs](/principal-catalog/skus): create, import, edit and archive SKUs
+- [Cost & price](/principal-catalog/cost-and-price): Default cost, Standard cost, Supplier price and Sales price
+- [SKU groups](/principal-catalog/sku-groups): group SKUs into products and bulk-create variants
+- [BOMs](/principal-catalog/boms): bills of materials and where each one runs
+- [Attributes](/principal-catalog/attributes): Size, Color and other attributes
+- [SKU group hierarchy](/principal-catalog/hierarchy): Category, Subcategory and other levels
 
-| Entity | Page | Purpose |
-|--------|------|---------|
-| Attributes | `/principal/attributes` | Named dimensions such as Size or Color, each with an ordered list of values |
-| SKUs | `/principal/skus` | Individual sellable or purchasable items, typed as Finished Good, Variant, Bundle, Kit, Virtual Bundle, or Component |
-| SKU groups | `/principal/sku-groups` | Primary SKU Groups (product hierarchy with attributes) and Standard groups (flat lists) |
-| BOMs | `/principal/boms` | Bills of materials describing which components produce which output SKUs |
+## Products sidebar pages
 
-Every SKU belongs to exactly one **Primary SKU Group**, and can additionally belong to any number of Standard groups. Attributes attached to a primary group drive variant generation, filtering, and grouping across the catalog.
+**Products.** The **Products** section has four pages, in this order:
 
-## Relationship to the legacy Catalog section
+| Page | What it holds |
+|------|---------------|
+| **Products → SKUs** | Every item you make, buy or sell, typed as Finished Good, Variant, Bundle, Kit, Virtual Bundle or Component |
+| **Products → SKU Groups** | Primary SKU groups (a product and its variants) and Standard groups (flat lists). These replaced collections. |
+| **Products → BOMs** | Bills of materials: which components make which SKUs |
+| **Products → Attributes** | Size, Color, Material and other attributes, each with an ordered list of values. Formerly called dimensions. Shown only if you have `attribute:read`. |
 
-Organizations use either the principal catalog or the legacy **Catalog** section — never both at once:
+The page names follow your organization's [terminology](/administration/terminology), so your sidebar may say **Styles** instead of **SKU Groups** or **Recipes** instead of **BOMs**. The section label **Products** itself is never renamed.
 
-- When your organization is on the principal catalog, the sidebar shows the **Principal Catalog** group and hides the legacy **Catalog** group.
-- Organizations not yet on the principal catalog see the legacy **Catalog** group instead, with [SKUs](/product-catalog/skus/overview) and [Collections](/product-catalog/collections/overview).
+Every SKU belongs to exactly one primary SKU group, and can also belong to any number of standard groups.
 
-If your sidebar shows **Collections** rather than **SKU Groups**, the legacy documentation under Product Catalog applies to you.
+## Get access to Products
 
-## The four sub-pages
+**Products.** Access comes from your role's permissions, not from a fixed role name. See [Roles and permissions](/roles-permissions).
 
-<CardGroup cols={2}>
-  <Card title="Attributes" icon="ruler" href="/principal-catalog/attributes">
-    Define dimensions like Size and Color, manage their values and display order
-  </Card>
-  <Card title="SKUs" icon="boxes-stacked" href="/principal-catalog/skus">
-    Create, import, edit, and archive SKUs; manage units, external IDs, and policies
-  </Card>
-  <Card title="SKU groups" icon="layer-group" href="/principal-catalog/sku-groups">
-    Organize SKUs into primary and standard groups, bulk-create variants, and move members
-  </Card>
-  <Card title="BOMs" icon="file-lines" href="/principal-catalog/boms">
-    Build bills of materials with components, outputs, and usage tracking
-  </Card>
-</CardGroup>
+| Permission | What it lets you do |
+|------------|---------------------|
+| `catalog:access` | See the **Products** section in the sidebar |
+| `catalog:read` | Read SKUs, SKU groups and BOMs |
+| `catalog:write` | Create, edit, archive and delete SKUs, SKU groups and BOMs; edit the **Purchasing**, **Production**, **Storage** and **Sales** tabs |
+| `attribute:read` | See **Attributes** in the sidebar |
+| `network:write` | Edit policies, a SKU's **Default cost** and its **Vendor codes** |
 
-## Access and permissions
+If you can open a page but don't see its edit controls (pencils, **Create SKU**, **Import CSV**), you have read access only. Ask an administrator for the missing permission.
 
-Access to the principal catalog is controlled by your role's permissions. Viewing catalog pages requires catalog read access, and editing requires catalog write access; policy changes on SKUs and SKU groups require network write access. If you can see a page but not its edit controls, ask an administrator about your permissions. See [Roles and permissions](/roles-permissions).
+If you don't see **Products** in your sidebar, your role doesn't have `catalog:access`, or your organization isn't set up on Products yet. Ask your administrator, or email help@tetherdata.io.
 
-## Best practices
+Old links to `/skus`, `/collections` and `/collections/attributes` open **SKUs**, **SKU Groups** and **Attributes** under Products.
 
-<AccordionGroup>
-  <Accordion title="Model attributes before creating SKUs">
-    Attributes and their values feed SKU code generation, filtering, and bulk variant creation. Set up attributes such as Size and Color first, then attach them to primary SKU groups, so generated SKU codes and names come out consistent.
-  </Accordion>
-  <Accordion title="Keep primary groups as your product hierarchy">
-    A SKU has exactly one Primary SKU Group. Treat primary groups as products (with variants inside) and use Standard groups for cross-cutting lists like seasonal assortments or promotions.
-  </Accordion>
-  <Accordion title="Rename terms to match your vocabulary">
-    If your team says "Style" instead of "SKU Group" or "Recipe" instead of "BOM," an administrator can rename these terms in **Settings** → **Terminology**. The whole app, including the sidebar, updates to use your words.
-  </Accordion>
-  <Accordion title="Use archive instead of delete for retired SKUs">
-    Archiving preserves history and records a reason, and archived SKUs can be restored later. Reserve delete for SKUs created by mistake.
-  </Accordion>
-</AccordionGroup>
+## What Products doesn't do
 
-## Troubleshooting
+- Products doesn't hold stock levels. Stock is on **Inventory**, and on a SKU's **Inventory** tab.
+- Products doesn't plan or order. Purchases, transfers and production runs are on **Supply Chain**; see [Supply planning](/supply-planning/overview).
 
-| Issue | Cause | Solution |
-|-------|-------|----------|
-| The Principal Catalog section is missing from the sidebar | Your organization is not on the principal catalog, or you lack catalog read permission | Use the legacy Catalog section instead, or ask an administrator to review your access |
-| Sidebar labels don't match this documentation | Your organization renamed terms in **Settings** → **Terminology** | The pages work the same — only the words differ |
-| Edit buttons don't appear on catalog pages | You have read access but not write access | Ask an administrator to grant catalog write permission |
-| You were redirected to an access denied page | The page requires principal catalog access your organization or role doesn't have | Contact an administrator |
+## Troubleshoot Products
 
-## Next Steps
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Products** section in the sidebar | Your role doesn't have `catalog:access`, or your organization isn't set up on Products | Ask your administrator, or email help@tetherdata.io |
+| No **Attributes** under Products | You don't have `attribute:read` | Ask an administrator |
+| No **Create SKU**, **Import CSV** or pencils | You have read access only | Ask for `catalog:write` |
+| The sidebar says **Styles** or **Recipes** | Your organization renamed the term | See [Terminology](/administration/terminology) |
 
-<CardGroup cols={2}>
-  <Card title="Attributes" icon="ruler" href="/principal-catalog/attributes">
-    Start by defining the attributes that describe your products
-  </Card>
-  <Card title="SKUs" icon="boxes-stacked" href="/principal-catalog/skus">
-    Learn how to create, import, and manage SKUs
-  </Card>
-  <Card title="Terminology" icon="language" href="/administration/terminology">
-    Rename catalog terms to match your organization's vocabulary
-  </Card>
-  <Card title="Roles and permissions" icon="user-shield" href="/roles-permissions">
-    Understand who can view and edit the catalog
-  </Card>
-</CardGroup>
+## Related to Products
+
+- [SKUs](/principal-catalog/skus)
+- [SKU groups](/principal-catalog/sku-groups)
+- [BOMs](/principal-catalog/boms)
+- [Roles and permissions](/roles-permissions)

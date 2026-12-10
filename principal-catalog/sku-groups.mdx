@@ -1,131 +1,146 @@
 ---
 title: "SKU groups"
-description: "Organize SKUs into primary and standard groups, bulk-create variants, and move members between groups"
+description: "Products → SKU Groups: group SKUs into products (primary groups) and lists (standard groups), bulk-create size and color variants, price a whole product at once, and move SKUs between groups. SKU groups replaced collections."
+keywords: ["collections", "where are my collections", "product family", "style", "group SKUs", "SKU generator", "generate variants", "size and color", "move SKUs between groups", "planning group", "duplicate a group"]
+nav_path: "Products → SKU Groups"
+applies_to: "permission:catalog:access"
+last_verified: 2026-12-10
 ---
 
 # SKU groups
 
-SKU groups organize your catalog at `/principal/sku-groups` in the **Principal Catalog** section. There are two kinds: **Primary SKU Groups**, which define a product hierarchy with attributes (every SKU belongs to exactly one), and **Standard** groups, which are flat lists for cross-cutting purposes like assortments or planning.
+SKU groups organize your SKUs under **Products → SKU Groups**. SKU groups replaced collections: if you're looking for your collections, they are your primary SKU groups. Your organization may show this page under another name; administrators can rename "SKU group" in **Settings → Terminology**.
 
-<Note>
-Your organization may use different names for SKU groups. Administrators can rename catalog terms in **Settings** → **Terminology**. See [Terminology](/administration/terminology).
-</Note>
+## What you can do on SKU groups
 
-## Groups list
+- [Tell a primary SKU group from a standard one](#tell-a-primary-sku-group-from-a-standard-one)
+- [Find a SKU group](#find-a-sku-group)
+- [Create a SKU group](#create-a-sku-group)
+- [Add SKUs to a standard SKU group](#add-skus-to-a-standard-sku-group)
+- [Move SKUs into a primary SKU group](#move-skus-into-a-primary-sku-group)
+- [Move or remove SKUs in a SKU group](#move-or-remove-skus-in-a-sku-group)
+- [Bulk create SKUs for a primary SKU group](#bulk-create-skus-for-a-primary-sku-group)
+- [Price every SKU in a SKU group at once](#price-every-sku-in-a-sku-group-at-once)
+- [Duplicate a standard SKU group](#duplicate-a-standard-sku-group)
+- [Add policies to a SKU group](#add-policies-to-a-sku-group)
 
-The list page splits groups into two tabs, each with a count: **Primary SKU Groups** and **Standard**. Both show **Name** and **Description** plus a member count; the primary tab adds hierarchy columns (such as Category and Subcategory, when enabled) and an attribute count.
+## Tell a primary SKU group from a standard one
 
-- Search by name or description, and filter with the **Planning groups** chip to find groups that carry demand aggregation.
-- Click **New sku group** to create a group.
-- Each row's menu offers **View details**, **Edit**, **Duplicate** (standard groups only), and **Delete**. Deletion asks for confirmation and can fail if a policy still references the group.
+**Products → SKU Groups.** The SKU Groups page has two tabs: **Primary SKU Groups** and **Standard**.
 
-### Creating a group
+- A **Primary SKU Group** is a product. Its attributes (Size, Color) define its variants, and it can be classified in the [SKU group hierarchy](/principal-catalog/hierarchy). Every SKU belongs to exactly one primary group.
+- A **Standard** group is a flat list for anything cross-cutting: an assortment, a launch, a planning cohort. A SKU can be in any number of standard groups.
 
-In the create dialog, choose the **Type** — **Standard** or **Primary SKU Group** — then enter a **Name** and optional **Description**. Primary SKU Groups define a product hierarchy with attributes; Standard groups are flat lists. The type cannot be changed after creation. Primary groups can also be classified against your hierarchy levels.
+A group's type can't be changed after it's created.
 
-## Group detail page
+## Find a SKU group
 
-A group's detail page shows its name, description, and tabs for **Members**, **Inventory**, **Purchasing**, **Production**, **Storage**, and **Policies**. Header actions depend on the group type:
+**Products → SKU Groups.** Each tab shows a count. Both tabs show **Name**, **Description** and a member count; the **Primary SKU Groups** tab adds hierarchy columns (such as Category and Subcategory, when your organization has them) and an attribute count.
 
-- **Edit** — always available with write access.
-- **Duplicate** — standard groups only.
-- **Bulk Create SKUs** — primary groups only.
+- Search by name or description.
+- Add the **Planning groups** chip to find groups that carry a demand-aggregation policy. Those groups show a **Planning group** badge.
+- Click a group to open its page. Its tabs are **Members**, **Inventory**, **Purchasing**, **Production**, **Storage**, **Sales** and **Policies**. A primary group also shows a **Hierarchy** card with its category values.
 
-Primary groups also show a **Hierarchy** card for classification metadata.
+## Create a SKU group
 
-## Members grid
-
-The **Members** tab lists the group's SKUs with **Code**, **Name**, and the date each was **Added**. Names are editable inline with batched saves. Click a row to open that SKU's detail page.
-
-### Selecting and bulk actions
-
-With write access, each row has a checkbox for multi-select. Selecting rows shows a selection bar with the count, a **Clear** link, and two bulk actions:
-
-- **Move to…** — move the selected SKUs to another group. The list offers only groups of the same type: standard-to-standard moves change secondary membership, while primary-to-primary moves re-point each SKU's single primary group.
-- **Remove** — remove the selected SKUs from the group. A confirmation dialog explains that this removes the membership only — the SKUs themselves are not deleted and can be re-added later.
-
-Each row also has a menu with the same **Move to…** targets and a single-row **Remove**.
-
-### Adding SKUs to a group
-
-The add control differs by group type:
-
-- **Standard groups** — use the SKU picker to search by code or name, select several, and click **Add**. This adds secondary memberships without affecting each SKU's primary group.
-- **Primary groups** — the control is labeled **Move SKUs into this group**, because each SKU has exactly one primary group: moving a SKU in removes it from its current primary group. Each search result shows which group the SKU currently belongs to, and the button reads **Move N into** the group name.
-
-## Bulk Create SKUs wizard
-
-On a primary group's detail page, **Bulk Create SKUs** opens a five-step wizard that generates a SKU for every combination of selected attribute values:
+**Products → SKU Groups → New sku group.** You need `catalog:write`.
 
 <Steps>
-  <Step title="Attributes">
-    For each attribute configured on the group, toggle the values to include. A running count shows how many SKUs will be generated (the product of your selections, for example 3 × 2).
+  <Step title="Choose the SKU group's type">
+    Choose **Standard** or **Primary SKU Group**. You can't change it later.
   </Step>
-  <Step title="Codes">
-    Review and edit the generated code, name, and type for every combination. Codes default to the attribute value codes joined with hyphens; names join the value names. An optional **Code prefix** with **Apply** rewrites all codes at once.
+  <Step title="Name the SKU group">
+    Enter a **Name** and an optional **Description**. A primary group can also be classified against your hierarchy levels.
   </Step>
-  <Step title="Preview">
-    A read-only review of the SKUs about to be created.
-  </Step>
-  <Step title="Confirm">
-    Confirm and click **Create N SKUs**.
-  </Step>
-  <Step title="Results">
-    See created and failed counts. Failed rows can be edited and retried individually with **Retry**, or in bulk via **Edit & Retry**, which returns you to the Codes step.
+  <Step title="Save the SKU group">
+    Save. The group appears on its tab of the SKU Groups page, with no members yet.
   </Step>
 </Steps>
 
-If everything succeeds, the wizard closes automatically.
+## Add SKUs to a standard SKU group
 
-## Duplicating a group
+**Products → SKU Groups → a standard group → Members.** Use the SKU picker above the grid: search by code or name, select several SKUs, and click **Add**. The SKUs join the group; their primary group doesn't change.
 
-For standard groups, **Duplicate** copies the group and all its members under a new name (pre-filled as the original name plus "(Copy)"). A **Copy policies** toggle also copies policies scoped directly to the group, rescoped onto the copy — this requires network write permission. Groups carrying a demand-aggregation policy can be duplicated only with **Copy policies** turned off, since the same SKUs can't be aggregated in two groups.
+## Move SKUs into a primary SKU group
 
-## Policies tab
+**Products → SKU Groups → a primary group → Members → Move SKUs into this group.** Each SKU has exactly one primary group, so moving a SKU in takes it out of its current primary group. Each search result shows which group the SKU is in now. Select the SKUs and click **Move N into** the group. They leave their old primary group and show in this group's **Members** grid.
 
-The **Policies** tab lists planning policies scoped to the group, grouped by domain, and lets you create new ones pre-scoped to it. Editing requires network write permission. Groups whose policies carry demand aggregation are badged as **Planning group** in the list and detail pages. Policies feed planning — see [Supply planning](/supply-planning/overview).
+## Move or remove SKUs in a SKU group
 
-## Best practices
+**Products → SKU Groups → a group → Members.** The **Members** grid lists the group's SKUs with **Code**, **Name** and the date each was **Added**. Names are editable inline. Click a row to open that SKU's page.
 
-<AccordionGroup>
-  <Accordion title="Treat primary groups as products">
-    Model each product as a primary group with attributes (Size, Color), and its variants as member SKUs. Use standard groups for everything else — assortments, launches, planning cohorts.
-  </Accordion>
-  <Accordion title="Prefer Bulk Create SKUs for variant matrices">
-    Generating variants from attribute combinations keeps codes and names consistent and creates the whole matrix in one pass, instead of hand-creating each SKU.
-  </Accordion>
-  <Accordion title="Move, don't re-add, between primary groups">
-    A SKU can only have one primary group. Use **Move to…** (or the move control on the destination group) so membership stays consistent — there is no way to add a second primary membership.
-  </Accordion>
-  <Accordion title="Check policy references before deleting a group">
-    Group deletion fails if a policy still references it. Review the group's **Policies** tab first and re-scope or remove policies before deleting.
-  </Accordion>
-</AccordionGroup>
+With `catalog:write`, tick rows to select them. The selection bar shows the count, a **Clear** link and the actions:
 
-## Troubleshooting
+- **Move to…** moves the selected SKUs to another group of the same type. Standard-to-standard moves change a SKU's other memberships; primary-to-primary moves change each SKU's one primary group.
+- **Remove** takes the selected SKUs out of a **standard** group. It removes the membership only: the SKUs aren't deleted and can be added again.
 
-| Issue | Cause | Solution |
+A primary group has no **Remove**. Every SKU needs a primary group, so a SKU can leave one only by moving into another. If there's no other primary group to move to, the row menu says so; create another primary group first.
+
+Each row's menu offers the same actions for one SKU.
+
+## Bulk create SKUs for a primary SKU group
+
+**Products → SKU Groups → a primary group → Bulk Create SKUs.** Bulk Create SKUs makes a SKU for every combination of the attribute values you pick, for example every size × color. It replaced the legacy SKU generator.
+
+<Steps>
+  <Step title="Attributes">
+    For each attribute on the group, toggle the values to include. A running count shows how many SKUs will be created (for example 3 × 2).
+  </Step>
+  <Step title="Codes">
+    Review and edit the code, name and type for every combination. Codes default to the attribute value codes joined with hyphens; names join the value names. Type a **Code prefix** and click **Apply** to rewrite every code at once.
+  </Step>
+  <Step title="Preview">
+    Check the SKUs about to be created.
+  </Step>
+  <Step title="Confirm">
+    Click **Create N SKUs**.
+  </Step>
+  <Step title="Results">
+    See how many were created and how many failed. Retry a failed row with **Retry**, or click **Edit & Retry** to go back to **Codes** with the failed rows. If every SKU is created, the wizard closes and the SKUs show in the group's **Members** grid.
+  </Step>
+</Steps>
+
+## Price every SKU in a SKU group at once
+
+**Products → SKU Groups → a group → Sales.** The group's **Sales** tab has one row per channel.
+
+- **Allowed**, **Excluded** or **Denied** sets whether the group's SKUs are sold on that channel, and forecast there.
+- **Sales price** sets the price for every SKU in the group on that channel. Click **Add price**, or the current price, and type it.
+
+The price is saved as one Set Price policy scoped to the group. A price set on a single SKU still wins for that SKU. See [Which sales price wins](/principal-catalog/cost-and-price#which-sales-price-wins).
+
+## Duplicate a standard SKU group
+
+**Products → SKU Groups → a standard group → Duplicate.** Duplicate copies the group and all its members under a new name, pre-filled as the original name plus "(Copy)". Turn on **Copy policies** to also copy the policies scoped to the group onto the copy; that needs `network:write`.
+
+A group with a demand-aggregation policy can be duplicated only with **Copy policies** turned off, because the same SKUs can't be aggregated in two groups.
+
+## Add policies to a SKU group
+
+**Products → SKU Groups → a group → Policies.** The **Policies** tab lists the planning policies scoped to the group, grouped by domain. Creating a policy here scopes it to the group. Editing policies needs `network:write`. See [Policies](/supply-planning/policies).
+
+## What SKU groups don't do
+
+- A primary SKU group can't be duplicated. Only standard groups have **Duplicate**.
+- A group's type can't be changed between Standard and Primary SKU Group. Create a new group of the type you want and move the SKUs into it.
+- Removing a SKU from a group doesn't delete the SKU. To delete a SKU, use **Products → SKUs**.
+- A SKU can't be in two primary groups. Use standard groups for any other grouping.
+
+## Troubleshoot SKU groups
+
+| Symptom | Cause | Fix |
 |-------|-------|----------|
-| **Move to…** doesn't list the group you want | Moves are restricted to groups of the same type (primary-to-primary, standard-to-standard) | Check which tab the target group lives on; cross-type moves aren't offered |
-| **Duplicate** is missing on a group | Only standard groups can be duplicated | Create a new primary group and move SKUs into it instead |
+| **Move to…** doesn't list the group you want | Moves are only between groups of the same type | Check which tab the target group is on |
+| No **Remove** on a primary group's members | Every SKU needs a primary group | Move the SKUs into another primary group |
+| **Duplicate** is missing on a group | Only standard groups can be duplicated | Create a new primary group and move SKUs into it |
 | Duplicating fails with a name error | A standard group with that name already exists | Choose a different name |
-| Duplicating a planning group is blocked | Its demand-aggregation policy can't exist on two groups covering the same SKUs | Turn off **Copy policies** and duplicate again |
-| The wizard won't advance past Codes | One or more generated codes are blank | Fill in every code before clicking **Next** |
-| Deleting a group fails | A policy still references the group | Remove or re-scope those policies first |
+| "This group has a demand-aggregation policy, which can't be copied onto a duplicate" | The same SKUs can't be aggregated in two groups | Turn off **Copy policies** and duplicate again |
+| Bulk Create SKUs won't move past **Codes** | One or more codes are blank | Fill in every code |
+| Deleting a group fails | A policy still names the group | Remove or re-scope those policies first |
 
-## Next Steps
+## Related to SKU groups
 
-<CardGroup cols={2}>
-  <Card title="Attributes" icon="ruler" href="/principal-catalog/attributes">
-    Define the attribute values the bulk-create wizard combines
-  </Card>
-  <Card title="SKUs" icon="boxes-stacked" href="/principal-catalog/skus">
-    Manage the SKUs that belong to your groups
-  </Card>
-  <Card title="BOMs" icon="file-lines" href="/principal-catalog/boms">
-    Define production recipes for the SKUs in your groups
-  </Card>
-  <Card title="Supply planning" icon="chart-gantt" href="/supply-planning/overview">
-    See how group-scoped policies shape the plan
-  </Card>
-</CardGroup>
+- [SKUs](/principal-catalog/skus): create and edit single SKUs
+- [Attributes](/principal-catalog/attributes): the values Bulk Create SKUs combines
+- [SKU group hierarchy](/principal-catalog/hierarchy): Category, Subcategory and other levels
+- [Cost & price](/principal-catalog/cost-and-price): which sales price wins

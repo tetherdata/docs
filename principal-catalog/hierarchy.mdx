@@ -1,0 +1,89 @@
+---
+title: "SKU group hierarchy"
+description: "Settings → SKU Group Hierarchy: set up product category levels such as Category and Subcategory, name them, add their values, and give each product (primary SKU group) its category."
+keywords: ["product hierarchy", "collection hierarchy", "category", "subcategory", "department", "classify products", "merchandise hierarchy", "assign a category"]
+nav_path: "Settings → SKU Group Hierarchy"
+applies_to: "permission:settings:product-hierarchy:access"
+last_verified: 2026-12-10
+---
+
+# SKU group hierarchy
+
+The SKU group hierarchy classifies your products into up to five levels, such as Category → Subcategory → Class. You set up the levels and their values in **Settings → SKU Group Hierarchy**, then give each product (each primary SKU group) its values. The page is named after your organization's word for SKU groups, for example **Style Hierarchy**; it was formerly called Product Hierarchy.
+
+## What you can do on SKU group hierarchy
+
+- [Set up SKU group hierarchy levels](#set-up-sku-group-hierarchy-levels)
+- [Add values to a SKU group hierarchy level](#add-values-to-a-sku-group-hierarchy-level)
+- [Give a product its category](#give-a-product-its-category)
+
+## Set up SKU group hierarchy levels
+
+**Settings → SKU Group Hierarchy** (in the **CATALOG** group). You need `settings:product-hierarchy:access` to see the page, and `catalog:write` to change it.
+
+The page lists five levels with **Level**, **Label**, **Values** (how many values the level has) and **Enabled**. Unnamed levels show their default names, Category, Subcategory, Class, Subclass and Family, with a **default** badge.
+
+<Steps>
+  <Step title="Turn on the levels you need">
+    Switch **Enabled** on for each level you use.
+  </Step>
+  <Step title="Name each level">
+    Click a level's label, type your name for it (for example "Department"), and click **Save**.
+  </Step>
+</Steps>
+
+Each enabled level becomes a column on the **Primary SKU Groups** tab of **Products → SKU Groups**, and a picker on each primary group's **Hierarchy** card.
+
+Turning a level off asks you to confirm with **Disable & clear**. It clears that level's value from every primary SKU group; the level's list of values is kept.
+
+## Add values to a SKU group hierarchy level
+
+**Settings → SKU Group Hierarchy → a level → Edit values.** In the dialog, type a value in **Add new value…** and click **Add**. You can also rename or delete values there. Without `catalog:write`, the button reads **View values** and the list is read-only.
+
+## Give a product its category
+
+**Products → SKU Groups → Primary SKU Groups → a group → Hierarchy card.**
+
+<Steps>
+  <Step title="Open the product's primary SKU group">
+    Go to **Products → SKU Groups**, stay on the **Primary SKU Groups** tab, and click the group.
+  </Step>
+  <Step title="Pick a value for each level">
+    The **Hierarchy** card shows one picker per enabled level. Pick a value for each.
+  </Step>
+  <Step title="Save the category">
+    Click **Save**, or **Cancel** to drop your changes. The values show in the group's row on the **Primary SKU Groups** tab.
+  </Step>
+</Steps>
+
+## SKU group hierarchy reference
+
+**Settings → SKU Group Hierarchy, Products → SKU Groups, Products → Attributes.** How the hierarchy, SKU groups and attributes differ:
+
+| | SKU group hierarchy | SKU groups | Attributes |
+|---|---|---|---|
+| **What it is** | Categories a product belongs to | The product itself and its variants (or a flat list) | What tells variants apart |
+| **Example** | Apparel → Tops → T-Shirts | "Classic Tee" | Size: S, M, L |
+| **Set on** | A primary SKU group | Each SKU | A SKU, through its group's attributes |
+| **Where** | Settings → SKU Group Hierarchy | Products → SKU Groups | Products → Attributes |
+
+## What SKU group hierarchy doesn't do
+
+- The hierarchy has at most five levels.
+- Standard SKU groups and single SKUs aren't classified. Only primary SKU groups get hierarchy values.
+- The **Hierarchy** card doesn't show until at least one level is enabled.
+
+## Troubleshoot SKU group hierarchy
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Hierarchy** card on a group | The group is a standard group, or no level is enabled | Enable a level in **Settings → SKU Group Hierarchy**; only primary groups have the card |
+| **View values** instead of **Edit values** | You don't have `catalog:write` | Ask an administrator |
+| Every group lost a level's value | The level was turned off with **Disable & clear** | Turn the level back on and set the values again |
+| No **SKU Group Hierarchy** in Settings | You don't have `settings:product-hierarchy:access` | Ask an administrator |
+
+## Related to SKU group hierarchy
+
+- [SKU groups](/principal-catalog/sku-groups)
+- [Attributes](/principal-catalog/attributes)
+- [Terminology](/administration/terminology): rename "SKU group"
