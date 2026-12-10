@@ -1,0 +1,73 @@
+---
+title: "Stock owners"
+description: "Settings → Stock Owners: choose which connection owns on hand, committed, unsellable, in transit and in production at each location, see stock a connection reported outside its statements, and set what Tether keeps when nobody owns a field."
+keywords: ["stock owners", "which system owns inventory", "two systems report on hand", "inventory source of truth", "unclaimed stock", "stock field defaults", "on hand from two connections", "Tether ledger"]
+nav_path: "Settings → Stock Owners"
+applies_to: "permission:integrations:read"
+last_verified: 2026-12-10
+---
+
+# Stock owners
+
+When more than one connected system reports stock, Tether needs to know which one to believe. **Settings → Stock Owners** says which connection owns each stock field (**On hand**, **Committed**, **Unsellable**, **In transit**, **In production**) at each location, and how Tether keeps a field no connection owns. You need `integrations:read` to see it and `integrations:write` to change it. Your organization may call locations by another name; the page uses your word.
+
+## What you can do on Stock Owners
+
+- [See who owns stock at each location](#see-who-owns-stock-at-each-location)
+- [State the stock owners for a location](#state-the-stock-owners-for-a-location)
+- [Find stock a connection reported outside its statements](#find-unclaimed-stock)
+- [Set the organization's stock field defaults](#set-the-organizations-stock-field-defaults)
+
+## See who owns stock at each location
+
+**Settings → Stock Owners → Locations.** Each row is a location with a stock owner statement: its **Owners**, which fields are **Kept by Tether**, which connections are **Compared** without owning, the statement's **Version** and when it **Changed**. With none, it says "No location has a stock owner statement yet."
+
+## State the stock owners for a location
+
+**Settings → Stock Owners → Locations → State a location**, or click a location's row.
+
+<Steps>
+  <Step title="Pick the location">
+    Choose the location the statement covers.
+  </Step>
+  <Step title="Name each owning connection">
+    Add a connection and choose which SKUs it owns: **Every SKU**, **These SKUs**, or **Every SKU no other owner lists**. Tick the fields it owns.
+  </Step>
+  <Step title="Choose how fields with several owners combine">
+    For a field more than one connection owns, choose **One owner**, **Summed across owners** or **Split SKU by SKU**.
+  </Step>
+  <Step title="Choose what Tether keeps">
+    For a field no connection owns here, choose **Organization default**, **Tether ledger**, **Tether shipment steps** or **Nothing**. Under **Compared, not owning**, list connections whose figures are compared but not used.
+  </Step>
+  <Step title="Save the statement">
+    Check the preview of positions that change owner, choose **Keep the figures until the new owner reports** or **Empty the figures now** if asked, and click **Save**. Tether refuses a statement it can't apply and says why.
+  </Step>
+</Steps>
+
+## Find unclaimed stock
+
+**Settings → Stock Owners → Unclaimed.** Lists stock a connection's latest full run reported outside its statements, by **Connection**, SKU, **Records** and **Last full run**. When there's none, it says "No connection's latest full run reported stock outside its statements." Add the connection as an owner of those SKUs, or leave them unclaimed.
+
+## Set the organization's stock field defaults
+
+**Settings → Stock Owners → Defaults.** For each stock field, choose what Tether keeps when no statement names an owner, or **No default**. A field with no default can't move onto the Tether ledger at any location.
+
+## What Stock Owners doesn't do
+
+- Stock Owners doesn't connect a system. Set up the connection in **Settings → Data Ingestion** first; see [Integration setup](/integrations/setup).
+- Stock Owners doesn't pick an owner for you. Unclaimed stock stays unclaimed until you state an owner.
+
+## Troubleshoot Stock Owners
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Stock Owners** in Settings | You don't have `integrations:read` | Ask an administrator |
+| **Save** is refused | The statement asks for a combination Tether can't apply, such as a field kept by a kind it can't use | Read the refusal; it names what to change |
+| A connection's on hand doesn't show at a location | Another connection owns that field there, or the SKU is unclaimed | Check the location's statement and **Unclaimed** |
+
+## Related to Stock Owners
+
+- [Integration setup](/integrations/setup)
+- [Locations](/supply-chain/locations)
+- [Inventory dashboard](/inventory/dashboard)
+- [Integration troubleshooting](/integrations/troubleshooting)

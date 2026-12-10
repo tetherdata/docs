@@ -1,0 +1,112 @@
+---
+title: "Locations"
+sidebarTitle: "Locations"
+description: "Supply Chain → Locations: edit a warehouse, supplier, plant or sales channel; see a supplier's purchasing terms; set supplier lead and lane transit days; add a location or a sales channel; group locations."
+keywords: ["warehouses", "suppliers", "where do I edit a warehouse", "where do I edit a supplier", "supplier lead time", "MOQ", "order cadence", "transit days", "lanes", "connections", "location groups", "add a sales channel", "3PL", "co-manufacturer", "nodes"]
+nav_path: "Supply Chain → Locations"
+applies_to: "permission:network:access"
+last_verified: 2026-12-10
+---
+
+# Locations
+
+A **location** is any place in your supply network: a warehouse or 3PL you store stock in, a supplier or co-manufacturer you buy from, a plant that produces, or a sales channel you sell through. Locations are under **Supply Chain → Locations**, and replace the older Warehouses, Suppliers and Sales Channels pages. Your organization may show this page under another name; administrators can rename "Location" in **Settings → Terminology**.
+
+## What you can do on Locations
+
+- [Edit a warehouse, supplier or plant on Locations](#edit-a-warehouse-supplier-or-plant-on-locations)
+- [Add a location](#add-a-location)
+- [See a supplier's purchasing terms on Locations](#see-a-suppliers-purchasing-terms-on-locations)
+- [Set supplier lead and transit days on Locations](#set-supplier-lead-and-transit-days-on-locations)
+- [Group locations with location groups](#group-locations-with-location-groups)
+- [Add a sales channel on Locations](#add-a-sales-channel-on-locations)
+
+## Edit a warehouse, supplier or plant on Locations
+
+**Supply Chain → Locations → a location → Overview.**
+
+<Steps>
+  <Step title="Find the location">
+    Open **Supply Chain → Locations**. Use the capability filter to narrow the list: **Storage** shows your warehouses, **Purchase** and **Production** your suppliers and plants, **Sales** your channels.
+  </Step>
+  <Step title="Open the location">
+    Click the location's name.
+  </Step>
+  <Step title="Edit its details">
+    On **Overview**, edit its **Details**: name, description, capabilities, address and contact. The change saves to the location and shows wherever it's used.
+  </Step>
+</Steps>
+
+The list also has a **Diagram** view that draws your network.
+
+## Add a location
+
+**Supply Chain → Locations → + Location.** You need write access to locations. Enter a **Name**, tick its **Capabilities** (**Storage**, **Purchase**, **Production**, **Sales**; one location can have several), choose **Network membership** (**In network** or **Out of network**), and save. The location shows in the list with the tabs its capabilities allow.
+
+## See a supplier's purchasing terms on Locations
+
+**Supply Chain → Locations → filter Purchase → the supplier → Purchasing.**
+
+- **Purchasing Defaults** at the top apply to everything bought from this supplier: **Order Cadence**, **Order Increment**, **Min. Order Qty** (MOQ), **Lead** (days) and **Spend Cap**. Each is saved as a policy.
+- Below, one row per SKU you can buy here, with its **Vendor code** and any SKU-level purchasing policies (for example a different MOQ or lead for one SKU) that override the defaults.
+
+## Set supplier lead and transit days on Locations
+
+**Supply Chain → Locations → a location → Purchasing** (supplier lead) and **→ Overview → Connections** (transit days). A purchase's full lead time is two parts, and each goes in one place only:
+
+- **Supplier lead (order to ship):** on the supplier's **Purchasing** tab, set **Lead** under **Purchasing Defaults**, or a SKU-level lead on that SKU's row. This is the supplier's make or prep time, from placing the order until it ships. Don't include transit.
+- **Transit days (ship to arrive):** on the supplier's or warehouse's **Overview → Connections**, edit the lane's lead days, or click **Add Connection**, choose **Receives from** or **Ships to**, pick the other location and enter the days. Tether saves two policies on the lane: **Allow flow: [other location]**, which lets stock move on it, and **Lead time: [other location]**, a Staging Lead policy holding the transit days.
+
+Tether adds the two to get the full lead time behind a purchase's order-by date. Putting transit into **Lead** as well counts it twice. For more, see [Lead time configuration](/inventory/warehouses/lead-times).
+
+## Group locations with location groups
+
+**Supply Chain → Locations → Location Groups** (also in the command palette as **Location Groups**). A location group is a named set of locations, for example "East Coast DCs" or "Co-mans". Write one policy scoped to the group and it applies at every member. Groups also filter the Inventory page. Click **New location group** to make one. A location's **Location Groups** tab shows the groups it belongs to.
+
+## Add a sales channel on Locations
+
+**Supply Chain → Locations → + Location**, with **Sales** ticked. A sales channel is a location with the **Sales** capability. A sales location's **Overview → Channel configuration** holds its **Channel type**, **Currency** and **Hierarchy assignments**.
+
+When an integration syncs sales, Tether matches each store or marketplace code to an existing channel, by binding first and then by name. Codes that match no channel are counted under **Unresolved values** in **Settings → Channel Bindings**, where you bind them to the right channel. You can also ask the in-app agent to add or archive a sales channel. See [Sales channels](/channels/overview).
+
+## Locations reference: tabs
+
+**Supply Chain → Locations → a location.** A location shows only the tabs its capabilities allow:
+
+| Tab | Shown for | What it holds |
+|-----|-----------|---------------|
+| **Overview** | All | Details, **Connections** (which locations it receives from and ships to, with lead days), and for sales locations the **Channel configuration** |
+| **Policies** | All | Every policy in effect at this location |
+| **Location Groups** | All | Groups this location belongs to |
+| **Inventory** | Storage | Stock on hand here |
+| **Storage** | Storage | What this location can hold, per SKU. A row reading **Built to order** means the SKU is made for open orders there, with no stock held ahead of them. |
+| **Transactions** | Storage | Orders in and out of this location |
+| **History** | Storage | Inventory changes at this location |
+| **Production** / **Production Lines** | Production | What it makes and on which lines |
+| **Purchasing** | Purchase | What you can buy here and on what terms |
+| **Forecast** | Sales | Demand for this sales location |
+| **Stores** / **Orders** | Sales, if your organization manages channels on Locations | The trading partners and orders behind this channel |
+
+## What Locations doesn't do
+
+- Locations doesn't move stock. To move stock between locations, use [Transfers](/supply-planning/transfers) or a transfer order.
+- Adding a location doesn't connect it to others. Add its lanes on **Overview → Connections**.
+- There's no **Add Channel** button. A sales channel is a location with the **Sales** capability.
+- **Lead** on a supplier doesn't include transit. Transit goes on the lane in **Connections**.
+
+## Troubleshoot Locations
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Supply Chain → Locations** in the sidebar | Your organization hasn't moved to Locations, or you don't have network access | Use the older pages; see [Check whether your organization uses Locations](#check-whether-your-organization-uses-locations) |
+| No **+ Location** button | You don't have write access to locations | Ask an administrator |
+| A purchase's lead time is longer than expected | Transit was entered in the supplier's **Lead** and again on the lane | Keep **Lead** to order-to-ship time; put transit on the lane only |
+| A location is missing a tab, such as **Purchasing** | The location doesn't have that capability | Edit its **Capabilities** on **Overview** |
+| Synced sales don't show on a channel | The store or marketplace code didn't match a channel | Bind it in **Settings → Channel Bindings** under **Unresolved values** |
+
+## Related to Locations
+
+- [Lead time configuration](/inventory/warehouses/lead-times)
+- [Policies](/supply-planning/policies): what Locations saves as policies
+- [Sales channels](/channels/overview)
+- [Inventory dashboard](/inventory/dashboard)

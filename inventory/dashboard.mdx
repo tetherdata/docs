@@ -1,130 +1,130 @@
 ---
-title: Inventory Management
-description: View stock levels across warehouses, track changes, and manage on-hand adjustments
-sidebarTitle: Inventory
+title: "Inventory Management"
+sidebarTitle: "Inventory"
+description: "Inventory → Dashboard: see stock for every SKU at every warehouse, one row per SKU, inventory value in dollars, consumption columns and status cards, edit several on-hand quantities at once, and upload inventory."
+keywords: ["inventory dashboard", "stock levels", "on hand", "inventory value", "inventory in dollars", "one row per SKU", "consumption columns", "status cards", "edit on hand", "upload inventory", "committed details"]
+nav_path: "Inventory → Dashboard"
+applies_to: "permission:inventory:read"
+last_verified: 2026-12-10
 ---
 
 # Inventory Management
 
-The **Inventory Management** page is your central view of current stock levels across all warehouses. From here you can inspect positions, upload inventory in bulk, review the full change history, and propose or approve on-hand adjustments.
+The **Inventory Management** page shows current stock for every SKU at every warehouse. From here you inspect positions, see their value, upload inventory, review history, count stock, and propose or approve on-hand adjustments.
 
-## Accessing the page
+## What you can do on Inventory Management
 
-Navigate to **Inventory** in the sidebar. The page opens on the **Inventory** tab.
+- [Find the inventory tabs](#find-the-inventory-tabs)
+- [Filter by status card](#filter-inventory-by-status-card)
+- [See one row per SKU across warehouses](#see-one-row-per-sku-across-warehouses)
+- [See inventory value in dollars](#see-inventory-value-in-dollars)
+- [Add consumption columns](#add-consumption-columns)
+- [Filter, group and export inventory](#filter-group-and-export-inventory)
+- [Edit several on-hand quantities at once](#edit-several-on-hand-quantities-at-once)
+- [Act on one position from the right-click menu](#act-on-one-position-from-the-right-click-menu)
+- [Upload inventory](#upload-inventory)
 
-## Page tabs
+## Find the inventory tabs
+
+**Inventory → Dashboard.**
 
 | Tab | Purpose | Who sees it |
 |-----|---------|-------------|
-| **Inventory** | Current stock levels across warehouses | Everyone |
-| **History** | The full inventory change feed and point-in-time snapshots | Everyone |
-| **Approvals** | Queue of adjustment requests waiting for a decision | Users with the `inventory:approve` permission |
-| **My requests** | Your own adjustment requests and their outcomes | Users with the `inventory:adjust` permission |
+| **Inventory** | Current stock across warehouses | Everyone with inventory access |
+| **History** | The inventory change feed and point-in-time snapshots | Everyone with inventory access |
+| **Counts** | Physical counts (cycle counts) | Orgs on Tether's movement ledger, for users who can adjust or approve inventory |
+| **Approvals** | Adjustment requests waiting for a decision | `inventory:approve` |
+| **My requests** | Your own adjustment requests and their outcomes | `inventory:adjust` |
 
-See [Inventory history](/inventory/history) for the History tab and [Inventory adjustments](/inventory/adjustments) for the Approvals and My requests tabs.
+See [Inventory history](/inventory/history), [Inventory counts](/inventory/counts) and [Inventory adjustments](/inventory/adjustments).
 
-## Inventory tab
+## Filter inventory by status card
 
-The Inventory tab shows a grid of stock positions — one per SKU and warehouse pairing.
+**Inventory → Dashboard → Inventory** tab, the cards at the top of the grid.
 
-### Filtering and grouping
+The cards count positions by health: **Out of Stock**, **Low Inventory**, **Healthy**, **Overstock**, and **No status** (shown only when some positions have no verdict). Click a card to filter the grid to it; click **No status** to see why those positions weren't judged. See [How runout and coverage status work](/inventory/coverage-and-runout).
 
-- Use the search box and filters to narrow the grid to specific SKUs, warehouses, or product groups.
-- Group rows by warehouse, health status, collection, SKU, product hierarchy fields, or attributes.
-- Toggle **Pivot by location** to fold the grid into one row per SKU with a column per warehouse. Warehouse and health status grouping are unavailable while pivoted, since those values are per-position.
+## See one row per SKU across warehouses
 
-### Row actions
+**Inventory → Dashboard → Inventory** tab → toolbar → **One row per SKU**.
 
-Right-click a row (or, in the pivoted view, a location's cell) to open the context menu:
+**One row per SKU** folds the grid into a single row per SKU with a column group per warehouse. Click it again to go back to one row per SKU and warehouse. Warehouse and health status grouping are unavailable while it's on, since those values belong to each position.
 
-- **Adjust on-hand…** — propose a change to the position's on-hand count. See [Inventory adjustments](/inventory/adjustments).
-- **Remove from warehouse** — zero out a position through an audited adjustment.
+## See inventory value in dollars
 
-<Note>
-  In the pivoted view a row spans locations, so both actions apply to the location of the cell you clicked, not the whole row.
-</Note>
+**Inventory → Dashboard → Inventory** tab → toolbar → **Show value**.
 
-## Uploading inventory
+Click **Show value** (it then reads **Showing value**). Quantity cells switch to dollars, and a summary bar at the top of the grid shows **Inventory cost**: what the rows on screen are worth **at current Default cost** (each SKU's Default cost × on hand). Filters and search change the total.
 
-Users with write permissions see an **Upload Inventory** button in the page header.
+If some SKUs have no Default cost, the bar says "N SKUs have no Default cost — total understated". Click it to filter to those SKUs, then set their Default cost on the SKU's **Cost & price** tab.
 
-<Steps>
-  <Step title="Open the upload dialog">
-    Click **Upload Inventory** in the top-right corner of the page.
-  </Step>
+### Inventory value says unavailable
 
-  <Step title="Provide your inventory file">
-    Follow the dialog to upload your inventory data. An upload is treated as a batch of inventory adjustments.
-  </Step>
+**Inventory → Dashboard → Inventory** tab → **Show value** → the summary bar.
 
-  <Step title="Verify the results">
-    Check the [History tab](/inventory/history) to confirm the changes landed as expected.
-  </Step>
-</Steps>
+"Inventory cost unavailable — no Default cost is set for the SKUs in view" means none of the SKUs on screen has a Default cost, so there is nothing to multiply by. Set a Default cost on those SKUs (**Products** → **SKUs** → a SKU → **Cost & price**) or widen your filters.
 
-<Info>
-  The **Upload Inventory** button is hidden for users without write permissions and for the stock-counting role, which has no direct-commit path to on-hand. See [Roles & Permissions](/roles-permissions) for details.
-</Info>
+## Add consumption columns
 
-## Planning and replenishment
+**Inventory → Dashboard → Inventory** tab → **Table Settings → Display metrics**.
 
-Inventory levels feed directly into supply planning. Order recommendations, transfer suggestions, and coverage projections live in the [Supply Planning](/supply-planning/overview) section, not on this page.
+Pick one or more time windows. Each window adds three columns: what the location consumes itself, what it ships onward, and its whole draw. Save with nothing selected to remove them. The button shows how many windows are on, for example **Display metrics (2)**.
 
-## Best practices
+## Filter, group and export inventory
 
-<AccordionGroup>
-  <Accordion title="Reconcile counts through adjustments">
-    When a physical count disagrees with the system, use **Adjust on-hand…** rather than editing data elsewhere. Adjustments are audited, carry a reason and note, and flow through approval when required.
-  </Accordion>
+**Inventory → Dashboard → Inventory** tab → toolbar.
 
-  <Accordion title="Use pivot by location for cross-warehouse review">
-    When you carry the same SKUs in several warehouses, the pivoted view puts every location's count on one row so imbalances stand out immediately.
-  </Accordion>
+- **Search inventory…** matches SKU code and name.
+- Filters include warehouse (your org's word for it, for example Location), location group, collection or SKU group, SKU, SKU type and product attributes.
+- **Table Settings** → **Grouping** opens **Configure Grouping**, where you pick and order the levels rows are grouped by.
+- **Show Units** / **Hide Units** shows or hides the unit of measure next to quantities.
+- **Table Settings** → **Export to CSV** downloads the grid as filtered. Table Settings also has density, hide zeros and show all filters.
+- Saved **Views** keep a combination of filters and columns.
 
-  <Accordion title="Check History after bulk uploads">
-    Every upload lands in the [History feed](/inventory/history) with its source recorded. Review it after an upload to confirm the batch applied cleanly.
-  </Accordion>
+## Edit several on-hand quantities at once
 
-  <Accordion title="Keep planning in the Supply Planning section">
-    Use this page to verify what you have; use [Supply Planning](/supply-planning/overview) to decide what to order, transfer, or produce next.
-  </Accordion>
-</AccordionGroup>
+**Inventory → Dashboard → Inventory** tab → **Table Settings → Edit quantities**.
 
-## Troubleshooting
+Turn on **Edit quantities** ("Type counts into On Hand and submit them together"), type the counted figures into the **On Hand** cells across any SKUs and warehouses, pick a reason in **Select reason for adjustment**, and click **Save Changes**. Whether each change applies at once or waits for approval follows the normal [adjustment approval flow](/inventory/adjustments). Turning the toggle off discards what you typed. You need `inventory:adjust` to see the toggle.
 
-### Approvals or My requests tab is missing
+For a full shelf count with expected vs counted, use [Counts](/inventory/counts) instead.
 
-**Possible cause:** These tabs are permission-gated — Approvals requires `inventory:approve` and My requests requires `inventory:adjust`.
+## Act on one position from the right-click menu
 
-**Solution:** Ask your administrator to review your role. See [Roles & Permissions](/roles-permissions).
+**Inventory → Dashboard → Inventory** tab → right-click a row (or, with **One row per SKU**, a warehouse's cell).
 
-### Upload Inventory button is missing
+- **Adjust on-hand…**: propose a change to the position's on-hand. See [Inventory adjustments](/inventory/adjustments).
+- **Committed details & holds**: what makes up the committed quantity and what is held.
+- **Assign unassigned stock to a lot…**: shown for lot-tracked SKUs with stock not yet in a lot. See [Lots](/inventory/lots#assign-unassigned-stock-to-a-lot).
+- **Remove from warehouse**: zero out a position through an audited adjustment.
 
-**Possible cause:** Your account lacks write permissions, or you are on the stock-counting role.
+With **One row per SKU** on, each action applies to the warehouse of the cell you clicked and its label names that warehouse.
 
-**Solution:** Uploads write on-hand directly, so they require a write permission. Ask your administrator if you believe you should have access.
+## Upload inventory
 
-### A count looks wrong
+**Inventory → Dashboard → Upload Inventory** (top right).
 
-**Possible causes:** A pending adjustment has not been approved yet, or a sync from an integration is still in flight.
+Users with a write permission see **Upload Inventory**. An upload is treated as a batch of inventory adjustments; check the [History tab](/inventory/history) afterwards to confirm it applied. The button is hidden for users without write permission and on the counting view.
 
-**Solutions:**
-1. Check the [Approvals queue](/inventory/adjustments) for a pending request against that position.
-2. Open the [History tab](/inventory/history) and drill into the position to see every change with its source and actor.
+## What Inventory Management doesn't do
 
-## Next Steps
+- **Show value** doesn't use a SKU's last price paid or average cost. It multiplies on hand by each SKU's current Default cost.
+- **One row per SKU** doesn't group by warehouse or health status. Those belong to each position.
+- Typing into **On Hand** with **Edit quantities** doesn't skip approval. It follows the normal adjustment approval flow.
+- Status cards don't judge a position with no coverage policy. It counts under **No status**; see [How runout and coverage status work](/inventory/coverage-and-runout#why-a-sku-shows-no-coverage-status).
 
-<CardGroup cols={2}>
-  <Card title="Inventory History" icon="clock-rotate-left" href="/inventory/history">
-    Trace every change to your stock levels
-  </Card>
-  <Card title="Inventory Adjustments" icon="clipboard-check" href="/inventory/adjustments">
-    Propose and approve on-hand corrections
-  </Card>
-  <Card title="Warehouses" icon="warehouse" href="/inventory/warehouses/overview">
-    Configure warehouse settings
-  </Card>
-  <Card title="Supply Planning" icon="clipboard-list" href="/supply-planning/overview">
-    Plan replenishment from your current stock
-  </Card>
-</CardGroup>
+## Troubleshoot Inventory Management
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Approvals**, **My requests** or **Counts** tab | Approvals needs `inventory:approve`; My requests needs `inventory:adjust`; Counts also needs your organization on the movement ledger | See [Roles & Permissions](/roles-permissions) and [Find the Counts tab](/inventory/counts#find-the-counts-tab) |
+| An on-hand figure looks wrong | A pending adjustment isn't approved yet, or an integration sync is in flight | Check **Approvals**, then open **History** and click the position to see every change with its source |
+| "Inventory cost unavailable" | No SKU in view has a Default cost | Set a Default cost, or widen filters |
+| No **Upload Inventory** button | You don't have a write permission, or you're on the counting view | Ask an administrator |
+
+## Related to Inventory Management
+
+- [Inventory history](/inventory/history)
+- [Inventory adjustments](/inventory/adjustments)
+- [Inventory counts](/inventory/counts)
+- [Runout and coverage status](/inventory/coverage-and-runout)

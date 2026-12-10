@@ -1,175 +1,60 @@
 ---
-title: Managing Channels
-description: Configure and maintain sales channels
+title: "Managing channels"
+description: "Create a manual wholesale order for a channel, archive a sales channel, see a channel's sales orders, connect channels to integrations and assign hierarchy values. Supply Chain → Locations → the sales location, or Sales → Orders."
+keywords: ["manual order", "wholesale order", "archive a channel", "deactivate a channel", "channel orders", "channel page", "order source manual integration"]
+nav_path: "Supply Chain → Locations → the sales location"
+applies_to: "permission:network:access"
+last_verified: 2026-12-10
 ---
 
-# Managing Channels
+# Managing channels
 
-This guide covers channel configuration and maintenance tasks.
+This page covers what you do with an existing sales channel: create a manual order for it, archive it, and see its orders. Each channel is a location with the **Sales** capability on **Supply Chain → Locations**.
 
-## Channel Detail View
+## What you can do when managing channels
 
-Click on a channel name from the channels table to open its detail page.
+- [Create a manual order for a channel](#create-a-manual-order-for-a-channel)
+- [Archive a sales channel](#archive-a-sales-channel)
+- [See a channel's sales orders](#see-a-channels-sales-orders)
+- [Connect a channel to an integration](#connect-a-channel-to-an-integration)
+- [Assign a channel's hierarchy values](#assign-a-channels-hierarchy-values)
 
-### Channel Header
+## Create a manual order for a channel
 
-The detail page header shows:
+**Sales → Sales History → New Manual Order**, or **Sales → Orders → Create Manual Order**. Either opens the manual sales order form. To start one already set to a channel, open **Supply Chain → Locations → the sales location → Orders → Create manual order**.
 
-| Element | Description |
-|---------|-------------|
-| **Channel Name** | Display name with a store icon |
-| **Type Badge** | The channel type (e.g., Shopify) |
-| **Currency Badge** | The channel's currency (e.g., USD) |
-| **Status Badge** | Shows "Inactive" if the channel is not active |
+Orders you create this way show the source **Manual**.
 
-### Summary Cards
+## Archive a sales channel
 
-Three cards provide a quick overview:
+**Supply Chain → Locations → the channel → Overview.** A channel is a location with the **Sales** capability: remove its **Sales** capability to archive it as a channel. You can also ask the in-app agent to archive a channel; it shows what it will change and waits for your approval.
 
-| Card | Description |
-|------|-------------|
-| **Total Orders** | Count of all sales orders for this channel |
-| **Manual Orders** | Orders created manually in Tether |
-| **Integration Orders** | Orders synced from an external integration |
+## See a channel's sales orders
 
-### Sales Orders Table
+**Supply Chain → Locations → the sales location → Orders.** The tab lists the channel's sales orders, each with its source: **Manual** (created in Tether) or **Integration** (synced from another system). To see every channel's orders together, use **Sales → Orders**.
 
-The detail page includes a full sales orders table with the following columns:
+## Connect a channel to an integration
 
-| Column | Description |
-|--------|-------------|
-| **Order #** | Order number or truncated ID (links to order detail) |
-| **Source** | "Manual" or "Integration" badge |
-| **Order Date** | Date the order was placed |
-| **Warehouse** | Fulfillment warehouse (links to warehouse detail) |
-| **External ID** | External system identifier, if applicable |
-| **Created** | When the order was created in Tether |
+**Settings → Data Ingestion.** Channels receive orders automatically when an integration syncs sales orders; each order is matched to a channel by its store or marketplace code. Integrations are set up in **Settings → Data Ingestion**; see [Integration setup](/integrations/setup). If a store's orders don't land on its channel, bind the code in **Settings → Channel Bindings**; see [Fix a store that isn't listed as a sales channel](/channels/overview#fix-a-store-that-isnt-listed-as-a-sales-channel).
 
-The table supports sorting, filtering, pagination, row grouping, and a sidebar for column management.
+## Assign a channel's hierarchy values
 
-## Creating Manual Orders
+**Supply Chain → Locations → the sales location → Overview → Channel configuration → Hierarchy assignments.** See [Channel hierarchy](/channels/hierarchy).
 
-From the channel detail page, click **Create Manual Order** to create a new sales order assigned to this channel. You will be taken to the manual order creation form with the channel pre-selected.
+## What managing channels doesn't do
 
-## Archiving Channels
+- A manual order can't create a channel. The channel has to exist before orders, forecasts or prices can use it.
 
-To deactivate a channel without deleting its data:
+## Troubleshoot managing channels
 
-<Steps>
-  <Step title="Go to Channels">
-    Navigate to the **Channels** dashboard
-  </Step>
+| Symptom | Cause | Fix |
+|---|---|---|
+| A channel doesn't show in forecasts | It's inactive, has no sales orders, or a forecast filter excludes it | Check its status and orders, and clear forecast filters |
+| Integration orders don't reach a channel | The integration is off, its credentials are wrong, or the store code isn't bound | Check the integration in **Settings → Data Ingestion**, then **Settings → Channel Bindings**; see [Integration troubleshooting](/integrations/troubleshooting) |
 
-  <Step title="Find the Channel">
-    Locate the channel in the table
-  </Step>
+## Related to managing channels
 
-  <Step title="Click Archive">
-    Click the trash icon in the **Actions** column
-  </Step>
-
-  <Step title="Confirm">
-    In the confirmation dialog, click **Archive Channel** to proceed
-  </Step>
-</Steps>
-
-**Effects of archiving:**
-
-- Channel's `is_active` status is set to false
-- Channel is hidden from active channel lists
-- Historical data (orders, forecasts) is preserved
-- Channel can be identified in the system for future restoration
-
-<Note>
-  Archiving is a soft delete. The channel and all associated data remain in the system.
-</Note>
-
-## Channel Integration
-
-Channels can receive orders automatically through integrations. When an integration syncs sales orders, each order is associated with a specific channel.
-
-### Supported External Services
-
-Integrations are configured separately and can sync data to your channels:
-
-| External Service | Description |
-|-----------------|-------------|
-| **Shopify** | E-commerce platform integration |
-| **BigQuery** | Data warehouse integration |
-| **Redshift** | Data warehouse integration |
-| **TrackStar** | Warehouse management integration |
-| **Brewman** | Brewery management integration |
-
-### Setting Up Channel Integrations
-
-1. Go to **Integrations** in the sidebar
-2. Create a new integration for the desired external service
-3. Configure capabilities (e.g., sales orders, sales history)
-4. Set up the sync schedule
-
-See [Integration Setup](/integrations/setup) for detailed instructions.
-
-## Channel Hierarchy Assignment
-
-Hierarchy field values can be assigned to channels directly from the channels table on the dashboard. Each active hierarchy field appears as a column with a dropdown selector.
-
-See [Channel Hierarchy](/channels/hierarchy) for configuration details.
-
-## Multi-Channel Considerations
-
-### Channel Overlap
-
-When selling same products on multiple channels:
-
-- Inventory is considered across channels for forecasting
-- Forecast separately per channel
-- Monitor for cannibalization
-
-### Order Source Tracking
-
-Each sales order tracks its source:
-
-| Source | Description |
-|--------|-------------|
-| **Manual** | Orders created directly in Tether |
-| **Integration** | Orders synced from an external platform |
-
-## Troubleshooting
-
-### Channel Not Showing in Forecasts
-
-**Possible causes:**
-- Channel is archived (inactive)
-- No sales orders on the channel
-- Forecast filters excluding the channel
-
-**Solutions:**
-1. Check the channel's active status
-2. Verify sales orders exist for the channel
-3. Clear forecast filters
-
-### Data Not Syncing
-
-**For integrated channels:**
-- Check that the integration is enabled
-- Verify credentials are valid
-- Review sync execution history
-
-See [Integration Troubleshooting](/integrations/troubleshooting).
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="Channel Hierarchy" icon="sitemap" href="/channels/hierarchy">
-    Organize channels with hierarchy fields
-  </Card>
-  <Card title="Integrations" icon="plug" href="/integrations/setup">
-    Set up channel integrations
-  </Card>
-  <Card title="Sync Sessions" icon="rotate" href="/integrations/sync-sessions">
-    Monitor integration sync activity
-  </Card>
-  <Card title="User Access" icon="users" href="/administration/user-access">
-    Control channel access
-  </Card>
-</CardGroup>
+- [Sales channels](/channels/overview)
+- [Channel hierarchy](/channels/hierarchy)
+- [Locations](/supply-chain/locations)
+- [Integration setup](/integrations/setup)

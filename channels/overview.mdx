@@ -1,175 +1,71 @@
 ---
-title: Channels Overview
-description: Managing sales channels in Tether
+title: "Sales channels"
+sidebarTitle: "Sales channels"
+description: "Sales channels are locations with the Sales capability on Supply Chain → Locations: find your channels, add one, see why a Shopify store isn't listed as a channel, and bind store codes in Settings → Channel Bindings."
+keywords: ["channels page", "sales channels", "Sales Channels page", "add a sales channel", "add a channel", "Shopify store not showing", "marketplace", "wholesale account", "channel bindings", "unresolved values", "where are my channels"]
+nav_path: "Supply Chain → Locations (filter: Sales)"
+applies_to: "permission:network:access"
+last_verified: 2026-12-10
 ---
 
-# Channels Overview
+# Sales channels
 
-Channels represent where you sell your products. Tether allows you to manage multiple sales channels, track performance by channel, and configure channel-specific settings.
+A sales channel is where you sell: a Shopify store, a marketplace, a wholesale account. Tether uses channels to group sales orders, forecast demand by channel and report performance. Each channel is a location with the **Sales** capability on **Supply Chain → Locations**. Your organization may show this page under another name; administrators can rename "Channel" in **Settings → Terminology**.
 
-## What is a Channel?
+## What you can do with sales channels
 
-A channel is a sales avenue for your products. Each channel has a name, a type, a currency, and an active/inactive status. Channels are the foundation for organizing sales orders, demand forecasting, and performance analysis.
+- [Find your sales channels](#find-your-sales-channels)
+- [Add a sales channel](#add-a-sales-channel)
+- [Fix a store that isn't listed as a sales channel](#fix-a-store-that-isnt-listed-as-a-sales-channel)
+- [Create a manual order, or archive a channel](/channels/managing)
 
-<Note>
-  Currently, Shopify is the only supported channel type. Additional channel types will be added in future releases.
-</Note>
+## Find your sales channels
 
-## Why Track Channels?
+**Supply Chain → Locations**, filtered to **Sales**. Each channel is a location with the **Sales** capability. Old links to `/channels` open that list, and a channel's link opens its location. See [Locations](/supply-chain/locations).
 
-| Benefit | Description |
-|---------|-------------|
-| **Demand Forecasting** | Forecast by channel for accuracy |
-| **Inventory Allocation** | Know where demand comes from |
-| **Performance Analysis** | Compare channel performance |
-| **Hierarchy Organization** | Group channels for reporting |
-| **User Access** | Control who sees what data |
+## Add a sales channel
 
-## The Channels Dashboard
+**Supply Chain → Locations → + Location**, with **Sales** ticked. There's no **Add Channel** button.
 
-Navigate to **Channels** in the sidebar to view the channels dashboard.
+1. Click **+ Location**, give it a name and tick the **Sales** capability.
+2. Set its **Channel type** and **Currency** on the location's **Overview → Channel configuration**.
 
-### Summary Cards
+The channel shows when you filter Locations by **Sales**. You can also ask the in-app agent to add a sales channel (for example "add a channel called US Shopify, type Shopify, in USD"). It shows what it will do and waits for your approval.
 
-The dashboard displays three summary cards at the top:
+## Fix a store that isn't listed as a sales channel
 
-| Card | Description |
-|------|-------------|
-| **Total Channels** | Count of all configured sales channels |
-| **Active Channels** | Count of channels currently accepting orders |
-| **Channel Types** | Count of distinct channel types in use |
-
-### Channels Table
-
-The main table displays your channels with the following columns:
-
-| Column | Description |
-|--------|-------------|
-| **Name** | Channel display name (links to detail page) |
-| **Currency** | Channel currency (e.g., USD) |
-| **Hierarchy Fields** | Dynamic columns for each active hierarchy field |
-| **Actions** | Archive button to deactivate a channel |
-
-Hierarchy field values can be assigned directly from the table using inline dropdown selectors. See [Channel Hierarchy](/channels/hierarchy) for details.
-
-## Creating a Channel
+**Settings → Channel Bindings** (in the **CATALOG** group). Sales from a feed land on a channel only when the feed's store or marketplace code resolves to one. Tether resolves a binding first and the channel name second. If nothing matches:
 
 <Steps>
-  <Step title="Navigate to Channels">
-    Go to **Channels** in the sidebar
+  <Step title="Check the channel exists">
+    Look for it on **Supply Chain → Locations** filtered to **Sales**. If it's missing, [add it](#add-a-sales-channel).
   </Step>
-
-  <Step title="Click Add Channel">
-    Click the **Add Channel** button in the top right
+  <Step title="Find the unmatched code">
+    Open **Settings → Channel Bindings**. **Unresolved values** counts the codes a feed sent that matched no channel.
   </Step>
-
-  <Step title="Enter Details">
-    Fill in the channel creation form:
-
-    | Field | Required | Description |
-    |-------|----------|-------------|
-    | **Channel Name** | Yes | A descriptive name (e.g., "Shopify US", "Amazon Store") |
-    | **Channel Type** | Yes | Currently only Shopify is available |
-    | **Currency** | Yes | Currently only USD is supported |
-    | **Active Channel** | No | Toggle to set initial active status (defaults to on) |
-  </Step>
-
-  <Step title="Create">
-    Click **Create Channel** to add the channel
+  <Step title="Bind the code to the channel">
+    Under **Bindings**, bind the store's **External code** (and **Source**) to the right channel. Several codes can point at the same channel. The feed's sales then land on that channel, and a bound channel can be renamed without breaking its feed.
   </Step>
 </Steps>
 
-## Channel Status
+Each SKU and channel pair can carry its own forecast, so channels with different demand patterns are planned separately. See [Demand forecasting](/demand-forecasting/dashboard).
 
-Channels have an active or inactive status controlled by the `is_active` flag:
+## What sales channels don't do
 
-| Status | Behavior |
-|--------|----------|
-| **Active** | Channel is visible in active lists, available for orders and forecasting |
-| **Inactive (Archived)** | Channel is hidden from active use, historical data is preserved |
+- There's no **Add Channel** button. Add a location with the **Sales** capability, or ask the in-app agent.
+- Tether doesn't create channels from a feed. A store code that matches no channel is listed under **Unresolved values** in **Settings → Channel Bindings** until you bind it.
 
-You can archive a channel from the channels table by clicking the delete icon and confirming the action. Archiving sets the channel to inactive but preserves all historical data.
+## Troubleshoot sales channels
 
-## Channel Detail Page
+| Symptom | Cause | Fix |
+|---|---|---|
+| No sales channels when you filter **Supply Chain → Locations** by **Sales** | No location has the **Sales** capability yet | Add one, or ask the in-app agent to |
+| A store's sales don't show on its channel | The store code matched no channel | Bind it in **Settings → Channel Bindings** |
+| A channel doesn't show in forecasts | It's inactive, has no sales orders, or a forecast filter excludes it | Check its status and orders, and clear filters |
 
-Click on a channel name in the table to open its detail page. The detail page shows:
+## Related to sales channels
 
-- **Channel header** with the channel name, type badge, currency badge, and active status
-- **Summary cards** showing total orders, manual orders, and integration orders
-- **Sales orders table** listing all orders for that channel with columns for order number, source (Manual or Integration), order date, warehouse, external ID, and creation date
-
-You can also create a manual sales order directly from the channel detail page by clicking **Create Manual Order**.
-
-## Channels and Forecasting
-
-Channels are essential for demand forecasting:
-
-### Forecast by Channel
-
-- Each SKU/channel combination can have its own forecast
-- Different channels may have different demand patterns
-- Promotions can be channel-specific
-
-### Channel Performance
-
-Track metrics per channel:
-
-- Sales volume
-- Forecast accuracy
-- Growth trends
-
-## Access Control
-
-Channel pages require the **Sales Rep** role or higher:
-
-| Role | Access |
-|------|--------|
-| **Admin** | All channels and settings |
-| **Sales Rep** | Channel dashboard, detail pages, and hierarchy |
-
-See [User Access](/administration/user-access) for configuration.
-
-## Best Practices
-
-<AccordionGroup>
-  <Accordion title="Consistent Naming">
-    Use clear, consistent channel names:
-    - Include region: "Shopify US", "Shopify EU"
-    - Include purpose: "Wholesale B2B", "DTC Website"
-  </Accordion>
-
-  <Accordion title="Match Business Structure">
-    Create channels that match how you manage the business:
-    - Separate channels for separate P&Ls
-    - Group similar channels if managed together
-  </Accordion>
-
-  <Accordion title="Use Hierarchy Fields">
-    Organize channels with hierarchy fields for better reporting:
-    - Label fields by business dimension (e.g., "Region", "Business Model")
-    - Assign values consistently across channels
-  </Accordion>
-
-  <Accordion title="Plan for Growth">
-    Design for scalability:
-    - Room for new channels
-    - Consistent naming structure
-  </Accordion>
-</AccordionGroup>
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="Managing Channels" icon="gear" href="/channels/managing">
-    Configure channel settings
-  </Card>
-  <Card title="Channel Hierarchy" icon="sitemap" href="/channels/hierarchy">
-    Organize channels with hierarchy fields
-  </Card>
-  <Card title="Demand Forecasting" icon="chart-line" href="/demand-forecasting/dashboard">
-    Forecast by channel
-  </Card>
-  <Card title="Integration Setup" icon="plug" href="/integrations/setup">
-    Connect channels to external platforms
-  </Card>
-</CardGroup>
+- [Managing channels](/channels/managing): manual orders and archiving
+- [Channel hierarchy](/channels/hierarchy)
+- [Locations](/supply-chain/locations)
+- [Integrations](/integrations/setup)
