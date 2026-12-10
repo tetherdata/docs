@@ -1,286 +1,96 @@
 ---
-title: User Roles & Permissions
-description: Understanding access levels and permissions in Tether
+title: User roles & permissions
+description: "The roles in Tether (Admin, Sales Rep, Receiving, Tether Admin), who each is for, the permissions that show a page or tab, and how to limit a sales rep to certain channels."
+keywords: ["roles", "permissions", "access", "can't see a page", "receiving role", "sales rep", "admin", "approvals tab missing", "settings missing", "restrict sales rep", "channel access", "who can see what"]
+nav_path: "Settings → Access → Members"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# User Roles & Permissions
+# User roles & permissions
 
-Tether uses role-based access control (RBAC) to ensure users have appropriate access to features and data. This guide explains the different roles and their capabilities.
+Each person in your organization has one or more roles. A role is a bundle of permissions, and permissions decide which sidebar pages, tabs and buttons you see. Roles are shown in **Settings → Access → Members**. When you lack a permission, Tether hides the control instead of showing a button that would fail.
 
-## Available Roles
+## What you can do with Tether roles and permissions
 
-Tether has three user roles:
+- [Check which role someone has](#check-which-role-someone-has)
+- [Change someone's role in Members](#change-someones-role-in-members)
+- [Limit a sales rep to certain channels](#limit-a-sales-rep-to-certain-channels)
 
-<CardGroup cols={3}>
-  <Card title="Admin" icon="user-shield">
-    Full access to all features, settings, and data management capabilities.
-  </Card>
-  <Card title="Sales Rep" icon="user">
-    Focused access to sales-related features with read-only access to most areas.
-  </Card>
-  <Card title="Tether Admin" icon="shield">
-    System-level access with all Admin capabilities plus internal configuration tools. Typically reserved for Tether support staff.
-  </Card>
-</CardGroup>
+## Check which role someone has
 
-## Permission Matrix
+**Settings → Access → Members → Members**, in the **Role** column.
 
-### Feature Access by Role
+| Role | Who it's for |
+|------|--------------|
+| **Admin** | Planners, operations and inventory managers: whoever runs Tether for your team |
+| **Sales Rep** | Sales and account teams. Can be limited to certain channels with [channel access rules](#limit-a-sales-rep-to-certain-channels). |
+| **Receiving** | Warehouse staff who check in deliveries. To post a receipt on **Transactions → Receiving**, a person needs `orders:receive`. |
+| **Tether Admin** | Tether's own support staff. You can't invite someone as Tether Admin. |
 
-| Feature | Admin | Sales Rep | Tether Admin |
-|---------|:-----:|:---------:|:------------:|
-| **Product Catalog** | | | |
-| View SKUs | ✓ | ✓ | ✓ |
-| Create/Edit SKUs | ✓ | - | ✓ |
-| Manage Collections | ✓ | - | ✓ |
-| Configure Dimensions | ✓ | - | ✓ |
-| **Inventory** | | | |
-| View Inventory Dashboard | ✓ | - | ✓ |
-| View Inventory Alerts | ✓ | - | ✓ |
-| View Inventory History | ✓ | - | ✓ |
-| Create/Edit Warehouses | ✓ | - | ✓ |
-| Manage Suppliers | ✓ | - | ✓ |
-| **Demand Forecasting** | | | |
-| View Forecasts | ✓ | ✓ | ✓ |
-| Edit Forecasts | ✓ | Limited | ✓ |
-| View Sales History | ✓ | ✓ | ✓ |
-| Forecast Administration | ✓ | - | ✓ |
-| Manage Promotions | ✓ | - | ✓ |
-| **Transactions** | | | |
-| View Transactions | ✓ | - | ✓ |
-| Create/Edit Transactions | ✓ | - | ✓ |
-| **Channels** | | | |
-| View Channels | ✓ | ✓ | ✓ |
-| Create/Edit Channels | ✓ | - | ✓ |
-| **Integrations** | | | |
-| View Integrations | ✓ | - | ✓ |
-| Configure Integrations | ✓ | - | ✓ |
-| **Supply Planning** | | | |
-| View Planning Pages | ✓ | - | ✓ |
-| Run Plans & Manage Recommendations | ✓ | - | ✓ |
-| **Analytics** | | | |
-| View Metrics | ✓ | ✓ | ✓ |
-| **Administration** | | | |
-| Manage Users | ✓ | - | ✓ |
-| Configure Settings | ✓ | - | ✓ |
-| Mapper Configuration | - | - | ✓ |
-| Data Management | - | - | ✓ |
+You can invite people as **Admin**, **Sales Rep** or **Receiving**, and a person can hold more than one role. These docs name the permission a screen needs, such as `orders:receive`. Ask Tether which role includes it.
 
-## Admin Role
+## Change someone's role in Members
 
-Admins have complete access to Tether's functionality.
+**Settings → Access → Members → Members → the person's Role cell.** Needs `members:update_roles`.
 
-### Admin Capabilities
+Click the role to open **Edit roles**, tick or untick roles under **Assignable roles**, and click **Save**. Changing your own roles asks you to confirm first, and Tether won't let you remove the last Admin. See [Members and invitations](/administration/user-access) for inviting and removing people.
 
-<AccordionGroup>
-  <Accordion title="Product Management">
-    - Create, edit, and archive SKUs
-    - Manage collections and their settings
-    - Configure dimensions and values
-    - Set up product hierarchies
-    - Use the SKU generator for bulk creation
-  </Accordion>
+## Limit a sales rep to certain channels
 
-  <Accordion title="Inventory Control">
-    - View and manage inventory across all warehouses
-    - Monitor and respond to inventory alerts
-    - Review and accept supply planning recommendations
-    - Create and configure warehouses
-    - Add and manage suppliers
-    - Configure lead times and fulfillment rules
-  </Accordion>
-
-  <Accordion title="Demand Planning">
-    - View and edit demand forecasts
-    - Configure forecast models
-    - Upload bulk forecast data
-    - Manage forecast versions
-    - Create and manage promotions
-    - Access the edit log for audit trails
-  </Accordion>
-
-  <Accordion title="Transaction Management">
-    - Create purchase orders, production orders, and transfers
-    - Submit and track transactions
-    - Manage transaction workflows
-    - View transaction analytics
-  </Accordion>
-
-  <Accordion title="System Administration">
-    - Add and remove users
-    - Assign roles to users
-    - Configure channel access rules
-    - Customize terminology
-    - Set up and manage integrations
-    - Configure inventory forecast settings
-  </Accordion>
-</AccordionGroup>
-
-### When to Use Admin Role
-
-Assign Admin access to:
-
-- Operations managers
-- Supply chain planners
-- Inventory managers
-- System administrators
-- Team leads who need full data access
-
-## Sales Rep Role
-
-Sales Reps have focused access to sales-related features.
-
-### Sales Rep Capabilities
-
-<AccordionGroup>
-  <Accordion title="Product Viewing">
-    - View SKUs and product information
-    - Browse collections
-    - Search the product catalog
-
-    **Cannot**: Create, edit, or archive products
-  </Accordion>
-
-  <Accordion title="Sales Data Access">
-    - View sales history
-    - Access demand forecasts (view and limited editing)
-    - See channel information
-    - View relevant metrics
-
-    **Cannot**: Configure forecasts, manage promotions, or access admin settings
-  </Accordion>
-
-  <Accordion title="Channel Access">
-    Sales Reps may have access restricted to specific channels based on access rules configured by an Admin.
-  </Accordion>
-</AccordionGroup>
-
-### When to Use Sales Rep Role
-
-Assign Sales Rep access to:
-
-- Sales team members
-- Account managers
-- Business development representatives
-- External partners who need limited access
-
-## Channel Access Rules
-
-Beyond roles, Admins can configure granular channel access to control which data users can see.
-
-### How Channel Access Works
-
-1. **Admin creates access rules** in Settings (via user menu) → User Access
-2. **Rules define** which channels and/or collections a user can access
-3. **Sales Reps** see only data for their assigned channels
-4. **Admins** always have access to all channels
-
-### Example Access Configuration
-
-| User | Role | Channel Access |
-|------|------|----------------|
-| Sarah | Admin | All channels |
-| Mike | Sales Rep | Shopify US, Shopify CA |
-| Lisa | Sales Rep | Amazon US |
-| Tom | Sales Rep | Wholesale |
-
-### Configuring Channel Access
+**Settings → Access → Channel Access → click the person → Access Rules → Add Rule.**
 
 <Steps>
-  <Step title="Navigate to Settings">
-    Click your **profile avatar** in the top-right corner, select **Settings**, then click the **User Access** card
+  <Step title="Check channel access is on">
+    Open **Settings → Access → Channel Access**. If it says "All users can see all channels (no restrictions)", channel access isn't turned on for your organization. Ask Tether to turn it on.
   </Step>
-  <Step title="Select User">
-    Find the user in the list and click to edit
+  <Step title="Open the person">
+    Click the person in the list. Their **User Access** page shows their role and email.
   </Step>
-  <Step title="Configure Access Rules">
-    - Select which channels the user can access
-    - Optionally restrict to specific collections
-    - Preview effective permissions
-  </Step>
-  <Step title="Save Changes">
-    Click **Save** to apply the access rules
+  <Step title="Add a rule">
+    Under **Access Rules**, click **Add Rule**. For **Criteria Type**, pick **Specific Channels** (choose channels one by one) or **Hierarchy Level** (grant every channel under a level of your channel hierarchy, such as a region). Click **Create Rule**.
   </Step>
 </Steps>
 
-## Navigation Differences
+The person now sees only the channels their rules grant.
 
-### Admin Sidebar
+<Warning>
+  Once channel access is on, sales reps see only the channels they've been granted. A sales rep with no rules sees no channels.
+</Warning>
 
-Admins with all features enabled see the full navigation menu:
+## Roles and permissions reference: inventory tabs
 
-```
-├── Agent (Chat Sessions, Memory)
-├── Demand (Dashboard, Comparison, Edit Log, Admin)
-├── Marketing & Promotions (Drivers, Promotions)
-├── Inventory (Dashboard, Warehouses, Suppliers, Lots)
-├── Transactions
-├── Supply Chain (Locations, Policies, Connected Planning, Transfer, Production,
-│                 Purchase, MRP, Execution plan, Data issues)
-├── Principal Catalog (Attribute, SKU, SKU Group, BOM)
-└── Sales (Sales Channels, Sales History)
-```
+**Inventory → Dashboard.** The inventory page's tabs depend on your permissions:
 
-<Info>
-  **Settings** is accessed from the user menu (profile avatar) in the top-right corner, not the sidebar. Only Admins see the Settings option in their user menu. Sidebar groups appear only when the corresponding feature is enabled for your organization, and several labels can be renamed in **Settings** → **Terminology**.
-</Info>
+| Tab | Shown when you can… |
+|-----|---------------------|
+| **Inventory**, **History** | read inventory (`inventory:read`) |
+| **Counts** | count stock (`inventory:adjust`, `inventory:approve` or `inventory:write`), and your organization uses the movement ledger |
+| **Approvals** | approve inventory adjustments (`inventory:approve`). Approvers' own changes apply immediately. |
+| **My requests** | propose inventory adjustments that wait for an approver (`inventory:adjust`) |
 
-### Sales Rep Sidebar
+Some organizations give warehouse counters a stock-counting view. With it, the inventory table shows only what's needed to count, and **Upload Inventory** is hidden, so counts go through review instead of overwriting on-hand directly. Ask Tether if you want it for a role.
 
-Sales Reps see a simplified menu limited to sales-related pages, such as the Demand dashboard, forecast comparison, sales history, and catalog viewing.
+## What Tether roles and permissions don't do
 
-<Info>
-  The navigation automatically adjusts based on the user's role and permissions. You'll only see menu items you have access to.
-</Info>
+- You can't change which permissions a role holds. Tether manages that; ask Tether if a role needs a permission it doesn't have.
+- You can't create your own roles.
+- You can't invite someone as **Tether Admin**.
 
-## Best Practices
+## Troubleshoot Tether roles and permissions
 
-### Role Assignment
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| **Transactions** opens on **Receiving** only, with no order list, **Import orders** or **New order** | You can receive orders (`orders:receive`) but can't create or edit them (`transactions:write`) | Ask an Admin to check your role if you need the order list. |
+| No **Receiving** tab on **Transactions** | Your organization doesn't record stock movements in Tether's movement ledger, or has hidden the tab | Ask Tether. |
+| No **Approvals** tab on **Inventory → Dashboard** | You lack `inventory:approve` | Ask Tether which role includes it. |
+| No **Settings** link in the sidebar | Your role can open no settings page besides **Profile** and **Theme** | You can still change Profile and Theme from the **Tether** workspace menu. Ask an Admin if you need a Settings page. |
+| A sidebar page is missing | Your role, your organization's features, or its sidebar setup hides it | See [Find out why a page is missing](/navigation#find-out-why-a-page-is-missing-from-your-tether-sidebar). |
+| A sales rep sees no channels | Channel access is on and they have no rules | Add a rule in **Settings → Access → Channel Access**. |
 
-<CardGroup cols={2}>
-  <Card title="Principle of Least Privilege" icon="shield-check">
-    Assign the minimum role needed for each user's job function. Start with Sales Rep and upgrade to Admin only if needed.
-  </Card>
-  <Card title="Regular Review" icon="clock">
-    Periodically review user roles and access to ensure they're still appropriate as team members change positions.
-  </Card>
-</CardGroup>
+## Related to Tether roles and permissions
 
-### Access Control Tips
-
-1. **Document your access rules** - Keep a record of who has access to what and why
-2. **Use channel access** - Even for Admins, consider using channel access to prevent accidental changes to unrelated data
-3. **Onboard carefully** - When adding new users, start with restricted access and expand as needed
-
-## Checking Your Access
-
-To see your current role and permissions:
-
-1. Click your **user avatar** in the top-right corner
-2. Your role badge is displayed next to your name
-3. The navigation menu shows only features you can access
-
-## Need More Access?
-
-If you need access to features you can't see:
-
-1. Contact your Tether administrator
-2. Explain what you need access to and why
-3. They can adjust your role or channel access as appropriate
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="User Access Management" icon="users-gear" href="/administration/user-access">
-    Learn how to manage users and configure access (Admin only)
-  </Card>
-  <Card title="Quick Start Guide" icon="rocket" href="/quickstart">
-    Get started with Tether's core features
-  </Card>
-  <Card title="Navigation guide" icon="compass" href="/navigation">
-    See which sections your role can reach
-  </Card>
-  <Card title="Inventory adjustments" icon="clipboard-check" href="/inventory/adjustments">
-    See how adjust and approve permissions differ
-  </Card>
-</CardGroup>
+- [Members and invitations](/administration/user-access): invite, change roles, remove people.
+- [Navigation & interface](/navigation): which sections each role sees.
+- [Settings reference](/administration/settings-reference): the permission each Settings entry needs.
+- [Inventory adjustments](/inventory/adjustments): how approvals work.

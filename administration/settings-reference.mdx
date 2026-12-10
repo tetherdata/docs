@@ -1,0 +1,186 @@
+---
+title: Settings reference
+description: "What each entry in Tether's Settings menu does and which permission it needs: default columns, units, PO PDF templates, arrival dates from lead times, integrations, plugins, access and administration."
+keywords: ["settings", "where is settings", "default columns", "pallet unit", "case unit", "units per case", "PO PDF", "purchase order template", "letterhead", "arrival dates", "lead times", "plugin fuel", "stock owners", "permissions"]
+nav_path: "Settings"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Settings reference
+
+Settings opens from the **Settings** link at the bottom of the sidebar, or from the **Tether** workspace menu. Each entry has its own permission, so you see only the ones your role can open. Your organization may show some entries under another name.
+
+In the tables on this page, *Staff* marks entries for Tether's team, and *if turned on* marks entries that appear only for organizations that have that feature. Codes such as `members:read` are the permission an entry needs. If you can't see an entry you need, ask Tether which role includes it.
+
+## What you can do in Tether Settings
+
+- [Set default table columns for everyone](#set-default-table-columns-for-everyone)
+- [Add a pallet or case unit](#add-a-pallet-or-case-unit)
+- [Set a SKU's units per case](#set-a-skus-units-per-case)
+- [Change what's on your purchase order PDF](#change-whats-on-your-purchase-order-pdf)
+- [Fill arrival dates on new orders from lead times](#fill-arrival-dates-on-new-orders-from-lead-times)
+- [Check your setup in Setup & Health](/administration/setup-health)
+
+## Set default table columns for everyone
+
+**Settings → General → Default Columns.** Saving needs `organization:write` or `admin:access`.
+
+<Steps>
+  <Step title="Pick the table">
+    Choose the **Table**, for example orders, purchases, sales orders or shipment lines.
+  </Step>
+  <Step title="Choose and order the columns">
+    Tick each column to show by default, and use the arrows to set the order.
+  </Step>
+  <Step title="Save">
+    Click **Save organization default**. Everyone starts with these columns. People who already saved their own column view keep it. **Remove default** puts everyone back on Tether's standard columns.
+  </Step>
+</Steps>
+
+## Add a pallet or case unit
+
+**Settings → Catalog → Units → Add unit.**
+
+**Units** is your organization's catalog of containers, such as truck, pallet, case and carton. The **Unit catalog** lists each unit with what it's **Counted as**, its **Capacity** (how many of another unit fit inside, for example 26 pallets per truck), **Weight (kg)** and where it's **Used by**. Click **Add unit** to add one. **Default shipment units** sets which units shipments are counted in by default.
+
+## Set a SKU's units per case
+
+**Products → SKUs → a SKU → Units → Add conversion.** Units per case belongs to each SKU, not to Settings.
+
+On the SKU's **Units** tab, click **Add conversion**, pick the **Unit** (for example a case from your unit catalog), and enter the **Ratio**: the number of base units in one of that unit. A case of 12 has a ratio of 12. You can also enter the case's volume (CBM) and weight (kg), which shipments use to count cartons, volume and weight.
+
+## Change what's on your purchase order PDF
+
+**Settings → General → Documents → Templates.**
+
+1. Set **Document type** to purchase orders and pick the **Template** (the default is marked "(default)"), or click **New template** or **Duplicate**.
+2. **Branding** sets your letterhead: legal name, logo (PNG), address, contact details, accent color and font.
+3. **Line-item columns**: tick **Print** for each column to show, and set its heading and order. **Header fields**: tick **Print** for each field, or **Add custom field**. **Sections**: totals, charges, line memos, signature lines and footer text. To print the order's gross weight, turn on **Show weight total** and pick the **Weight unit**.
+4. If the template prints sizes across the page (a size grid), you can also turn on **Start size grid on the first page**, and the **Sizes per collection** switch to give each collection its own size header.
+5. Check the **Live preview** and click **Save**. **Make default** makes the template the one orders use.
+
+To make one kind of order always print with a particular template, set **Prints as** on it in **Settings → Catalog → Transaction types**.
+
+## Fill arrival dates on new orders from lead times
+
+**Settings → Administration → Supply planning → Plan approval → Arrival dates on new orders.** Needs `planning:configure`.
+
+Turn on **Fill arrival dates from lead times**. Each line of a new purchase order you type then arrives on the order date plus the supplier's lead time. A date you type yourself is never changed, and existing orders keep their dates. It's off until you turn it on.
+
+## Settings reference: General
+
+**Settings → General.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **Profile** | Your account, your organization, and sign out | Everyone |
+| **Theme** | **Color Theme** and **Dark Mode** | Everyone |
+| **Terminology** | Rename Tether's words (SKU Group, Location, Policy and more) across the app, with a preview. See [Terminology](/administration/terminology). | `settings:terminology:access` |
+| **Documents** | Document templates for order PDFs and CSVs: letterhead, columns, header fields, sections. See [Change what's on your purchase order PDF](#change-whats-on-your-purchase-order-pdf). | `settings:documents:access` |
+| **Default Columns** | Your organization's default table columns. See [Set default table columns for everyone](#set-default-table-columns-for-everyone). | `settings:default-columns:access` |
+
+## Settings reference: Catalog
+
+**Settings → Catalog.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **SKU Group Hierarchy** | Up to five levels that classify SKU groups, named for your organization's word for SKU groups | `settings:product-hierarchy:access` |
+| **Channel Hierarchy** | Hierarchy fields for channels (such as region), used for reporting and [channel access rules](/roles-permissions#limit-a-sales-rep-to-certain-channels) | `settings:channel-hierarchy:access` |
+| **Channel Bindings** | Maps the channel codes your systems send to your channels, and lists **Unresolved values** that matched nothing | `settings:channel-bindings:access` |
+| **Units** | Unit catalog: trucks, pallets, cases. See [Add a pallet or case unit](#add-a-pallet-or-case-unit). | `settings:pack-units:access` |
+| **Transaction types** | Your order types: name, what kind of order each is, default origin and destination, Incoterms, usual shipping mode, which template it **Prints as**, and whether it ships in full | `orders:edit`; *if turned on* |
+| **Shipments** | Whether orders follow their shipment's status, and whether search matches by SKU only | `orders:edit`; *if turned on* (only if your organization uses shipments) |
+| **Sales orders** | **Build by** (days before the requested delivery), **Automatic lots**, and whether **Printing reserves lots** | `orders:edit` |
+| **Production** | How production runs are recorded: staging and leftovers, how inputs start, loss reasons, lot codes | `organization:write` |
+| **Lot Tracking** | Which SKUs capture lot codes, shelf-life defaults, which lots transfers take first, and **Fill lots when a transfer is placed without them**. See [Lot tracking](/administration/lot-tracking). | `inventory:lots:write`; *if turned on* |
+
+## Settings reference: Forecasting
+
+**Settings → Forecasting.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **Forecast Admin** | Forecast models, versions, uploads and model assignments | `settings:forecast-admin:access` |
+| **Period Management** | Custom fiscal periods (4-4-5 and others) from an uploaded CSV. See [Period management](/administration/periods). | `settings:period-management:access` |
+| **Forecast Edit Log** | Who must comment when editing a forecast, which channels log edits, staleness thresholds | `settings:edit-log:access` |
+| **Order Grouping** | **Group imported orders by reference** into one case file. This isn't purchase order grouping, which is set on a supplier's location page. | `orders:edit`; only has an effect on organizations using the movement ledger |
+| **Automatic Re-planning** | Re-plan automatically when data or policies change | *Staff* |
+
+## Settings reference: Integrations
+
+**Settings → Integrations.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **Data Ingestion** | Your connected systems and their sync runs; **New Integration** adds one. See [Integration setup](/integrations/setup). | `settings:ingestion:access` |
+| **Unknown codes** | Codes your connections sent that match nothing in Tether. Link, create or dismiss each one to release the records it holds up. See [Unknown codes](/integrations/unknown-codes). | `entity_gaps:read` |
+| **Stock Owners** | Which connection owns each stock field at each location, and how Tether keeps a field no connection owns. Tabs: one per location type, **Unclaimed** and **Defaults**. | `integrations:read`; changing it needs `integrations:write` |
+| **BigQuery** | **Push Forecasts** to your BigQuery | `settings:bigquery:access`, and only when BigQuery is set up for you |
+| **API Keys** | **Create key** and revoke API keys | `api_keys:manage` |
+| **MCP** | Connect an AI assistant (Claude, Grok) to Tether | `api_keys:manage` |
+
+## Settings reference: Agent
+
+**Settings → Agent.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **Agent Settings** | The agent's name and whether it may save memories | `settings:agent:access` |
+| **Agent Files** | Reference files every agent chat can read; **Upload File** | `settings:agent-files:access` |
+
+## Settings reference: Plugins
+
+**Settings → Plugins.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **Plugin fuel** | What your organization's plugins used in fuel this month, per plugin and per run, with a CSV export. See [Plugin fuel](/custom-views/plugin-fuel). | Plugin admins (`custom_views:admin`) |
+
+## Settings reference: Access
+
+**Settings → Access.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **Channel Access** | Limit sales reps to the channels they're granted. See [Limit a sales rep to certain channels](/roles-permissions#limit-a-sales-rep-to-certain-channels). | `settings:channel-access:access`; rules apply only if turned on |
+| **Members** | Invite people, change roles, remove people. See [Members and invitations](/administration/user-access). | `members:read` |
+
+## Settings reference: Administration
+
+**Settings → Administration.**
+
+| Entry | What it does | Who sees it |
+|-------|--------------|-------------|
+| **Setup & Health** | Onboarding progress and configuration problems, with **Download CSV** per issue. See [Setup & Health](/administration/setup-health). | `setup_health:read` |
+| **Principal Setup & Health** | Catalog, network and policy problems that stop planning from using your data. See [Setup & Health](/administration/setup-health). | `settings:principal-setup-health:access` |
+| **ERP SKU ID Sync** | Copies your ERP's SKU ids onto Products SKUs | `settings:sku-external-id-sync:access`; running it also needs `catalog:write` |
+| **Mapper Config** | Which data mappers your integrations use | *Staff* |
+| **Data Management** | Bulk deletes (sales orders, model outputs) | *Staff* |
+| **Supply planning** | Tabs: **Plan approval** (what approving a planned order does, how long rejected recommendations stay hidden, and arrival dates on new orders), **Current plan** (which plan every page reads), **Solve history**, **Engine runs**, **Recommendation comparison**, **Never list** (recommendations rejected for good, and where to lift them), **Data issues**, **Engine tuning** (*staff*) | Plan approval and Current plan need `planning:configure`; the other tabs need `planning:access` (all but Solve history and Engine tuning also need `network:access`) |
+| **Reconciliation** | Stock exceptions from the movement ledger | `inventory:read`; *if turned on* |
+| **Navigation** | Which sections and pages your organization's sidebar and Settings menu show, in what order and under what names. See [Rename, hide or reorder Tether sidebar pages](/navigation#rename-hide-or-reorder-tether-sidebar-pages-for-your-organization). | *Staff* |
+| **Feature Flags** | Turn features on or off for an organization | *Staff* |
+| **Inventory Sources** | Which system owns each stock quantity | *Staff* |
+| **Organizations** | All organizations | *Staff* |
+
+## What Tether Settings doesn't do
+
+- Tether doesn't plan around a supplier's working days or holidays. To allow for a supplier's shutdown, adjust its lead time on **Supply Chain → Locations → the supplier**.
+- Settings doesn't change passwords or sign-in. Your login provider handles those.
+- You can't grant a permission to a role yourself. Tether manages which permissions each role holds.
+
+## Troubleshoot Tether Settings
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| No **Settings** link in the sidebar | Your role can open no settings page besides Profile and Theme | Ask an Admin to check your role in [Members](/administration/user-access). |
+| A Settings entry from this page is missing | Your role lacks its permission, or the feature isn't turned on for your organization | Ask Tether which role includes the permission in the tables on this page. |
+
+## Related to Tether Settings
+
+- [Navigation & interface](/navigation): the full Settings menu by group.
+- [User roles & permissions](/roles-permissions): which role sees which entry.
+- [Setup & Health](/administration/setup-health): check your setup for problems.
+- [Terminology](/administration/terminology): rename Tether's words.

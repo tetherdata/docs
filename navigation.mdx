@@ -1,243 +1,142 @@
 ---
 title: Navigation & interface
-description: Learn how to navigate the Tether interface effectively
+description: "Map of Tether's sidebar and Settings menu: where each page is, why a page is missing from your sidebar, and how Tether can rename, hide or move pages for your organization."
+keywords: ["where is settings", "sidebar", "menu", "can't find a page", "missing page", "rename sidebar", "hide a page", "reorder sidebar", "command center", "execution plan", "principal catalog", "where did data issues go", "navigation"]
+nav_path: "Sidebar; Settings"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Navigation & interface
 
-Tether's interface is designed for efficiency, with intuitive navigation and powerful data management capabilities. This guide helps you understand the layout and key interface patterns.
+Everything in Tether is reached from the left sidebar; there is no top navigation bar. Which sections and pages you see depends on your role, the features turned on for your organization, and how Tether has set up your organization's sidebar. Your organization may show some pages under another name.
 
-## Main layout
+## What you can do in the Tether sidebar
 
-The Tether interface consists of these primary areas:
+- [Use the top of the Tether sidebar](#use-the-top-of-the-tether-sidebar)
+- [Open Tether Settings](#open-tether-settings)
+- [Find a page in the Tether sidebar](#find-a-page-in-the-tether-sidebar)
+- [Find out why a page is missing from your Tether sidebar](#find-out-why-a-page-is-missing-from-your-tether-sidebar)
+- [Rename, hide or reorder Tether sidebar pages for your organization](#rename-hide-or-reorder-tether-sidebar-pages-for-your-organization)
+- [Find a Tether Settings entry](#find-a-tether-settings-entry)
 
-- **Top navigation bar** - Logo, search, and user menu
-- **Sidebar navigation** - Main feature navigation (collapsible)
-- **Main content area** - Where you'll do most of your work
+## Use the top of the Tether sidebar
 
-## Sidebar navigation
+**Sidebar → Tether (workspace menu).** The top of the sidebar holds:
 
-The sidebar is your primary navigation tool. It can be expanded or collapsed to maximize screen space.
+- **Tether** (workspace menu): click it to see your name and role, switch **Sidebar** between **Full**, **Compact** and **Hidden**, switch **Mode** between **Light** and **Dark**, and open **Profile**, **Theme**, **Settings** or log out.
+- **New chat**: starts a new conversation with the agent.
+- **Search** (`⌘ + K`, or `Ctrl + K` on Windows): opens the [command palette](/tips/command-palette).
 
-The sidebar is organized into groups. Which groups you see depends on your role, your permissions, and which features are enabled for your organization — so your sidebar may show a subset of the groups below.
+**Inbox** is the first link under these, or the one after **Overview** if your organization has an Overview. See [Inbox](/inbox/overview).
 
-| Group | Pages |
-|-------|-------|
-| **Command Center** | A configurable landing dashboard (shown only for organizations with a Command Center preset) |
-| **Agent** | Chat Sessions, Memory |
-| **Demand** | Dashboard, Comparison, Edit Log, Admin |
-| **Marketing & Promotions** | Drivers, Promotions |
-| **Inventory** | Dashboard, Warehouses, Suppliers, Lots |
-| **Transactions** | Transactions |
-| **Supply Chain** | Locations, Policies, Connected Planning, Transfer, Production, Purchase, MRP, Execution plan, Data issues |
-| **Principal Catalog** | Attribute, SKU, SKU Group, BOM |
-| **Catalog** | Collections, SKUs (legacy organizations only) |
-| **Sales** | Sales Channels, Sales History |
+## Open Tether Settings
+
+**Sidebar → Settings**, or **Tether (workspace menu) → Settings.**
+
+The **Settings** link appears when your role can open at least one settings page besides **Profile** and **Theme**. Each settings page has its own permission. If the workspace menu shows only **Profile** and **Theme**, your role has no settings pages. See [Settings reference](/administration/settings-reference) for what each entry does.
+
+## Find a page in the Tether sidebar
+
+**Sidebar.** This table lists every section and page. You see only the ones your role and organization have.
+
+| Section | Pages | Who sees it |
+|---------|-------|-------------|
+| **Overview** | Overview | Only when Tether has set up an Overview for your organization. See [Overview page](/analytics/overview). |
+| **Inbox** | Inbox, with a count of items that need you | Everyone. It can't be hidden. See [Inbox](/inbox/overview). |
+| **Agent** | Chat Sessions, Standing reports | Anyone who can use the agent. |
+| **Demand** | Dashboard, Classic Dashboard, Comparison, Edit Log, Admin | If your organization plans demand in the demand plan, **Dashboard** opens the demand plan and the older forecast grid stays under **Classic Dashboard**. Otherwise **Dashboard** opens the forecast grid and there is no Classic Dashboard. Admin appears only for forecast admins. |
+| **Marketing & Promotions** | Drivers, Promotions | Only if your organization has Marketing & Promotions turned on. |
+| **Inventory** | Dashboard, Lots, Custom views, plus any custom views placed here. | Lots appears only if your organization has lot tracking turned on. Custom views appears for anyone allowed to read them. |
+| **Transactions** | Transactions, Review lists, Shipments | Review lists and Shipments appear only if your organization has them turned on. |
+| **Supply Chain** | Locations, Policies, Connected Planning, Series Explorer, Transfer, Production, Purchase, MRP, Supply Plan | Organizations on the supply network. Planning pages need planning access. Series Explorer appears only if your organization has it turned on. |
+| **Products** | SKUs, SKU Groups, BOMs, Attributes | People with catalog access (`catalog:access`). Formerly called "Principal Catalog". |
+| **Sales** | Sales Channels, Orders, Sales History | Sales Channels disappears once your organization's channels move to Locations. Orders needs sales-order access (`sales_orders:read`). |
 
 <Note>
-  Several sidebar labels (such as Locations, Policies, Attribute, SKU, SKU Group, and BOM) can be renamed per organization in **Settings** → **Terminology**, so your labels may differ from the defaults shown here.
+  Labels such as Locations, Policies, SKUs, SKU Groups, BOMs and Attributes follow your organization's words in **Settings → General → Terminology**, and Tether can rename any page for your organization, so your sidebar may use different names.
 </Note>
 
-<Info>
-  **Settings** is accessed from the user menu (profile avatar) in the top-right corner, not from the sidebar. Only Admins can see the Settings option.
-</Info>
+## Renamed pages in the Tether sidebar
 
-### Collapsing the sidebar
+**Sidebar.** These pages have new names. Searching for the old name in the command palette still finds them.
 
-Click the collapse button at the bottom of the sidebar to minimize it. This gives you more screen space for data-heavy views like the SKU dashboard or forecast tables.
+- **Command Center** is now **Overview**.
+- **Principal Catalog** (Attribute, SKU, SKU Group, BOM) is now **Products** (SKUs, SKU Groups, BOMs, Attributes).
+- **Execution plan** is now **Supply Plan**.
+- **Memory** is no longer in the Agent section. The Agent section has **Standing reports** instead.
+- **Data issues** moved from Supply Chain to **Settings → Administration → Supply planning → Data issues**.
+- **Sales Orders** is now **Sales → Orders**.
 
-## Settings navigation
+## Find out why a page is missing from your Tether sidebar
 
-Settings pages open in their own layout with a dedicated sidebar, organized into these groups:
+**Sidebar.** A page is missing for one of three reasons:
 
-| Group | Pages |
-|-------|-------|
-| **General** | Profile, Theme, Terminology, Documents |
-| **Catalog** | Collection Hierarchy, SKU Group Hierarchy, Channel Hierarchy, Working-days Calendars, Lot Tracking |
-| **Forecasting** | Forecast Admin, Inventory & Forecast, Period Management, Forecast Edit Log, Automatic Re-planning |
-| **Integrations** | Data Ingestion, BigQuery, API Keys, MCP |
-| **Agent** | Agent Templates, Agent Files |
+1. **It isn't turned on for your organization.** Shipments, Review lists, Series Explorer, Lots and Marketing & Promotions show only to organizations that have them. Ask Tether to turn one on.
+2. **Your role can't open it.** For example, **Demand → Admin** needs `settings:forecast-admin:access`, and **Sales → Orders** needs `sales_orders:read`. Ask Tether which role includes a permission. An Admin can change your role in [Members](/administration/user-access).
+3. **Your organization's sidebar hides, moves or renames it.** Tether sets this up for your organization in **Settings → Administration → Navigation**. **Inbox** is the exception: it always shows.
+
+Warehouses and suppliers are on **Supply Chain → Locations**.
+
+## Rename, hide or reorder Tether sidebar pages for your organization
+
+**Settings → Administration → Navigation** (Tether staff only). Ask Tether to make the change.
+
+For your whole organization, Tether can:
+
+- show or hide any section, page or Settings entry;
+- move a page to another section, and change the order of sections and pages;
+- rename any page. The sidebar, the command palette and the browser tab show your organization's name. Text inside the app and these docs keep the app's name;
+- add sections of your own, for example one that holds your custom views;
+- have a [custom view](/custom-views/overview) stand in for one of the app's pages, at that page's own address.
+
+To change words such as "SKU Groups" everywhere in the app, use **Settings → General → Terminology**. See [Terminology](/administration/terminology).
+
+Each person can collapse a section by clicking its heading, or switch the whole sidebar to **Compact** or **Hidden** from the **Tether** workspace menu.
+
+## Find a Tether Settings entry
+
+**Settings.** Settings has its own sidebar, grouped like this. You see only the entries your role allows.
+
+| Group | Entries |
+|-------|---------|
+| **General** | Profile, Theme, Terminology, Documents, Default Columns |
+| **Catalog** | SKU Group Hierarchy, Channel Hierarchy, Channel Bindings, Units, Transaction types, Shipments, Sales orders, Production, Lot Tracking |
+| **Forecasting** | Forecast Admin, Period Management, Forecast Edit Log, Order Grouping, Automatic Re-planning |
+| **Integrations** | Data Ingestion, Unknown codes, Stock Owners, BigQuery, API Keys, MCP |
+| **Agent** | Agent Settings, Agent Files |
+| **Plugins** | Plugin fuel |
 | **Access** | Channel Access, Members |
-| **Administration** | Setup & Health, Principal Setup & Health, ERP SKU ID Sync, Mapper Config, Data Management, Feature Flags, Organizations |
+| **Administration** | Setup & Health, Principal Setup & Health, ERP SKU ID Sync, Mapper Config, Data Management, Supply planning, Reconciliation, Navigation, Feature Flags, Inventory Sources, Organizations |
 
-Like the main sidebar, settings pages are gated by role and permissions — most users see only a subset of these pages.
+What each entry does is in [Settings reference](/administration/settings-reference).
 
-## Top navigation bar
+## Tether pages: open a tab from a link
 
-The top bar provides:
+**Any page with tabs.** Many pages split into tabs, and the selected tab is kept in the page's address, so you can bookmark or share a link to it. For example, **Inventory → Dashboard** has **Inventory**, **History**, **Counts**, **Approvals** and **My requests**. Counts, Approvals and My requests show only when your role can count stock, approve adjustments or propose them.
 
-- **Logo/Home**: Click to return to the main dashboard
-- **Search**: Quick access to the command palette (also `Cmd+K` / `Ctrl+K`)
-- **User Menu**: Access settings (Admin only), view your role, and log out
+## Tether tables: Table Settings
 
-## Page layouts
+**Table Settings** (or the sliders icon) above most tables. It holds the table's options: which columns show, grouping, row density, **Show all filters**, **Hide 0s** and **Export CSV**, depending on the table. See [Exporting data](/tips/exports) and [Keyboard shortcuts](/tips/shortcuts).
 
-### Tab-based pages
+## What Tether navigation doesn't do
 
-Many pages use tabs to organize related content. For example, the Inventory page has:
+- You can't rename, hide or reorder sidebar pages just for yourself. Changes in **Settings → Administration → Navigation** apply to your whole organization, and only Tether staff can make them.
+- You can't hide **Inbox**.
+- Tether has no top navigation bar. Every page is in the left sidebar or the command palette.
 
-- **Inventory** - Current stock levels across warehouses
-- **History** - Inventory changes and adjustments over time
-- **Approvals** - Adjustment requests awaiting review
-- **My requests** - Adjustment requests you've submitted
+## Troubleshoot Tether navigation
 
-<Tip>
-  Tab selection is preserved in the URL, so you can bookmark or share links to specific tabs.
-</Tip>
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| A page from these docs isn't in your sidebar | It isn't turned on for your organization, your role can't open it, or your organization's sidebar hides it | Search for it with `⌘ + K`. If it isn't there either, ask Tether. |
+| A page has a different name from these docs | Your organization renamed it, or uses its own terms | Your sidebar's name points to the same page. Ask Tether if you're not sure which page it is. |
+| A page looks different from these docs | A custom view may stand in for that page in your organization | Ask Tether. See [Custom views](/custom-views/overview). |
+| The workspace menu shows only Profile and Theme | Your role has no settings pages | Ask an Admin to check your role in [Members](/administration/user-access). |
 
-### Detail pages
+## Related to Tether navigation
 
-When you click into a specific item (SKU, warehouse, transaction, etc.), you'll see a detail page with:
-
-- **Header**: Name, status, and quick actions
-- **Tabs**: Different aspects of the item
-- **Content Area**: Forms, tables, or visualizations
-
-## Data tables
-
-Tether uses powerful data tables throughout the application. Here's how to use them effectively:
-
-### Column features
-
-| Feature | How to Use |
-|---------|------------|
-| **Sort** | Click column header to sort ascending/descending |
-| **Resize** | Drag column borders to adjust width |
-| **Reorder** | Drag column headers to rearrange |
-| **Pin** | Right-click header to pin columns left or right |
-| **Hide** | Use column visibility controls to show/hide columns |
-
-### Inline editing
-
-Many tables support inline editing:
-
-1. Click on an editable cell (indicated by subtle highlighting on hover)
-2. Make your changes
-3. Press `Enter` to save or `Escape` to cancel
-4. Changes are saved automatically
-
-<Warning>
-  Some fields may require specific formats (dates, numbers, etc.). Invalid entries will show an error.
-</Warning>
-
-### Filtering
-
-Tables typically include a filter panel on the left side:
-
-- **Text Search**: Type to search across visible columns
-- **Multi-Select Filters**: Check/uncheck values to filter
-- **Tri-State Selection**: Some filters support Include/Exclude/Indifferent states
-- **Date Ranges**: Select start and end dates for time-based filtering
-
-### Row selection
-
-- **Single Select**: Click a row to select it
-- **Multi-Select**: Hold `Cmd` (Mac) or `Ctrl` (Windows) and click multiple rows
-- **Range Select**: Click first row, hold `Shift`, click last row
-
-## Modal dialogs
-
-Modals appear for:
-
-- Creating new items
-- Editing details
-- Confirming actions
-- Viewing additional information
-
-### Modal controls
-
-- **Close**: Click the X button or press `Escape`
-- **Save**: Click the primary action button (usually blue)
-- **Cancel**: Click Cancel or close the modal
-
-<Info>
-  Some modals have multiple steps. Look for "Next" and "Back" buttons to navigate.
-</Info>
-
-## Filters & saved views
-
-### Using filters
-
-1. Open the filter panel (usually on the left side of data tables)
-2. Expand filter sections by clicking the headers
-3. Select values to include or exclude
-4. Results update automatically
-
-### Tri-state filtering
-
-Some filters support three states:
-
-| State | Icon | Meaning |
-|-------|------|---------|
-| **Include** | ✓ | Show only items matching this value |
-| **Exclude** | ✗ | Hide items matching this value |
-| **Indifferent** | - | Don't filter by this value |
-
-### Saving views
-
-If you frequently use the same filter combination:
-
-1. Set up your desired filters
-2. Click **Save View**
-3. Enter a name for the view
-4. Access saved views from the dropdown
-
-## Command palette
-
-The command palette provides quick access to navigation and search. It lists every page you can see in the main sidebar and the settings sidebar (respecting your permissions and your organization's terminology), plus a few pages that live outside both navs, such as Location Groups and Sales Orders.
-
-<Steps>
-  <Step title="Open Command Palette">
-    Press `Cmd+K` (Mac) or `Ctrl+K` (Windows)
-  </Step>
-  <Step title="Search">
-    Type to search for:
-    - Pages and navigation items
-    - SKUs by name or code
-    - Warehouses
-    - Suppliers
-    - Transactions
-  </Step>
-  <Step title="Navigate">
-    Use arrow keys to select, `Enter` to navigate
-  </Step>
-</Steps>
-
-## Responsive design
-
-Tether works on various screen sizes:
-
-- **Desktop**: Full sidebar and expanded data tables
-- **Tablet**: Collapsible sidebar, scrollable tables
-- **Mobile**: Simplified navigation, stacked layouts
-
-<Tip>
-  For the best experience with data-heavy features like forecasting, use a desktop or large tablet display.
-</Tip>
-
-## Keyboard shortcuts
-
-| Shortcut | Action |
-|----------|--------|
-| `Cmd/Ctrl + K` | Open command palette |
-| `Escape` | Close modal or cancel editing |
-| `Enter` | Confirm/save in forms |
-| `Tab` | Move to next field |
-| `Shift + Tab` | Move to previous field |
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="User Roles" icon="users" href="/roles-permissions">
-    Understand what you can access based on your role
-  </Card>
-  <Card title="Command Palette" icon="keyboard" href="/tips/command-palette">
-    Master quick navigation with keyboard shortcuts
-  </Card>
-  <Card title="Supply Planning Overview" icon="clipboard-list" href="/supply-planning/overview">
-    See how plans are generated and reviewed
-  </Card>
-  <Card title="Agent Chat" icon="message" href="/agent/chat">
-    Work with Tether's AI agent from anywhere in the app
-  </Card>
-</CardGroup>
+- [Command palette](/tips/command-palette): search for any page by name.
+- [Settings reference](/administration/settings-reference): what each Settings entry does.
+- [User roles & permissions](/roles-permissions): which role sees which page.
+- [Inbox](/inbox/overview): alerts and reports that need you.

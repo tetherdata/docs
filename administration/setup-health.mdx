@@ -1,0 +1,97 @@
+---
+title: Setup & Health
+description: "Check your organization's setup for problems that stop planning from using your data: Principal Setup & Health for your products, locations and policies, and Setup & Health for onboarding progress. Fix each issue from its link, or download the affected items as CSV."
+keywords: ["setup health", "configuration health", "setup problems", "why isn't planning using my data", "missing policy", "SKU missing attributes", "BOM with no output", "onboarding checklist", "data quality", "configuration issues"]
+nav_path: "Settings → Administration → Principal Setup & Health"
+applies_to: "permission:settings:principal-setup-health:access"
+last_verified: 2026-12-10
+---
+
+# Setup & Health
+
+Setup & Health lists the problems in your organization's setup that Tether can see, with a link to fix each one. It is in **Settings → Administration**, in two entries: **Principal Setup & Health** checks your products, locations and policies, and **Setup & Health** tracks onboarding. Your organization may show these pages under other names.
+
+## What you can do in Setup & Health
+
+- [Check your products, locations and policies for problems](#check-your-products-locations-and-policies-for-problems)
+- [Fix a Setup & Health issue](#fix-a-setup-health-issue)
+- [Download the items behind a Setup & Health issue](#download-the-items-behind-a-setup-health-issue)
+- [Track onboarding in Setup & Health](#track-onboarding-in-setup-health)
+
+## Check your products, locations and policies for problems
+
+**Settings → Administration → Principal Setup & Health.** Needs `settings:principal-setup-health:access`.
+
+The page lists problems that Tether allows you to save but that planning can't use, for example a location that can store stock but has no policy allowing storage there. A summary line counts them ("4 issues found: 1 error, 3 warnings"). Issues are grouped under **Principal — Catalog**, **Principal — Network** and **Principal — Catalog polish**. Each issue shows its severity (error, warning or info), what's wrong, and the first few items it affects, with "and N more" when there are others.
+
+When nothing is wrong, the page reads "All configuration looks good".
+
+## Fix a Setup & Health issue
+
+**Settings → Administration → Principal Setup & Health → an issue → its fix button.**
+
+Each issue has a button that opens the page where you fix it, such as **Review nodes**, **Add policy**, **Connect nodes**, **Create BOM**, **Review BOMs**, **Review SKUs**, **Review groups**, **Review attributes** or **Review hierarchy**. Some issues also offer **Fix Inline** or **View All**, which open the affected items on the same page. After you fix the problem, the issue leaves the list.
+
+## Download the items behind a Setup & Health issue
+
+**Settings → Administration → Principal Setup & Health (or Setup & Health) → an issue → the download icon (Download CSV).**
+
+The CSV lists every item the issue affects, not just the few shown on the page.
+
+## Setup & Health reference: Principal Setup & Health checks
+
+**Settings → Administration → Principal Setup & Health.** The checks, by group, as their titles read on the page:
+
+| Group | Check | Severity |
+|-------|-------|----------|
+| Principal — Catalog | BOMs with no output | error |
+| Principal — Catalog | Archived SKUs referenced in active BOMs | error |
+| Principal — Catalog | SKUs missing required attribute values | warning |
+| Principal — Catalog | Primary groups missing hierarchy values | warning |
+| Principal — Catalog | Finished-good SKUs with no BOM | warning |
+| Principal — Catalog | Primary groups with no members | warning |
+| Principal — Network | Nodes with no capabilities | warning |
+| Principal — Network | Storage nodes with no Allow Storage policy | warning |
+| Principal — Network | Purchase nodes with no Allow Purchase policy | warning |
+| Principal — Network | Sales nodes with no Allow Sales policy | warning |
+| Principal — Network | Production nodes with no assigned SKUs | warning |
+| Principal — Network | Production lines with no assigned SKUs | warning |
+| Principal — Network | Transfer edges without a lead-time policy | info |
+| Principal — Network | Isolated nodes | warning |
+| Principal — Catalog polish | Finished-good BOMs with no components | warning |
+| Principal — Catalog polish | Unused attribute values | info |
+| Principal — Catalog polish | Unused hierarchy values | info |
+
+"Nodes" in these titles are your locations, and "edges" are the connections between them.
+
+## Track onboarding in Setup & Health
+
+**Settings → Administration → Setup & Health.** Needs `setup_health:read`.
+
+The page, titled **Setup & Configuration Health**, has two tabs:
+
+- **Initial Setup**: an onboarding checklist, such as creating warehouses, adding suppliers, creating SKUs and setting safety stock, with a count of steps done.
+- **Configuration Health**: configuration problems, with the same summary, severity and **Download CSV** as Principal Setup & Health.
+
+It opens on **Configuration Health** once onboarding is complete.
+
+## What Setup & Health doesn't do
+
+- Setup & Health doesn't fix problems by itself. Each issue links to the page where you fix it.
+- It doesn't check whether your forecasts or stock numbers are right. It checks only how your products, locations and policies are set up. For planning's own warnings, see **Settings → Administration → Supply planning → Data issues**.
+- It doesn't list problems that Tether refuses at save time, such as a policy scoped to the wrong kind of group. You see those as an error when you save.
+
+## Troubleshoot Setup & Health
+
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| "Configuration health is unavailable. One or more checks could not be loaded." | Tether couldn't read your products or locations | Reload the page. If it persists, email help@tetherdata.io. |
+| Principal Setup & Health isn't in Settings | Your role lacks `settings:principal-setup-health:access` | Ask Tether which role includes it. |
+| An issue stays after you fixed it | The page hasn't reloaded its checks | Reload the page. |
+
+## Related to Setup & Health
+
+- [Settings reference](/administration/settings-reference): every Settings entry.
+- [Data issues](/supply-planning/data-issues): planning's own warnings about your data.
+- [Products overview](/principal-catalog/overview): SKUs, SKU groups, BOMs and attributes.
+- [Policies](/supply-planning/policies): the rules that allow storage, purchase and sales at a location.

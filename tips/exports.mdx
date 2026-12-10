@@ -1,339 +1,99 @@
 ---
-title: Data Exports
-description: Export data from Tether for reporting and analysis
+title: Exporting data
+sidebarTitle: Exports
+description: "Download tables and orders from Tether as CSV, Excel or PDF: a table's Table Settings → Export CSV, the command palette's Export table to CSV, an order's Documents tab, and an order's size run."
+keywords: ["export", "download", "CSV", "Excel", "xlsx", "PDF", "export to excel", "download PO", "export inventory", "export button", "held items", "customer email export"]
+nav_path: "Table Settings → Export CSV"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Data Exports
+# Exporting data
 
-Export data from Tether to use in spreadsheets, reports, and other tools.
+Tether exports what you see. A table export downloads the rows as the table currently shows them, with your filters applied. Exports start from a table's **Table Settings**, the command palette, or an order's page.
 
-## Why Export Data?
+## What you can do with Tether exports
 
-| Use Case | Description |
-|----------|-------------|
-| **Reporting** | Create custom reports |
-| **Analysis** | Analyze in Excel or other tools |
-| **Sharing** | Share with stakeholders |
-| **Backup** | Keep local copies |
-| **Integration** | Use in other systems |
+- [Export a Tether table to CSV](#export-a-tether-table-to-csv)
+- [Export inventory to Excel](#export-inventory-to-excel)
+- [Download a purchase order as a PDF](#download-a-purchase-order-as-a-pdf)
+- [Export an order's size run to Excel](#export-an-orders-size-run-to-excel)
+- [Export held sales order items with the customer's email](#export-held-sales-order-items-with-the-customers-email)
 
-## Export Format
+## Export a Tether table to CSV
 
-Tether exports data in **CSV** format, which is compatible with spreadsheets, databases, and other data tools.
-
-| Format | Best For |
-|--------|----------|
-| **CSV** | Spreadsheets (Excel, Google Sheets), data import, analysis |
-
-## Exporting from Different Areas
-
-### SKU Export
+**Table Settings → Export CSV** (the button above a table).
 
 <Steps>
-  <Step title="Go to SKUs">
-    Navigate to the SKU list
+  <Step title="Filter the table">
+    Set the filters, search and columns you want. The export follows the table as shown.
   </Step>
-
-  <Step title="Filter (Optional)">
-    Apply filters to narrow data
+  <Step title="Open Table Settings">
+    Click **Table Settings** at the top of the table. On some tables it's just a sliders icon; hover it to see "Table settings".
   </Step>
-
-  <Step title="Select Items">
-    Select specific items or all
-  </Step>
-
-  <Step title="Click Export">
-    Open export menu
-  </Step>
-
-  <Step title="Download CSV">
-    The file downloads automatically
-  </Step>
-</Steps>
-
-**Available fields:**
-- SKU code and name
-- Collection
-- Status
-- Dimensions
-
-### Inventory Export
-
-<Steps>
-  <Step title="Go to Inventory">
-    Navigate to inventory dashboard
-  </Step>
-
-  <Step title="Filter View">
-    Set filters for desired data
-  </Step>
-
-  <Step title="Click Export">
-    Click the export button
-  </Step>
-
-  <Step title="Download">
-    CSV file downloads automatically
-  </Step>
-</Steps>
-
-**Available fields:**
-- SKU information
-- Warehouse
-- Quantity by state (on hand, available, etc.)
-- Health status
-- Coverage days
-
-### Forecast Export
-
-<Steps>
-  <Step title="Go to Forecasting">
-    Navigate to demand forecasting
-  </Step>
-
-  <Step title="Configure View">
-    Set filters, date range, grouping
-  </Step>
-
-  <Step title="Click Export">
-    Open export menu
-  </Step>
-
-  <Step title="Download">
-    CSV file downloads automatically
-  </Step>
-</Steps>
-
-**Available fields:**
-- SKU/channel
-- Period dates
-- Forecast quantities
-- Actual quantities (historical)
-- Adjustments
-
-### Transaction Export
-
-<Steps>
-  <Step title="Go to Transactions">
-    Navigate to transaction list
-  </Step>
-
-  <Step title="Filter (Optional)">
-    Filter by status, type, date
-  </Step>
-
-  <Step title="Select Transactions">
-    Choose specific or all
-  </Step>
-
   <Step title="Export">
-    CSV file downloads automatically
+    Click **Export CSV**. The file downloads to your computer.
   </Step>
 </Steps>
 
-**Available fields:**
-- Transaction ID and name
-- Type and status
-- Source and destination
-- Line items
-- Dates and amounts
+You can also press `⌘ + K` (`Ctrl + K` on Windows) on any page with an exportable table and choose **Export table to CSV**. If the action isn't offered, that page's table has no export.
 
-### Sales History Export
+## Export inventory to Excel
 
-<Steps>
-  <Step title="Go to Sales History">
-    Navigate to historical data
-  </Step>
+**Inventory → Dashboard → Inventory → Table Settings → Export CSV.**
 
-  <Step title="Set Date Range">
-    Select the time period
-  </Step>
+The inventory export is a CSV file, which opens directly in Excel or Google Sheets. It contains the rows and columns currently shown, so set your filters and columns first. For a history of inventory changes, export the **History** tab's table the same way.
 
-  <Step title="Filter">
-    Narrow by channel, SKU, etc.
-  </Step>
+## Download a purchase order as a PDF
 
-  <Step title="Export">
-    Download data
-  </Step>
-</Steps>
+**Transactions → an order → Documents → a document's export button → PDF.**
 
-**Available fields:**
-- Date
-- SKU
-- Channel
-- Quantity
-- Revenue (if tracked)
+The **Documents** tab lists the order's documents, such as the purchase order. Click a document's export button and pick **PDF** or **CSV**, or click **View** to preview it. If your organization has more than one template for that kind of document, the menu also lets you pick the **Template**, for this export only; the default is marked "(default)".
 
-## Export Options
+What appears on the PDF (fields, columns, your logo and addresses) is set in **Settings → General → Documents**. See [Change what's on your purchase order PDF](/administration/settings-reference#change-whats-on-your-purchase-order-pdf).
 
-### Scope Options
+## Export an order's size run to Excel
 
-| Option | Description |
-|--------|-------------|
-| **Selected** | Only selected rows |
-| **Filtered** | All visible (filtered) rows |
-| **All** | All data (ignore filters) |
+**Transactions → an order → Lines → Export.**
 
-### Field Selection
+On orders with a **Lines** tab, **Export** offers **CSV** or **Excel (.xlsx)**. It exports saved values only: if you have unsaved line edits, save them first. If you've searched the lines, only matching rows are exported.
 
-Some exports allow choosing fields:
+## Export held sales order items with the customer's email
 
-<Steps>
-  <Step title="Click Export">
-    Open export dialog
-  </Step>
+**Sales → Orders → Table Settings.**
 
-  <Step title="Select Fields">
-    Check/uncheck fields to include
-  </Step>
+1. Set the **Status** filter to **Held by Tether**.
+2. In **Table Settings**, show the columns **Held item**, **Held qty**, **Customer email** and **Customer phone**. They're hidden until you turn them on.
+3. Click **Export CSV**.
 
-  <Step title="Reorder (Optional)">
-    Drag to change column order
-  </Step>
+With **Held item** showing, the file has one row per held item instead of one per order.
 
-  <Step title="Export">
-    Generate file with selected fields
-  </Step>
-</Steps>
+## Tether exports reference: other exports
 
-### Date Format Options
+| What | Where |
+|------|-------|
+| Planning tables (Transfer, Production, Purchase, MRP) | **Supply Chain → the page → Table Settings → Export CSV** |
+| Setup & Health issues | **Settings → Administration → Setup & Health** (or **Principal Setup & Health**) → an issue → **Download CSV** |
+| A pick list for a sales order | **Sales → Orders → the order → Print pick list** (prints rather than downloading a file) |
 
-| Format | Example |
-|--------|---------|
-| **ISO** | 2024-01-15 |
-| **US** | 01/15/2024 |
-| **EU** | 15/01/2024 |
-| **Text** | January 15, 2024 |
+## What Tether exports don't do
 
-## Large Exports
+- Tether has no separate export screen with scope or field pickers. Set the table's filters and columns, then export.
+- A table export doesn't include rows the table is hiding. Clear filters first to export everything.
+- Exports are one-off downloads. To feed data into your own systems, create an API key in **Settings → Integrations → API Keys** (needs `api_keys:manage`), or push forecasts to BigQuery if Tether has set it up for you.
 
-### Handling Large Data Sets
+## Troubleshoot Tether exports
 
-For large exports:
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| No **Export CSV** in Table Settings | That table has no export | Ask the agent for the data in chat instead. |
+| **Export table to CSV** isn't in the command palette | The page has no exportable table | Open the page with the table first. |
+| The export is missing rows | The table's filters or search hid them | Clear the filters and export again. |
+| The size-run export doesn't show your latest edits | It exports saved values only | Save your line edits, then export. |
 
-| Size | Approach |
-|------|----------|
-| **< 10,000 rows** | Direct download |
-| **10,000 - 100,000** | May take longer |
-| **> 100,000** | Consider filtering |
+## Related to Tether exports
 
-### Tips for Large Exports
-
-1. **Filter first** - Export only what you need
-2. **Wait for completion** - Don't navigate away during export
-3. **Check file** - Verify all data exported correctly
-
-## Working with Exported Data
-
-### In Excel
-
-| Task | How |
-|------|-----|
-| **Open CSV** | File → Open, select CSV |
-| **Refresh Data** | Re-export and replace |
-| **Create Pivot** | Insert → PivotTable |
-| **Charts** | Select data, Insert → Chart |
-
-### In Google Sheets
-
-| Task | How |
-|------|-----|
-| **Import** | File → Import → Upload |
-| **Query** | Use QUERY function |
-| **Share** | Click Share button |
-
-### In Other Tools
-
-| Tool | Import Method |
-|------|---------------|
-| **Tableau** | Connect to CSV/Excel |
-| **Power BI** | Get Data → File |
-| **Python/Pandas** | pd.read_csv() |
-
-## Best Practices
-
-<AccordionGroup>
-  <Accordion title="Export What You Need">
-    Be selective with exports:
-    - Filter before exporting
-    - Choose relevant fields
-    - Smaller files are easier to work with
-  </Accordion>
-
-  <Accordion title="Document Your Exports">
-    Keep track of exports:
-    - Note when exported
-    - Record filters used
-    - Save with meaningful names
-  </Accordion>
-
-  <Accordion title="Regular Backups">
-    Export key data regularly:
-    - Weekly or monthly
-    - Before major changes
-    - Store securely
-  </Accordion>
-
-  <Accordion title="Verify Accuracy">
-    Check exported data:
-    - Row counts match
-    - Sample data correct
-    - No truncation
-  </Accordion>
-</AccordionGroup>
-
-## Troubleshooting
-
-### Export Failed
-
-**Possible causes:**
-- Too much data
-- Network timeout
-- Browser issue
-
-**Solutions:**
-1. Try a smaller export with more filters
-2. Try a different browser
-3. Check your network connection
-
-### Missing Data in Export
-
-**Possible causes:**
-- Filters excluding data
-- Field not selected
-- Permission restrictions
-
-**Solutions:**
-1. Check active filters
-2. Verify field selection
-3. Confirm you have access
-
-### File Won't Open
-
-**Possible causes:**
-- Large file size
-- Corrupted download
-- Wrong application
-
-**Solutions:**
-1. Re-download file
-2. Try different application
-3. Open as text to check format
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="Bulk Operations" icon="layer-group" href="/tips/bulk-operations">
-    Work with multiple items
-  </Card>
-  <Card title="Analytics" icon="chart-pie" href="/analytics/metrics">
-    View metrics in Tether
-  </Card>
-  <Card title="Filtering" icon="filter" href="/principal-catalog/skus#find-skus-on-the-sku-list">
-    Filter data effectively
-  </Card>
-  <Card title="Integrations" icon="plug" href="/integrations/setup">
-    Automate data flow
-  </Card>
-</CardGroup>
+- [Command palette](/tips/command-palette): **Export table to CSV** from search.
+- [Settings reference](/administration/settings-reference): document templates.
+- [Reports and analytics](/analytics/metrics): where reports live.
+- [Keyboard shortcuts](/tips/shortcuts): open the command palette.

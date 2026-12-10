@@ -1,350 +1,91 @@
 ---
-title: User Access
-description: Manage users and permissions
+title: Members and invitations
+sidebarTitle: Members & invitations
+description: "Invite teammates, resend an expired invitation, change someone's role and remove people in Settings → Access → Members (Members and Invitations tabs). Formerly documented as User Access."
+keywords: ["invite user", "add a teammate", "add user", "invitation expired", "resend invite", "change role", "remove user", "deactivate user", "members", "user access", "invitation link"]
+nav_path: "Settings → Access → Members"
+applies_to: "permission:members:read"
+last_verified: 2026-12-10
 ---
 
-# User Access
+# Members and invitations
 
-Control who has access to Tether and what they can do. User access management ensures the right people have the right permissions.
+**Settings → Access → Members** is where you manage who belongs to your organization. It has two tabs: **Members** (people who have joined) and **Invitations** (people you've invited who haven't joined yet). Older versions of these docs called it "User Access".
 
-<Note>
-  User access management requires Admin permissions.
-</Note>
+## What you can do in Members
 
-## Understanding User Roles
+- [Invite a new user to Tether](#invite-a-new-user-to-tether)
+- [Replace an expired Tether invitation](#replace-an-expired-tether-invitation)
+- [Change someone's role in Members](#change-someones-role-in-members)
+- [Remove someone from your Tether organization](#remove-someone-from-your-tether-organization)
 
-Tether has three roles:
+## Invite a new user to Tether
 
-| Role | Description |
-|------|-------------|
-| **Admin** | Full access to all features and settings |
-| **Sales Rep** | Focused access to sales-related features based on channel assignments |
-| **Tether Admin** | System-level access including all Admin capabilities plus internal configuration tools |
-
-<Info>
-  The Tether Admin role is typically reserved for Tether support staff. It includes everything an Admin can do, plus access to advanced system configuration such as mapper settings and data management operations.
-</Info>
-
-### Admin Capabilities
-
-Admins have full access:
-
-- All SKUs and collections
-- All channels and warehouses
-- All transactions
-- All settings and configuration (terminology, inventory & forecast settings, periods)
-- User management
-- Integrations
-
-### Sales Rep Capabilities
-
-Sales Reps have focused access:
-
-- View SKUs and collections
-- View demand forecasts (with limited editing)
-- View sales history
-- View assigned channels
-- Access the command palette for navigation and search
-
-Sales Reps **cannot** access:
-- Inventory management, warehouses, or suppliers
-- Integrations
-- Transactions
-- Settings or user management
-- Dimensions or product hierarchy configuration
-
-### Tether Admin Capabilities
-
-Tether Admins have all Admin capabilities, plus:
-
-- Mapper configuration for data processing integrations
-- Data management operations (e.g., bulk deletion of sales orders or model outputs)
-
-## Managing Users
-
-### Accessing User Management
+**Settings → Access → Members → Invitations → Invite User.** Needs `invitations:write`.
 
 <Steps>
-  <Step title="Go to Settings">
-    Click your **profile avatar** in the top-right corner and select **Settings**
+  <Step title="Open Invitations">
+    Go to **Settings → Access → Members** and click the **Invitations** tab.
   </Step>
-
-  <Step title="Select User Access">
-    Click on the **User Access** card
-  </Step>
-
-  <Step title="View Users">
-    See list of all users
-  </Step>
-</Steps>
-
-### User List
-
-| Column | Description |
-|--------|-------------|
-| **Name** | User's display name |
-| **Email** | User's email address |
-| **Role** | Admin or Sales Rep |
-| **Status** | Active or Inactive |
-| **Last Active** | Recent activity date |
-
-## Inviting Users
-
-### Adding a New User
-
-<Steps>
   <Step title="Click Invite User">
-    From User Access, click **Invite User**
+    In the **Invite User** dialog, enter their **Email** and pick a **Role**: **Admin**, **Sales Rep** or **Receiving**. See [User roles & permissions](/roles-permissions) for who each is for.
   </Step>
-
-  <Step title="Enter Details">
-    Provide user information:
-    - Email address
-    - Name (optional)
-    - Role
+  <Step title="Choose how to send it">
+    Leave **Send email** on to email them the invitation. Turn it off to get an invitation link instead: the **Invitation Created** dialog shows the URL with a copy button, so you can send it yourself.
   </Step>
-
-  <Step title="Configure Access">
-    For Sales Rep role:
-    - Assign channels
-    - Set permissions
-  </Step>
-
-  <Step title="Send Invitation">
-    Click **Send Invite**
+  <Step title="Send">
+    Click **Send Invitation**. The invitation appears on the **Invitations** tab until they accept it.
   </Step>
 </Steps>
 
-### Invitation Process
+## Replace an expired Tether invitation
 
-1. User receives email invitation
-2. User clicks link to accept
-3. User creates password
-4. User can access Tether
+**Settings → Access → Members → Invitations.**
 
-## Configuring Permissions
+The **Status** column shows when each invitation expires, or an **Expired** badge once it has. An expired invitation can't be used. Revoke it with the row's **Revoke** action, then click **Invite User** to send a new one to the same email.
 
-### Channel-Based Access
+## Change someone's role in Members
 
-Control which channels users can see:
+**Settings → Access → Members → Members → the person's Role cell.** Needs `members:update_roles`.
 
 <Steps>
-  <Step title="Select User">
-    Click on user to edit
+  <Step title="Click their role">
+    On the **Members** tab, click the person's role. The **Edit roles** popover opens.
   </Step>
-
-  <Step title="Find Channel Access">
-    Locate channel assignment section
+  <Step title="Tick the roles they should have">
+    Under **Assignable roles**, tick or untick **Admin**, **Sales Rep** and **Receiving**. A person can hold more than one. **Managed roles** such as Tether Admin are shown but can't be changed here.
   </Step>
-
-  <Step title="Assign Channels">
-    Select channels user can access
-  </Step>
-
   <Step title="Save">
-    Apply changes
+    Click **Save**. You see "Role updated".
   </Step>
 </Steps>
 
-### Hierarchy-Based Access
+If you change your own roles, Tether asks you to confirm in **Change Your Own Roles**, because you could lose access to Members. Tether won't let you remove the Admin role from the only Admin in the organization.
 
-Assign access at hierarchy levels:
+## Remove someone from your Tether organization
 
-| Level | Access Granted |
-|-------|----------------|
-| **All Channels** | Everything |
-| **Channel Type** | All channels of that type |
-| **Region** | All channels in region |
-| **Individual** | Specific channels only |
+**Settings → Access → Members → Members → the person's Remove action.** Needs `members:remove`.
 
-See [Channel Hierarchy](/channels/hierarchy) for more.
+Choose **Remove** on their row and confirm in **Remove Member**. They lose access to your organization right away. This can't be undone; to bring them back, invite them again. You can't remove the only Admin.
 
-## Editing Users
+## What Members doesn't do
 
-### Changing User Role
+- Members has no "deactivate" or "reactivate". Removing someone is the only way to take their access away.
+- Members doesn't reset passwords or change sign-in. Your login provider handles those.
+- Members doesn't limit which channels a sales rep sees. Use **Settings → Access → Channel Access**. See [Limit a sales rep to certain channels](/roles-permissions#limit-a-sales-rep-to-certain-channels).
 
-<Steps>
-  <Step title="Select User">
-    Click on user to edit
-  </Step>
+## Troubleshoot Members and invitations
 
-  <Step title="Change Role">
-    Update role from dropdown
-  </Step>
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| No **Members** entry in Settings | You can't read the member list (`members:read`) | Ask Tether which role includes it. |
+| No **Invite User** button | You lack `invitations:write` | Ask Tether which role includes it. |
+| No **Remove** action | You lack `members:remove`, or the person is the only Admin | Ask Tether, or make someone else an Admin first. |
+| An invitation shows **Expired** | Invitations expire | Revoke it and send a new one. |
 
-  <Step title="Adjust Access">
-    Update permissions if needed
-  </Step>
+## Related to Members and invitations
 
-  <Step title="Save">
-    Apply changes
-  </Step>
-</Steps>
-
-<Warning>
-  Changing from Admin to Sales Rep removes access to settings and user management.
-</Warning>
-
-### Updating Channel Access
-
-<Steps>
-  <Step title="Select User">
-    Click on user to edit
-  </Step>
-
-  <Step title="Modify Channels">
-    Add or remove channel assignments
-  </Step>
-
-  <Step title="Save">
-    Apply changes
-  </Step>
-</Steps>
-
-## Deactivating Users
-
-### When to Deactivate
-
-- Employee leaves company
-- Role change doesn't require access
-- Temporary suspension
-
-### Deactivation Process
-
-<Steps>
-  <Step title="Select User">
-    Click on user to deactivate
-  </Step>
-
-  <Step title="Click Deactivate">
-    Choose deactivate option
-  </Step>
-
-  <Step title="Confirm">
-    Confirm the deactivation
-  </Step>
-</Steps>
-
-**Effects of deactivation:**
-- User cannot log in
-- User retains in system for records
-- Can be reactivated later
-
-### Reactivating Users
-
-1. Find deactivated user
-2. Click Reactivate
-3. Confirm reactivation
-
-## Access Control Best Practices
-
-<AccordionGroup>
-  <Accordion title="Principle of Least Privilege">
-    Grant minimum necessary access:
-    - Only needed channels
-    - Only needed features
-    - Review regularly
-  </Accordion>
-
-  <Accordion title="Regular Access Reviews">
-    Periodically review users:
-    - Check active users still need access
-    - Verify role assignments
-    - Update channel access
-  </Accordion>
-
-  <Accordion title="Prompt Deactivation">
-    When employees leave:
-    - Deactivate immediately
-    - Don't wait for cleanup
-    - Document the change
-  </Accordion>
-
-  <Accordion title="Document Access Decisions">
-    Keep records of:
-    - Why access was granted
-    - Who approved
-    - When reviewed
-  </Accordion>
-</AccordionGroup>
-
-## Security Considerations
-
-### Password Requirements
-
-Users must create secure passwords:
-
-- Minimum length requirements
-- Complexity requirements
-- No password reuse
-
-### Session Security
-
-| Feature | Description |
-|---------|-------------|
-| **Session Timeout** | Auto logout after inactivity |
-| **Single Session** | One active session per user |
-| **Secure Connection** | HTTPS required |
-
-### Audit Trail
-
-User actions are logged:
-
-- Login/logout events
-- Data changes
-- Settings modifications
-
-## Troubleshooting
-
-### User Can't Log In
-
-**Possible causes:**
-- Incorrect password
-- Account deactivated
-- Invitation not accepted
-
-**Solutions:**
-1. Verify account is active
-2. Check invitation was accepted
-3. Reset password if needed
-
-### User Missing Data
-
-**Possible causes:**
-- Channel not assigned
-- Filters applied
-- Role restrictions
-
-**Solutions:**
-1. Review channel assignments
-2. Check user's filters
-3. Verify role permissions
-
-### Invitation Not Received
-
-**Possible causes:**
-- Email in spam
-- Incorrect email address
-- Email delivery issues
-
-**Solutions:**
-1. Check spam folder
-2. Verify email address
-3. Resend invitation
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="Roles & Permissions" icon="user-shield" href="/roles-permissions">
-    Understand role capabilities
-  </Card>
-  <Card title="Channel Hierarchy" icon="sitemap" href="/channels/hierarchy">
-    Configure access hierarchy
-  </Card>
-  <Card title="Policies" icon="gear" href="/supply-planning/policies">
-    Safety stock, MOQ and lead time rules
-  </Card>
-  <Card title="Terminology" icon="book" href="/administration/terminology">
-    Customize terminology
-  </Card>
-</CardGroup>
+- [User roles & permissions](/roles-permissions): what each role is for.
+- [Settings reference](/administration/settings-reference): every Settings entry.
+- [Navigation & interface](/navigation): why a page may be missing for someone.
+- [Quickstart](/quickstart): your first session in Tether.

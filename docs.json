@@ -23,6 +23,12 @@
             ]
           },
           {
+            "group": "Inbox",
+            "pages": [
+              "inbox/overview"
+            ]
+          },
+          {
             "group": "Products",
             "pages": [
               "principal-catalog/overview",
@@ -102,7 +108,8 @@
               "transactions/receiving",
               "transactions/shipments",
               "transactions/report-production",
-              "transactions/workflow"
+              "transactions/workflow",
+              "transactions/supplier-bills"
             ]
           },
           {
@@ -160,13 +167,16 @@
           {
             "group": "Analytics",
             "pages": [
-              "analytics/metrics"
+              "analytics/metrics",
+              "analytics/overview"
             ]
           },
           {
             "group": "Administration",
             "pages": [
               "administration/user-access",
+              "administration/settings-reference",
+              "administration/setup-health",
               "administration/terminology",
               "administration/lot-tracking",
               "administration/periods",

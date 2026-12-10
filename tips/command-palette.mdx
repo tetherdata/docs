@@ -1,234 +1,93 @@
 ---
-title: Command Palette
-description: Quick access to any feature with keyboard commands
+title: Command palette (search)
+sidebarTitle: Command palette
+description: "Search any page, SKU, order, warehouse or supplier, run actions such as Export table to CSV, and ask the agent, from one box: ⌘K or Ctrl+K, or Search at the top of the sidebar."
+keywords: ["search", "find", "command palette", "cmd k", "ctrl k", "search order number", "find a SKU", "find a page", "go to page", "ask the agent", "quick search"]
+nav_path: "Sidebar → Search"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Command Palette
+# Command palette (search)
 
-The command palette provides quick access to any feature in Tether. Use it to navigate, search, and execute actions without leaving the keyboard.
+The command palette is Tether's search box. Open it with `⌘ + K` (Mac) or `Ctrl + K` (Windows), or click **Search** at the top of the sidebar. It finds pages, records and actions, and hands anything else to the agent.
 
-## Opening the Command Palette
+## What you can do in the command palette
 
-| Method | Action |
-|--------|--------|
-| **Keyboard** | `Cmd + K` (Mac) or `Ctrl + K` (Windows) |
-| **Click** | Click search icon in header |
+- [Open the command palette](#open-the-command-palette)
+- [Find a page in the command palette](#find-a-page-in-the-command-palette)
+- [Find a sales order number in the command palette](#find-a-sales-order-number-in-the-command-palette)
+- [Export a table from the command palette](#export-a-table-from-the-command-palette)
+- [Ask the agent from the command palette](#ask-the-agent-from-the-command-palette)
+- [Change the look from the command palette](#change-the-look-from-the-command-palette)
 
-## Using the Command Palette
+## Open the command palette
 
-### Basic Navigation
+**`⌘ + K` (Mac) or `Ctrl + K` (Windows), or Sidebar → Search** (the magnifying glass).
 
-<Steps>
-  <Step title="Open Palette">
-    Press `Cmd + K` or `Ctrl + K`
-  </Step>
+Type in the **Search or navigate...** box, use the arrow keys to move, and press `Enter` to open a result. `Escape` closes it.
 
-  <Step title="Type Search">
-    Start typing what you want
-  </Step>
+## Find a page in the command palette
 
-  <Step title="Select Result">
-    Use arrow keys or click to select
-  </Step>
+**`⌘ + K` → type the page's name.**
 
-  <Step title="Execute">
-    Press Enter to navigate or execute
-  </Step>
-</Steps>
+Pages match on their title and on common words: typing "po" or "buy" finds **Purchase**, "notifications" or "alerts" finds **Inbox**, "integration" finds **Data Ingestion** (plus **API Keys** and **MCP**), and "command center" still finds **Overview**. Pages show under your organization's names for them.
 
-### Search Types
+## Find a sales order number in the command palette
 
-The command palette searches across two categories:
+**`⌘ + K` → type the order number → Sales Orders.**
 
-| Type | Examples |
-|------|----------|
-| **Pages** | SKUs, Inventory, Forecasting, Settings, Integrations |
-| **Records** | Specific SKUs, collections, transactions, warehouses, suppliers |
+Type the order number, or part of it. Matching orders appear under **Sales Orders**; press `Enter` to open one. Purchase orders, transfers and other orders appear under **Transactions**, by their reference number.
 
-## How It Works
+## Export a table from the command palette
 
-### Page Navigation
+**`⌘ + K` → Export table to CSV.**
 
-Type a page name to filter matching navigation items. The palette matches against page titles and related keywords.
+On a page with an exportable table, open the palette and choose **Export table to CSV** (under **Actions**, or type "export" or "csv"). It downloads the table as it's currently filtered, the same as **Table Settings → Export CSV**. See [Exporting data](/tips/exports).
 
-| Example Query | Matches |
-|---------------|---------|
-| `sku` | SKUs page |
-| `collections` | Collections page |
-| `inventory` | Inventory dashboard |
-| `forecast` | Demand Forecast pages |
-| `settings` | Settings page |
-| `integrations` | Integrations page |
+## Ask the agent from the command palette
 
-### Record Search
+**`⌘ + K` → type a question → Ask** *agent name*.
 
-As you type, the palette also searches across your data to find matching records:
+Type your question, for example "which SKUs stock out next month", and choose the last item, **Ask** *agent name*: *your question*. The agent chat opens with your question already sent as a new conversation. See [Agent chat](/agent/chat).
 
-| Record Type | What's Searched |
-|-------------|----------------|
-| **SKUs** | SKU code and name |
-| **Collections** | Collection name and SKU prefix |
-| **Transactions** | Reference number, name, or ID |
-| **Warehouses** | Warehouse code and name |
-| **Suppliers** | Supplier code and name |
+## Change the look from the command palette
 
-Selecting a record navigates directly to its detail page.
+**`⌘ + K` → type "dark", "light" or "theme".** "Dark" or "light" switches mode, and "theme" lists color themes. You can also switch mode from the **Tether** workspace menu, and themes in **Settings → General → Theme**.
 
-## Tips for Effective Use
+## Command palette reference: result groups
 
-### Partial Matching
+**`⌘ + K` → type.** Results are grouped:
 
-You don't need to type full names — partial matches work:
-
-| Type | Matches |
-|------|---------|
-| `inv` | Inventory |
-| `sku` | SKUs page and SKU records |
-| `fore` | Demand Forecast pages |
-
-### Keyboard Navigation
-
-| Key | Action |
-|-----|--------|
-| `↑` `↓` | Navigate results |
-| `Enter` | Select highlighted item |
-| `Esc` | Close palette |
-
-## Common Workflows
-
-### Quick SKU Lookup
-
-<Steps>
-  <Step title="Open Palette">
-    `Cmd + K`
-  </Step>
-
-  <Step title="Type SKU">
-    Type SKU code or name
-  </Step>
-
-  <Step title="Select">
-    Choose from results
-  </Step>
-
-  <Step title="View">
-    Jump directly to SKU detail
-  </Step>
-</Steps>
-
-### Fast Page Switching
-
-<Steps>
-  <Step title="Open Palette">
-    `Cmd + K`
-  </Step>
-
-  <Step title="Type Destination">
-    Type page name (e.g., "forecast")
-  </Step>
-
-  <Step title="Navigate">
-    Press Enter to go
-  </Step>
-</Steps>
-
-### Quick Record Lookup
-
-<Steps>
-  <Step title="Open Palette">
-    `Cmd + K`
-  </Step>
-
-  <Step title="Type Record Info">
-    Type a SKU code, warehouse name, supplier name, etc.
-  </Step>
-
-  <Step title="Select Result">
-    Choose from the matching records displayed below the pages
-  </Step>
-</Steps>
-
-## Results Layout
-
-The command palette organizes results into groups:
-
-| Group | What It Shows |
+| Group | What it holds |
 |-------|---------------|
-| **Pages** | Matching navigation items |
-| **SKUs** | Matching SKU records |
-| **Collections** | Matching collection records |
-| **Transactions** | Matching transaction records |
-| **Warehouses** | Matching warehouse records |
-| **Suppliers** | Matching supplier records |
+| **Recent** | Pages and records you opened recently |
+| **Pages** | Every sidebar and Settings page your role can open, under your organization's names, plus **Inbox** and **Location Groups** (which isn't in the sidebar) |
+| **Actions** | **Export table to CSV**, **Show Keyboard Shortcuts**, **Switch to Dark Mode** / **Switch to Light Mode** |
+| **Color Themes** | The app's color themes (type "theme") |
+| **SKUs** | SKUs by code or name |
+| **Collections** | SKU groups by name |
+| **Transactions** | Orders by reference number or name |
+| **Sales Orders** | Sales orders by order number |
+| **Warehouses**, **Suppliers** | Warehouses and suppliers by code |
+| *Your agent's name* | **Ask** *agent*: *what you typed* |
 
-<Tip>
-  Results update as you type. A loading indicator appears while searching for records.
-</Tip>
+## What the command palette doesn't do
 
-## Best Practices
+- The command palette doesn't search inside documents, chat history or Inbox items.
+- It doesn't change data. Actions are exports, display settings and opening pages; anything else goes to the agent, which asks before it changes anything.
 
-<AccordionGroup>
-  <Accordion title="Learn Key Commands">
-    Memorize frequently used commands:
-    - Your most visited pages
-    - Common actions
-    - Frequent searches
-  </Accordion>
+## Troubleshoot the command palette
 
-  <Accordion title="Use Abbreviations">
-    Short inputs work well:
-    - First few letters
-    - Key words only
-    - Common abbreviations
-  </Accordion>
+| Symptom | Cause | Fix |
+|---------|-------|-----|
+| A page isn't in the results | Your role can't open it, or your organization doesn't have it | See [Find out why a page is missing](/navigation#find-out-why-a-page-is-missing-from-your-tether-sidebar). |
+| A page shows under another name | Your organization renamed it | The result opens the same page. |
+| **Export table to CSV** isn't offered | The current page has no exportable table | Open the page with the table first. |
 
-  <Accordion title="Build Muscle Memory">
-    Practice using the palette:
-    - Resist using mouse
-    - Let it become natural
-    - Speed comes with practice
-  </Accordion>
-</AccordionGroup>
+## Related to the command palette
 
-## Troubleshooting
-
-### Command Not Found
-
-**Possible causes:**
-- Misspelling
-- Feature not available
-- Permission restrictions
-
-**Solutions:**
-1. Check spelling
-2. Try alternative phrasing
-3. Verify you have access
-
-### Slow Results
-
-**Possible causes:**
-- Large dataset
-- Network latency
-- Complex search
-
-**Solutions:**
-1. Be more specific
-2. Use filters
-3. Wait for results to load
-
-## Next Steps
-
-<CardGroup cols={2}>
-  <Card title="Keyboard Shortcuts" icon="keyboard" href="/tips/shortcuts">
-    More keyboard shortcuts
-  </Card>
-  <Card title="Bulk Operations" icon="layer-group" href="/tips/bulk-operations">
-    Work with multiple items
-  </Card>
-  <Card title="Navigation" icon="compass" href="/navigation">
-    Interface overview
-  </Card>
-  <Card title="Exports" icon="download" href="/tips/exports">
-    Export data
-  </Card>
-</CardGroup>
+- [Keyboard shortcuts](/tips/shortcuts): every shortcut in Tether.
+- [Navigation & interface](/navigation): the sidebar map.
+- [Exporting data](/tips/exports): table and order exports.
+- [Agent chat](/agent/chat): what happens after **Ask** *agent*.
