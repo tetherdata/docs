@@ -1,0 +1,132 @@
+---
+title: Document templates
+description: "Settings → Documents: change what your PO PDF and other order documents look like (columns, size-run layout, SKU sort order, ship-to block with an Attn line, totals, supplier notes, signatures), pick a template per order type, and choose a template when exporting from an order."
+keywords: ["PO PDF layout", "purchase order template", "customize PO", "add logo to PO", "Attn line", "ship to block", "size run PO", "sort lines by SKU", "supplier notes on PO", "print template"]
+nav_path: "Settings → Documents"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Document templates
+
+Document templates control how exported order documents look, such as the purchase order PDF you send a supplier. You edit them in **Settings → Documents** (under General). Each document type has a default template; you can add more, and choose which one each order type prints with. **Settings → Documents** is only shown if your role can manage documents.
+
+## What you can do with document templates
+
+- [Change what your PO PDF looks like](#change-what-your-po-pdf-looks-like)
+- [Document templates: set columns and page layout](#document-templates-set-columns-and-page-layout)
+- [Sort PO lines by SKU](#sort-po-lines-by-sku)
+- [Add an Attn line to the ship-to on a PO](#add-an-attn-line-to-the-ship-to-on-a-po)
+- [Print supplier notes, totals and signatures on a PO](#print-supplier-notes-totals-and-signatures-on-a-po)
+- [Use a different template for one order type](#use-a-different-template-for-one-order-type)
+- [Pick a template for one export](#pick-a-template-for-one-export)
+
+## Change what your PO PDF looks like
+
+**Settings → Documents.**
+
+1. Open **Settings → Documents**. The **Document templates** page opens with a live preview.
+2. Choose the **Document type** (for example the purchase order) and the **Template** to edit. Use **New template** or **Duplicate** to start a new one.
+3. Change the layout. The preview updates as you go.
+4. Click **Save**.
+
+Documents exported with this template now use the new layout. The first template of a type becomes its default. Use **Make default** to change it.
+
+## Document templates: set columns and page layout
+
+**Settings → Documents → Line-item columns.**
+
+1. Pick a layout: **One row per line**, **Grouped, one row per line**, or **Size run — one row per style** (one row per style, with a column per size).
+2. For a size run, choose **Sizes per collection** to print each collection under its own size header with only the sizes it orders, and **Start size grid on the first page** to use the space below the addresses and terms.
+3. For each column, set whether to **Print** it, its **Column heading on the PDF**, **Align**, **Show as**, and **Output**: **PDF and CSV**, **PDF only** or **CSV only**.
+4. Set the page: **Portrait** or **Landscape**, **US Letter**, logo **Top right** or **Top left**, **Accent header band**, **Bordered grid**, the **Document title** (the order's name, or a fixed title) and the **Currency** (the org default, or a fixed one).
+5. Click **Save**.
+
+## Sort PO lines by SKU
+
+**Settings → Documents → row order.**
+
+1. Turn on **Order rows by SKU code** (ascending, on the PDF and the CSV). Or have rows follow an attribute's own value order, for example sizes in size order.
+2. Click **Save**.
+
+## Add an Attn line to the ship-to on a PO
+
+**Settings → Documents → Show ship to block**, then the order's **Overview** → **Attention**.
+
+1. In the template, turn on **Show ship to block** (a third, consignee block). Give it a **Ship to block label** and choose its position: **Beside the other blocks** or **Below the totals**. Click **Save**.
+2. On the order, open **Overview** and fill in the ship-to fields: **Consignee name**, **Ship-to address**, **Ship-to country** and **Attention** (whom the goods are for).
+
+The PDF prints **Attn:** followed by the name. The template also sets the **From** and **To** blocks (**My organization**, **Source warehouse** or **None**), and whether to **Show phone numbers**, **Show contact names**, **Leave out email addresses**, **Leave out the country**, or show the **Legal entity**.
+
+## Print supplier notes, totals and signatures on a PO
+
+**Settings → Documents → Sections.**
+
+1. Choose **Show total**, **Show subtotal and charges**, **List charges as lines**, **Print line memos**, **Show unit total** and **Show weight total** (total gross weight, in the **Weight unit** you pick).
+2. Turn on **Show supplier notes** to print each order's **Supplier notes** (on the order's **Overview** tab).
+3. Add **Instruction block labels**, **Signature lines** (comma-separated) with their layout and alignment, and **Footer text**. **Header fields** can go in the **Header** or a **Terms row**.
+4. Click **Save**.
+
+The order's **Internal notes** never print, whatever the template says.
+
+## Use a different template for one order type
+
+**Settings → Transaction types → the type → Prints as.**
+
+1. Set **Prints as** on the order type.
+2. Save.
+
+Orders of that type now export with that template. On the order's **Documents** tab, Tether explains which template it picked and why. See [Order types](/transactions/types#add-your-own-order-type-such-as-itr).
+
+## Pick a template for one export
+
+**Transactions → Transactions → the order → Documents tab → Export → Template.**
+
+1. On the document's row, click **Export**.
+2. Under **Template**, pick the template.
+3. Click **PDF** or **CSV**.
+
+That export uses the template you picked, and the tab reads "You picked … for this export." The order's default isn't changed. See [Download the PO PDF](/transactions/detail-view#download-the-po-pdf-to-send-your-supplier).
+
+## Document templates reference
+
+**Settings → Documents.**
+
+| Which template prints | When |
+|---|---|
+| The type's default template | When no order type or export choice picks another. Set with **Make default**. |
+| The order type's **Prints as** template | For orders of that type. |
+| The template picked under **Export → Template** | For that one export only. |
+
+When a PO's lines are split across shipments, the PDF prints the whole-order page first, then one page per shipment, automatically. Lines not yet on a shipment are listed as **Not on a shipment**. See [Shipments](/transactions/shipments).
+
+## What document templates don't do
+
+- Templates don't print **Internal notes**. Use **Supplier notes** for text the supplier should see.
+- Tether doesn't email documents. You export them and send them yourself.
+- A template change doesn't alter PDFs you already downloaded. Export again.
+
+## Troubleshoot document templates
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Documents** under Settings | Your role can't manage documents. | Ask your admin. |
+| Supplier notes don't print | **Show supplier notes** is off, or the text is in **Internal notes**. | Turn on **Show supplier notes**, and move the text to **Supplier notes**. |
+| An order printed with an unexpected template | Its order type's **Prints as** picks another template. | Check the reason on the order's **Documents** tab, or pick one under **Export → Template**. |
+
+## Related to document templates
+
+<CardGroup cols={2}>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Export a PO PDF from its Documents tab
+  </Card>
+  <Card title="Order types" icon="tags" href="/transactions/types">
+    Set Prints as for an order type
+  </Card>
+  <Card title="Shipments" icon="ship" href="/transactions/shipments">
+    POs that print one page per shipment
+  </Card>
+  <Card title="Sales orders" icon="cart-shopping" href="/sales/orders">
+    Pick lists that use a template
+  </Card>
+</CardGroup>

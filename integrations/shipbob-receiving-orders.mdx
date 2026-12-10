@@ -1,0 +1,102 @@
+---
+title: ShipBob receiving orders
+description: "If your organization has it set up: Tether creates a ShipBob warehouse receiving order (WRO) for each purchase order, transfer or container bound for a ShipBob warehouse, records the WRO number on the order, and sends lots with their expiry. Check the status on the order's page."
+keywords: ["ShipBob WRO", "warehouse receiving order", "send PO to ShipBob", "ShipBob inbound", "WRO number", "ShipBob lots", "ShipBob merchant", "container to ShipBob", "receive at ShipBob"]
+nav_path: "Transactions → Transactions → an order"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# ShipBob receiving orders
+
+If your organization has it set up, Tether tells ShipBob what stock is coming. For each purchase order or transfer bound for a ShipBob warehouse, it creates a warehouse receiving order (WRO) in ShipBob, and records the WRO number on the order. Tether switches this on per ShipBob connection, and only for the warehouses that connection receives into. Without it, you create each WRO in ShipBob by hand.
+
+## What you can do with ShipBob receiving orders
+
+- [Get ShipBob receiving orders set up](#get-shipbob-receiving-orders-set-up)
+- [Check whether an order reached ShipBob as a WRO](#check-whether-an-order-reached-shipbob-as-a-wro)
+- [Send containers to ShipBob as receiving orders](#send-containers-to-shipbob-as-receiving-orders)
+- [Send lots to ShipBob on a receiving order](#send-lots-to-shipbob-on-a-receiving-order)
+
+## Get ShipBob receiving orders set up
+
+**Set up by Tether.** There's no self-serve screen.
+
+Email help@tetherdata.io to ask for ShipBob receiving orders. Tether connects your ShipBob account and marks which of your warehouses are ShipBob fulfillment centers. It also sets how boxes are described on each WRO, and whether lots are sent.
+
+## Check whether an order reached ShipBob as a WRO
+
+**Transactions → Transactions → the order → the badge in the order's header.**
+
+| Badge | Meaning |
+|---|---|
+| **Queued for ShipBob** | Tether will create the WRO on its next pass. |
+| **Held, not sent to ShipBob** | Something on the order stops it. Hover over the badge for the reason, for example "Held before ShipBob: the order's brand is received by no ShipBob merchant at this warehouse". |
+| **Sending to ShipBob** | The WRO is being created. |
+| **Written to ShipBob** | ShipBob has the WRO. Its number is recorded on the order. |
+| **Failed at ShipBob** | ShipBob refused it, or didn't answer. Hover for ShipBob's words. |
+
+Tether creates each WRO once, under a purchase order number made from the order. If an answer from ShipBob is lost, Tether finds the WRO it already made instead of creating a second one. A line that already carries a WRO number, made by Tether or by hand, isn't sent again.
+
+## Send containers to ShipBob as receiving orders
+
+**Transactions → Shipments → the shipment.** Only if your organization uses shipments.
+
+ShipBob counts what arrives in a container, not per purchase order. So when PO lines ride a container to a ShipBob warehouse, Tether sends one WRO for the container's lines at that warehouse, whichever orders they're on. If a ShipBob SKU repeats, it packs them into several WROs, each with one line of each SKU. An order's lines that aren't on a container are sent with their order.
+
+A line put on the container after its WRO went out is held, with the reason, until it carries a WRO number.
+
+## Send lots to ShipBob on a receiving order
+
+**Set up by Tether**, per connection.
+
+If your connection sends lots, each item on the WRO names the lot its line moves and that lot's expiry date. ShipBob takes a lot-tracked product's lot only with its date, so a lot with no expiry date holds the send, and the badge says so.
+
+1. Give the lot an expiry date in Tether.
+2. Click **Resend** next to the badge.
+
+## ShipBob receiving orders reference
+
+| What's sent | Where it comes from |
+|---|---|
+| ShipBob SKU on each line | The one code your ShipBob connection declared for the SKU, or else its catalog code. If several codes are declared, the send is held. |
+| Quantities | Whole units. |
+| Expected arrival | The latest of the lines' expected dates. |
+| Boxes | Your connection's packaging setting. Each box carries the WRO's reference as its tracking number. |
+
+When ShipBob reports a receipt against a WRO, it shows on the order like any receipt. A receipt Tether keeps off an order is listed on **Transactions → Shipments → Receipts not posted** as, for example, "WRO 1020400". See [Shipments](/transactions/shipments#find-warehouse-receipts-that-werent-posted).
+
+## What ShipBob receiving orders don't do
+
+- Tether doesn't hold box contents or carrier tracking for inbound orders. Boxes are described from your connection's packaging setting.
+- Tether doesn't send a WRO for an order bound for a warehouse the connection doesn't receive into.
+- If a transfer is also going to Amazon as an inbound plan, its WRO isn't sent until Amazon's split is made.
+- It isn't self-serve, and it isn't on by default. Tether switches it on per ShipBob connection.
+- It doesn't send sales orders to ShipBob for fulfillment.
+
+## Troubleshoot ShipBob receiving orders
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No ShipBob badge on an order bound for ShipBob | Receiving orders aren't switched on, or that warehouse isn't one the connection receives into. | Email help@tetherdata.io. |
+| Held: "the order's brand is received by no ShipBob merchant at this warehouse" | No ShipBob merchant at that fulfillment center receives the order's brand. | Ask Tether to set up the merchant. |
+| Held: "the order's lines belong to brands received by different ShipBob merchants" | One order mixes brands that different merchants receive. | Email help@tetherdata.io. |
+| Held because a lot has no expiry date | ShipBob needs a lot's date. | Give the lot an expiry date, then click **Resend**. |
+| Held because a SKU has several ShipBob codes | The connection declares more than one code for the SKU. | Ask Tether to keep one code. |
+
+## Related to ShipBob receiving orders
+
+<CardGroup cols={2}>
+  <Card title="Amazon inbound plans" icon="amazon" href="/integrations/amazon-inbound-plans">
+    Inbound plans for Amazon FBA
+  </Card>
+  <Card title="Shipments" icon="ship" href="/transactions/shipments">
+    Containers and receipts not posted
+  </Card>
+  <Card title="NetSuite write-back" icon="arrows-rotate" href="/integrations/netsuite-write-back">
+    What the order header badges mean
+  </Card>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Record goods arriving
+  </Card>
+</CardGroup>

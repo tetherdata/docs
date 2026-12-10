@@ -1,0 +1,225 @@
+---
+title: Sales orders
+description: "Sales → Orders: find and filter sales orders, see why an order is Held by Tether and release it, resend a rejected order, mark orders shipped, print a pick list, cancel orders or lines, correct a ship date, add a note, create a manual sales order, and Settings → Sales orders."
+keywords: ["sales orders", "held by Tether", "why is my order held", "mark shipped", "pick list", "cancel sales order", "manual order", "find customer order", "Shopify orders", "resend order to warehouse", "routing history"]
+nav_path: "Sales → Orders"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Sales orders
+
+The **Sales Orders** page, at **Sales → Orders**, lists every sales order Tether knows about: orders from your store or marketplace (Shopify, Amazon and others) and orders you enter in Tether yourself. From here you can see what has shipped and what Tether is holding back from your warehouse and why, and act on single orders or many at once. You need permission to read sales orders. If you don't see **Orders**, ask your admin for access.
+
+## What you can do on Sales Orders
+
+- [Filter sales orders by status](#filter-sales-orders-by-status)
+- [Find a customer's sales orders](#find-a-customers-sales-orders)
+- [See why a sales order is Held by Tether](#see-why-a-sales-order-is-held-by-tether)
+- [Release a held sales order](#release-a-held-sales-order)
+- [Export the held sales order items](#export-the-held-sales-order-items)
+- [Resend a sales order the warehouse rejected](#resend-a-sales-order-the-warehouse-rejected)
+- [Mark sales orders as shipped](#mark-sales-orders-as-shipped)
+- [Print a sales order pick list](#print-a-sales-order-pick-list)
+- [Cancel a sales order or some of its lines](#cancel-a-sales-order-or-some-of-its-lines)
+- [Correct a sales order's ship date](#correct-a-sales-orders-ship-date)
+- [See which warehouses a sales order was sent to](#see-which-warehouses-a-sales-order-was-sent-to)
+- [Add a note to a sales order](#add-a-note-to-a-sales-order)
+- [Create a manual sales order](#create-a-manual-sales-order)
+- [Change sales order settings](#change-sales-order-settings)
+
+## Filter sales orders by status
+
+**Sales → Orders → Status filter.**
+
+1. Open **Status** in the filter bar.
+2. Pick one or more values. An order matches if it has **any** of them. Switch a value to **exclude** to hide orders with that status.
+
+| Status | Meaning |
+|---|---|
+| **Fulfilled** | Everything on the order has shipped. |
+| **Partially Fulfilled** | Some lines or units have shipped. |
+| **Unfulfilled** | Nothing has shipped yet. |
+| **Cancelled** | The order was cancelled. |
+| **Withdrawn** | The order was removed, for example because a history load wrote it by mistake. |
+| **On hold** | Your store or channel put the order on hold. This is the channel's own hold, not Tether's. |
+| **No fulfillment recorded** | No shipment has been recorded against the order at all. |
+| **Held by Tether** | Tether has not sent the order, or a line of it, to your warehouse. |
+
+Other filters: your sales channel, channel tags (each tag gets its own filter and column), the order's Location (including **No Location yet**), **Placed by** (**Tether** or **Another system**), SKU, and a **Requested delivery** date range.
+
+## Find a customer's sales orders
+
+**Sales → Orders → Search orders….**
+
+1. Type into **Search orders...**. It matches any part of the order number (with or without `#`), the order's ID in the source system or any number another system holds for it (such as the customer PO), and, from 3 characters up, the ship-to name, the customer name and the channel name.
+2. To see customer details as columns, turn on **Customer**, **Customer email**, **Customer phone**, **Tracking**, **Customer PO** and **Invoice number** in the table settings.
+
+## See why a sales order is Held by Tether
+
+**Sales → Orders → Status: Held by Tether → Held reason filter.** On the order page, each held line's Location reads **Held · *reason***.
+
+Tether holds an order it can't send yet to your warehouse (ShipStation, ShipFusion, Extensiv 3PL Central or Amazon FBA).
+
+1. Set **Status** to **Held by Tether**.
+2. Open **Held reason**. It shows how many orders are held for each reason.
+
+The common reasons are **No stock**, **Lots proposed — waiting for confirmation**, **Missing street address** (or another field), **Not set up at the warehouse** and **Rejected by the warehouse**. What each reason means and how to clear it is on [Sending orders to your warehouse](/integrations/order-sending#held-reasons-and-how-to-clear-them).
+
+## Release a held sales order
+
+**Sales → Orders → Status: Held by Tether → the order.**
+
+How you release an order depends on why it's held:
+- **No stock**: the hold clears by itself when the next stock update shows enough stock at a warehouse.
+- **Missing a field**: fill in the field in the order's **Recipient** section. The order goes out once it's complete.
+- **Lots proposed — waiting for confirmation**: tick the orders and click **Confirm and send (N)**, or use **Hold lots** on one order.
+- **Rejected by the warehouse** or **Cancelled at the warehouse**: fix the order in your channel, then click **Resend** on the line.
+
+Once the hold clears, Tether sends the order and its status leaves **Held by Tether**. Full list: [Held reasons and how to clear them](/integrations/order-sending#held-reasons-and-how-to-clear-them).
+
+## Export the held sales order items
+
+**Sales → Orders → Status: Held by Tether → table settings.**
+
+1. Set **Status** to **Held by Tether**.
+2. In the table settings, turn on the columns **Held item**, **SKU** and **Held qty**.
+3. Export the list.
+
+The export has one row per held item.
+
+## Resend a sales order the warehouse rejected
+
+**Sales → Orders → the order → the held line → Resend.** Only for users allowed to send orders to warehouses.
+
+1. Fix the problem in your channel first, for example correct the address in Shopify.
+2. On the order page, click **Resend** on the line marked **Rejected by the warehouse** or **Cancelled at the warehouse**.
+3. Read the confirmation and confirm.
+
+After a rejection, Tether places the order again: at the same warehouse if it has the stock, otherwise at the next warehouse on its list, or it holds the order for stock. After a cancellation at the warehouse, Tether sends the order to that warehouse again, so only do this if the order is still open in your channel. **Resend** only shows on lines that can safely be sent again.
+
+## Mark sales orders as shipped
+
+**Sales → Orders → tick orders → Mark shipped (N)**, or open one order → **Mark shipped**.
+
+Use this for orders that already left on a label printed outside Tether.
+
+1. Tick one or more orders in the list and click **Mark shipped (N)**. For one order, you can also open it and click **Mark shipped**.
+2. Enter a **Reason** (required), for example "Shipped via another system, tracking not sent".
+3. For a single order, you can add **Carrier (optional)** and **Tracking number (optional)**.
+4. Optionally tick **Email the customer that their order shipped**.
+5. Confirm.
+
+Tether records the shipment in Shopify, so the order reads as fulfilled there and in Tether, and it's never sent to your warehouse. The order shows **Marked shipped by** *name*, the time and the reason. If some orders can't be marked, Tether lists them after you confirm.
+
+## Print a sales order pick list
+
+**Sales → Orders → the order → Print pick list.** You need access to products.
+
+1. Open the order and click **Print pick list**.
+
+The pick list shows case sizes, and the **Build by** date if your organization sets one. If you track lots, it prints lots too: with **Automatic lots** on, the lots each line will take; with it off, the lots each line already holds. Weights print if your pick list [template](/administration/document-templates) includes them.
+
+## Cancel a sales order or some of its lines
+
+**Sales → Orders → the order → Cancel Order**, or tick lines → **Cancel lines (N)**.
+
+1. Open the order. To cancel everything still to ship, click **Cancel Order**. To cancel some lines, tick them and click **Cancel lines (N)**.
+2. Read what will happen, fill in **Why** (required), and confirm. You can't undo it.
+
+The units go back to sellable stock, and Tether tells any warehouse it already sent them to. Units that already shipped stay shipped. This works on orders from your store as well as manual ones. If **Cancel Order** is greyed out, hover over it for the reason, for example that another party ships the order.
+
+## Correct a sales order's ship date
+
+**Sales → Orders → the order → Order Date card → Correct** (next to the shipped date). You need `inventory:adjust` and `orders:fulfill`.
+
+1. Click **Correct**. If the order shipped on more than one day, pick the shipment first.
+2. Set **When it actually happened** and give a reason.
+3. Confirm.
+
+The shipment's stock movements move to the new date.
+
+## See which warehouses a sales order was sent to
+
+**Sales → Orders → the order → Routing history.**
+
+**Routing history** lists each time the order was sent, held, rejected or cancelled: **Date**, **What happened**, **Location**, **Reference**, **Items** and **Reason**. It only shows once there's something to list.
+
+## Add a note to a sales order
+
+**Sales → Orders → the order → Notes.**
+
+1. Open the order and edit **Notes** (it shows **None** when empty).
+2. Save.
+
+Anyone who can edit sales orders can add or clear a note on any order. The order's invoice number and customer PO sit on the **Order Number** card. On orders created in Tether, edit them with **Edit invoice number and customer PO**.
+
+## Create a manual sales order
+
+**Sales → Orders → Create Manual Order.**
+
+1. Click **Create Manual Order**. The order form opens with **Kind** set to **Sell — sales order**.
+2. Choose your sales channel and **Ship from** location.
+3. Leave **Order number** blank to have Tether assign one on save. Optionally fill **Customer PO**, **Your invoice number**, **Order date** and **Requested delivery**.
+4. Fill in the **Recipient** card (name, address, phone, email).
+5. Add lines with **Add line**.
+6. Click **Preview & apply**, check the changes, and click **Apply**.
+
+The order appears on **Sales → Orders**. Turn on **Historical order** to record a past order for demand forecasting only; historical orders don't affect inventory. A manual order then has extra buttons:
+- **Submit Order** commits inventory. After that the order can no longer be edited.
+- **Fulfill** records the shipment.
+- **Assign to** *warehouse* sends it to a connected warehouse.
+- **Refund** is for fulfilled orders. Tick **Restock** per line to put units back.
+- **Edit Order** and **Delete** only work before you submit.
+
+## Change sales order settings
+
+**Settings → Sales orders.** You need `orders:edit`.
+
+| Setting | What it does |
+|---|---|
+| **Build by** (**Days before requested delivery**) | How many days before the requested delivery an order must be built. Each order and its pick list show the **Build by** date. Leave it empty to show none. |
+| **Automatic lots** | Each order takes the lots with the soonest best-by date. Orders have no **Hold lots** or **Split lot**, and the pick list prints each line's lots. |
+| **Printing reserves lots** | Printing a pick list holds the printed lots for that order until it's fulfilled. Fulfilling records exactly those lots, and cancelling the order releases them. Only applies when **Automatic lots** is on. |
+
+## What Sales Orders doesn't do
+
+- Cancelling an order in Tether doesn't cancel it in your store. Cancel it there yourself if you need to.
+- **Mark shipped** works only on Shopify orders that still have something to ship. It doesn't buy or print a shipping label.
+- Tether doesn't choose your warehouse order or split rules from this page. Those are set up by Tether per connection. See [Sending orders to your warehouse](/integrations/order-sending).
+- **On hold** is your store's hold. Tether can't release it.
+
+## Troubleshoot Sales Orders
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Orders** under Sales | You don't have permission to read sales orders. | Ask your admin. |
+| **Cancel Order** is missing | The order has nothing left to ship, or you can't change sales orders. | Check the order's status, or ask your admin. |
+| **Cancel Order** is greyed out | Something stops it, for example another party ships the order. | Hover over the button for the reason. |
+| No **Mark shipped** | The order isn't a Shopify order, or nothing is left to ship. | Record the shipment in your store or with **Fulfill** (manual orders). |
+| No **Resend** on a rejected line | You aren't allowed to send orders to warehouses, or the line can't safely be sent again. | Ask your admin, or email help@tetherdata.io. |
+
+## Ask the agent about sales orders
+
+**The in-app agent chat.** The agent can do the same work. Try:
+- "Which orders are held by Tether, and why?"
+- "Confirm the proposed lots and send the held orders."
+- "Fulfill manual order 1042."
+- "Submit / cancel order 1042."
+
+## Related to Sales Orders
+
+<CardGroup cols={2}>
+  <Card title="Sending orders to your warehouse" icon="truck-fast" href="/integrations/order-sending">
+    Held reasons and how Tether picks a warehouse
+  </Card>
+  <Card title="Sales History" icon="chart-line" href="/demand-forecasting/sales-history">
+    Past sales by SKU and channel
+  </Card>
+  <Card title="Document templates" icon="file-pdf" href="/administration/document-templates">
+    Change what a pick list prints
+  </Card>
+  <Card title="Creating orders" icon="plus" href="/transactions/creating">
+    Other kinds of order
+  </Card>
+</CardGroup>

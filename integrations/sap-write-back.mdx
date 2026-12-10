@@ -1,0 +1,117 @@
+---
+title: SAP Business One write-back
+description: "If your organization writes orders back to SAP Business One: check whether a purchase order, transfer or production order reached SAP, what Queued, Held, Sending, Written and Failed mean, Resend or Send now, held reads and held lines, and the GRPO (goods receipt) badge."
+keywords: ["did my PO reach SAP", "SAP B1", "SAP Business One", "SAP sync status", "written to SAP", "held not sent to SAP", "failed at SAP", "resend to ERP", "GRPO", "goods receipt PO", "write-back", "ERP write-back", "write orders to ERP", "ERP sync", "send now"]
+nav_path: "Transactions → Transactions → an order"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# SAP Business One write-back
+
+If your organization has SAP Business One write-back set up, Tether writes the orders you place (purchase orders, transfers and production orders) to SAP, and writes a receipt to SAP when you receive goods. Each order's page shows how far that got, with badges in its header. Tether sets write-back up for your organization. Tether also writes orders to NetSuite; see [NetSuite write-back](/integrations/netsuite-write-back).
+
+## What you can do with SAP Business One write-back
+
+- [Check whether an order reached SAP](#check-whether-an-order-reached-sap)
+- [Resend an order to SAP](#resend-an-order-to-sap)
+- [Send a placed order to SAP now](#send-a-placed-order-to-sap-now)
+- [See why SAP updates to an order are held](#see-why-sap-updates-to-an-order-are-held)
+- [Check whether a receipt reached SAP](#check-whether-a-receipt-reached-sap)
+
+## Check whether an order reached SAP
+
+**Transactions → Transactions → the order → the badges in the order's header.** Only shown if your organization writes orders back to SAP.
+
+Read the badge next to the order's name:
+
+| Badge | Meaning |
+|---|---|
+| **Queued for SAP** | Tether will send it on its next pass. |
+| **Held, not sent to SAP** | Something on the order stops it being written. Hover over the badge for the reason, for example "Held before SAP: the supplier is not set up there". |
+| **Sending to SAP** | Being written now. |
+| **Written to SAP · 4021** | SAP has it. The number is the one SAP gave it. |
+| **Failed at SAP** | SAP refused it, or didn't answer after repeated attempts. Hover for SAP's words. |
+| **Not sent to SAP** | It won't be sent, for example because it was withdrawn. |
+| **Cancelled in SAP** | It was cancelled in SAP. |
+
+When you change an order that SAP already has, the badge reads **Change queued for SAP**, **Change not sent to SAP**, **Sending change to SAP** or **Change failed at SAP**. A badge may add "Taken on by" a person, when someone has taken the problem on outside Tether.
+
+## Resend an order to SAP
+
+**Transactions → Transactions → the order → Resend** (next to a failed or held badge). You need `transmissions:write`.
+
+1. Fix the reason given on the badge, for example set the supplier up in SAP.
+2. Click **Resend** next to the badge.
+
+The badge goes back to **Queued for SAP** or **Sending to SAP**, and then to **Written** or another answer. **Resend** only shows on sends that can safely go again. If it fails, Tether says "Couldn't resend the SAP send."
+
+## Send a placed order to SAP now
+
+**Supply Chain → Supply Plan → the placed order → Send now.** You need `transmissions:write`.
+
+Placed orders are written on the write-back's next pass. To send one sooner, for example after fixing its hold, click **Send now** on its row in the Supply Plan. A message says what happened, and the order's status updates within seconds. See [Supply Plan](/supply-planning/execution-plan).
+
+## See why SAP updates to an order are held
+
+**Transactions → Transactions → the order → the warning badges in the order's header.**
+
+Tether also reads orders back from SAP. When it can't take what SAP says, it holds that read and says so:
+
+- **SAP read held since** *date*: Tether hasn't taken SAP's latest version of the order. Hover over the badge for the reason and what would let it through.
+- *PO-1234* **line** *3* **held since** *date*: one line's update from SAP was held, and the rest of the order took the update. The badge says what SAP states against what Tether holds.
+
+Fix the difference in SAP or in Tether, as the badge describes. If it's unclear, email help@tetherdata.io.
+
+## Check whether a receipt reached SAP
+
+**Transactions → Transactions → the order → the goods receipt badge in the order's header.**
+
+When you receive goods, Tether writes a goods receipt PO (GRPO) to SAP. The badge reads, for example:
+
+| Badge | Meaning |
+|---|---|
+| **Goods receipt queued for SAP** | It will be sent on the next pass. |
+| **Goods receipt held** | Something stops it being written. |
+| **Goods receipt written to SAP · 1205** | SAP has it, under that GRPO number. |
+| **N goods receipts written to SAP** | Several receipts on the order are all written. |
+| **SAP goods receipt refused** | SAP refused it. |
+| **SAP goods receipt incomplete** | It was written, but carries only some of the receipts. |
+| **Goods receipt not sent to SAP** | The connection leaves these receipts out on purpose. |
+
+## What SAP Business One write-back doesn't do
+
+- There's no self-serve screen to switch write-back on or choose what's written. Tether sets it up. Email help@tetherdata.io.
+- Tether doesn't fix data in SAP. When a send is held because something isn't set up there (a supplier, an item, a location), set it up in SAP, then click **Resend**.
+- Write-back doesn't send sales orders to a 3PL. See [Sending orders to your warehouse](/integrations/order-sending).
+- Tether doesn't email purchase orders to suppliers. Your ERP or you do that.
+
+## Troubleshoot SAP Business One write-back
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No write-back badges on an order | Your organization doesn't write this kind of order to SAP. | Ask Tether whether it should. |
+| **Held, not sent to SAP**, and the reason names a SKU or location with no code (or more than one) in SAP | The item or location isn't set up in SAP, or is set up twice. | Set it up in SAP, then click **Resend**. |
+| **Held, not sent to SAP** with "the supplier is not set up there" | The supplier has no matching business partner in SAP. | Set up the business partner, then click **Resend**. |
+| **Failed at SAP** with "SAP did not answer after repeated attempts" | SAP didn't respond. | Check SAP for the order before resending, so it isn't written twice. |
+| No **Resend** button | You don't have `transmissions:write`, or the send can't safely go again. | Ask your admin, or email help@tetherdata.io. |
+
+## Related to SAP Business One write-back
+
+<CardGroup cols={2}>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Everything on one order
+  </Card>
+  <Card title="Supply Plan" icon="calendar-check" href="/supply-planning/execution-plan">
+    Place orders and Send now
+  </Card>
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Receipts that become GRPOs
+  </Card>
+  <Card title="Sending orders to your warehouse" icon="truck-fast" href="/integrations/order-sending">
+    Sales orders going to a 3PL
+  </Card>
+  <Card title="NetSuite write-back" icon="arrow-right-arrow-left" href="/integrations/netsuite-write-back">
+    The same badges for orders written to NetSuite
+  </Card>
+</CardGroup>

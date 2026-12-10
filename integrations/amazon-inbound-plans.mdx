@@ -1,0 +1,102 @@
+---
+title: Amazon inbound plans
+description: "If your organization has it set up: Tether creates an Amazon inbound plan for each transfer bound for Amazon FBA, waits while you enter box contents in Seller Central, and splits the transfer into one transfer per Amazon shipment. Check the status on the transfer's page."
+keywords: ["Amazon inbound plan", "FBA inbound", "send to Amazon", "Seller Central", "box contents", "FBA15", "Amazon shipment split", "placement option", "transfer to Amazon FBA", "split short"]
+nav_path: "Transactions → Transactions → a transfer"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Amazon inbound plans
+
+If your organization has it set up, Tether tells Amazon what stock is coming to FBA. For each transfer bound for an Amazon warehouse, it creates an inbound plan in Amazon, and when Amazon splits the plan into shipments, Tether splits the transfer to match. Tether switches this on per Amazon connection, and only for the warehouses that connection receives into. Without it, you build each inbound plan in Seller Central yourself.
+
+## What you can do with Amazon inbound plans
+
+- [Get Amazon inbound plans set up](#get-amazon-inbound-plans-set-up)
+- [Check whether a transfer reached Amazon as an inbound plan](#check-whether-a-transfer-reached-amazon-as-an-inbound-plan)
+- [Enter box contents so Amazon can place an inbound plan](#enter-box-contents-so-amazon-can-place-an-inbound-plan)
+- [Choose a placement option when Amazon offers several](#choose-a-placement-option-when-amazon-offers-several)
+- [Find the transfers Amazon split an inbound plan into](#find-the-transfers-amazon-split-an-inbound-plan-into)
+
+## Get Amazon inbound plans set up
+
+**Set up by Tether.** There's no self-serve screen.
+
+Email help@tetherdata.io to ask for Amazon inbound plans. Tether connects your Amazon account and marks which of your warehouses are Amazon's, so transfers bound for them get an inbound plan.
+
+## Check whether a transfer reached Amazon as an inbound plan
+
+**Transactions → Transactions → the transfer → the badge in the order's header.**
+
+| Badge | Meaning |
+|---|---|
+| **Queued for Amazon** | Tether will create the plan on its next pass. |
+| **Held, not sent to Amazon** | Something on the transfer stops it. Hover over the badge for the reason. |
+| **Sending to Amazon** | The plan is being created. |
+| **Written to Amazon** | Amazon has the plan. |
+| **Failed at Amazon** | Amazon refused it, or didn't answer. Hover for Amazon's words. |
+| **Split short** | Amazon's shipments don't carry everything on the transfer. Hover for what's missing, for example "12 units of SKU100-FBA not on any transfer". |
+
+Tether creates each plan once, named after the transfer. If an answer from Amazon is lost, Tether finds the plan it already made instead of creating a second one.
+
+## Enter box contents so Amazon can place an inbound plan
+
+**Amazon Seller Central**, on the inbound plan Tether created.
+
+Amazon places a plan only once its box contents (packing information) are set. Tether doesn't hold box contents, so it doesn't guess them.
+
+1. In Seller Central, open the inbound plan Tether created for the transfer.
+2. Enter the box contents.
+
+On its next pass, Tether sees the box contents and asks Amazon for placement options. Until then, the plan waits.
+
+## Choose a placement option when Amazon offers several
+
+**Amazon Seller Central**, on the inbound plan.
+
+When Amazon offers one placement option, Tether confirms it. When Amazon offers more than one, Tether doesn't choose, because confirming an option commits to Amazon's fees and can't be undone.
+
+1. In Seller Central, open the plan and choose one placement option.
+
+After the option is confirmed, Tether reads Amazon's shipments back.
+
+## Find the transfers Amazon split an inbound plan into
+
+**Transactions → Transactions → filter Kind: Transfer.**
+
+Once Amazon has placed the plan, Tether splits the transfer into one transfer per Amazon shipment. Each new transfer's lines are split from the original's, and each carries its Amazon shipment number (`FBA15…`) and fulfillment center. Where the split differs from what was sent, the difference is listed, never quietly absorbed. If your organization also sends ShipBob receiving orders, nothing downstream of a transfer Amazon is splitting is sent until the split is made.
+
+## What Amazon inbound plans don't do
+
+- Tether doesn't enter box contents. A person enters them in Seller Central.
+- Tether doesn't choose between several placement options. A person chooses in Seller Central.
+- This integration doesn't read your Amazon sales or inventory. That data reaches Tether through your other connections.
+- It doesn't send sales orders to Amazon FBA. That's [Sending orders to your warehouse](/integrations/order-sending).
+- It isn't self-serve, and it isn't on by default. Tether switches it on per Amazon connection.
+
+## Troubleshoot Amazon inbound plans
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| A transfer to an Amazon warehouse has no Amazon badge | Inbound plans aren't switched on, or that warehouse isn't one the connection sends to. | Email help@tetherdata.io. |
+| **Written to Amazon**, but the transfer hasn't split | Amazon hasn't placed the plan: box contents aren't entered, or several placement options are waiting for a choice. | Enter the box contents, or choose a placement option, in Seller Central. |
+| **Split short** | Amazon's shipments left some units off. | Hover over the badge to see which, and plan the rest on another transfer. |
+| **Held, not sent to Amazon** | Something on the transfer can't be written, for example an item with no Amazon code. | Fix what the badge names, then click **Resend**. |
+
+## Related to Amazon inbound plans
+
+<CardGroup cols={2}>
+  <Card title="ShipBob receiving orders" icon="warehouse" href="/integrations/shipbob-receiving-orders">
+    Warehouse receiving orders for ShipBob
+  </Card>
+  <Card title="NetSuite write-back" icon="arrows-rotate" href="/integrations/netsuite-write-back">
+    What the order header badges mean
+  </Card>
+  <Card title="Creating orders" icon="plus" href="/transactions/creating">
+    Create a transfer to Amazon FBA
+  </Card>
+  <Card title="Sending orders to your warehouse" icon="truck-fast" href="/integrations/order-sending">
+    Sales orders to Amazon FBA
+  </Card>
+</CardGroup>

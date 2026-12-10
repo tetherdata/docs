@@ -1,270 +1,149 @@
 ---
-title: Transactions Overview
-description: Understanding and managing transactions in Tether
+title: Transactions
+description: "Transactions → Transactions lists purchase orders, transfers, production orders and sales orders. Find open POs, filter by status, see arrivals on the Timeline, file orders in case files, use review lists, and open New order, Import orders or Report production."
+keywords: ["orders list", "open purchase orders", "find a PO", "transactions page", "line items", "case files", "review lists", "timeline of arrivals", "where are my orders"]
+nav_path: "Transactions → Transactions"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Transactions Overview
+# Transactions
 
-Transactions are the orders that flow through your supply chain—purchase orders from suppliers, transfers between warehouses, and production orders. Tether helps you create, track, and manage these transactions from creation to completion.
+A transaction (order) is any planned or actual movement of stock: a **purchase** from a supplier, a **transfer** between your locations, a **production** run, or a **sale**. The **Transactions** page, at **Transactions → Transactions** in the sidebar, lists them all and is where you create, receive and track orders. Your organization may show this page under another name.
 
-<Note>
-  Transaction management is available to Admin users.
-</Note>
+## What you can do on Transactions
 
-## What is a Transaction?
+- [Find open purchase orders on Transactions](#find-open-purchase-orders-on-transactions)
+- [Transactions Line Items: line status vs order status](#transactions-line-items-line-status-vs-order-status)
+- [See arrivals over time on the Transactions Timeline](#see-arrivals-over-time-on-the-transactions-timeline)
+- [File orders together in a case file](#file-orders-together-in-a-case-file)
+- [Review recommendations together in a review list](#review-recommendations-together-in-a-review-list)
+- Create an order: [Creating orders](/transactions/creating). Receive one: [Receiving](/transactions/receiving). Record a run: [Report production](/transactions/report-production).
 
-A transaction represents an order or movement in your supply chain:
+## Find open purchase orders on Transactions
 
-| Transaction Type | Description |
-|-----------------|-------------|
-| **Purchase Order** | Order sent to a supplier |
-| **Transfer Order** | Movement between warehouses |
-| **Production Order** | Internal manufacturing |
+**Transactions → Transactions → Transactions tab → Kind and Status filters.**
 
-## The Transactions Dashboard
+1. Set **Kind** to **Purchase**.
+2. Set **Status** to **In Progress**. The list starts filtered to **Draft** and **In Progress**. Remove **Draft** to see only open orders.
 
-Navigate to **Transactions** in the sidebar to access the transactions dashboard.
+The list then shows only purchase orders that are applied and still expecting goods. To narrow it further, use **Source** (the supplier), **Destination**, a SKU or SKU group, or the date filters.
 
-### Dashboard Layout
+## Transactions Line Items: line status vs order status
 
-| Component | Description |
-|-----------|-------------|
-| **Transaction List** | All transactions with status and details |
-| **Filters** | Narrow by status, type, date range |
-| **Type Tabs** | Switch between purchase, transfer, and production orders |
-| **Create Button** | Start new transactions |
+**Transactions → Transactions → Line Items tab.**
 
-### Transaction List Columns
+The **Line Items** tab has one row per order line. Its **Status** column is the line's own status: **On order**, **In transit**, **Part received**, **Received** or **Closed**. Its **Order status** column is the whole order's, such as **In Progress**. A line can read **Received** while its order is still **In Progress**, because other lines are still open.
 
-| Column | Description |
-|--------|-------------|
-| **Name** | Transaction identifier |
-| **Type** | Purchase, Transfer, or Production |
-| **Status** | Current state in workflow |
-| **Source** | Supplier or source warehouse |
-| **Destination** | Destination warehouse |
-| **Order Date** | When order was/should be placed |
-| **Line Items** | Number of SKUs |
-| **Total** | Order value |
+## See arrivals over time on the Transactions Timeline
 
-## Transaction Status
+**Transactions → Transactions → Timeline tab.**
 
-Transactions move through a lifecycle:
+The **Timeline** tab pivots order quantities over time, so you can see what lands when.
 
-| Status | Description |
-|--------|-------------|
-| **Draft** | Created but not submitted—no steps exist yet |
-| **In Progress** | Submitted and being processed—at least one step exists |
-| **Completed** | All steps completed, inventory fully updated |
-| **Archived** | Terminal state for historical records |
+1. Use the toggle to show rows by location or by SKU.
+2. Set **Date range** to the window you want.
+3. In **Table settings**, choose **Measure** (**Units** or **Value**), **Anchor** (**Arrival** or **Departure**) and **Granularity** (**Day**, **Week** or **Month**). **Group by**, **Filters** and **Export** are there too.
 
-### Status Flow
+## File orders together in a case file
 
-```
-Draft → In Progress → Completed → Archived
-```
+**Transactions → Transactions → Case files tab**, or the **Case file** card on an order's **Overview** tab. Only shown if your organization uses case files.
 
-## Transaction Sources
+A case file groups orders that belong together, for example a PO and the transfer that moves its goods on. Adding an order to a case file, or removing it, is filing only. It never moves stock.
 
-### Creation Source
+- The **Case files** tab lists **Reference**, **Intent**, **Orders**, **Last computed status** and the opened, closed or archived date.
+- Click **Check live** to recompute a case file's status from current stock movements.
+- Search with **Search by reference or intent…**.
+- An archived case file is kept as a read-only record.
 
-| Source | Meaning |
-|--------|---------|
-| **System Recommended** | Generated by the supply planning solver based on inventory needs. Replaced automatically when a new plan is generated. |
-| **User Created** | Manually created by a user, or converted from a system recommendation. These are never overwritten by the system. |
+Imported orders can be filed into case files automatically. That is set in **Settings → Order Grouping** ("Control whether imported orders are automatically collected into a case file"). It doesn't change how purchase orders are cut. For that, see [Purchase order grouping](/transactions/po-grouping).
 
-## Transaction Components
+## Review recommendations together in a review list
 
-### Line Items
+**Transactions → Review lists.** Only shown if your organization uses review lists. If you don't see it, ask Tether to turn it on.
 
-Each transaction contains line items specifying:
+A review list is a shared, versioned page of recommendations for your team to look over together.
 
-- SKU being ordered
-- Quantity
-- Unit cost (for purchase orders)
-- Expected delivery date
+1. Use **Filter by tag** to find a list, or click **New review list** and give it a **Name** and **Tags**.
+2. Open the list. It shows its **Version** and a **Notes** panel.
+3. In **Notes**, comment on one recommendation (**This recommendation**) or on the whole review (**This review as a whole**).
 
-### Steps
+Tether publishes the versions. If a banner says "This version is newer than the one customers see", you're looking at a draft.
 
-Each transaction contains steps that track workflow progress. Steps are typed based on the activity they represent:
+## Transactions reference
 
-| Step Type | Used For | Inventory States |
-|-----------|----------|-----------------|
-| **Purchase** | Tracking supplier purchase progress | In Process → Completed Purchase |
-| **Production** | Tracking manufacturing progress | In Production → Completed Production |
-| **Shipment** | Tracking movement from source to destination | In Transit → Completed Shipment |
+**Transactions → Transactions.**
 
-Steps have their own statuses: **Draft**, **In Progress**, **Completed**, or **Cancelled**.
+The sidebar group **Transactions** holds:
 
-### Artifacts
+| Entry | What it is |
+|---|---|
+| **Transactions** | The order list on this page. |
+| **Shipments** | Containers and other shipments. Only shown if your organization uses shipments. See [Shipments](/transactions/shipments). |
+| **Review lists** | Shared review pages. Only shown if your organization uses them. |
 
-Transactions use an artifact system for business documents. Each transaction has a **root artifact** that defines its type, plus additional artifacts created during the workflow:
+Header buttons on **Transactions → Transactions**:
 
-| Artifact Type | Purpose |
-|---------------|---------|
-| **Purchase Order** | Root artifact for purchase transactions |
-| **Production Order** | Root artifact for production transactions |
-| **Transaction Initiation** | Root artifact that initiates a transaction |
-| **Sales Order** | Root artifact for sales transactions |
-| **Shipping Plan** | Defines a shipment—creates a shipment step |
-| **Production Report** | Updates production step progress |
-| **Purchase Report** | Updates purchase step progress |
-| **Shipment Receipt** | Updates shipment step progress |
-| **Receipt** | General receipt documentation |
-| **Inventory Adjustment** | Records inventory adjustments |
-| **Stock Take Form** | Documents physical inventory counts |
-| **Packing List** | Shipping documentation |
-| **Quality Certificate** | Inspection documentation |
+| Button | What it opens | You need |
+|---|---|---|
+| **New order** | The order editor. See [Creating orders](/transactions/creating). | `orders:edit` |
+| **Import orders** | The **Import order** page, for one order as a JSON document. | `orders:edit` |
+| **Report production** | Report production. See [Report production](/transactions/report-production). | `orders:receive` and `orders:fulfill`, plus `orders:edit` or `transactions:write` |
 
-## Working with Transactions
+View tabs on **Transactions → Transactions**:
 
-### Creating Transactions
+| Tab | What it shows | Who sees it |
+|---|---|---|
+| **Transactions** | One row per order. | Everyone who can see orders |
+| **Drafts** | Orders saved with **Save draft** and not yet applied. | If your organization uses drafts |
+| **Case files** | Groups of orders filed together. | If your organization uses case files |
+| **Receiving** | Open lines waiting for stock. See [Receiving](/transactions/receiving). | Users who can receive orders (`orders:receive`) |
+| **Line Items** | One row per order line: SKU, quantity, source, destination, dates, status. | Everyone who can see orders |
+| **Timeline** | Quantities arriving or leaving over time, by location or by SKU. | Everyone who can see orders |
 
-<Steps>
-  <Step title="Click Create Transaction">
-    From the transactions dashboard, click **Create**
-  </Step>
+Users who can receive orders but can't create or edit them see only the **Receiving** tab.
 
-  <Step title="Select Type">
-    Choose Purchase, Transfer, or Production
-  </Step>
+Filters on the **Transactions** tab:
 
-  <Step title="Enter Details">
-    Fill in required information:
-    - Supplier (for purchase) or source warehouse (for transfer)
-    - Destination warehouse
-    - Expected dates
-  </Step>
-
-  <Step title="Add Line Items">
-    Add SKUs and quantities
-  </Step>
-
-  <Step title="Save">
-    Save as draft or submit immediately
-  </Step>
-</Steps>
-
-### Viewing Transaction Details
-
-Click on any transaction to see:
-
-- **Overview**: Basic transaction information and line items
-- **Steps & Inventory**: Workflow step progress and inventory state tracking (hidden for drafts)
-- **Documents**: Artifacts attached to the transaction
-- **Inventory Impact**: How the transaction affects warehouse inventory levels
-- **Analysis**: Cost variance and quantity analysis—planned vs. reported (hidden for drafts)
-
-### Editing Transactions
-
-| Status | Editable? |
-|--------|-----------|
-| **Draft** | Yes—full editing |
-| **In Progress** | Limited—some fields locked |
-| **Completed** | No—read only |
-| **Archived** | No—read only |
-
-## Filtering Transactions
-
-### By Status
-
-Filter to see transactions in specific states:
-
-- Drafts needing attention
-- In-progress orders to track
-- Completed for reference
-- Archived for historical records
-
-### By Type
-
-Focus on specific transaction types:
-
-- Only purchase orders
-- Only transfers
-- Only production
-
-### By Date Range
-
-View transactions within time periods:
-
-- This week's orders
-- This month
-- Custom date range
-
-### By Warehouse
-
-See transactions for specific locations:
-
-- Orders coming to a warehouse
-- Transfers from a warehouse
-
-## Transaction Alerts
-
-Tether highlights transactions needing attention:
-
-| Alert | Meaning |
-|-------|---------|
-| **Urgent** | Needs immediate action |
-| **Important** | Action needed soon |
-| **Overdue** | Past expected date |
-| **At Risk** | May miss expected date |
-
-## Integration with Supply Planning
-
-Transactions connect to supply planning:
-
-1. **Recommendations** appear on the [Transfer](/supply-planning/transfers), [Production](/supply-planning/production), and [Purchase](/supply-planning/purchases) planning pages
-2. **Accepting** a recommendation adds it to the [execution plan](/supply-planning/execution-plan) and converts it to a transaction
-3. **Submit** starts the transaction workflow
-4. **Complete** updates inventory
-
-See [Working with recommendations](/supply-planning/recommendations) for more on recommendations.
-
-## Best Practices
-
-<AccordionGroup>
-  <Accordion title="Review Drafts Regularly">
-    Check draft transactions:
-    - Submit or delete old drafts
-    - Update drafts with new information
-    - Don't let drafts accumulate
-  </Accordion>
-
-  <Accordion title="Track In-Progress Orders">
-    Monitor active transactions:
-    - Update step status as orders progress
-    - Note delays or issues
-    - Communicate with suppliers
-  </Accordion>
-
-  <Accordion title="Complete Promptly">
-    When orders arrive:
-    - Complete transactions promptly
-    - Verify quantities match
-    - Update inventory accurately
-  </Accordion>
-
-  <Accordion title="Document Everything">
-    Maintain good records:
-    - Attach relevant documents
-    - Note issues or variances
-    - Keep contact records
-  </Accordion>
-</AccordionGroup>
-
-## Next Steps
+| Filter | Values |
+|---|---|
+| **Status** | **Draft**, **In Progress**, **Received** (everything has arrived), **Completed**, **Archived**. See [Order lifecycle](/transactions/workflow). |
+| **Kind** | **Purchase**, **Transfer**, **Production**, **Sale**. |
+| **Type** | Your organization's own order types, such as "ITR". Only shown if you have any. See [Order types](/transactions/types). |
+| **Source**, **Destination** | Suppliers and locations. |
+| SKU, SKU group | One SKU or a SKU group. |
+| Dates | **Start date**, **Completion date**, **Promised arrival**, **Closed**. |
+
+Columns on the **Transactions** tab include **Name**, **Reference**, **Internal notes**, **Type**, **Status**, **Source**, **Destination**, **Value**, **Created by**, **Lines**, **Ordered**, **Received** and **On order**. Click any row to open [the order page](/transactions/detail-view).
+
+## What Transactions doesn't do
+
+- **Import orders** doesn't read spreadsheets or CSV files. It takes one order as a JSON document. To load purchase orders from a spreadsheet, attach it in the in-app agent chat. See [Creating orders](/transactions/creating).
+- **Settings → Order Grouping** doesn't change how purchase orders are cut or which lines share a PO. It only files imported orders into case files. PO grouping is set on each supplier's page. See [Purchase order grouping](/transactions/po-grouping).
+- Tether doesn't send payments to suppliers. It records them on the order. See [Payments on purchase orders](/transactions/payments).
+
+## Troubleshoot Transactions
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| The header shows **Create Draft Transaction** instead of **New order** | Your organization is still on the older order screens, which these pages don't cover. | Email help@tetherdata.io to ask about moving to the current order screens. |
+| No **New order** or **Import orders** button | You don't have `orders:edit`. | Ask your admin for permission to edit orders. |
+| Transactions opens on **Receiving** and shows no other tab | You can receive orders but can't create or edit them. | Ask your admin for `orders:edit` if you need the other tabs. |
+| An open PO is missing from the list | The list starts filtered to **Draft** and **In Progress**, and the order is **Received** or **Completed**. | Change the **Status** filter. |
+
+## Related to Transactions
 
 <CardGroup cols={2}>
-  <Card title="Transaction Types" icon="list" href="/transactions/types">
-    Learn about purchase, transfer, and production orders
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Edit, close, reopen and archive one order
   </Card>
-  <Card title="Creating Transactions" icon="plus" href="/transactions/creating">
-    Create new transactions
+  <Card title="Receiving" icon="box-open" href="/transactions/receiving">
+    Receive purchase orders and transfers
   </Card>
-  <Card title="Transaction Details" icon="file-lines" href="/transactions/detail-view">
-    Navigate transaction detail pages
+  <Card title="Shipments" icon="ship" href="/transactions/shipments">
+    Put PO lines on containers and track them
   </Card>
-  <Card title="Workflow" icon="timeline" href="/transactions/workflow">
-    Understand transaction lifecycle
+  <Card title="Sales orders" icon="cart-shopping" href="/sales/orders">
+    Sales orders and why Tether holds them
   </Card>
 </CardGroup>

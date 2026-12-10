@@ -1,350 +1,175 @@
 ---
-title: Creating Transactions
-description: How to create purchase orders, transfers, and production orders
+title: Creating orders
+description: "Transactions → New order: create a purchase order, transfer, production or sales order, duplicate an order, save and find drafts, import an order, edit an order, load POs from a spreadsheet with the agent, and fill arrival dates from lead times."
+keywords: ["create a PO", "new purchase order", "create transfer", "duplicate order", "copy an order", "draft orders", "import purchase orders from spreadsheet", "edit an order", "first-stop arrival", "new order"]
+nav_path: "Transactions → Transactions → New order"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Creating Transactions
-
-This guide walks you through creating each type of transaction in Tether, from drafts to submitted orders.
-
-## Creating from planning recommendations
-
-The easiest way to create transactions is from the solver's recommendations on the supply planning pages:
-
-<Steps>
-  <Step title="Go to a planning page">
-    Navigate to **Supply Chain** → **Purchase**, **Transfer**, or **Production**
-  </Step>
-
-  <Step title="Review recommendations">
-    Look at the solver-recommended movements and their rationale
-  </Step>
-
-  <Step title="Accept">
-    Click **Accept** on a recommendation to commit it to the [execution plan](/supply-planning/execution-plan)
-  </Step>
-
-  <Step title="Order">
-    Use **Place order** (or the **Order** row action) on the committed movement to convert it into a real transaction
-  </Step>
-</Steps>
-
-See [Working with recommendations](/supply-planning/recommendations) for details on working with recommendations.
-
-## Creating Manually
-
-### Creating a Purchase Order
-
-<Steps>
-  <Step title="Start New Transaction">
-    Go to **Transactions** → Click **Create**. When prompted, select **Buy New Inventory**. This tells Tether you are purchasing from an external supplier.
-  </Step>
-
-  <Step title="Select Supplier">
-    Choose the supplier for this order:
-    - Use search to find supplier
-    - See supplier's configured lead time
-    - Review terms and conditions
-  </Step>
-
-  <Step title="Select Destination">
-    Choose which warehouse will receive the order
-  </Step>
-
-  <Step title="Add Line Items">
-    Add products to order:
-
-    | Field | Description |
-    |-------|-------------|
-    | **SKU** | Search and select product |
-    | **Quantity** | How many to order |
-    | **Unit Cost** | Price per unit (may auto-fill from supplier) |
-    | **Expected Date** | When you expect delivery |
-  </Step>
-
-  <Step title="Review Totals">
-    Check order summary:
-    - Total units
-    - Total cost
-    - Expected delivery dates
-  </Step>
-
-  <Step title="Save or Submit">
-    - **Save as Draft**: Keep for later review
-    - **Submit**: Send order to processing
-  </Step>
-</Steps>
-
-### Creating a Transfer Order
-
-<Steps>
-  <Step title="Start New Transaction">
-    Go to **Transactions** → Click **Create**. When prompted, select **Move Inventory** (as opposed to "Buy New Inventory"). This tells Tether you are transferring existing inventory between warehouses rather than purchasing new stock.
-  </Step>
-
-  <Step title="Select Source Warehouse">
-    Choose where inventory will come from:
-    - Only warehouses are shown (not suppliers)
-    - See available sellable inventory at each warehouse
-  </Step>
-
-  <Step title="Select Destination Warehouse">
-    Choose where inventory will go. Must be different from the source warehouse.
-  </Step>
-
-  <Step title="Add Line Items">
-    Add products to transfer:
-
-    | Field | Description |
-    |-------|-------------|
-    | **SKU** | Search and select product |
-    | **Quantity** | How many to transfer |
-    | **Available** | Shows sellable inventory at source |
-  </Step>
-
-  <Step title="Set Expected Dates">
-    - **Ship Date**: When transfer will leave source
-    - **Arrival Date**: When expected at destination
-  </Step>
+# Creating orders
 
-  <Step title="Save or Submit">
-    Save as draft or submit to start transfer
-  </Step>
-</Steps>
+You create purchase orders, transfers, production orders and sales orders with **New order** on **Transactions → Transactions**. **New order** and **Import orders** need permission to edit orders (`orders:edit`). If you see neither button, ask your admin.
 
-<Warning>
-  You cannot transfer more than the available sellable inventory at the source warehouse. If the source has insufficient inventory, submission is blocked with an error.
-</Warning>
+## What you can do when creating orders
 
-<Tip>
-  **Split shipments**: You can specify multiple destination warehouses for a single transaction and allocate quantities per line item for each destination. Tether creates separate shipment steps and artifacts for each destination.
-</Tip>
+- [Create a purchase order](#create-a-purchase-order)
+- [Create a transfer between warehouses](#create-a-transfer-between-warehouses)
+- [Create a production order](#create-a-production-order)
+- [Create a sales order](#create-a-sales-order)
+- [Duplicate an existing order](#duplicate-an-existing-order)
+- [Find and finish draft orders](#find-and-finish-draft-orders)
+- [Import one order from a JSON file](#import-one-order-from-a-json-file)
+- [Load purchase orders from a spreadsheet with the agent](#load-purchase-orders-from-a-spreadsheet-with-the-agent)
+- [Edit an existing order](#edit-an-existing-order)
+- [Fill new orders' arrival dates from lead times](#fill-new-orders-arrival-dates-from-lead-times)
+- [Turn a recommendation into an order](#turn-a-recommendation-into-an-order)
 
-### Creating a Production Order
+## Create a purchase order
 
-<Steps>
-  <Step title="Start New Transaction">
-    Go to **Transactions** → Click **Create** → Select **Production Order**
-  </Step>
+**Transactions → Transactions → New order → Kind: Buy — purchase.**
 
-  <Step title="Select Product to Produce">
-    Choose the finished good to manufacture:
-    - Must have a BOM configured
-    - See component requirements
-  </Step>
+1. Click **New order**. The **Create order** page opens.
+2. In **Kind**, choose **Buy — purchase**. If your organization has its own order types, the field is called **Type**: pick a type such as "PO · Purchase".
+3. Choose the **Supplier** and the **Default destination** (the location that receives the goods).
+4. Optionally fill **PO number** (leave it blank and Tether assigns one), **Incoterms**, **Order date** and **Expected arrival**.
+5. Under **Items**, click **Add line** for each SKU. Enter the **Ordered** quantity, **Unit**, **Unit price** and **Currency**. A line can have its own **Destination** and **Final destination** if it goes somewhere other than the default.
+6. Add freight, duty or other charges under **Other costs** if you know them.
+7. Click **Preview & apply**. Check the changes, then click **Apply · N changes**.
 
-  <Step title="Select Warehouse">
-    Choose where production will occur
-  </Step>
+Nothing is saved until you apply. The new purchase order opens with status **In Progress**, and its quantities count as on order. To finish later instead, click **Save draft**.
 
-  <Step title="Set Quantity">
-    Enter how many units to produce:
-    - System calculates component needs
-    - Shows component availability
-  </Step>
+When a line has a **Final destination** past its **Destination**, the date field reads **First-stop arrival**: the day the goods reach the first destination. After you apply, the order page also shows **Expected arrival** at the final destination, which Tether works out.
 
-  <Step title="Review Components">
-    Verify component requirements:
+## Create a transfer between warehouses
 
-    | Component | Qty Needed | Available | Status |
-    |-----------|------------|-----------|--------|
-    | Part A | 100 | 500 | ✓ OK |
-    | Part B | 50 | 45 | ⚠ Short |
-  </Step>
+**Transactions → Transactions → New order → Kind: Move — transfer.**
 
-  <Step title="Set Dates">
-    - **Start Date**: When production begins
-    - **Completion Date**: Expected finish date
-  </Step>
+1. Click **New order** and choose **Move — transfer** (or your organization's transfer type, such as "ITR · Transfer").
+2. Choose the **Source** location (where stock leaves) and the **Default destination**.
+3. Optionally fill **Reference**, **Order date** and **Expected arrival**.
+4. Add lines with **Add line**: SKU, **Ordered** quantity, and **Lot** if you track lots.
+5. Click **Preview & apply**, then **Apply**.
 
-  <Step title="Save or Submit">
-    Save as draft or submit to start production
-  </Step>
-</Steps>
+The transfer opens with status **In Progress**. Stock moves when it ships and is received.
 
-## Working with Drafts
+## Create a production order
 
-### What is a Draft?
+**Transactions → Transactions → New order → Kind: Make — production.**
 
-A draft is a saved transaction that hasn't been submitted yet. Use drafts to:
+1. Click **New order** and choose **Make — production**.
+2. Choose the **Default destination** (where finished goods land). Optionally fill **Reference**, **Order date** and **Expected arrival**.
+3. Add a line for each finished SKU. Choose its BOM if it has more than one.
+4. Click **Preview & apply**, then **Apply**.
 
-- Prepare orders for review
-- Build orders over time
-- Get approval before submitting
+The production order opens with status **In Progress**. To record a run that has already happened, use [Report production](/transactions/report-production) instead.
 
-### Editing Drafts
+## Create a sales order
 
-1. Go to **Transactions**
-2. Filter to "Draft" status
-3. Click on the draft to open
-4. Make changes
-5. Save or Submit
+**Transactions → Transactions → New order → Kind: Sell — sales order**, or **Sales → Orders → Create Manual Order**.
 
-### Draft Actions
-
-| Action | Description |
-|--------|-------------|
-| **Edit** | Modify any field |
-| **Submit** | Start order processing |
-| **Delete** | Remove the draft |
-| **Duplicate** | Copy to create similar order |
-
-## Adding Line Items
-
-### Individual Item Add
-
-1. Click **Add Line Item**
-2. Search for SKU
-3. Enter quantity
-4. Enter cost (for POs)
-5. Set dates if different from header
-
-### Bulk Add
-
-For multiple items:
-
-1. Click **Bulk Add**
-2. Either:
-   - Paste from spreadsheet
-   - Import from file
-   - Select from list
-3. Review and confirm
-
-### Line Item Fields
-
-| Field | PO | Transfer | Production |
-|-------|-----|----------|------------|
-| SKU | ✓ | ✓ | Auto (from BOM) |
-| Quantity | ✓ | ✓ | ✓ |
-| Unit Cost | ✓ | - | - |
-| Expected Date | ✓ | ✓ | ✓ |
-
-## Validation
-
-Tether validates transactions before submission:
-
-### Purchase Order Validation
-
-| Check | Requirement |
-|-------|-------------|
-| Supplier | Must be selected |
-| Destination | Warehouse required |
-| Line Items | At least one item |
-| Quantities | Must be positive |
+Choose **Sell — sales order**, then the channel, **Ship from**, the recipient and the lines. The full steps are in [Sales orders](/sales/orders#create-a-manual-sales-order).
 
-### Transfer Validation
+## Duplicate an existing order
 
-| Check | Requirement |
-|-------|-------------|
-| Source | Must be selected |
-| Destination | Different from source |
-| Availability | Sufficient inventory |
-| Quantities | Positive and within available |
+**Transactions → Transactions → the order → ⋯ (More order actions) → Duplicate order.** You need `orders:edit`.
 
-### Production Validation
+1. Open the order you want to repeat. It can be in any state, including received or closed.
+2. Click **⋯** → **Duplicate order**. The **Create order** page opens, filled from the order: its lines, supplier or source, sites, dates and prices. It reads **Copied from** with a link back to the original.
+3. Change what's different this time, for example the quantities and dates.
+4. Click **Preview & apply**, then **Apply**.
 
-| Check | Requirement |
-|-------|-------------|
-| Product | Must have BOM |
-| Components | All available |
-| Warehouse | Must be selected |
-| Quantity | Positive |
+The copy is a new order with its own reference and number. The original order isn't changed.
 
-## Submitting Transactions
+## Find and finish draft orders
 
-### What Happens on Submit
+**Transactions → Transactions → Drafts tab**, or **View drafts** on the **Create order** page. Only shown if your organization uses drafts.
 
-When you submit a transaction:
+**Save draft** keeps an order you haven't applied yet. Drafts don't affect inventory or planning.
 
-1. **Validation** runs (including inventory checks for transfers)
-2. **Status** changes from Draft to "In Progress"
-3. **Steps** are created based on transaction type:
-   - **Purchase Order**: A Purchase step is created (In Process state)
-   - **Transfer Order**: A Shipping Plan artifact and Shipment step are created automatically. All inventory immediately enters "In Transit"—source sellable is subtracted.
-   - **Production Order**: A Production step is created. Components are committed (subtracted from sellable at the supplier warehouse).
-4. **Inventory** is affected per the step types above
-5. **Notifications** sent (if configured)
+1. Open the **Drafts** tab. It lists **Kind**, **Reference** (or "Untitled draft"), **Lines**, **Created by** and **Last saved**.
+2. Click a draft to carry on editing.
+3. When it's ready, click **Preview & apply**, then **Apply**.
 
-### Submit Options
+The draft becomes an order and leaves the **Drafts** tab. To discard a draft instead, click **Delete**.
 
-| Option | Behavior |
-|--------|----------|
-| **Submit** | Standard submission |
-| **Submit & Create Another** | Submit and open new form |
+## Import one order from a JSON file
 
-## Best Practices
+**Transactions → Transactions → Import orders.** You need `orders:edit`.
 
-<AccordionGroup>
-  <Accordion title="Verify Before Submit">
-    Always review before submitting:
-    - Correct supplier/warehouse
-    - Quantities are right
-    - Costs are accurate
-    - Dates are reasonable
-  </Accordion>
+**Import orders** opens the **Import order** page. It takes one order as a JSON document (an `ImportOrder`: external reference, sequence, and the order's desired contents), meant for orders exported from another system.
 
-  <Accordion title="Use Drafts for Review">
-    Create drafts when:
-    - Order needs approval
-    - Waiting for information
-    - Building complex orders
-  </Accordion>
+1. Click **Import orders**.
+2. Upload the `.json` file or paste its contents.
+3. Click **Preview & apply** to see exactly what will change, then **Apply**.
 
-  <Accordion title="Check Availability">
-    For transfers and production:
-    - Verify source inventory
-    - Consider committed quantities
-    - Plan for safety stock
-  </Accordion>
+Tether opens the new order.
 
-  <Accordion title="Document Special Instructions">
-    Add notes for:
-    - Supplier instructions
-    - Shipping requirements
-    - Special handling
-  </Accordion>
-</AccordionGroup>
+## Load purchase orders from a spreadsheet with the agent
 
-## Common Issues
+**The in-app agent chat.** Attach the file.
 
-### Can't Submit - Validation Error
+1. Attach the spreadsheet or CSV in the agent chat.
+2. Ask, for example, "Import these POs from this file."
+3. The agent reads the file and shows you the orders it will create. Confirm.
 
-**Possible issues:**
-- Missing required fields
-- Invalid quantities
-- Insufficient inventory (transfers)
+The agent creates the purchase orders, and they appear on **Transactions → Transactions**.
 
-**Solution:** Review error messages and fix highlighted fields
+## Edit an existing order
 
-### Supplier Not Available
+**Transactions → Transactions → the order → Edit order.**
 
-**Possible issues:**
-- Supplier not configured for SKU
-- Supplier is inactive
+1. Click **Edit order**. The same editor opens on the existing order.
+2. Change the header or lines. You can change **Type** to another type of the same kind.
+3. Click **Preview & apply**. The preview lists exactly what changes. If someone else changed the order in the meantime, you'll see a fresh preview to check again.
+4. Click **Apply**.
 
-**Solution:** Check supplier capabilities in supplier settings
+Small quantity and date changes can also be made right on the order's **Lines** tab. See [The order page](/transactions/detail-view#edit-quantities-on-the-order-page).
 
-### Component Shortage
+## Fill new orders' arrival dates from lead times
 
-**For production orders:**
-- Not enough components available
-- Components committed to other orders
+**Settings → Supply planning → Plan approval → Arrival dates on new orders.** You need `planning:configure`.
 
-**Solution:** Create purchase orders for components first, or reduce production quantity
+1. Turn on **Fill arrival dates from lead times**. It's off by default.
+2. Save.
 
-## Next Steps
+Each line of a new purchase order then arrives on the order date plus the supplier's lead time. A date you type is never changed, and existing orders keep their dates.
+
+## Turn a recommendation into an order
+
+**Supply Chain → Purchase**, **Transfer** or **Production**, then **Supply Chain → Supply Plan.**
+
+Recommendations open in the same order editor, so you can change quantities, dates and lines before you accept. Accepted recommendations become orders from the **Supply Plan**. See [Working with recommendations](/supply-planning/recommendations) and [Supply Plan](/supply-planning/execution-plan).
+
+## What creating orders doesn't do
+
+- **Import orders** doesn't read spreadsheets or CSV files. Use the agent for those.
+- **Duplicate order** doesn't copy the reference, PO number or ERP numbers. The copy gets its own.
+- **New order** doesn't let you pick **In-house** or **Outsourced** for production. That comes from planning or your connected system.
+- Applying an order doesn't send it to your supplier. Download the PDF from the order's **Documents** tab, or, if your organization writes orders back to its ERP, Tether sends it there. See [NetSuite write-back](/integrations/netsuite-write-back) or [SAP Business One write-back](/integrations/sap-write-back).
+
+## Troubleshoot creating orders
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **New order** or **Import orders** button | You don't have `orders:edit`. | Ask your admin. |
+| No **Duplicate order** in the **⋯** menu | You don't have `orders:edit`, or one of the order's lines is of a kind the editor can't open. | Ask your admin, or create the order with **New order**. |
+| The date field says **First-stop arrival**, not **Expected arrival** | A line has a **Final destination** past its **Destination**. | Enter the day goods reach the first destination. Tether works out the final one. |
+| **Apply** shows a fresh preview | Someone else changed the order while you were editing. | Check the new preview, then apply again. |
+
+## Related to creating orders
 
 <CardGroup cols={2}>
-  <Card title="Transaction Details" icon="file-lines" href="/transactions/detail-view">
-    Navigate transaction detail pages
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Edit, close and archive an order once it exists
   </Card>
-  <Card title="Workflow" icon="timeline" href="/transactions/workflow">
-    Understand the transaction lifecycle
+  <Card title="Order types" icon="tags" href="/transactions/types">
+    The four kinds and your own types like ITR
   </Card>
-  <Card title="Recommendations" icon="clipboard-list" href="/supply-planning/recommendations">
-    Create from planning recommendations
+  <Card title="Purchase order grouping" icon="layer-group" href="/transactions/po-grouping">
+    How placed recommendations are cut into POs
   </Card>
-  <Card title="Suppliers" icon="truck" href="/inventory/suppliers">
-    Configure supplier information
+  <Card title="Sales orders" icon="cart-shopping" href="/sales/orders">
+    Manual sales orders and Held by Tether
   </Card>
 </CardGroup>

@@ -1,0 +1,144 @@
+---
+title: Receiving
+description: "Transactions → Receiving tab, or an order → Report a receipt: receive a purchase order or transfer, receive one line, record a partial delivery, enter lot codes and expiry dates, check condition on arrival, handle over-receipts, and lower a received quantity with the agent."
+keywords: ["receive a PO", "receive goods", "partial delivery", "short shipment", "over received", "lot code on receipt", "expiry date", "return to supplier", "receipt", "check in goods"]
+nav_path: "Transactions → Transactions → Receiving"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Receiving
+
+Receiving records goods arriving at a location against an open purchase order, transfer or production run. Each receipt adds stock where the goods arrived, and the order's **Received** and **Open** quantities update. You receive on **Transactions → Transactions → Receiving**, or from the order with **Report a receipt**. You need `orders:receive`.
+
+## What you can do on Receiving
+
+- [Receive a whole purchase order](#receive-a-whole-purchase-order)
+- [Receive one order line](#receive-one-order-line)
+- [Record a partial delivery](#record-a-partial-delivery)
+- [Enter lot codes when receiving](#enter-lot-codes-when-receiving)
+- [Check condition on arrival when receiving](#check-condition-on-arrival-when-receiving)
+- [Receive more than was ordered](#receive-more-than-was-ordered)
+- [Lower a received quantity that's too high](#lower-a-received-quantity-thats-too-high)
+- [Receive a container or shipment](#receive-a-container-or-shipment)
+
+## Receive a whole purchase order
+
+**Transactions → Transactions → Receiving tab → Receive order.**
+
+1. Open **Receiving**. It lists every open line waiting for stock: **Order**, **Destination**, **Expected**, **Ordered**, **Received** and **Outstanding**.
+2. Narrow it with **Due today**, **This week** or **All open**, the **Destination** and **Shipment** filters, or **Search by order, supplier, SKU or destination…**.
+3. Click **Receive order** on the order. Set any line that isn't in this delivery to **0** to leave it open.
+4. Click **Receive N lines**.
+
+The stock is added at each line's destination, and the lines' **Received** quantities update. If everything arrived, the order reads **Received**.
+
+## Receive one order line
+
+**Transactions → Transactions → Receiving tab → Receive**, or the order → **Report a receipt**, or **Receive** on the line on the order's **Lines** tab.
+
+1. If you started from **Report a receipt** and several lines are open, pick **Which line arrived?**.
+2. **Receiving at**: where the goods arrived. It defaults to the line's destination.
+3. **How many arrived?**: enter the quantity and **Unit**.
+4. For lot-tracked SKUs, add the lots. See [Enter lot codes when receiving](#enter-lot-codes-when-receiving).
+5. **Arrived on**: the date the goods arrived.
+6. Fill in the condition checks, if your organization uses them.
+7. Check **This will post**, then click **Post receipt**.
+
+The stock is added at the location you chose, and the line's **Received** and **Open** quantities update.
+
+## Record a partial delivery
+
+**Transactions → Transactions → Receiving → Receive → How many arrived?**
+
+1. Enter only what arrived.
+2. The dialog asks **N short — what happens to the rest?** Choose:
+
+   | Choice | Effect |
+   |---|---|
+   | **Still coming** | The line stays open. Optionally set an **Expected by** date. |
+   | **Write it off** | It isn't coming. Noted on the order now; stock is not written off yet. |
+   | **Return to supplier** | Going back to the supplier. Noted on the order; no return document is created yet. **Reason for returning** is required. |
+
+3. Click **Post and record**, or **Post, decide later** to post now and choose later.
+
+The receipt posts. With **Still coming**, the line stays open for the rest. When nothing more is coming, close the line or order. See [Close a PO short](/transactions/detail-view#close-a-po-short).
+
+## Enter lot codes when receiving
+
+**Transactions → Transactions → Receiving → Receive → the lot rows.** Only for lot-tracked SKUs, if your organization has lot tracking turned on.
+
+Each receipt of a lot-tracked SKU needs at least one lot row.
+
+1. Enter the **Lot code**.
+2. Enter the **Expiration date**. Tether doesn't suggest one.
+3. Enter the **Supplier lot code**, if the supplier has its own.
+4. Enter the **Quantity**. To split the delivery across several lots, add rows. Use **Remove lot row** to delete one.
+
+After you post, each lot appears on **Inventory → Lots** with the order it came from.
+
+## Check condition on arrival when receiving
+
+**Transactions → Transactions → Receiving → Receive → On arrival.** Only shown if your organization has a receiving checklist.
+
+1. Tick each check under **On arrival** that the goods pass.
+2. Add details under **Notes (optional)**, for example "Two cases crushed on the left side of the pallet."
+
+A check you leave unticked receives the lot **On hold**, with your notes as the reason.
+
+## Receive more than was ordered
+
+**Transactions → Transactions → Receiving → Receive.**
+
+Enter what actually arrived and post. If the receipt takes the line over the order's receipt tolerance (on the purchase order's **Terms and payments** tab), Tether warns you and flags the line, but it still posts. The order's **% received** then reads above 100%.
+
+## Lower a received quantity that's too high
+
+**The in-app agent chat.** There's no button for this. You need `orders:receive`.
+
+Use this when a purchase or production line shows more received than really arrived, and the location's stock is already right.
+
+1. Ask the agent, for example: "PO 1234 shows 120 received of SKU100, but only 100 arrived. Stock is right. Correct the received quantity."
+2. The agent shows the change. Confirm.
+
+The line's received quantity drops, and stock stays the same. This doesn't work on lot-tracked lines. If the stock is wrong too, [adjust inventory](/inventory/adjustments) instead.
+
+## Receive a container or shipment
+
+**Transactions → Shipments → the shipment → Receive shipment.** Only shown if your organization uses shipments.
+
+Receive everything on a container at once. See [Shipments](/transactions/shipments#receive-a-shipment).
+
+## What Receiving doesn't do
+
+- **Return to supplier** doesn't create a return document or move stock yet. It notes the return on the order.
+- **Write it off** in the receive dialog doesn't write off stock yet. It notes it on the order. To write units off, close the order with **Write off**.
+- Tether doesn't suggest expiry dates for new lots.
+- The agent's received-quantity correction doesn't change stock and doesn't work on lot-tracked lines.
+
+## Troubleshoot Receiving
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Receiving** tab | You don't have `orders:receive`, or your organization doesn't use it. | Ask your admin or Tether. |
+| A warning that the goods arrived somewhere other than the line's destination | **Receiving at** differs from the line's destination. | Correct the order to that location if needed. This moves no stock. |
+| A warning that the source would go negative (transfers) | The source location shows less stock than you're receiving. | You can still post. Check the source's stock afterwards. |
+| A warning that the date is far in the past | **Arrived on** is long ago. | Confirm the date, then post again. |
+| A warning that someone else reported against the line | Another person posted a receipt while you were counting. | Check their receipt first so the goods aren't counted twice. |
+
+## Related to Receiving
+
+<CardGroup cols={2}>
+  <Card title="Shipments" icon="ship" href="/transactions/shipments">
+    Receive a whole container at once
+  </Card>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Close a PO short or correct a posted date
+  </Card>
+  <Card title="Order lifecycle" icon="diagram-project" href="/transactions/workflow">
+    What Received and Completed mean
+  </Card>
+  <Card title="Report production" icon="industry" href="/transactions/report-production">
+    Record a finished production run
+  </Card>
+</CardGroup>

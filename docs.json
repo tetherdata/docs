@@ -59,7 +59,6 @@
               "demand-forecasting/editing",
               "demand-forecasting/model-assignment",
               "demand-forecasting/edit-log",
-              "demand-forecasting/sales-history",
               "demand-forecasting/comparison",
               "demand-forecasting/admin",
               "demand-forecasting/algorithms"
@@ -99,7 +98,19 @@
               "transactions/types",
               "transactions/creating",
               "transactions/detail-view",
+              "transactions/payments",
+              "transactions/po-grouping",
+              "transactions/receiving",
+              "transactions/shipments",
+              "transactions/report-production",
               "transactions/workflow"
+            ]
+          },
+          {
+            "group": "Sales",
+            "pages": [
+              "sales/orders",
+              "demand-forecasting/sales-history"
             ]
           },
           {
@@ -120,6 +131,11 @@
             "group": "Integrations",
             "pages": [
               "integrations/setup",
+              "integrations/order-sending",
+              "integrations/netsuite-write-back",
+              "integrations/sap-write-back",
+              "integrations/amazon-inbound-plans",
+              "integrations/shipbob-receiving-orders",
               "integrations/sync-sessions",
               "integrations/troubleshooting"
             ]
@@ -136,7 +152,8 @@
               "administration/user-access",
               "administration/terminology",
               "administration/inventory-settings",
-              "administration/periods"
+              "administration/periods",
+              "administration/document-templates"
             ]
           },
           {

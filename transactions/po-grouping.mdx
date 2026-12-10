@@ -1,0 +1,92 @@
+---
+title: Purchase order grouping
+sidebarTitle: PO grouping
+description: "Set how placed recommendations are cut into purchase or production orders for one supplier: one order per month, week, run or PO calendar, what a placing into a period with an open order does, change window, place-by day and closing. Supply Chain → Locations → a supplier."
+keywords: ["PO grouping", "one PO per month", "combine purchase orders", "PO calendar", "split POs by site", "change window", "place by date", "production order grouping", "how are POs cut", "monthly PO"]
+nav_path: "Supply Chain → Locations → a supplier → Overview → Purchase order grouping"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Purchase order grouping
+
+Purchase order grouping decides how Tether cuts placed recommendations into purchase orders for one supplier: what one order covers, and what happens when you place more into a period that already has an open order. Production order grouping does the same for a maker's production orders. Both are cards on the supplier's page under **Supply Chain → Locations**.
+
+## What you can do with PO grouping
+
+- [See how a supplier's purchase orders are cut](#see-how-a-suppliers-purchase-orders-are-cut)
+- [Set PO grouping for one supplier](#set-po-grouping-for-one-supplier)
+- [Put a supplier back on the standing PO grouping rule](#put-a-supplier-back-on-the-standing-po-grouping-rule)
+
+## See how a supplier's purchase orders are cut
+
+**Supply Chain → Locations → the supplier → Overview tab → Purchase order grouping** (or **Production order grouping** for a location that makes goods).
+
+The card shows a one-line summary of the rule, and a badge:
+- **Set for this supplier**: the supplier has its own rule.
+- **Standing rule**: the supplier follows your organization's default.
+
+Below it, a preview says what the next placing would cut, for example "The next placing would cut 2 orders", with each order's reason, lines and units.
+
+## Set PO grouping for one supplier
+
+**Supply Chain → Locations → the supplier → Overview tab → Purchase order grouping → Edit.** You need `orders:edit`.
+
+1. Click **Edit**. The **Edit PO grouping** dialog opens.
+2. Fill in:
+
+   | Field | Choices |
+   |---|---|
+   | **One order covers** | **Calendar month**, **Calendar week (Monday to Sunday)**, **One order per run**, or **A named PO calendar** |
+   | **PO calendar** | The named calendar to use. Only shown for **A named PO calendar**. |
+   | **A new order for each different** | Tick any of supplier, site, product, origin and destination, and optionally an attribute (for example a collection). Lines that differ on a ticked key go on separate orders. |
+   | **Placing into a period that has an open order** | **Leave the placed order**, **Amend it, inside a change window**, or **Put it on a new order** |
+   | **Change window (days after placing)** | How many days after placing an order can still be amended. Only shown for **Amend it, inside a change window**. |
+   | **Place by (day of the month before)** | The day of the previous month by which the order must be placed. Leave it empty for none. |
+   | **Closes** | **Not set**, **At the end of its period**, or **When fully received** |
+
+3. Check the preview in the dialog. It shows the orders the next placing would cut.
+4. Click **Save**.
+
+The card now reads **Set for this supplier**. The next placing cuts orders this way. Orders already placed keep the grouping they were cut with.
+
+## Put a supplier back on the standing PO grouping rule
+
+**Supply Chain → Locations → the supplier → Overview tab → Purchase order grouping → Edit → Back to the standing rule.** You need `orders:edit`.
+
+1. Click **Edit**.
+2. Click **Back to the standing rule**.
+
+The card reads **Standing rule** again, and the supplier's orders follow your organization's default from the next placing.
+
+## What PO grouping doesn't do
+
+- PO grouping doesn't change orders already placed. Only the next placing follows a new rule.
+- **Settings → Order Grouping** is a different setting. It files imported orders into case files and doesn't change how purchase orders are cut. See [Transactions](/transactions/overview#file-orders-together-in-a-case-file).
+- PO grouping doesn't decide quantities or dates. Those come from the recommendations and your policies.
+
+## Troubleshoot PO grouping
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Purchase order grouping** card on the location | The location isn't a supplier you buy from. | Open the supplier's own page. |
+| No **Edit** button on the card | You don't have `orders:edit`. | Ask your admin. |
+| The dialog says "Choose at least one key … to preview the orders." | Nothing is ticked under **A new order for each different**, or no calendar is picked for **A named PO calendar**. | Tick a key, or pick a **PO calendar**. |
+| The preview says "The next placing would order nothing here" | Nothing is waiting to be placed with this supplier. | Nothing to do. |
+
+## Related to PO grouping
+
+<CardGroup cols={2}>
+  <Card title="Supply Plan" icon="calendar-check" href="/supply-planning/execution-plan">
+    Place recommended orders
+  </Card>
+  <Card title="Creating orders" icon="plus" href="/transactions/creating">
+    Create a purchase order by hand
+  </Card>
+  <Card title="The order page" icon="file-lines" href="/transactions/detail-view">
+    Edit or close a placed order
+  </Card>
+  <Card title="Transactions" icon="list" href="/transactions/overview">
+    Find open purchase orders
+  </Card>
+</CardGroup>
