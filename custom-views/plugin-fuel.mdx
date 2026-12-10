@@ -1,0 +1,85 @@
+---
+title: "Plugin fuel"
+description: "See what your organization's plugins and custom views used this month on Settings → Plugins → Plugin fuel: fuel and cost by plugin and by input, each plugin's runs, what one run used, and a CSV export of the month."
+keywords: ["plugin fuel", "plugin usage", "plugin cost", "what are our plugins costing", "custom view cost", "model calls cost", "export plugin usage", "fuel"]
+nav_path: "Settings → Plugins → Plugin fuel"
+applies_to: "permission:custom_views:admin"
+last_verified: 2026-12-10
+---
+
+# Plugin fuel
+
+Fuel measures what your organization's plugins use: model calls, compute, Tether data calls, data moved and memory. **Settings → Plugins → Plugin fuel** shows this month's fuel and its cost, by plugin and by input. Plugins are what run your [custom views](/custom-views/overview).
+
+Your organization may show this page under another name.
+
+## What you can do on Plugin fuel
+
+- [See what your plugins used this month](#see-what-your-plugins-used-this-month)
+- [See one plugin's fuel and runs](#see-one-plugins-fuel-and-runs)
+- [See what one plugin run used](#see-what-one-plugin-run-used)
+- [Export this month's plugin usage](#export-this-months-plugin-usage)
+
+## See what your plugins used this month
+
+**Settings → Plugins → Plugin fuel.** You need `custom_views:admin`. Without it, **Plugin fuel** isn't in Settings.
+
+- **This month** shows the month's total fuel, its cost at your organization's prices, the number of runs, and a chart by day. The month follows your organization's time zone.
+- **Where fuel went** has two tabs. **By plugin** lists each plugin's **Fuel**, **Share**, **Runs** and **Cost**. **By input** lists **Model calls**, **Compute**, **Tether data calls**, **Data moved** and **Memory**, each with what was **Measured**, its fuel and cost.
+- Runs from drafts and staging are counted on one row, **Drafts and staging (all plugins)**.
+
+## See one plugin's fuel and runs
+
+**Settings → Plugins → Plugin fuel → By plugin → a plugin.** You need `custom_views:admin`.
+
+Click a plugin's row. Its page shows the month's fuel, its share of your organization's fuel and its cost, and:
+
+- **What used the fuel**: the plugin's fuel by input.
+- **Runs**: page opens, actions, queries and triggers this month, drafts included, with **When**, **Kind**, **Result**, **Fuel** and **Cost**. Filter by **Result**, and sort by **Newest first** or **Most fuel**.
+
+**Open plugin** opens the plugin's custom view.
+
+## See what one plugin run used
+
+**Settings → Plugins → Plugin fuel → a plugin → Runs → a run.** You need `custom_views:admin`.
+
+Click a run. A panel lists its fuel and cost by input, and each model call with its **Tier**, **Model**, **Tokens in / out**, **Cache write / read**, **Cost** and **Fuel**. A plugin's model calls are charged at what the model call cost, and that cost is part of the run's fuel. A run with no model calls says "No model calls."
+
+## Export this month's plugin usage
+
+**Settings → Plugins → Plugin fuel → Export usage.** You need `custom_views:admin`.
+
+Click **Export usage**. The file, for example `plugin-fuel-2026-12.csv`, has a **By plugin** section (Plugin, Fuel, Runs, Cost (USD)) and a **By input** section (Input, Quantity, Unit, Fuel, Cost (USD)). Figures aren't rounded, so they add up as the page counted them. The button shows once the month has at least one run.
+
+## What Plugin fuel doesn't do
+
+- Plugin fuel shows only the current month. It doesn't show earlier months.
+- It doesn't limit or turn off a plugin. To stop a plugin's scheduled work, disable its [triggers](/custom-views/triggers). To stop the agent using it, see [Custom view settings](/custom-views/settings#turn-the-agents-use-of-a-plugin-on-or-off).
+- It doesn't show the in-app agent's own usage, only plugins'.
+- Members without `custom_views:admin` can't see it.
+
+## Troubleshoot Plugin fuel
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Plugin fuel** in Settings | You don't have `custom_views:admin` | Ask Tether which role includes it |
+| "No plugin has run this month." | No plugin ran since the month started | Nothing to fix |
+| No **Export usage** button | The month has no runs yet | Wait for a run |
+| "This run has no usage recorded." | The run stopped before its usage was counted | Check the run's **Result** |
+
+## Related to Plugin fuel
+
+<CardGroup cols={2}>
+  <Card title="Custom views" icon="table-columns" href="/custom-views/overview">
+    Where your organization's views are
+  </Card>
+  <Card title="Custom view triggers" icon="clock" href="/custom-views/triggers">
+    The scheduled runs that use fuel
+  </Card>
+  <Card title="Custom view settings" icon="sliders" href="/custom-views/settings">
+    Turn off the agent's use of a plugin
+  </Card>
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    The agent and custom views
+  </Card>
+</CardGroup>

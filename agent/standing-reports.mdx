@@ -1,0 +1,120 @@
+---
+title: "Standing reports"
+description: "Get a recurring report from the agent on Agent → Standing reports: create one by asking, read a run, run it now, change its schedule or what it shows, find out why it stopped, and remove it."
+keywords: ["standing report", "weekly report", "report every Monday", "scheduled report", "recurring report", "report stopped running", "run now", "remove report", "Excel download"]
+nav_path: "Agent → Standing reports"
+applies_to: "permission:agent:read"
+last_verified: 2026-12-10
+---
+
+# Standing reports
+
+A standing report is a report the agent runs again and again: every morning, every Monday, or whenever you ask. Each run is kept, so you can look back and see what changed. Standing reports are on **Agent → Standing reports** (`/agentic/standing-reports`).
+
+Your organization may show this page under another name.
+
+## What you can do with standing reports
+
+- [Get a weekly report every Monday](#get-a-weekly-report-every-monday)
+- [Read a standing report's run](#read-a-standing-reports-run)
+- [Keep standing report columns in view](#keep-standing-report-columns-in-view)
+- [Change when a standing report runs](#change-when-a-standing-report-runs)
+- [Change what a standing report shows](#change-what-a-standing-report-shows)
+- [Restart a standing report that stopped](#restart-a-standing-report-that-stopped)
+- [Remove a standing report](#remove-a-standing-report)
+
+## Get a weekly report every Monday
+
+**Sidebar → New chat.** Ask the agent for the report. The agent writes the report up, shows it as an approval card, and saves it once you approve. You need the `agent_report:write` permission.
+
+<Steps>
+  <Step title="Describe it in a chat">
+    For example: "Every Monday at 8am, show me SKUs that will stock out in the next 30 days, by warehouse."
+  </Step>
+  <Step title="Approve it">
+    Review the **Approval Required** card and click **Approve**.
+  </Step>
+  <Step title="Find it">
+    It appears in the **Reports** list on **Agent → Standing reports**, with its schedule, or **On request**.
+  </Step>
+</Steps>
+
+## Read a standing report's run
+
+**Agent → Standing reports → a report.**
+
+- The header shows **Last run**, the schedule and the next run.
+- **Run now** runs it straight away ("Report started — its result will appear here when it finishes").
+- **Showing run** picks a past run to view.
+- **Excel** downloads the run as a workbook.
+- **Read the agent's write-up** shows the agent's notes. **View the agent session** opens the chat that produced the run.
+- Rows marked **New** weren't in the previous run.
+
+## Keep standing report columns in view
+
+**Agent → Standing reports → a report → the pin button on a table.** Choose columns under **Keep in view while scrolling**. **Reset to default** goes back to the key columns, usually SKU code and name.
+
+## Change when a standing report runs
+
+**Agent → Standing reports → a report → Report settings and instructions (the gear) → Schedule.** You need `agent_report:write`.
+
+| Field | Options |
+|-------|---------|
+| **How often** | Only when asked, Every day, Weekdays, Weekly, Monthly |
+| **Day** | Monday to Sunday, for Weekly |
+| **Day of the month** | 1 to 28, for Monthly, so it runs every month |
+| **At** | The time of day |
+| **Timezone** | The zone the time is in |
+| **Does each run show the full picture, or only what changed?** | **The full picture, every run** or **Only what changed** |
+
+Click **Save**. The header shows the new next run.
+
+## Change what a standing report shows
+
+**Agent → Standing reports → a report → Report settings and instructions (the gear) → Instructions.** Instructions can't be typed over directly. Ask for the change in the settings panel's chat ("Ask for a change to …"), or in any chat: "Add a column for open POs to my Monday stockout report." The next run follows the new instructions.
+
+## Restart a standing report that stopped
+
+**Agent → Standing reports → a report.** The report shows **This report has stopped running** with the reason, for example "Its schedule was paused."
+
+1. Open **Report settings and instructions** (the gear) and check the **Schedule**.
+2. Click **Resume** (the **Save** button) to start it again.
+
+If it says **This report has an action waiting for approval**, it was started from a chat and must be approved there. Click **Open that session**.
+
+## Remove a standing report
+
+**Agent → Standing reports → a report → Report settings and instructions (the gear) → Remove report.** Click **Remove report** and confirm. It leaves the list and stops running. Past runs are kept, and the name can be reused. You can also ask the agent: "Remove my Monday stockout report."
+
+## What standing reports don't do
+
+- You can't create a standing report from a form. Ask the agent in the app.
+- Standing reports can't be created or changed over [Slack](/agent/slack) or the [Claude or Grok connector](/agent/connect-claude-or-grok).
+- **Only what changed** can't run on a schedule yet. Use it with **Only when asked**.
+- Standing reports don't read [custom views](/custom-views/overview).
+
+## Troubleshoot standing reports
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **This report has stopped running** | Its schedule was paused, or a run failed | Check the **Schedule** and click **Resume** |
+| **This report has an action waiting for approval** | It was started from a chat | Click **Open that session** and approve it |
+| The agent won't save a report | You don't have `agent_report:write` | Ask your administrator |
+| **Only what changed** won't save with a schedule | It only runs on request today | Set **How often** to **Only when asked** |
+
+## Related to standing reports
+
+<CardGroup cols={2}>
+  <Card title="AI agent chat" icon="comments" href="/agent/chat">
+    Ask the agent for a report
+  </Card>
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    Every area the agent can read and change
+  </Card>
+  <Card title="Agent memory" icon="brain" href="/agent/memory">
+    Facts the agent recalls in every chat
+  </Card>
+  <Card title="Custom view triggers" icon="clock" href="/custom-views/triggers">
+    Work a custom view does on a schedule
+  </Card>
+</CardGroup>

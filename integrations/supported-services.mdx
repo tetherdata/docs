@@ -1,0 +1,377 @@
+---
+title: "Supported services"
+description: "Every system Tether connects to directly (Shopify, NetSuite, SAP Business One, Snowflake, BigQuery, Redshift, TrackStar, ShipBob and more), what each syncs, its credential fields on Settings → Integrations → Data Ingestion → New Integration, and the systems Tether doesn't connect to."
+keywords: ["does Tether integrate with", "supported integrations", "connect to shopify", "netsuite", "SAP Business One", "ERP write-back", "cin7", "amazon seller central", "quickbooks", "xero", "tiktok shop", "3PL", "credentials", "which systems"]
+nav_path: "Settings → Integrations → Data Ingestion → New Integration"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Supported services
+
+Tether connects directly to the 20 services on this page. Each section lists what the service syncs into Tether (its **capabilities**, or data types) and the credential fields you fill in when you create the integration, using the labels you see on screen.
+
+To connect one, go to **Settings → Integrations → Data Ingestion** and click **New Integration**. See [Integration setup](/integrations/setup) for the steps.
+
+Your organization may show this page under another name.
+
+## What you can find on Supported services
+
+- [Systems Tether connects to](#systems-tether-connects-to)
+- [Systems Tether doesn't connect to directly](#systems-tether-doesnt-connect-to-directly)
+- Each service's capabilities and credential fields, from [Shopify](#shopify) to [SPS Commerce](#sps-commerce)
+
+<Note>
+A service's capabilities are what it *can* sync. Each integration turns on only the capabilities you choose, and Tether decides which ones fit your setup. Fields marked *optional* can be left blank.
+</Note>
+
+## Systems Tether connects to
+
+**Settings → Integrations → Data Ingestion → New Integration → External Service.**
+
+| Service | Kind of system | What it syncs |
+|---------|----------------|---------------|
+| [Shopify](#shopify) | E-commerce store | Sales Orders, Products, Warehouse Inventory, Fulfillment, Pricing. Sends back: Shipment Fulfillment, Store Stock, Item Cost |
+| [NetSuite](#netsuite) | ERP | Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders |
+| [SAP Business One](#sap-business-one) | ERP | Products, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments |
+| [Acumatica](#acumatica) | ERP | Products, Sales Orders, Sales History, Warehouse Inventory |
+| [Fishbowl](#fishbowl) | Inventory / ERP | Sales History, Warehouse Inventory |
+| [Apparel Magic](#apparel-magic) | Apparel ERP | Products, Sales Orders, Purchase Orders, Warehouse Inventory |
+| [VibeIQ](#vibeiq) | Product lifecycle (PLM) system | Products |
+| [Airtable](#airtable) | Spreadsheet database | Products |
+| [Brewman](#brewman) | Brewery WMS | Sales Orders |
+| [Snowflake](#snowflake) | Data warehouse | Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders, Bills of Materials, Item Sources, Baselines, History Series |
+| [Google BigQuery](#google-bigquery) | Data warehouse | Sales History, Products, Channels, Pricing, Pending Sales, Sales Forecast, Forecast Versions, History Series |
+| [Amazon Redshift](#amazon-redshift) | Data warehouse | Sales Orders, History Series |
+| [TrackStar](#trackstar) | Hub for many 3PLs and WMSs | Warehouse Inventory, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments, Kit Builds. Sends back: Shipment Fulfillment, Store Stock |
+| [ShipBob](#shipbob) | 3PL / fulfillment network | Warehouse Inventory, Inbound Shipments |
+| [UNIS](#unis) | 3PL (WISE WMS) | Warehouse Inventory, Inbound Shipments |
+| [Floship](#floship) | 3PL | Warehouse Inventory |
+| [Snapfulfil](#snapfulfil) | WMS run by 3PLs | Warehouse Inventory |
+| [Skladon](#skladon) | 3PL (MySCLAD) | Products, Warehouse Inventory, Inbound Shipments |
+| [Flexport](#flexport) | Freight forwarder | Inbound Shipments |
+| [SPS Commerce](#sps-commerce) | EDI network | Sales Orders (retailer purchase orders) |
+
+## Systems Tether doesn't connect to directly
+
+**Settings → Integrations → Data Ingestion → New Integration → External Service.** Tether has **no direct connection** to these systems today:
+
+- **Cin7**
+- **Amazon Seller Central**: Tether doesn't read sales or inventory from Amazon Seller Central directly. Amazon data can reach Tether through a data warehouse such as [Snowflake](#snowflake), or through a [TrackStar](#trackstar) connector such as Fulfillment by Amazon (`fba`). Sending inbound shipment plans to Amazon is a separate, write-only connection; see [Amazon inbound plans](/integrations/amazon-inbound-plans).
+- **TikTok Shop**
+- **QuickBooks**
+- **Xero**
+
+If your data lives in one of these, it can still reach Tether through another connection — a data warehouse you already sync (Snowflake, BigQuery, Redshift), a TrackStar connector, or a file you upload. Email help@tetherdata.io to ask which route fits.
+
+## Shopify
+
+**Settings → Integrations → Data Ingestion → New Integration → Shopify.**
+
+**Syncs:** Sales Orders, Products, Warehouse Inventory, Fulfillment and Pricing. Fulfillment is delivered by Shopify webhooks as orders are created, fulfilled, cancelled or refunded, so it needs no schedule; Sales Orders and Fulfillment can't both be on for one integration. A Shopify Fulfillment integration can also use **Inventory write-back** to publish a Tether warehouse's sellable stock as the store's Shopify availability.
+
+**Pricing** reads each variant's price into Tether as the SKU's Sales price on the channel the store's orders go to. The integration must feed exactly one channel.
+
+**Sends back to Shopify:** Shipment Fulfillment (shipments, as Shopify fulfillments), Store Stock (how much of each SKU the store may sell) and Item Cost (each SKU's Standard cost, as the item's cost in Shopify). These start switched off.
+
+| Field | Notes |
+|-------|-------|
+| **Shop Domain** | Your `mystore.myshopify.com` domain |
+| **Access Token** | The Admin API access token (starts `shpat_`) |
+| **API Version** | *Optional.* For example `2024-01` |
+| **Shipping Confirmation Email** | *Optional.* `store_sends` (your store sends its own shipping email) or `shopify_sends` (Shopify emails the customer for each fulfillment) |
+| **Client Secret** | Shown only when **Fulfillment** is selected. The app's client secret (starts `shpss_`) |
+
+## NetSuite
+
+**Settings → Integrations → Data Ingestion → New Integration → NetSuite.**
+
+**Syncs:** Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders.
+
+| Field | Notes |
+|-------|-------|
+| **Account ID** | Your NetSuite account number |
+| **Consumer Key** / **Consumer Secret** | From the integration record in NetSuite |
+| **Token ID** / **Token Secret** | The access token for the integration user (token-based authentication) |
+| **RESTlet Script ID** / **RESTlet Deploy ID** | *Optional.* Only if Tether reads through a RESTlet |
+| **Query Config (JSON)** | *Optional.* Filters Tether applies when reading, set up with Tether |
+
+When a NetSuite token expires or is rotated, update it in the integration's **Credentials** card — you don't need a new integration. See [Integration setup](/integrations/setup#update-an-integrations-expired-token-or-password).
+
+**Writes back:** if Tether sets it up for your organization, the purchase orders, transfers and production orders you place, and a receipt when you receive goods. See [NetSuite write-back](/integrations/netsuite-write-back).
+
+## SAP Business One
+
+**Settings → Integrations → Data Ingestion → New Integration → SAP Business One.**
+
+**Syncs:** Products, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments. Tether reads SAP Business One through its Service Layer.
+
+**Writes back:** if Tether sets it up for your organization, the purchase orders, transfers and production orders you place, and a goods receipt PO (GRPO) when you receive goods. See [SAP Business One write-back](/integrations/sap-write-back).
+
+| Field | Notes |
+|-------|-------|
+| **Service Layer URL** | The Service Layer address |
+| **Company Database** | The company database name |
+| **Username** / **Password** | A Service Layer user |
+| **Host Auth Key** | *Optional* |
+| **Tether Reference Field** | *Optional.* A user-defined field, for example `U_TetherRef` |
+| **First Read: Changed Since (YYYY-MM-DD)** | *Optional.* How far back the first sync reads |
+| **Sales: First Read Changed Since (YYYY-MM-DD)** | *Optional* |
+| **Sales: Invoices Dated From (YYYY-MM-DD)** | *Optional* |
+| **Sales: Customers Read Elsewhere (BP codes, comma-separated)** | *Optional.* Business partner codes, for example `C1003, C1034` |
+| **Sales: Read Open Sales Orders** | *Optional.* `true` also reads sales orders that are still open in SAP. Off unless you choose `true` |
+
+## Acumatica
+
+**Settings → Integrations → Data Ingestion → New Integration → Acumatica.**
+
+**Syncs:** Products, Sales Orders, Sales History, Warehouse Inventory.
+
+| Field | Notes |
+|-------|-------|
+| **Base URL** | For example `https://company.acumatica.com` |
+| **Entity Version** | For example `24.200.001` |
+| **Client ID** / **Client Secret** | From the connected application in Acumatica |
+| **Username** / **Password** | An Acumatica user |
+| **Minimum Invoice Date** | *Optional.* For example `2025-01-01` |
+
+## Fishbowl
+
+**Settings → Integrations → Data Ingestion → New Integration → Fishbowl.**
+
+**Syncs:** Sales History, Warehouse Inventory. Fishbowl is self-hosted, so the server must be reachable from the internet.
+
+| Field | Notes |
+|-------|-------|
+| **Base URL** | Your Fishbowl server address |
+| **Username** / **Password** | A Fishbowl user |
+| **Integrated App ID** | The integrated app registered in Fishbowl |
+| **Integrated App Name** / **Integrated App Description** | *Optional* |
+| **Sales History Start Date** | *Optional* |
+
+## Apparel Magic
+
+**Settings → Integrations → Data Ingestion → New Integration → Apparel Magic.**
+
+**Syncs:** Products, Sales Orders, Purchase Orders, Warehouse Inventory.
+
+| Field | Notes |
+|-------|-------|
+| **Company URL** | Your Apparel Magic company address |
+| **API Token** | From Apparel Magic |
+| **Days of invoices each run reads** | *Optional.* For example `45` |
+
+## VibeIQ
+
+**Settings → Integrations → Data Ingestion → New Integration → VibeIQ.**
+
+**Syncs:** Products. Tether only reads from VibeIQ.
+
+| Field | Notes |
+|-------|-------|
+| **VibeIQ organization** | Your VibeIQ organization name, for example `northside-prod` |
+| **App key** | From VibeIQ |
+| **API Base URL** | *Optional* |
+
+## Airtable
+
+**Settings → Integrations → Data Ingestion → New Integration → Airtable.**
+
+**Syncs:** Products, read from one Airtable table. Tether only reads from Airtable.
+
+| Field | Notes |
+|-------|-------|
+| **Personal access token (read-only)** | Starts `pat`. It needs the `data.records:read` and `schema.bases:read` scopes |
+| **Base ID** | Starts `app` |
+| **Table (ID or name)** | The table that holds your products |
+
+## Brewman
+
+**Settings → Integrations → Data Ingestion → New Integration → Brewman.**
+
+**Syncs:** Sales Orders. Brewman is Premier Systems' brewery WMS.
+
+| Field | Notes |
+|-------|-------|
+| **API Token** | From Brewman |
+| **Tenant ID** | Your Brewman tenant |
+| **Base URL** | *Optional* |
+
+## Snowflake
+
+**Settings → Integrations → Data Ingestion → New Integration → Snowflake.**
+
+**Syncs:** Products, Sales History, Warehouse Inventory, Purchase Orders, Transfer Orders, Bills of Materials, Item Sources, Baselines, and History Series (dated figures). Tether reads tables you prepare in your Snowflake account.
+
+| Field | Notes |
+|-------|-------|
+| **Account Identifier** | For example `XXXXXXX-XXXXXXX` |
+| **Username** / **Password** | A Snowflake user |
+| **Database** | For example `MY_DATABASE` |
+| **Schema** | For example `PUBLIC` |
+| **Role** | A role that can read the tables |
+| **Warehouse** | The Snowflake compute warehouse, for example `COMPUTE_WH` |
+| **Table Prefix** | *Optional.* Prefix of the tables Tether reads, for example `TETHER__` |
+| **Sales Start Date** | *Optional.* For example `2025-01-01` |
+| **Units Per Pallet Column** / **Pallet Unit Column** | *Optional.* Columns holding pallet pack figures |
+
+## Google BigQuery
+
+**Settings → Integrations → Data Ingestion → New Integration → Google BigQuery.**
+
+**Syncs:** Sales History, Products, Channels, Pricing, Pending Sales, Sales Forecast, Forecast Versions, History Series.
+
+| Field | Notes |
+|-------|-------|
+| **GCP Project ID** | For example `my-gcp-project` |
+| **Dataset** | For example `sales_data` |
+| **Table** | For example `actuals` |
+| **Service Account Key (JSON)** | Paste the service account's JSON key |
+| **Sales Forecast Version** | *Optional.* Leave empty to use the latest version |
+
+## Amazon Redshift
+
+**Settings → Integrations → Data Ingestion → New Integration → Amazon Redshift.**
+
+**Syncs:** Sales Orders, History Series.
+
+| Field | Notes |
+|-------|-------|
+| **Cluster Endpoint** | For example `my-cluster.xxx.us-east-1.redshift.amazonaws.com` |
+| **Port** | *Optional.* Default `5439` |
+| **Database** | For example `analytics` |
+| **Username** / **Password** | A Redshift user |
+| **Orders Table** / **Line Items Table** | The tables holding orders and their lines |
+
+## TrackStar
+
+**Settings → Integrations → Data Ingestion → New Integration → TrackStar.**
+
+**Syncs:** Warehouse Inventory, Sales Orders, Purchase Orders, Transfer Orders, Inbound Shipments and Kit Builds. TrackStar is a hub that connects to many 3PLs, warehouse management systems and carts, so it is how Tether reads most 3PLs that aren't on this page.
+
+- **Kit Builds** (kits the warehouse built, with the components used) works only when the TrackStar connector is Extensiv 3PL Central. It starts switched off.
+- Tether can also send **Shipment Fulfillment** and **Store Stock** back through some TrackStar connections. Both start switched off.
+
+| Field | Notes |
+|-------|-------|
+| **Access Token** | The TrackStar access token for your connection |
+| **Trackstar Connector** | *Optional.* Which TrackStar connector the connection uses, for example `fba` |
+| **API Mode** | *Optional.* `wms` (a warehouse) or `cart` (a store) |
+| **Channel Name** | *Optional.* The sales channel to file orders under, for example `Faire` |
+
+## ShipBob
+
+**Settings → Integrations → Data Ingestion → New Integration → ShipBob.**
+
+**Syncs:** Warehouse Inventory and Inbound Shipments. Tether also tells ShipBob about inbound orders as warehouse receiving orders, then reads their counts back.
+
+| Field | Notes |
+|-------|-------|
+| **Access Token** | From ShipBob |
+| **Channel ID** | *Optional* |
+| **API Base URL** | *Optional* |
+| **History Start Date** | *Optional* |
+
+## UNIS
+
+**Settings → Integrations → Data Ingestion → New Integration → UNIS.**
+
+**Syncs:** Warehouse Inventory and Inbound Shipments, read directly from UNIS's WISE WMS.
+
+| Field | Notes |
+|-------|-------|
+| **Username** / **Password** | Your UNIS API user |
+| **Company ID** / **Customer ID** | Your UNIS account identifiers |
+| **Facility IDs** | The UNIS facilities holding your stock, comma-separated |
+| **Case Pack Unit** | The UNIS unit that holds a case, for example `Master Carton` |
+| **API Base URL** | *Optional* |
+
+## Floship
+
+**Settings → Integrations → Data Ingestion → New Integration → Floship.**
+
+**Syncs:** Warehouse Inventory (stock per product per warehouse, in eaches).
+
+| Field | Notes |
+|-------|-------|
+| **API Token** | From Floship |
+| **Warehouse IDs** | The Floship warehouses to read |
+| **API Base URL** | *Optional* |
+
+## Snapfulfil
+
+**Settings → Integrations → Data Ingestion → New Integration → Snapfulfil.**
+
+**Syncs:** Warehouse Inventory, read from your 3PL's Snapfulfil WebAPI.
+
+| Field | Notes |
+|-------|-------|
+| **WebAPI Base URL** | Your tenant's WebAPI address |
+| **Username** / **Password** | A WebAPI user |
+
+## Skladon
+
+**Settings → Integrations → Data Ingestion → New Integration → Skladon.**
+
+**Syncs:** Products, Warehouse Inventory, Inbound Shipments (receivings, with delivery note and container number). One integration per Skladon e-shop.
+
+| Field | Notes |
+|-------|-------|
+| **E-shop API Key** | The API key for your e-shop |
+| **Username (email)** / **Password** | Your Skladon login |
+| **Location Code** | *Optional* |
+| **API Base URL** | *Optional* |
+
+## Flexport
+
+**Settings → Integrations → Data Ingestion → New Integration → Flexport.**
+
+**Syncs:** Inbound Shipments — how each ocean container Flexport books for you is travelling.
+
+| Field | Notes |
+|-------|-------|
+| **API Key** | From Flexport |
+| **API Base URL** | *Optional* |
+
+## SPS Commerce
+
+**Settings → Integrations → Data Ingestion → New Integration → SPS Commerce.**
+
+**Syncs:** Sales Orders — the purchase orders retailers send you over EDI, picked up from your SPS Commerce mailbox.
+
+| Field | Notes |
+|-------|-------|
+| **Client ID** / **Client Secret** | Your SPS Commerce Transaction API credentials |
+| **Purchase order folder** | The mailbox folder your retailers' purchase orders arrive in, for example `out/PO/` |
+
+## What supported services don't do
+
+- Tether doesn't connect directly to Cin7, Amazon Seller Central, TikTok Shop, QuickBooks or Xero.
+- A service's listed capabilities are what it *can* sync. An integration syncs only the capabilities you turn on.
+- Outbound capabilities (Shipment Fulfillment, Store Stock, Item Cost) start switched off, and Tether turns some of them on for you.
+- The in-app agent can register only Shopify, NetSuite, Snowflake, BigQuery, Redshift, TrackStar, Brewman, Acumatica and Apparel Magic integrations. Set up the others on **Settings → Integrations → Data Ingestion → New Integration**.
+
+## Troubleshoot supported services
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Your system isn't in **External Service** | Tether has no direct connection to it | Send its data through a data warehouse, TrackStar or a file; email help@tetherdata.io |
+| A capability isn't offered for your service | That service doesn't support it | Check the service's **Syncs** line on this page |
+| A field is missing from the form | It shows only with some capabilities, such as Shopify's **Client Secret** with **Fulfillment** | Tick the capability first |
+
+## Related to supported services
+
+<CardGroup cols={2}>
+  <Card title="Integration setup" icon="plug" href="/integrations/setup">
+    Create an integration and update its credentials
+  </Card>
+  <Card title="Integration troubleshooting" icon="wrench" href="/integrations/troubleshooting">
+    Fix a failed or degraded integration
+  </Card>
+  <Card title="Order sending" icon="truck" href="/integrations/order-sending">
+    Send sales orders to a 3PL
+  </Card>
+  <Card title="Connect Claude or Grok" icon="robot" href="/agent/connect-claude-or-grok">
+    Use Tether from Claude or Grok
+  </Card>
+</CardGroup>

@@ -1,0 +1,91 @@
+---
+title: "Use the agent in Slack"
+description: "Ask the Tether agent questions from Slack: connect a Slack workspace from Settings → Agent → Agent Settings → Slack, ask by @-mention or direct message, and disconnect. The Slack agent is read-only, with limits per person and per workspace."
+keywords: ["slack", "ask tether in slack", "slack bot", "connect slack", "slack install link", "can the slack bot change data", "disconnect slack"]
+nav_path: "Settings → Agent → Agent Settings → Slack"
+applies_to: "permission:slack:install"
+last_verified: 2026-12-10
+---
+
+# Use the agent in Slack
+
+Once your Slack workspace is connected, anyone in it can ask the agent questions about inventory, open POs, recommendations, forecasts and sales without opening Tether. You connect it on **Settings → Agent → Agent Settings → Slack**.
+
+Your organization may show this page under another name.
+
+<Warning>
+Anyone who can message the bot can read your inventory, orders, forecasts and sales, even without a Tether login. The bot answers with its own read-only access, not each person's permissions.
+</Warning>
+
+## What you can do with the agent in Slack
+
+- [Connect your Slack workspace](#connect-your-slack-workspace)
+- [Ask the agent a question in Slack](#ask-the-agent-a-question-in-slack)
+- [Disconnect Slack from the agent](#disconnect-slack-from-the-agent)
+
+## Connect your Slack workspace
+
+**Settings → Agent → Agent Settings → Slack → Connect Slack.** You need the `slack:install` permission in Tether, and a **Slack workspace admin** must approve the install.
+
+<Steps>
+  <Step title="Create the install link">
+    Click **Connect Slack**. Tether makes an install link.
+  </Step>
+  <Step title="Send it to your Slack admin">
+    Click **Copy install link** and send it to a Slack workspace admin. The link works once and expires on the date shown.
+  </Step>
+  <Step title="Admin installs it">
+    The admin opens the link and installs the app. The Slack section then shows **Connected**.
+  </Step>
+</Steps>
+
+If it shows **Disconnected in Slack on** a date, the app was removed in Slack. Click **Reconnect**.
+
+## Ask the agent a question in Slack
+
+**Slack → @-mention the bot, or send it a direct message.**
+
+- @-mention it in a channel it has been added to, or send it a direct message.
+- Each Slack thread is one conversation. Reply in the thread to follow up. A new top-level message starts a new conversation.
+- It doesn't read other channel messages.
+- Answers link back to the session in Tether.
+
+## Disconnect Slack from the agent
+
+**Settings → Agent → Agent Settings → Slack → Disconnect.** You need `slack:install`.
+
+The bot stops answering in that workspace. Reconnecting needs a new install by a Slack admin.
+
+## What the agent in Slack doesn't do
+
+- **It doesn't change data.** In Slack the agent is read-only: it reads products, locations, inventory, open POs and orders, recommendations, forecasts, sales history and plans. Asked to change something, it tells you to do it in the Tether web app.
+- It doesn't create files, save [memories](/agent/memory) or create [standing reports](/agent/standing-reports).
+- It doesn't read [custom views](/custom-views/overview).
+- It doesn't answer more than 10 questions per person in 5 minutes, or 60 per workspace in an hour.
+- It doesn't use each person's own Tether permissions. Everyone who can message it sees the same data.
+
+## Troubleshoot the agent in Slack
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **Disconnected in Slack on** a date | The app was removed in Slack | Click **Reconnect** and have a Slack admin install it |
+| The install link doesn't work | It was already used, or it expired | Click **Connect Slack** for a new link |
+| The bot stops answering for a while | You reached 10 questions in 5 minutes, or the workspace reached 60 in an hour | Wait and ask again |
+| No **Connect Slack** button | You don't have `slack:install` | Ask your administrator |
+
+## Related to the agent in Slack
+
+<CardGroup cols={2}>
+  <Card title="Agent settings" icon="gear" href="/agent/settings">
+    Name, Saving memories, Slack
+  </Card>
+  <Card title="AI agent chat" icon="comments" href="/agent/chat">
+    The in-app agent, which can make changes
+  </Card>
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    Every area the agent can read and change
+  </Card>
+  <Card title="Connect Claude or Grok" icon="plug" href="/agent/connect-claude-or-grok">
+    Use Tether from Claude or Grok
+  </Card>
+</CardGroup>

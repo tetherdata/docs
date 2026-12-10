@@ -1,0 +1,115 @@
+---
+title: "Custom view triggers"
+description: "See the work a custom view does on its own, check whether last night's run worked, run a trigger now or try a draft, enable or disable a trigger, change its schedule, and approve one that says Needs approval."
+keywords: ["trigger", "scheduled job", "custom view schedule", "did last night's run work", "run now", "needs approval", "disable a trigger", "plugin runs on a schedule", "try a draft"]
+nav_path: "Inventory → Custom views → a view → Show view header → Triggers"
+applies_to: "permission:triggers:read"
+sidebarTitle: "Triggers"
+last_verified: 2026-12-10
+---
+
+# Custom view triggers
+
+A trigger is work a custom view does by itself, on a schedule or when someone runs it, for example sending a report every morning. A view's triggers are on its **Triggers** tab, at **Inventory → Custom views → a view → Show view header → Expand header → Triggers**.
+
+Your organization may show this page under another name.
+
+## What you can do with custom view triggers
+
+- [See what a custom view does on its own](#see-what-a-custom-view-does-on-its-own)
+- [Check whether a trigger's last run worked](#check-whether-a-triggers-last-run-worked)
+- [Run a custom view trigger now](#run-a-custom-view-trigger-now)
+- [Enable a custom view trigger or change its schedule](#enable-a-custom-view-trigger-or-change-its-schedule)
+- [Approve a trigger that says Needs approval](#approve-a-trigger-that-says-needs-approval)
+- [Stop a custom view trigger](#stop-a-custom-view-trigger)
+
+## See what a custom view does on its own
+
+**Inventory → Custom views → a view → Show view header → Expand header → Triggers.** The **Triggers** tab shows only if the view has triggers and you have the `triggers:read` permission.
+
+<Steps>
+  <Step title="Show the header">
+    Most views show only their title. Click **Show view header** at the top right. Only editors and admins see this link.
+  </Step>
+  <Step title="Expand it">
+    Click **Expand header** (the down arrow at the top right).
+  </Step>
+  <Step title="Open Triggers">
+    Click the **Triggers** tab. Each row shows the trigger, when it runs, its **Status**, **Last run** and **Next run**.
+  </Step>
+</Steps>
+
+## Check whether a trigger's last run worked
+
+**Inventory → Custom views → a view → Show view header → Expand header → Triggers → a trigger → Recent runs.** You need `triggers:read`.
+
+Click the trigger's name. **Recent runs** lists each run as **Waiting**, **Running**, **Succeeded**, **Failed**, **Skipped** or **Cancelled**, with the reason if it failed. Click a run to see what it read and changed.
+
+## Run a custom view trigger now
+
+**Inventory → Custom views → a view → Show view header → Expand header → Triggers → Run now.** You need `triggers:run`.
+
+**Run now** shows once the trigger is enabled, and it makes real changes. To test without changing anything, choose **Try a draft…**. A draft lists the changes the trigger would make and sends none of them.
+
+## Enable a custom view trigger or change its schedule
+
+**Inventory → Custom views → a view → Show view header → Expand header → Triggers → Enable….** You need `triggers:write`.
+
+<Steps>
+  <Step title="Check its permissions">
+    Click **Enable…** and check the permissions the trigger will be granted. You must hold each one yourself.
+  </Step>
+  <Step title="Fill in its settings">
+    To run it at another time than the view's default, tick **Use another schedule** and set the schedule and **Time zone**.
+  </Step>
+  <Step title="Enable it">
+    Click **Enable**. The trigger's **Next run** shows when it will run.
+  </Step>
+</Steps>
+
+To change an enabled trigger, click **⋯ → Edit arguments and schedule…**, then **Save changes**.
+
+## Approve a trigger that says Needs approval
+
+**Inventory → Custom views → a view → Show view header → Expand header → Triggers → Review….** You need `triggers:write`.
+
+A new version of the view needs permissions the trigger wasn't granted. Until someone approves them, the trigger is refused anything that needs them. Click **Review…**, check the new permissions and click **Approve and save**. The trigger then runs with the new permissions.
+
+## Stop a custom view trigger
+
+**Inventory → Custom views → a view → Show view header → Expand header → Triggers → ⋯ → Disable….** You need `triggers:write`.
+
+Click **Disable…** and confirm. Its schedule stops, and a run waiting to start is cancelled. Its settings are kept, so you can enable it again.
+
+## What custom view triggers don't do
+
+- A trigger can't do anything the person who enabled it couldn't do. It runs with the permissions granted when it was enabled.
+- **Try a draft…** doesn't save or send anything. Only **Run now** and scheduled runs make changes.
+- You can't add a new trigger to a view from this tab. A view's triggers come with the view; ask Tether to add one.
+- Triggers aren't [standing reports](/agent/standing-reports). For a report the agent runs on a schedule, use **Agent → Standing reports**.
+
+## Troubleshoot custom view triggers
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Triggers** tab | The view shows only its title, has no triggers, or you lack `triggers:read` | Click **Show view header**; ask Tether which role includes `triggers:read` |
+| No **Run now** button | The trigger isn't enabled, or you lack `triggers:run` | Enable it, or ask for the permission |
+| **Needs approval** | A new version of the view needs more permissions | Click **Review…** and **Approve and save** |
+| "The view has no live version." | Nothing has been published yet | Ask the view's editor to publish it |
+
+## Related to custom view triggers
+
+<CardGroup cols={2}>
+  <Card title="Custom views" icon="table-columns" href="/custom-views/overview">
+    Find a view and open its header
+  </Card>
+  <Card title="Custom view settings" icon="sliders" href="/custom-views/settings">
+    The plugin's permissions and agent use
+  </Card>
+  <Card title="Plugin fuel" icon="gas-pump" href="/custom-views/plugin-fuel">
+    What each trigger run used
+  </Card>
+  <Card title="Standing reports" icon="calendar" href="/agent/standing-reports">
+    Reports the agent runs on a schedule
+  </Card>
+</CardGroup>

@@ -1,0 +1,82 @@
+---
+title: "How Tether reads your data (data mapping)"
+description: "How Tether interprets what an integration sends: each connection's rule set decides the channel, the shipping warehouse, which SKU a line matches and how inventory is counted. Find out why an order landed in a channel or warehouse, and how to get a rule changed."
+keywords: ["data mapping", "rule set", "wrong channel", "wrong warehouse", "order assigned to the wrong channel", "mapper", "change how Tether maps my data", "channel mapping"]
+nav_path: "n/a"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# How Tether reads your data (data mapping)
+
+An integration brings in what your system reports — orders, products, stock counts. A **rule set** then decides what each record means in Tether. Every connection has its own rule set, and Tether sets it up with you when the integration is created.
+
+## What you can do with data mapping
+
+- [Fix an order assigned to the wrong channel or warehouse](#fix-an-order-assigned-to-the-wrong-channel-or-warehouse)
+- [Change how Tether maps your NetSuite, Shopify or Snowflake data](#change-how-tether-maps-your-netsuite-shopify-or-snowflake-data)
+- [Find records that didn't match during data mapping](#find-records-that-didnt-match-during-data-mapping)
+
+## Data mapping reference: what a rule set decides
+
+**No menu path: Tether staff set each connection's rule set.**
+
+- **Channel** — which sales channel an order belongs to (for example from the store, the order source, or the customer).
+- **Warehouse** — which location an order line ships from, and which location a stock count belongs to.
+- **SKU** — which Tether SKU a line or product matches, and what kind of SKU is created for a new product.
+- **Inventory** — how counts are read, for example which stock states count as on hand.
+
+The integration itself reports facts as your system holds them. The rule set is where your organization's meaning lives, so two companies on the same service can be read differently.
+
+## Fix an order assigned to the wrong channel or warehouse
+
+**No menu path: email help@tetherdata.io.** The rule set for that connection decided it. You can't change a rule set yourself — there is no customer screen for it.
+
+To get it changed:
+
+1. Find an example: the order number, what Tether shows, and what it should show.
+2. Send it to help@tetherdata.io. Tether updates the rule set for your connection.
+3. Ask Tether whether past orders should be re-read once the rule changes.
+
+## Change how Tether maps your NetSuite, Shopify or Snowflake data
+
+**No menu path: email help@tetherdata.io.** Yes, through Tether support. The rule sets are configured by Tether staff for each connection, so describe the change you want and an example record.
+
+## Find records that didn't match during data mapping
+
+**Settings → Integrations → Unknown codes.**
+
+[Unknown codes](/integrations/unknown-codes) lists every code that matches nothing in Tether, across all your integrations, and lets you link, create or dismiss each one.
+
+To check one sync, go to **Settings → Integrations → Data Ingestion → an integration → Executions → a run**. When a record names a SKU or channel Tether doesn't know, the run's **Execution Detail** flags it as an unmapped SKU or unmapped channel, with the orders it affects and a CSV download. See [Sync history](/integrations/sync-sessions) and [Integration troubleshooting](/integrations/troubleshooting#fix-unmapped-skus-from-an-integration).
+
+## What data mapping doesn't do
+
+- There is no customer screen for rule sets. You can't change one yourself; Tether changes it.
+- Changing a rule doesn't re-read past orders by itself. Ask Tether whether past orders should be re-read.
+- The rule set doesn't change what your source system holds. It only decides what each record means in Tether.
+
+## Troubleshoot data mapping
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| An order is in the wrong channel or warehouse | The connection's rule set assigned it | Send the order number and what it should show to help@tetherdata.io |
+| Lines are missing for a product | The product's code matches no SKU | Fix it on [Unknown codes](/integrations/unknown-codes) |
+| A run's **Execution Detail** flags an unmapped channel | The source named a channel Tether has no match for | See [Integration troubleshooting](/integrations/troubleshooting#fix-unmapped-channels-from-an-integration) |
+
+## Related to data mapping
+
+<CardGroup cols={2}>
+  <Card title="Unknown codes" icon="circle-question" href="/integrations/unknown-codes">
+    Fix codes that match nothing in Tether
+  </Card>
+  <Card title="Sync history" icon="clock-rotate-left" href="/integrations/sync-sessions">
+    Read each sync run
+  </Card>
+  <Card title="Integration troubleshooting" icon="wrench" href="/integrations/troubleshooting">
+    Fix a failed or degraded integration
+  </Card>
+  <Card title="Integration setup" icon="plug" href="/integrations/setup">
+    Create an integration and update its credentials
+  </Card>
+</CardGroup>

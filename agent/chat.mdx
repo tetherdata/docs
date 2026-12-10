@@ -1,124 +1,128 @@
 ---
 title: "AI agent chat"
-description: "Work with the Tether Agent — chat from anywhere in the app, attach files, and approve actions before they're applied"
+description: "Chat with the Tether agent: start a chat from the sidebar or Cmd+K, attach files, approve or reject its changes, see what it did in a session, find a past session, download a chat and rate an answer."
+keywords: ["ask the agent", "AI assistant", "Tether Agent", "start a chat", "approval required", "approve a change", "chat history", "export conversation", "session templates", "thumbs down"]
+nav_path: "Agent → Chat Sessions"
+applies_to: "permission:agent:read"
+last_verified: 2026-12-10
 ---
 
 # AI agent chat
 
-The Tether Agent is an in-app AI assistant you can chat with from anywhere in the application. Ask it questions, hand it files, and let it carry out multi-step work — with you approving any action that changes data before it's applied.
+The Tether agent is an AI assistant built into the app. Ask it questions, hand it files, and let it carry out multi-step work; you approve every change before it's applied. Its sessions are on **Agent → Chat Sessions**.
 
-<Info>
-Agent availability varies by organization and role. The agent pages require agent read permission, and some capabilities — like managing shared memories or templates — require additional permissions or an administrator role. See [Roles and permissions](/roles-permissions).
-</Info>
+Your organization may show this page under another name, and may have renamed the agent: "Tether Agent" is the default name, set in [Agent settings](/agent/settings#rename-the-agent). With an agent named Acme Bot, buttons read "Ask Acme Bot" and "Acme Bot is thinking...".
 
-## The chat widget
+## What you can do in an agent chat
 
-The chat widget is available throughout the app in two layouts:
+- [Start a chat with the agent](#start-a-chat-with-the-agent)
+- [Use the agent chat widget](#use-the-agent-chat-widget)
+- [Attach files to an agent chat](#attach-files-to-an-agent-chat)
+- [Approve or reject the agent's changes](#approve-or-reject-the-agents-changes)
+- [See what the agent did in a session](#see-what-the-agent-did-in-a-session)
+- [Find a past agent session](#find-a-past-agent-session)
+- [Download an agent chat](#download-an-agent-chat)
+- [Rate an agent answer](#rate-an-agent-answer)
 
-- **Compact popup** — a floating panel in the bottom-right corner of the screen.
-- **Sidebar panel** — a full-height panel docked to the right edge, alongside the page you're on.
+For what it can do, see [What the agent can do](/agent/what-the-agent-can-do).
 
-Toggle between them with the expand/collapse button in the widget header (**Expand to sidebar** / **Collapse to popup**). The header also has:
+## Start a chat with the agent
 
-- A maximize button (**Open full view**) that opens the conversation as a full session page.
-- A close button (**Close chat**) to dismiss the widget.
+**Sidebar → New chat**, or **Cmd+K** (Ctrl+K). The **Agent** sidebar section needs the `agent:read` permission.
 
-Type a message and press Enter to send (Shift+Enter adds a line break). While the agent works, a **Tether Agent is thinking...** indicator shows, responses appear in the conversation in real time, and a stop button lets you cancel the run. If the agent proposes a plan or needs your approval or a file, the widget hands off to the full session page automatically so you can respond there.
+- **New chat**: the button at the top of the sidebar. If you're on a live session page, it asks **Start a new chat?**; choose **Start new chat**.
+- **Command palette**: press **Cmd+K**, type your question, and choose **Ask Tether Agent:** followed by your question. The chat opens with that question sent. See [Command palette](/tips/command-palette).
+- **Agent → Chat Sessions → New Session.**
 
-### Attaching files
+## Use the agent chat widget
 
-Click the paperclip (**Attach file**) in the message box to attach one or more files, or drag files onto the widget — a **Drop files to attach** overlay confirms the target. Attached files appear as removable chips above the message box. You can also paste images directly (PNG, JPEG, WebP, or GIF, up to 10 MB each). The agent can also request a file from you mid-task with an upload card, which may include a template to download.
+**Any page, after you start a chat.** The chat opens as a popup in the bottom-right corner.
 
-## Starting a chat
+- The widget's header has **Expand to sidebar** / **Collapse to popup** (dock it as a full-height panel on the right), **Open full view** (the full session page) and **Close chat**.
+- Press Enter to send, and Shift+Enter for a new line.
+- While the agent works you see "Tether Agent is thinking..." and a stop button.
+- When it needs an approval, a plan decision or a file from you, it shows "Waiting for your response...".
 
-There are two entry points:
+## Attach files to an agent chat
 
-- **Sidebar** — click **New chat** (the sparkles button) at the top of the sidebar. If you're currently viewing a live chat session, a confirmation dialog asks **Start a new chat?** before leaving it — choose **Start new chat** or **Cancel**.
-- **Command palette** — press **Cmd+K** (or **Ctrl+K**), type your question, and choose **Ask Tether Agent** with your text. The widget opens and sends your prompt as the first message. See [Command palette](/tips/command-palette).
+**Agent chat widget → Attach file** (the paperclip). You can also drag files onto the chat.
 
-## Approvals: you stay in control
+You can attach up to 10 files and 50 MB per message, of any type. Pasted images must be PNG, JPEG, WebP or GIF, up to 10 MB each. The agent can also ask you for a file with an upload card.
 
-The agent never changes data on its own. When a step would modify something, the session shows an **Approval Required** card before anything is applied:
+## Approve or reject the agent's changes
 
-- The card names the **Tool** being run and summarizes the **Action**, along with a preview of what will change — the entities involved and the key quantities.
-- The proposed input is shown in an editable table, so you can adjust values before approving.
-- Click **Approve** to let the step run (it becomes **Approve with edits** if you changed anything), or **Reject** to block it.
+**Agent chat → Approval Required card**, or **Agent → Chat Sessions → a session → Decisions.** The agent never changes data without asking. Before any change, the session shows an **Approval Required** card naming the tool and action, with a preview of what will change and the proposed values in an editable table.
 
-For larger pieces of work, the agent can first propose a plan. A **Plan Proposal** card shows the plan for review with **Approve**, **Reject**, and **Edit** buttons — **Edit** lets you revise the plan text and then **Approve with Edits**.
+- **Approve** applies the change. If you edit a value first, the button reads **Approve with edits**.
+- **Reject** blocks it.
+- Cards for [custom view](/custom-views/overview) actions list the changes the action would make, and their values can't be edited. To change something, reject the card and tell the agent what to change.
+- If **Approve** is disabled, the preview can't be applied as it stands. Fix the issues the card lists, or reject it.
+- A decided card shows **Approved**, **Rejected**, **Closed unanswered** or **Superseded**.
 
-<Warning>
-Review approval cards carefully — approving applies the change with the values shown, including any edits you made.
-</Warning>
+For bigger pieces of work the agent first proposes a plan in the session's **Plan** tab, which you approve or send back.
 
-## Full pages
+The one exception: if your organization set **Saving memories** to **Save without asking**, the agent saves memories without a card. See [Agent memory](/agent/memory#stop-the-agent-saving-memories-on-its-own).
 
-Beyond the widget, the **Agent** section in the sidebar has dedicated pages:
+## See what the agent did in a session
 
-| Page | Location | Purpose |
-|------|----------|---------|
-| **Chat Sessions** | `/agentic/sessions` | Dashboard of all sessions with title, status, and creation time. Filter by status (Running, Idle, Needs attention), search, export, or start a **New Session** |
-| Session detail | `/agentic/sessions/...` | Split view: the agent's workspace on the left, chat on the right |
-| **Memory** | `/agentic/memory` | Durable facts the agent can recall |
-| **Session Templates** | `/agentic/sessions/templates` | Reusable session setups (administrators) |
+**Agent → Chat Sessions → a session**, or **Open full view** from the chat widget. The session page shows the chat beside a workspace with these tabs:
 
-### Session detail
+| Tab | What's in it |
+|-----|--------------|
+| **Plan** | A plan the agent proposes for a bigger piece of work, for you to approve or send back |
+| **Tasks** | The agent's checklist of steps and their progress |
+| **Decisions** | Approvals and file requests waiting on you, with your past decisions under **History** |
+| **Files** | Files the agent made for you, such as exports and reports, to download |
+| **Table** | Appears when you open a wide table from the chat |
 
-The session page pairs a chat pane with a workspace showing the agent's work as it happens, in three tabs:
+## Find a past agent session
 
-- **Plan** — the task list and any plan proposals, with progress.
-- **Active Items** — approvals and file-upload requests waiting on you, with a count badge.
-- **Tether Agent Log** — a per-tool record of what the agent has done.
+**Agent → Chat Sessions.** The list is grouped by **Today**, **Last 7 days**, **Last 30 days** and **Older**, with columns **Title**, **Status**, **Last active**, **Created by** and **Created**.
 
-You can minimize the chat pane (**Minimize chat**) to keep working while the conversation continues in the compact widget, and bring it back with **Restore Chat**.
+- Filter by **Status** (Running, Idle, Needs attention) and **Created by** (My sessions), or search with **Search sessions...**.
+- Each row's menu has **Rename**, **Archive** (or **Restore**) and **Delete**. Turn on **Show archived** to see archived chats.
+- **Manage Memories** opens [Agent memory](/agent/memory).
 
-### Memory
+You can also ask the agent: "What did we decide about the Acme PO last week?" It can search past sessions.
 
-The Memory page holds durable facts the agent recalls across sessions, in two sections: **Organization memories**, shared with everyone in your org, and **Your memories**, visible only to you. Click **Add memory** to save a fact as a label and value (for example, "Preferred warehouse"), and edit or delete entries at any time. Writing organization memories requires its own permission.
+## Download an agent chat
 
-### Templates
+**Agent → Chat Sessions → a session → Export Conversation** (the download icon). Choose **Copy as Markdown**, **Download .md** or **Download as HTML**.
 
-Administrators can manage **Session Templates** — named, categorized session setups with a system prompt — from the **Manage Templates** action on the Chat Sessions dashboard. Templates can be created, edited, and deactivated; new sessions can start from a template.
+## Rate an agent answer
 
-## Best practices
+**Agent chat → under an answer → Good response or Bad response.** Click the thumbs up (**Good response**) or thumbs down (**Bad response**). Click it again to remove your vote.
 
-<AccordionGroup>
-  <Accordion title="Be specific in your first message">
-    The first message names the session and sets the agent's direction. "Why is SKU TSHIRT-NVY-M short in the plan?" gets a better session than "help with inventory."
-  </Accordion>
-  <Accordion title="Attach the data you're asking about">
-    The agent works best with the actual file — attach the CSV or export you're discussing rather than describing it.
-  </Accordion>
-  <Accordion title="Read approval previews before clicking Approve">
-    The preview lists the entities and quantities that will change. Use the editable input table to correct values instead of rejecting and re-explaining.
-  </Accordion>
-  <Accordion title="Save recurring facts to Memory">
-    Preferences you repeat every session — a default warehouse, a naming convention — belong in Memory so the agent recalls them automatically.
-  </Accordion>
-</AccordionGroup>
+## What the agent chat doesn't do
 
-## Troubleshooting
+- The agent doesn't change data without your approval, except saving memories when your organization chose **Save without asking**.
+- The agent can't do more than your own permissions allow.
+- Session templates no longer exist. To reuse instructions, save them as a [memory](/agent/memory), upload a reference file to [Agent Files](/agent/settings#give-every-agent-chat-a-reference-file), or save a recurring request as a [standing report](/agent/standing-reports).
+- You can't paste images other than PNG, JPEG, WebP or GIF. Attach other files with the paperclip.
 
-| Issue | Cause | Solution |
+## Troubleshoot the agent chat
+
+| Symptom | Cause | Fix |
 |-------|-------|----------|
-| Agent pages are missing from the sidebar | Your role lacks agent read permission | Ask an administrator to review your access |
-| The widget disappeared mid-conversation | The agent proposed a plan or needs an approval or file, so the conversation moved to the session page | Continue on the session detail page — nothing was lost |
-| A pasted image was rejected | Pasted images are limited to PNG, JPEG, WebP, or GIF up to 10 MB | Attach the file with the paperclip instead, or reduce the image size |
-| Nothing happens after you send a message | The agent may be waiting on an item in **Active Items** | Open the session page and check for pending approvals or upload requests |
-| You can't add an organization memory | Writing shared memories requires a separate permission | Save it under **Your memories**, or ask an administrator |
+| No **Agent** section in the sidebar | You don't have `agent:read` | Ask an administrator for access |
+| The widget switched to the session page | The agent needs an approval, a plan decision or a file | Answer it in the session's **Decisions** or **Plan** tab |
+| "Waiting for your response..." and nothing happens | The agent is waiting on you | Check **Decisions** for a pending approval or upload |
+| A pasted image was rejected | Only PNG, JPEG, WebP or GIF up to 10 MB can be pasted | Attach it with the paperclip instead |
+| **Approve** is disabled | The preview can't be applied as it stands | Fix the issues the card lists, or reject it |
 
-## Next Steps
+## Related to the agent chat
 
 <CardGroup cols={2}>
-  <Card title="Command palette" icon="terminal" href="/tips/command-palette">
-    Start an agent chat straight from Cmd+K
+  <Card title="What the agent can do" icon="robot" href="/agent/what-the-agent-can-do">
+    Every area the agent can read and change
   </Card>
-  <Card title="Roles and permissions" icon="user-shield" href="/roles-permissions">
-    Understand the permissions behind agent access
+  <Card title="Agent memory" icon="brain" href="/agent/memory">
+    Facts the agent recalls in every chat
   </Card>
-  <Card title="Supply planning" icon="chart-gantt" href="/supply-planning/overview">
-    The planning data the agent can help you interrogate
+  <Card title="Standing reports" icon="calendar" href="/agent/standing-reports">
+    Reports the agent runs on a schedule
   </Card>
-  <Card title="Inventory dashboard" icon="warehouse" href="/inventory/dashboard">
-    Inventory views to pair with agent questions
+  <Card title="Agent settings" icon="gear" href="/agent/settings">
+    Rename the agent, Agent Files, Slack
   </Card>
 </CardGroup>

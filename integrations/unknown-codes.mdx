@@ -1,0 +1,124 @@
+---
+title: "Unknown codes"
+description: "Fix codes from Shopify, your ERP or your 3PL that match no SKU, location, channel or supplier in Tether, on Settings → Integrations → Unknown codes: link a code to an existing SKU, create it, or dismiss it, and see which records it holds back."
+keywords: ["unknown codes", "unmapped SKU", "missing sales", "sales missing from Tether", "link a code to a SKU", "unmapped codes", "records held", "dismiss a code", "archived SKU"]
+nav_path: "Settings → Integrations → Unknown codes"
+applies_to: "permission:entity_gaps:read"
+last_verified: 2026-12-10
+---
+
+# Unknown codes
+
+When a connected system sends a code that matches nothing in Tether, the records that carry it are held back. **Unknown codes** lists every such code across all your integrations, so you can fix them in one place. The list is on **Settings → Integrations → Unknown codes**.
+
+Your organization may show this page under another name.
+
+<Note>
+You need the `entity_gaps:read` permission to see the page, and `entity_gaps:write` to link, create or dismiss codes. If **Unknown codes** isn't in your Settings, or rows have no actions menu, ask Tether which role includes them.
+</Note>
+
+## What you can do on Unknown codes
+
+- [Find the unknown codes holding records back](#find-the-unknown-codes-holding-records-back)
+- [Link an unknown code to an existing SKU](#link-an-unknown-code-to-an-existing-sku)
+- [Create a SKU from an unknown code](#create-a-sku-from-an-unknown-code)
+- [Dismiss an unknown code](#dismiss-an-unknown-code)
+
+## Find the unknown codes holding records back
+
+**Settings → Integrations → Unknown codes.**
+
+They may carry a code Tether doesn't know, for example a Shopify product whose SKU code isn't in Tether. Search for it with **Search by code**, or filter by **What it names** (SKU, Location, Channel, Supplier) or **Source** (the integration).
+
+- **Records held** shows how many records are waiting on the code. Click the row to see them, with their **Reference** (such as an order number).
+- **First seen** and **Last seen** show when the code arrived.
+
+If the code isn't listed, open the sync run instead: see [Sync history](/integrations/sync-sessions#see-which-skus-didnt-map-in-a-sync).
+
+## Link an unknown code to an existing SKU
+
+**Settings → Integrations → Unknown codes → a row's ⋯ menu → Link to existing.**
+
+Use this when the product is already in Tether under another code.
+
+1. Click **⋯** on the row, then **Link to existing**.
+2. Choose the SKU and click **Link**.
+
+Locations and suppliers work the same way. Channels have no **Link to existing**: create the channel, or ask Tether support to map the code to an existing one. If Tether says the code is already linked to another SKU, the message names that SKU; check which one is right.
+
+## Create a SKU from an unknown code
+
+**Settings → Integrations → Unknown codes → a row's ⋯ menu → Create.**
+
+Use this when the product, location, channel or supplier isn't in Tether yet. For a SKU, enter a **Name**, **SKU Group** and **SKU type** (a component also needs a **Unit**), then click **Create**. For a channel, choose a **Channel type**.
+
+**Create** isn't offered when the code names an archived SKU, or when **Identifier** is **Item id**. Use **Link to existing** for those.
+
+## Unknown codes: what happens to held records after you link or create
+
+**Settings → Integrations → Unknown codes.**
+
+- **Sales:** Tether asks the connected system again for the orders or sales that were waiting, where that system allows it. You don't need to run a sync.
+- **Stock counts:** they come in with the next inventory sync.
+
+If records are still missing after the next sync, email help@tetherdata.io with the code.
+
+## Dismiss an unknown code
+
+**Settings → Integrations → Unknown codes → a row's ⋯ menu → Dismiss.**
+
+The code stops being listed. Records it was holding stay held, and nothing is created. Dismiss codes you never want in Tether, such as a gift card or a test product. To dismiss several, tick them and click **Dismiss selected**.
+
+The page has no list of dismissed codes. If you dismissed one by mistake, add the code on the SKU's **External IDs** tab (**Products → SKUs → the SKU**).
+
+## Unknown codes: Archived SKU in the Note column
+
+**Settings → Integrations → Unknown codes → Note column.**
+
+The code belongs to a SKU that is archived in Tether, so its sales are held back. Unarchive the SKU, or use **Link to existing** to point the code at the SKU that replaced it.
+
+## Unknown codes: Not checked
+
+**Settings → Integrations → Unknown codes → Not checked.**
+
+Tether couldn't look these codes up just now, so it doesn't know whether they are still unknown. Click **Retry** in the **Not checked** message at the top of the list.
+
+## Unknown codes: Change waiting on its order
+
+**Settings → Integrations → Unknown codes → What it names column.**
+
+A change to an order, such as a shipment, arrived before the order itself. There is nothing to link. If it stays listed, a help icon beside it says why, when Tether knows the reason.
+
+## What Unknown codes doesn't do
+
+- Channels have no **Link to existing**. To map a code to a channel you already have, ask Tether support: channel assignment is part of the connection's [rule set](/integrations/data-mapping).
+- There is no list of dismissed codes and no undo. Add the code on the SKU's **External IDs** tab (**Products → SKUs → the SKU**) instead.
+- Dismissing a code doesn't release the records it holds. They stay held.
+- Linking a code doesn't re-read stock counts at once. They come in with the next inventory sync.
+- Unknown codes doesn't cover Shopify **Fulfillment** events. Map those under **Settings → Inventory & Forecast → Fulfillment Mappings**.
+
+## Troubleshoot Unknown codes
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Unknown codes** in Settings | You don't have `entity_gaps:read` | Ask Tether which role includes it |
+| Rows have no **⋯** menu | You don't have `entity_gaps:write` | Ask Tether which role includes it |
+| No **Create** on a row | The code names an archived SKU, or **Identifier** is **Item id** | Use **Link to existing** |
+| Records still missing after the next sync | The connected system didn't send them again | Email help@tetherdata.io with the code |
+
+## Related to Unknown codes
+
+<CardGroup cols={2}>
+  <Card title="Sync history" icon="clock-rotate-left" href="/integrations/sync-sessions">
+    Read each sync run
+  </Card>
+  <Card title="Integration troubleshooting" icon="wrench" href="/integrations/troubleshooting">
+    Fix a failed or degraded integration
+  </Card>
+  <Card title="Data mapping" icon="diagram-project" href="/integrations/data-mapping">
+    How Tether reads what a connection sends
+  </Card>
+  <Card title="Integration setup" icon="plug" href="/integrations/setup">
+    Create an integration and update its credentials
+  </Card>
+</CardGroup>
