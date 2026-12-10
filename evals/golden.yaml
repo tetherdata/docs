@@ -460,6 +460,12 @@
   expect_pages: ["integrations/netsuite-write-back"]
   expect_text: ["Written to"]
   source: "CS ticket 2026-11"
+- id: "grpo-sap"
+  q: "Did the goods receipt for my PO get written to SAP?"
+  kind: "how-to"
+  expect_pages: ["integrations/sap-write-back"]
+  expect_text: ["GRPO"]
+  source: "added with the SAP Business One write-back page, 2026-12-09"
 - id: "sync-retrigger"
   q: "Can I re-trigger the sync?"
   kind: "how-to"
