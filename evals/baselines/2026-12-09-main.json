@@ -1,0 +1,5243 @@
+{
+  "url": "https://docs.tetherdata.io/mcp",
+  "run_at": "2026-12-09T21:02:39Z",
+  "k": 5,
+  "summary": {
+    "all": {
+      "n": 98,
+      "hit@1": 12,
+      "hit@3": 14,
+      "hit@5": 14,
+      "wrong_page@1": 22,
+      "hit@1_rate": 0.122,
+      "hit@3_rate": 0.143,
+      "hit@5_rate": 0.143,
+      "wrong_page@1_rate": 0.224
+    },
+    "absent": {
+      "n": 9,
+      "hit@1": 0,
+      "hit@3": 0,
+      "hit@5": 0,
+      "wrong_page@1": 0,
+      "hit@1_rate": 0.0,
+      "hit@3_rate": 0.0,
+      "hit@5_rate": 0.0,
+      "wrong_page@1_rate": 0.0
+    },
+    "can-it": {
+      "n": 7,
+      "hit@1": 1,
+      "hit@3": 1,
+      "hit@5": 1,
+      "wrong_page@1": 2,
+      "hit@1_rate": 0.143,
+      "hit@3_rate": 0.143,
+      "hit@5_rate": 0.143,
+      "wrong_page@1_rate": 0.286
+    },
+    "how-to": {
+      "n": 51,
+      "hit@1": 9,
+      "hit@3": 10,
+      "hit@5": 10,
+      "wrong_page@1": 14,
+      "hit@1_rate": 0.176,
+      "hit@3_rate": 0.196,
+      "hit@5_rate": 0.196,
+      "wrong_page@1_rate": 0.275
+    },
+    "where-is": {
+      "n": 31,
+      "hit@1": 2,
+      "hit@3": 3,
+      "hit@5": 3,
+      "wrong_page@1": 6,
+      "hit@1_rate": 0.065,
+      "hit@3_rate": 0.097,
+      "hit@5_rate": 0.097,
+      "wrong_page@1_rate": 0.194
+    }
+  },
+  "results": [
+    {
+      "id": "transfers-by-load",
+      "q": "Where do I plan transfers by load?",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/transfers"
+      ],
+      "expect_text": [
+        "By load"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/transfers",
+          "title": "Transfers"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "Where to go from here"
+        },
+        {
+          "page": "supply-planning/execution-plan",
+          "title": "Page layout"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "Coverage impact in drawers"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Where a placed order goes"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/transfers",
+        "supply-planning/overview",
+        "supply-planning/execution-plan",
+        "supply-planning/coverage",
+        "supply-planning/recommendations",
+        "tips/bulk-operations",
+        "inventory/coverage-and-runout",
+        "transactions/creating",
+        "supply-planning/mrp",
+        "inventory/warehouses/overview"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "transfers-by-truck",
+      "q": "where do I see transfers by truck?",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/transfers"
+      ],
+      "expect_text": [
+        "By load"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/transfers",
+          "title": "Transfers"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Transfer Order"
+        },
+        {
+          "page": "transactions/overview",
+          "title": "By Warehouse"
+        },
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Transfers"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Transfer Orders"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/transfers",
+        "transactions/creating",
+        "transactions/overview",
+        "inventory/warehouses/overview",
+        "transactions/types",
+        "supply-planning/mrp",
+        "supply-planning/overview",
+        "supply-planning/recommendations",
+        "tips/bulk-operations",
+        "inventory/dashboard"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "transfer-lane-truck-full",
+      "q": "How do I open a whole lane and see how full its truck is?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/transfers"
+      ],
+      "expect_text": [
+        "By load",
+        "Make trucks"
+      ],
+      "rank": null,
+      "page_rank": 2,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "Unpoliced locations are not judged, on purpose"
+        },
+        {
+          "page": "supply-planning/transfers",
+          "title": "Editing and ordering"
+        },
+        {
+          "page": "marketing-promotions/drivers",
+          "title": "Importing driver data"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Find and restore rejected lines"
+        },
+        {
+          "page": "tips/bulk-operations",
+          "title": "Start Small"
+        }
+      ],
+      "top10_pages": [
+        "inventory/coverage-and-runout",
+        "supply-planning/transfers",
+        "marketing-promotions/drivers",
+        "supply-planning/recommendations",
+        "tips/bulk-operations",
+        "inventory/dashboard",
+        "product-catalog/skus/filtering",
+        "inventory/adjustments",
+        "supply-planning/production",
+        "analytics/metrics"
+      ],
+      "why_failed": "page at rank 2 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "purchase-recs-where",
+      "q": "where do I view purchase recommendations",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/purchases"
+      ],
+      "expect_text": [
+        "Supply Chain → Purchase"
+      ],
+      "rank": null,
+      "page_rank": 2,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Place the order"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Tabs"
+        },
+        {
+          "page": "inventory/suppliers",
+          "title": "Next Steps"
+        },
+        {
+          "page": "transactions/overview",
+          "title": "Integration with Supply Planning"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "Next Steps"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "supply-planning/purchases",
+        "inventory/suppliers",
+        "transactions/overview",
+        "supply-planning/overview",
+        "transactions/detail-view",
+        "demand-forecasting/filtering",
+        "supply-planning/coverage",
+        "product-catalog/skus/filtering",
+        "tips/bulk-operations"
+      ],
+      "why_failed": "page at rank 2 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "purchase-what-to-buy",
+      "q": "Direct us to the page that shows us what we need to purchase to stay in stock of all our finished goods products",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/purchases"
+      ],
+      "expect_text": [
+        "Supply Chain → Purchase"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "SKU detail page"
+        },
+        {
+          "page": "product-catalog/skus/filtering",
+          "title": "Filter by SKU Type"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "Using Types Effectively"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Switching from the pages"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/purchases",
+        "principal-catalog/skus",
+        "product-catalog/skus/filtering",
+        "product-catalog/skus/overview",
+        "principal-catalog/boms",
+        "supply-planning/production",
+        "supply-planning/mrp",
+        "product-catalog/skus/editing-skus",
+        "supply-planning/coverage",
+        "supply-planning/transfers"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "solve-history",
+      "q": "where do i find solve history?",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/settings"
+      ],
+      "expect_text": [
+        "Solve history"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/sales-history",
+          "title": "Accessing Sales History"
+        },
+        {
+          "page": "inventory/history",
+          "title": "Where did the Adjustment Log go?"
+        },
+        {
+          "page": "supply-planning/data-issues",
+          "title": "Dismissing findings"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "Run now"
+        },
+        {
+          "page": "demand-forecasting/edit-log",
+          "title": "Retention Settings"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/sales-history",
+        "inventory/history",
+        "supply-planning/data-issues",
+        "supply-planning/overview",
+        "demand-forecasting/edit-log",
+        "tips/exports",
+        "demand-forecasting/algorithms",
+        "demand-forecasting/admin",
+        "inventory/dashboard",
+        "integrations/sync-sessions"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "runs-at-risk-column",
+      "q": "what does the column in runs at risk \"with plans orders\" mean?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/production"
+      ],
+      "expect_text": [
+        "With plan's orders",
+        "With plan’s orders"
+      ],
+      "rank": null,
+      "page_rank": 7,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "supply-planning/execution-plan",
+          "title": "Order"
+        },
+        {
+          "page": "supply-planning/mrp",
+          "title": "Best practices"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Overview"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Where a placed order goes"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/purchases",
+        "supply-planning/execution-plan",
+        "supply-planning/mrp",
+        "principal-catalog/boms",
+        "supply-planning/recommendations",
+        "inventory/coverage-and-runout",
+        "supply-planning/production",
+        "supply-planning/overview",
+        "supply-planning/coverage",
+        "inventory/dashboard"
+      ],
+      "why_failed": "page at rank 7, below top 5"
+    },
+    {
+      "id": "stranded-no-site",
+      "q": "what does stranded no site can hold it mean?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/purchases",
+        "supply-planning/transfers",
+        "supply-planning/production",
+        "supply-planning/why-no-recommendation"
+      ],
+      "expect_text": [
+        "no site can hold it"
+      ],
+      "rank": null,
+      "page_rank": 3,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "The zero-day policy"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Which BOMs run where"
+        },
+        {
+          "page": "supply-planning/production",
+          "title": "Which BOM a run uses"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "The scenario strip"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "Coverage status"
+        }
+      ],
+      "top10_pages": [
+        "inventory/coverage-and-runout",
+        "principal-catalog/boms",
+        "supply-planning/production",
+        "supply-planning/overview",
+        "supply-planning/coverage",
+        "supply-planning/recommendations",
+        "channels/hierarchy",
+        "administration/terminology",
+        "inventory/suppliers",
+        "supply-planning/purchases"
+      ],
+      "why_failed": "page at rank 3 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "coverage-penalty",
+      "q": "where do I edit the coverage penalty",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/connected-planning",
+        "supply-planning/settings"
+      ],
+      "expect_text": [
+        "penalty"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/coverage",
+          "title": "Next Steps"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "Next Steps"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Edit indicators"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "Coverage Days"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "How to Inline Edit"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/coverage",
+        "inventory/coverage-and-runout",
+        "demand-forecasting/editing",
+        "analytics/metrics",
+        "product-catalog/skus/editing-skus",
+        "supply-planning/execution-plan",
+        "supply-planning/production",
+        "transactions/detail-view",
+        "marketing-promotions/promotions",
+        "product-catalog/dimensions"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "factory-minimums",
+      "q": "where do i set factory minimums",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/policies"
+      ],
+      "expect_text": [
+        "Minimum",
+        "MOQ"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "administration/inventory-settings",
+          "title": "Safety Stock Levels"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "Author thresholds where you manage stock"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Aggregate minimums (MOQ)"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "Minimum order quantities"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Value rejected as too low"
+        }
+      ],
+      "top10_pages": [
+        "administration/inventory-settings",
+        "supply-planning/coverage",
+        "supply-planning/purchases",
+        "inventory/coverage-and-runout",
+        "demand-forecasting/editing",
+        "transactions/creating",
+        "principal-catalog/boms",
+        "demand-forecasting/admin",
+        "inventory/adjustments",
+        "supply-planning/overview"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "kitting-recs",
+      "q": "Does Tether make recommendations for kitting SKUs, and if so where would I find that",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/production"
+      ],
+      "expect_text": [
+        "Supply Chain → Production"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Sending to your ERP"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "SKUs Overview"
+        },
+        {
+          "page": "index",
+          "title": "What is Tether?"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "Best practices"
+        },
+        {
+          "page": "product-catalog/skus/creating-skus",
+          "title": "Creating SKUs"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "product-catalog/skus/overview",
+        "index",
+        "principal-catalog/skus",
+        "product-catalog/skus/creating-skus",
+        "product-catalog/skus/editing-skus",
+        "supply-planning/purchases",
+        "product-catalog/collections/overview",
+        "integrations/troubleshooting",
+        "quickstart"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "rebalance-meaning",
+      "q": "what does \"Rebalance\" mean in the Network column on the Inventory Dashboard?",
+      "kind": "how-to",
+      "expect_pages": [
+        "inventory/coverage-and-runout"
+      ],
+      "expect_text": [
+        "Rebalance"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "Reading a Rebalance verdict"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Best practices"
+        },
+        {
+          "page": "product-catalog/collections/managing",
+          "title": "What's Shown"
+        },
+        {
+          "page": "inventory/adjustments",
+          "title": "Report the difference, not the count"
+        },
+        {
+          "page": "administration/inventory-settings",
+          "title": "What is Fulfillment Mapping?"
+        }
+      ],
+      "top10_pages": [
+        "inventory/coverage-and-runout",
+        "inventory/dashboard",
+        "product-catalog/collections/managing",
+        "inventory/adjustments",
+        "administration/inventory-settings",
+        "inventory/history",
+        "supply-planning/coverage",
+        "tips/exports",
+        "supply-planning/recommendations",
+        "product-catalog/skus/editing-skus"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "coverage-thresholds",
+      "q": "how do you define low/healthy/overstock for coverage?",
+      "kind": "how-to",
+      "expect_pages": [
+        "inventory/coverage-and-runout",
+        "supply-planning/coverage"
+      ],
+      "expect_text": [
+        "Healthy"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/coverage",
+          "title": "Coverage status"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "When a cell carries no verdict"
+        },
+        {
+          "page": "administration/inventory-settings",
+          "title": "Health Status Configuration"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "Coverage Days"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Check the MOQ rollup before trimming lines"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/coverage",
+        "inventory/coverage-and-runout",
+        "administration/inventory-settings",
+        "analytics/metrics",
+        "supply-planning/purchases",
+        "marketing-promotions/promotions",
+        "supply-planning/production",
+        "supply-planning/transfers",
+        "inventory/adjustments",
+        "demand-forecasting/editing"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "po-calendar",
+      "q": "why are the POs that are going out showing on my calendar?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-chain/locations",
+        "transactions/overview"
+      ],
+      "expect_text": [
+        "PO calendar"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/transfers",
+          "title": "Show/hide toggles"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "supply-planning/execution-plan",
+          "title": "Page layout"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "When the position outlives the horizon"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "What the rows do and don't show"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/transfers",
+        "supply-planning/purchases",
+        "supply-planning/execution-plan",
+        "inventory/coverage-and-runout",
+        "supply-planning/coverage",
+        "principal-catalog/boms",
+        "inventory/history",
+        "administration/periods",
+        "marketing-promotions/drivers",
+        "marketing-promotions/promotions"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "order-calendar",
+      "q": "order calendar: where do I see when the next PO for a supplier has to be placed?",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-chain/locations",
+        "transactions/overview"
+      ],
+      "expect_text": [
+        "Purchase order grouping",
+        "Place by"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/suppliers",
+          "title": "Order Timing"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Best practices"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Purchase Order Specifics"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "Plan freshness"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "After placing"
+        }
+      ],
+      "top10_pages": [
+        "inventory/suppliers",
+        "supply-planning/purchases",
+        "transactions/types",
+        "supply-planning/overview",
+        "supply-planning/recommendations",
+        "supply-planning/mrp",
+        "inventory/warehouses/lead-times",
+        "product-catalog/collections/managing",
+        "principal-catalog/boms",
+        "administration/inventory-settings"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "supply-plan-where",
+      "q": "supply plan overview",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/execution-plan"
+      ],
+      "expect_text": [
+        "Supply Chain → Supply Plan"
+      ],
+      "rank": null,
+      "page_rank": 2,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/overview",
+          "title": "Next Steps"
+        },
+        {
+          "page": "supply-planning/execution-plan",
+          "title": "Execution Plan"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "Next Steps"
+        },
+        {
+          "page": "transactions/overview",
+          "title": "Creation Source"
+        },
+        {
+          "page": "index",
+          "title": "Smart Supply Planning"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/overview",
+        "supply-planning/execution-plan",
+        "supply-planning/coverage",
+        "transactions/overview",
+        "index",
+        "supply-planning/production",
+        "supply-planning/data-issues",
+        "supply-planning/purchases",
+        "inventory/warehouses/overview",
+        "supply-planning/transfers"
+      ],
+      "why_failed": "page at rank 2 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "supply-plan-rerun",
+      "q": "where in the Tether UI do I go to refresh/re-run my supply plan, and what exactly is the button called?",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-planning/settings",
+        "supply-planning/connected-planning",
+        "supply-planning/execution-plan"
+      ],
+      "expect_text": [
+        "Automatic Re-planning",
+        "Solve"
+      ],
+      "rank": null,
+      "page_rank": 9,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/overview",
+          "title": "Best practices"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "After placing"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "index",
+          "title": "Smart Supply Planning"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "How runout and coverage status work"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/overview",
+        "supply-planning/recommendations",
+        "supply-planning/purchases",
+        "index",
+        "inventory/coverage-and-runout",
+        "supply-planning/coverage",
+        "supply-planning/mrp",
+        "quickstart",
+        "supply-planning/execution-plan",
+        "supply-planning/transfers"
+      ],
+      "why_failed": "page at rank 9, below top 5"
+    },
+    {
+      "id": "rec-trace",
+      "q": "How do I trace a buy recommendation back to its forecast and orders?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/recommendations",
+        "supply-planning/series-explorer",
+        "supply-planning/why-no-recommendation"
+      ],
+      "expect_text": [
+        "Series Explorer",
+        "Why"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Place the order"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Calculate historical sales"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Available copy sources"
+        },
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Algorithm selection guide"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "demand-forecasting/admin",
+        "supply-planning/purchases",
+        "demand-forecasting/editing",
+        "demand-forecasting/algorithms",
+        "inventory/suppliers",
+        "demand-forecasting/sales-history",
+        "demand-forecasting/dashboard",
+        "tips/bulk-operations",
+        "supply-planning/execution-plan"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "why-no-rec",
+      "q": "Why didn't Tether recommend a purchase for this SKU?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/why-no-recommendation"
+      ],
+      "expect_text": [
+        "recommend"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Reject a recommendation"
+        },
+        {
+          "page": "index",
+          "title": "What is Tether?"
+        },
+        {
+          "page": "inventory/suppliers",
+          "title": "Order Recommendations"
+        },
+        {
+          "page": "integrations/troubleshooting",
+          "title": "Error Message Reference"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "SKUs Overview"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "index",
+        "inventory/suppliers",
+        "integrations/troubleshooting",
+        "product-catalog/skus/overview",
+        "transactions/creating",
+        "supply-planning/purchases",
+        "product-catalog/skus/editing-skus",
+        "product-catalog/skus/creating-skus",
+        "product-catalog/skus/filtering"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "reject-never",
+      "q": "How do I stop Tether recommending this item again?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/recommendations"
+      ],
+      "expect_text": [
+        "Never"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "How your feedback is used"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "How runout and coverage status work"
+        },
+        {
+          "page": "administration/terminology",
+          "title": "Terminology Settings"
+        },
+        {
+          "page": "administration/user-access",
+          "title": "Understanding User Roles"
+        },
+        {
+          "page": "index",
+          "title": "Next Steps"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "inventory/coverage-and-runout",
+        "administration/terminology",
+        "administration/user-access",
+        "index",
+        "quickstart",
+        "navigation",
+        "product-catalog/skus/editing-skus",
+        "product-catalog/skus/creating-skus",
+        "roles-permissions"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "remove-from-runs-at-risk",
+      "q": "Can we remove this from runs at risk",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/production"
+      ],
+      "expect_text": [
+        "Runs at risk"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/production",
+          "title": "The run drawer"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "The zero-day policy"
+        },
+        {
+          "page": "supply-planning/mrp",
+          "title": "Production gap"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Troubleshooting"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "After placing"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/production",
+        "inventory/coverage-and-runout",
+        "supply-planning/mrp",
+        "principal-catalog/boms",
+        "supply-planning/recommendations",
+        "demand-forecasting/model-assignment",
+        "supply-planning/execution-plan",
+        "supply-planning/purchases",
+        "supply-planning/overview",
+        "demand-forecasting/edit-log"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "expedite-push-out",
+      "q": "How do I see where I need to push out or pull in POs?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-planning/purchases",
+        "supply-planning/execution-plan"
+      ],
+      "expect_text": [
+        "push out",
+        "pull in",
+        "Delay",
+        "Expedite"
+      ],
+      "rank": null,
+      "page_rank": 2,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/mrp",
+          "title": "Tabs"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Next Steps"
+        },
+        {
+          "page": "supply-planning/transfers",
+          "title": "Show/hide toggles"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Production Order"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Push forecast"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/mrp",
+        "supply-planning/purchases",
+        "supply-planning/transfers",
+        "transactions/creating",
+        "demand-forecasting/editing",
+        "supply-planning/recommendations",
+        "transactions/detail-view",
+        "principal-catalog/boms",
+        "supply-planning/execution-plan",
+        "inventory/dashboard"
+      ],
+      "why_failed": "page at rank 2 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "report-production-where",
+      "q": "where do we input production numbers?",
+      "kind": "where-is",
+      "expect_pages": [
+        "transactions/report-production"
+      ],
+      "expect_text": [
+        "Report production"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/production",
+          "title": "The production lens"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "The measurement date"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Inline cell editing"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Production Order"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/production",
+        "supply-planning/coverage",
+        "demand-forecasting/editing",
+        "supply-planning/purchases",
+        "transactions/creating",
+        "supply-planning/overview",
+        "supply-planning/recommendations",
+        "supply-planning/mrp",
+        "transactions/types",
+        "inventory/coverage-and-runout"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "production-vs-schedule",
+      "q": "I want to know where I would fill in production numbers against the production schedule",
+      "kind": "where-is",
+      "expect_pages": [
+        "transactions/report-production",
+        "supply-planning/production"
+      ],
+      "expect_text": [
+        "Output against plan"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/production",
+          "title": "The production lens"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "The scenario strip"
+        },
+        {
+          "page": "supply-planning/mrp",
+          "title": "Production gap"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "The measurement date"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/production",
+        "supply-planning/overview",
+        "supply-planning/mrp",
+        "supply-planning/purchases",
+        "supply-planning/coverage",
+        "inventory/coverage-and-runout",
+        "supply-planning/recommendations",
+        "supply-planning/execution-plan",
+        "transactions/creating",
+        "transactions/types"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "production-supplyplan-vs-report",
+      "q": "what is the difference between submitting a production in the supply plan vs submitting a production report in transactions?",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/report-production"
+      ],
+      "expect_text": [
+        "Report production"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/production",
+          "title": "The production lens"
+        },
+        {
+          "page": "transactions/overview",
+          "title": "Integration with Supply Planning"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "What Happens on Submit"
+        },
+        {
+          "page": "transactions/workflow",
+          "title": "Production Order Workflow"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Yield Tracking"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/production",
+        "transactions/overview",
+        "transactions/creating",
+        "transactions/workflow",
+        "transactions/types",
+        "supply-planning/overview",
+        "supply-planning/execution-plan",
+        "transactions/detail-view",
+        "supply-planning/coverage",
+        "supply-planning/transfers"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "production-undo",
+      "q": "A posted production run was wrong. Can it be undone or reversed?",
+      "kind": "can-it",
+      "expect_pages": [
+        "transactions/report-production"
+      ],
+      "expect_text": [
+        "Reverse",
+        "reverse"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/production",
+          "title": "Which BOM a run uses"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "After placing"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Troubleshooting"
+        },
+        {
+          "page": "supply-planning/mrp",
+          "title": "Production gap"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "When a cell carries no verdict"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/production",
+        "supply-planning/recommendations",
+        "principal-catalog/boms",
+        "supply-planning/mrp",
+        "inventory/coverage-and-runout",
+        "transactions/workflow",
+        "demand-forecasting/editing",
+        "supply-planning/overview",
+        "supply-planning/purchases",
+        "marketing-promotions/drivers"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "ex-factory",
+      "q": "What should I enter in the ex-factory field on a Production Order?",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/detail-view",
+        "transactions/overview"
+      ],
+      "expect_text": [
+        "Ex-factory"
+      ],
+      "rank": null,
+      "page_rank": 5,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/production",
+          "title": "Next Steps"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Production Order"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Production Orders"
+        },
+        {
+          "page": "supply-planning/execution-plan",
+          "title": "Order"
+        },
+        {
+          "page": "transactions/detail-view",
+          "title": "Artifact Types"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/production",
+        "transactions/creating",
+        "transactions/types",
+        "supply-planning/execution-plan",
+        "transactions/detail-view",
+        "transactions/workflow",
+        "supply-planning/recommendations",
+        "supply-planning/mrp",
+        "supply-planning/purchases",
+        "transactions/overview"
+      ],
+      "why_failed": "page at rank 5 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "production-line-add",
+      "q": "how do i add a new line to a production site?",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-chain/locations"
+      ],
+      "expect_text": [
+        "production line",
+        "Production lines"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/production",
+          "title": "Shared controls"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "After placing"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Switching from the pages"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Individual Item Add"
+        },
+        {
+          "page": "product-catalog/hierarchy",
+          "title": "Adding New Values"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/production",
+        "supply-planning/recommendations",
+        "principal-catalog/boms",
+        "transactions/creating",
+        "product-catalog/hierarchy",
+        "product-catalog/skus/creating-skus",
+        "administration/user-access",
+        "inventory/suppliers",
+        "marketing-promotions/drivers",
+        "product-catalog/skus/editing-skus"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "bom-active",
+      "q": "How do I view which BOM is active under a SKU",
+      "kind": "how-to",
+      "expect_pages": [
+        "principal-catalog/boms",
+        "principal-catalog/skus"
+      ],
+      "expect_text": [
+        "BOM tab"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "principal-catalog/boms",
+          "title": "BOM list"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "SKU detail page"
+        },
+        {
+          "page": "supply-planning/production",
+          "title": "Which BOM a run uses"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "What Happens When You Archive"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "SKU Status"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/boms",
+        "principal-catalog/skus",
+        "supply-planning/production",
+        "product-catalog/skus/editing-skus",
+        "product-catalog/skus/overview",
+        "principal-catalog/sku-groups",
+        "product-catalog/skus/filtering",
+        "product-catalog/collections/managing",
+        "principal-catalog/overview",
+        "supply-planning/purchases"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "bom-disable",
+      "q": "I would like to disable a BOM but not delete it, how would I do this?",
+      "kind": "how-to",
+      "expect_pages": [
+        "principal-catalog/boms"
+      ],
+      "expect_text": [
+        "off",
+        "Inactive"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "principal-catalog/boms",
+          "title": "BOM status"
+        },
+        {
+          "page": "product-catalog/collections/managing",
+          "title": "Configuring BOM"
+        },
+        {
+          "page": "product-catalog/hierarchy",
+          "title": "Cannot Delete a System Value"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "SKU detail page"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Check the MOQ rollup before trimming lines"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/boms",
+        "product-catalog/collections/managing",
+        "product-catalog/hierarchy",
+        "principal-catalog/skus",
+        "supply-planning/purchases",
+        "product-catalog/skus/editing-skus",
+        "inventory/adjustments",
+        "supply-planning/production",
+        "supply-planning/mrp",
+        "transactions/types"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "sku-create",
+      "q": "how do I create a new SKU?",
+      "kind": "how-to",
+      "expect_pages": [
+        "principal-catalog/skus"
+      ],
+      "expect_text": [
+        "Create SKU",
+        "Stored at"
+      ],
+      "rank": null,
+      "page_rank": 2,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "principal-catalog/sku-groups",
+          "title": "Bulk Create SKUs wizard"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "Importing SKUs from CSV"
+        },
+        {
+          "page": "product-catalog/skus/creating-skus",
+          "title": "Creating SKUs"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "Quick Actions"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Creating a BOM"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/sku-groups",
+        "principal-catalog/skus",
+        "product-catalog/skus/creating-skus",
+        "product-catalog/skus/overview",
+        "principal-catalog/boms",
+        "product-catalog/collections/overview",
+        "product-catalog/skus/editing-skus",
+        "transactions/creating",
+        "product-catalog/dimensions",
+        "product-catalog/collections/managing"
+      ],
+      "why_failed": "page at rank 2 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "sku-group-primary",
+      "q": "how can I create a Primary SKU Group",
+      "kind": "how-to",
+      "expect_pages": [
+        "principal-catalog/sku-groups"
+      ],
+      "expect_text": [
+        "primary"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "principal-catalog/sku-groups",
+          "title": "Creating a group"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "Creating a SKU"
+        },
+        {
+          "page": "principal-catalog/overview",
+          "title": "Best practices"
+        },
+        {
+          "page": "product-catalog/skus/creating-skus",
+          "title": "Using the SKU Generator"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Creating a BOM"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/sku-groups",
+        "principal-catalog/skus",
+        "principal-catalog/overview",
+        "product-catalog/skus/creating-skus",
+        "principal-catalog/boms",
+        "product-catalog/skus/overview",
+        "principal-catalog/attributes",
+        "product-catalog/dimensions",
+        "quickstart",
+        "product-catalog/skus/editing-skus"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "sku-unit-cost",
+      "q": "where can I find the unit costs for my SKUs? And how can I update them?",
+      "kind": "where-is",
+      "expect_pages": [
+        "principal-catalog/cost-and-price"
+      ],
+      "expect_text": [
+        "Default cost"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "Navigating to SKU Details"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "My product is a multi-pack — should I use Additional Unit Conversion?"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "Importing SKUs from CSV"
+        },
+        {
+          "page": "inventory/suppliers",
+          "title": "How Cost Items Work"
+        },
+        {
+          "page": "product-catalog/skus/creating-skus",
+          "title": "Batch Creation from Import"
+        }
+      ],
+      "top10_pages": [
+        "product-catalog/skus/overview",
+        "product-catalog/skus/editing-skus",
+        "principal-catalog/skus",
+        "inventory/suppliers",
+        "product-catalog/skus/creating-skus",
+        "principal-catalog/overview",
+        "principal-catalog/sku-groups",
+        "principal-catalog/attributes",
+        "product-catalog/skus/filtering",
+        "principal-catalog/boms"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "sku-bom-cost",
+      "q": "how can i check the unit pricing on the whole unit plus the BOM costs",
+      "kind": "how-to",
+      "expect_pages": [
+        "principal-catalog/cost-and-price"
+      ],
+      "expect_text": [
+        "Standard cost"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "principal-catalog/boms",
+          "title": "Best practices"
+        },
+        {
+          "page": "inventory/suppliers",
+          "title": "How Cost Items Work"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "SKU detail page"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Common Confusions"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "Navigating to SKU Details"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/boms",
+        "inventory/suppliers",
+        "principal-catalog/skus",
+        "product-catalog/skus/editing-skus",
+        "product-catalog/skus/overview",
+        "supply-planning/purchases",
+        "supply-planning/mrp",
+        "transactions/types",
+        "product-catalog/collections/managing",
+        "supply-planning/production"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "pricing-by-customer",
+      "q": "where can I find the pricing by customer group?",
+      "kind": "where-is",
+      "expect_pages": [
+        "principal-catalog/cost-and-price"
+      ],
+      "expect_text": [
+        "Sales price"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "principal-catalog/sku-groups",
+          "title": "Groups list"
+        },
+        {
+          "page": "product-catalog/collections/managing",
+          "title": "Channel-Specific Pricing"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Pricing Tab"
+        },
+        {
+          "page": "product-catalog/collections/overview",
+          "title": "Pricing Tab"
+        },
+        {
+          "page": "demand-forecasting/filtering",
+          "title": "Match Grouping to Purpose"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/sku-groups",
+        "product-catalog/collections/managing",
+        "product-catalog/skus/editing-skus",
+        "product-catalog/collections/overview",
+        "demand-forecasting/filtering",
+        "supply-planning/purchases",
+        "principal-catalog/skus",
+        "principal-catalog/boms",
+        "principal-catalog/overview",
+        "inventory/dashboard"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "product-catalog-where",
+      "q": "where is the product catalog?",
+      "kind": "where-is",
+      "expect_pages": [
+        "principal-catalog/overview",
+        "navigation"
+      ],
+      "expect_text": [
+        "Products"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "principal-catalog/overview",
+          "title": "Principal catalog overview"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "Navigating to SKU Details"
+        },
+        {
+          "page": "product-catalog/hierarchy",
+          "title": "Next Steps"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "BOMs"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Bill of Materials Tab"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/overview",
+        "product-catalog/skus/overview",
+        "product-catalog/hierarchy",
+        "principal-catalog/boms",
+        "product-catalog/skus/editing-skus",
+        "product-catalog/skus/creating-skus",
+        "product-catalog/collections/overview",
+        "principal-catalog/skus",
+        "product-catalog/collections/managing",
+        "roles-permissions"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "enable-inventory-sku",
+      "q": "how to enable inventory in a SKU at a warehouse",
+      "kind": "how-to",
+      "expect_pages": [
+        "principal-catalog/skus",
+        "supply-chain/locations"
+      ],
+      "expect_text": [
+        "Stored at",
+        "Storage"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Inventory Settings Tab"
+        },
+        {
+          "page": "administration/inventory-settings",
+          "title": "Setting Up Safety Stock"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Inventory tab"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "SKUs and Warehouses"
+        },
+        {
+          "page": "quickstart",
+          "title": "Setup Checklist"
+        }
+      ],
+      "top10_pages": [
+        "inventory/warehouses/overview",
+        "administration/inventory-settings",
+        "inventory/dashboard",
+        "product-catalog/skus/overview",
+        "quickstart",
+        "inventory/history",
+        "product-catalog/skus/editing-skus",
+        "inventory/suppliers",
+        "transactions/creating",
+        "transactions/detail-view"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "sku-not-at-warehouse",
+      "q": "why cant i see this SKU in a warehouse's inventory",
+      "kind": "how-to",
+      "expect_pages": [
+        "supply-chain/locations",
+        "principal-catalog/skus"
+      ],
+      "expect_text": [
+        "Stored at",
+        "Storage"
+      ],
+      "rank": 6,
+      "page_rank": 6,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Viewing Warehouse Inventory"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Inventory Tab"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Filtering and grouping"
+        },
+        {
+          "page": "inventory/history",
+          "title": "Position detail"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "SKUs and Warehouses"
+        }
+      ],
+      "top10_pages": [
+        "inventory/warehouses/overview",
+        "product-catalog/skus/editing-skus",
+        "inventory/dashboard",
+        "inventory/history",
+        "product-catalog/skus/overview",
+        "principal-catalog/skus",
+        "administration/inventory-settings",
+        "tips/exports",
+        "administration/terminology",
+        "quickstart"
+      ],
+      "why_failed": "page at rank 6, below top 5"
+    },
+    {
+      "id": "forecast-where",
+      "q": "Where can I see the forecasted demand",
+      "kind": "where-is",
+      "expect_pages": [
+        "demand-forecasting/dashboard",
+        "demand-forecasting/demand-plan"
+      ],
+      "expect_text": [
+        "Demand → Dashboard"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "Forecast Dashboard"
+        },
+        {
+          "page": "marketing-promotions/drivers",
+          "title": "Next Steps"
+        },
+        {
+          "page": "marketing-promotions/promotions",
+          "title": "Promotions and forecasts"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "The scenario strip"
+        },
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Trending demand — consistent growth or decline"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/dashboard",
+        "marketing-promotions/drivers",
+        "marketing-promotions/promotions",
+        "supply-planning/overview",
+        "demand-forecasting/algorithms",
+        "demand-forecasting/editing",
+        "demand-forecasting/model-assignment",
+        "demand-forecasting/comparison",
+        "inventory/coverage-and-runout",
+        "demand-forecasting/sales-history"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "forecast-by-sku-link",
+      "q": "please send me the link to the demand forecast in tether looking by sku",
+      "kind": "where-is",
+      "expect_pages": [
+        "demand-forecasting/dashboard"
+      ],
+      "expect_text": [
+        "Classic Dashboard"
+      ],
+      "rank": null,
+      "page_rank": 3,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Forecast Algorithms"
+        },
+        {
+          "page": "demand-forecasting/comparison",
+          "title": "Per-SKU optimization"
+        },
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "Forecast Dashboard"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Templates"
+        },
+        {
+          "page": "demand-forecasting/model-assignment",
+          "title": "Model assignment"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/algorithms",
+        "demand-forecasting/comparison",
+        "demand-forecasting/dashboard",
+        "demand-forecasting/admin",
+        "demand-forecasting/model-assignment",
+        "demand-forecasting/editing",
+        "inventory/suppliers",
+        "index",
+        "marketing-promotions/drivers",
+        "demand-forecasting/edit-log"
+      ],
+      "why_failed": "page at rank 3 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "forecast-model-change",
+      "q": "how do i change the current forecast model from consensus forecast to Seasonal Moving Average?",
+      "kind": "how-to",
+      "expect_pages": [
+        "demand-forecasting/model-assignment"
+      ],
+      "expect_text": [
+        "Seasonal Moving Average"
+      ],
+      "rank": null,
+      "page_rank": 5,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Algorithm overview"
+        },
+        {
+          "page": "demand-forecasting/comparison",
+          "title": "Available algorithms"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Best practices"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Editing Forecasts"
+        },
+        {
+          "page": "demand-forecasting/model-assignment",
+          "title": "Bulk assignment"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/algorithms",
+        "demand-forecasting/comparison",
+        "demand-forecasting/admin",
+        "demand-forecasting/editing",
+        "demand-forecasting/model-assignment",
+        "demand-forecasting/sales-history",
+        "analytics/metrics",
+        "demand-forecasting/edit-log",
+        "tips/bulk-operations",
+        "demand-forecasting/filtering"
+      ],
+      "why_failed": "page at rank 5 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "forecast-model-setting",
+      "q": "Where exactly is the setting for model assignment?",
+      "kind": "where-is",
+      "expect_pages": [
+        "demand-forecasting/model-assignment",
+        "demand-forecasting/admin"
+      ],
+      "expect_text": [
+        "Model Assignment",
+        "model assignment"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/model-assignment",
+          "title": "Use assignments for exceptions, not the rule"
+        },
+        {
+          "page": "administration/inventory-settings",
+          "title": "Why Fulfillment Mapping Matters"
+        },
+        {
+          "page": "channels/hierarchy",
+          "title": "Setting Up Hierarchy Fields"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Models tab"
+        },
+        {
+          "page": "administration/terminology",
+          "title": "Where Changes Apply"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/model-assignment",
+        "administration/inventory-settings",
+        "channels/hierarchy",
+        "demand-forecasting/admin",
+        "administration/terminology",
+        "supply-planning/overview",
+        "demand-forecasting/editing",
+        "supply-planning/purchases",
+        "supply-planning/recommendations",
+        "inventory/warehouses/overview"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "sma-how",
+      "q": "how is the seasonal moving average calculated in the demand forecast?",
+      "kind": "how-to",
+      "expect_pages": [
+        "demand-forecasting/algorithms"
+      ],
+      "expect_text": [
+        "Seasonal Moving Average"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Simplified Seasonal"
+        },
+        {
+          "page": "demand-forecasting/comparison",
+          "title": "Available algorithms"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Available algorithms"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "How Metrics Are Calculated"
+        },
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "Interpreting Values"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/algorithms",
+        "demand-forecasting/comparison",
+        "demand-forecasting/admin",
+        "analytics/metrics",
+        "demand-forecasting/dashboard",
+        "demand-forecasting/editing",
+        "inventory/coverage-and-runout",
+        "demand-forecasting/sales-history",
+        "demand-forecasting/edit-log",
+        "demand-forecasting/filtering"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "forecast-input",
+      "q": "how do I input a forecast?",
+      "kind": "how-to",
+      "expect_pages": [
+        "demand-forecasting/forecast-import-templates",
+        "demand-forecasting/editing",
+        "demand-forecasting/demand-plan"
+      ],
+      "expect_text": [
+        "import",
+        "Import"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Editing forecasts"
+        },
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Static Baseline"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Calculate historical sales"
+        },
+        {
+          "page": "demand-forecasting/edit-log",
+          "title": "Next Steps"
+        },
+        {
+          "page": "administration/periods",
+          "title": "Forecasting"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/editing",
+        "demand-forecasting/algorithms",
+        "demand-forecasting/admin",
+        "demand-forecasting/edit-log",
+        "administration/periods",
+        "demand-forecasting/sales-history",
+        "demand-forecasting/model-assignment",
+        "demand-forecasting/filtering",
+        "inventory/coverage-and-runout",
+        "tips/bulk-operations"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "forecast-update",
+      "q": "show me where to update projections",
+      "kind": "where-is",
+      "expect_pages": [
+        "demand-forecasting/editing",
+        "demand-forecasting/demand-plan"
+      ],
+      "expect_text": [
+        "Edit Mode",
+        "Edits"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "marketing-promotions/drivers",
+          "title": "Driver detail page"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "The scenario strip"
+        },
+        {
+          "page": "supply-planning/production",
+          "title": "The production lens"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "Next Steps"
+        },
+        {
+          "page": "supply-planning/transfers",
+          "title": "Transfers"
+        }
+      ],
+      "top10_pages": [
+        "marketing-promotions/drivers",
+        "supply-planning/overview",
+        "supply-planning/production",
+        "supply-planning/coverage",
+        "supply-planning/transfers",
+        "supply-planning/purchases",
+        "demand-forecasting/dashboard",
+        "inventory/suppliers",
+        "administration/inventory-settings",
+        "supply-planning/recommendations"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "plan-versions",
+      "q": "where can I find my saved plan for next fiscal year's DTC channel?",
+      "kind": "where-is",
+      "expect_pages": [
+        "demand-forecasting/demand-plan"
+      ],
+      "expect_text": [
+        "Versions"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/overview",
+          "title": "Best practices"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Templates"
+        },
+        {
+          "page": "channels/overview",
+          "title": "Plan for Growth"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Reject a recommendation"
+        },
+        {
+          "page": "supply-planning/execution-plan",
+          "title": "Edit"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/overview",
+        "demand-forecasting/admin",
+        "channels/overview",
+        "supply-planning/recommendations",
+        "supply-planning/execution-plan",
+        "supply-planning/coverage",
+        "channels/hierarchy",
+        "supply-planning/transfers",
+        "product-catalog/skus/filtering",
+        "demand-forecasting/editing"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "forecast-snapshot-accuracy",
+      "q": "How do I take a forecast snapshot and see an accuracy report?",
+      "kind": "how-to",
+      "expect_pages": [
+        "demand-forecasting/comparison",
+        "demand-forecasting/demand-plan"
+      ],
+      "expect_text": [
+        "Accuracy"
+      ],
+      "rank": 2,
+      "page_rank": 2,
+      "hit@1": false,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Calculate historical sales"
+        },
+        {
+          "page": "demand-forecasting/comparison",
+          "title": "Key metrics"
+        },
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "Dashboard vs. Other Views"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "Forecast Accuracy Metrics"
+        },
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Next steps"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/admin",
+        "demand-forecasting/comparison",
+        "demand-forecasting/dashboard",
+        "analytics/metrics",
+        "demand-forecasting/algorithms",
+        "demand-forecasting/sales-history",
+        "demand-forecasting/editing",
+        "inventory/coverage-and-runout",
+        "supply-planning/coverage",
+        "administration/periods"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "weekly-monthly",
+      "q": "How do I switch the forecast between a weekly and monthly view?",
+      "kind": "how-to",
+      "expect_pages": [
+        "demand-forecasting/demand-plan",
+        "demand-forecasting/dashboard"
+      ],
+      "expect_text": [
+        "Monthly"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "Aggregation Levels"
+        },
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Simplified Seasonal"
+        },
+        {
+          "page": "demand-forecasting/comparison",
+          "title": "Selecting models to compare"
+        },
+        {
+          "page": "demand-forecasting/filtering",
+          "title": "Aggregation Level"
+        },
+        {
+          "page": "administration/periods",
+          "title": "Forecasting"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/dashboard",
+        "demand-forecasting/algorithms",
+        "demand-forecasting/comparison",
+        "demand-forecasting/filtering",
+        "administration/periods",
+        "demand-forecasting/editing",
+        "supply-planning/transfers",
+        "demand-forecasting/admin",
+        "demand-forecasting/sales-history",
+        "demand-forecasting/model-assignment"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "promo-calendar",
+      "q": "Where is the promotional calendar?",
+      "kind": "where-is",
+      "expect_pages": [
+        "marketing-promotions/promotions",
+        "marketing-promotions/price-calendar"
+      ],
+      "expect_text": [
+        "Promotions",
+        "Price Calendar"
+      ],
+      "rank": 3,
+      "page_rank": 3,
+      "hit@1": false,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/purchases",
+          "title": "Use the anchor to match your calendar"
+        },
+        {
+          "page": "administration/periods",
+          "title": "Match Business Calendar"
+        },
+        {
+          "page": "marketing-promotions/promotions",
+          "title": "Promotions"
+        },
+        {
+          "page": "marketing-promotions/drivers",
+          "title": "Demand drivers"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Overview"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/purchases",
+        "administration/periods",
+        "marketing-promotions/promotions",
+        "marketing-promotions/drivers",
+        "principal-catalog/boms",
+        "supply-planning/transfers",
+        "supply-planning/overview",
+        "navigation",
+        "inventory/coverage-and-runout",
+        "transactions/types"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "data-last-updated",
+      "q": "Where can we find when historical data has been updated?",
+      "kind": "where-is",
+      "expect_pages": [
+        "integrations/sync-sessions",
+        "integrations/setup"
+      ],
+      "expect_text": [
+        "Last Sync"
+      ],
+      "rank": null,
+      "page_rank": 6,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "demand-forecasting/algorithms",
+          "title": "Static Baseline"
+        },
+        {
+          "page": "supply-planning/data-issues",
+          "title": "Reading a finding"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Parameter optimization (auto-tune)"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Best practices"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "What Happens When You Archive"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/algorithms",
+        "supply-planning/data-issues",
+        "demand-forecasting/admin",
+        "demand-forecasting/editing",
+        "product-catalog/skus/editing-skus",
+        "integrations/setup",
+        "channels/managing",
+        "marketing-promotions/promotions",
+        "supply-planning/coverage",
+        "transactions/creating"
+      ],
+      "why_failed": "page at rank 6, below top 5"
+    },
+    {
+      "id": "demand-nav-missing",
+      "q": "i don't see demand forecasting on the left bar",
+      "kind": "how-to",
+      "expect_pages": [
+        "navigation"
+      ],
+      "expect_text": [
+        "Demand"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "Dashboard Layout"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Accessing Forecast Admin"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Cannot edit a cell"
+        },
+        {
+          "page": "marketing-promotions/drivers",
+          "title": "Demand drivers"
+        },
+        {
+          "page": "demand-forecasting/filtering",
+          "title": "Filter Panel"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/dashboard",
+        "demand-forecasting/admin",
+        "demand-forecasting/editing",
+        "marketing-promotions/drivers",
+        "demand-forecasting/filtering",
+        "supply-planning/coverage",
+        "demand-forecasting/model-assignment",
+        "demand-forecasting/comparison",
+        "demand-forecasting/sales-history",
+        "demand-forecasting/algorithms"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "inventory-history-snapshot",
+      "q": "how do I check a historical inventory report or snapshot?",
+      "kind": "how-to",
+      "expect_pages": [
+        "inventory/history"
+      ],
+      "expect_text": [
+        "History"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/history",
+          "title": "Point-in-time snapshots"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Calculate historical sales"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Page tabs"
+        },
+        {
+          "page": "inventory/adjustments",
+          "title": "Report the difference, not the count"
+        },
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Checking Warehouse Health"
+        }
+      ],
+      "top10_pages": [
+        "inventory/history",
+        "demand-forecasting/admin",
+        "inventory/dashboard",
+        "inventory/adjustments",
+        "inventory/warehouses/overview",
+        "inventory/coverage-and-runout",
+        "transactions/detail-view",
+        "analytics/metrics",
+        "product-catalog/skus/editing-skus",
+        "demand-forecasting/edit-log"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "stock-past-dates",
+      "q": "How do I see stock on past dates?",
+      "kind": "how-to",
+      "expect_pages": [
+        "inventory/history"
+      ],
+      "expect_text": [
+        "History"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "demand-forecasting/sales-history",
+          "title": "Date Range Selection"
+        },
+        {
+          "page": "demand-forecasting/filtering",
+          "title": "Relative Date Options"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "When the position outlives the horizon"
+        },
+        {
+          "page": "demand-forecasting/admin",
+          "title": "Calculate historical sales"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/purchases",
+        "demand-forecasting/sales-history",
+        "demand-forecasting/filtering",
+        "inventory/coverage-and-runout",
+        "demand-forecasting/admin",
+        "supply-planning/coverage",
+        "supply-planning/recommendations",
+        "demand-forecasting/edit-log",
+        "inventory/warehouses/overview",
+        "transactions/overview"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "inventory-add-manual",
+      "q": "How do I manually add inventory to a warehouse?",
+      "kind": "how-to",
+      "expect_pages": [
+        "inventory/adjustments"
+      ],
+      "expect_text": [
+        "Adjust"
+      ],
+      "rank": 6,
+      "page_rank": 6,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Creating a Transfer"
+        },
+        {
+          "page": "administration/inventory-settings",
+          "title": "Next Steps"
+        },
+        {
+          "page": "quickstart",
+          "title": "Setup Checklist"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Transfer Order"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Inventory Management"
+        }
+      ],
+      "top10_pages": [
+        "inventory/warehouses/overview",
+        "administration/inventory-settings",
+        "quickstart",
+        "transactions/creating",
+        "inventory/dashboard",
+        "inventory/adjustments",
+        "roles-permissions",
+        "inventory/suppliers",
+        "transactions/detail-view",
+        "inventory/history"
+      ],
+      "why_failed": "page at rank 6, below top 5"
+    },
+    {
+      "id": "inventory-count",
+      "q": "This is today's stock count for the first of the month. How do I update our inventory with it?",
+      "kind": "how-to",
+      "expect_pages": [
+        "inventory/counts"
+      ],
+      "expect_text": [
+        "Inventory → Counts",
+        "Counts"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/adjustments",
+          "title": "Best practices"
+        },
+        {
+          "page": "inventory/history",
+          "title": "Next Steps"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Best practices"
+        },
+        {
+          "page": "tips/bulk-operations",
+          "title": "Inventory Operations"
+        }
+      ],
+      "top10_pages": [
+        "inventory/adjustments",
+        "inventory/history",
+        "supply-planning/purchases",
+        "inventory/dashboard",
+        "tips/bulk-operations",
+        "administration/inventory-settings",
+        "inventory/coverage-and-runout",
+        "quickstart",
+        "analytics/metrics",
+        "inventory/warehouses/overview"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "lot-find",
+      "q": "where do I find the lot of a batch?",
+      "kind": "where-is",
+      "expect_pages": [
+        "inventory/lots"
+      ],
+      "expect_text": [
+        "Inventory → Lots"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "tips/bulk-operations",
+          "title": "Prevention"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Where a placed order goes"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Check History after bulk uploads"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Overview"
+        },
+        {
+          "page": "inventory/history",
+          "title": "Start from the position, not the feed"
+        }
+      ],
+      "top10_pages": [
+        "tips/bulk-operations",
+        "supply-planning/recommendations",
+        "inventory/dashboard",
+        "principal-catalog/boms",
+        "inventory/history",
+        "supply-planning/overview",
+        "supply-planning/purchases",
+        "transactions/workflow",
+        "supply-planning/coverage",
+        "administration/inventory-settings"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "lot-edit-code",
+      "q": "I entered the wrong lot code on a receipt. Is it possible to edit this?",
+      "kind": "how-to",
+      "expect_pages": [
+        "inventory/lots",
+        "transactions/receiving"
+      ],
+      "expect_text": [
+        "lot code",
+        "Lot code"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Overview Tab"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Value rejected as too low"
+        },
+        {
+          "page": "principal-catalog/attributes",
+          "title": "Managing values"
+        },
+        {
+          "page": "product-catalog/dimensions",
+          "title": "Editing Values in a Range"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "A count looks wrong"
+        }
+      ],
+      "top10_pages": [
+        "product-catalog/skus/editing-skus",
+        "demand-forecasting/editing",
+        "principal-catalog/attributes",
+        "product-catalog/dimensions",
+        "inventory/dashboard",
+        "administration/inventory-settings",
+        "supply-planning/recommendations",
+        "tips/bulk-operations",
+        "demand-forecasting/admin",
+        "marketing-promotions/drivers"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "standing-report-weekly",
+      "q": "Can I get a list of items below 30 days of coverage sent to me every Monday?",
+      "kind": "how-to",
+      "expect_pages": [
+        "agent/standing-reports"
+      ],
+      "expect_text": [
+        "Standing reports"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "Troubleshooting"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Reject a recommendation"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "Coverage"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "Coverage Days"
+        },
+        {
+          "page": "demand-forecasting/filtering",
+          "title": "Relative Date Options"
+        }
+      ],
+      "top10_pages": [
+        "inventory/coverage-and-runout",
+        "supply-planning/recommendations",
+        "supply-planning/coverage",
+        "analytics/metrics",
+        "demand-forecasting/filtering",
+        "inventory/history",
+        "inventory/suppliers",
+        "administration/periods",
+        "supply-planning/mrp",
+        "supply-planning/transfers"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "standing-report-new",
+      "q": "How do we make a new standing report?",
+      "kind": "how-to",
+      "expect_pages": [
+        "agent/standing-reports"
+      ],
+      "expect_text": [
+        "Standing reports"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "channels/hierarchy",
+          "title": "Best Practices"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "Status is not a reorder trigger"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "New revisions from a connected system"
+        },
+        {
+          "page": "demand-forecasting/edit-log",
+          "title": "Report Uses"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "Standard Reports"
+        }
+      ],
+      "top10_pages": [
+        "channels/hierarchy",
+        "inventory/coverage-and-runout",
+        "principal-catalog/boms",
+        "demand-forecasting/edit-log",
+        "analytics/metrics",
+        "supply-planning/data-issues",
+        "supply-planning/recommendations",
+        "agent/chat",
+        "administration/periods",
+        "marketing-promotions/drivers"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "agent-memory-where",
+      "q": "where are the organization memories stored?",
+      "kind": "where-is",
+      "expect_pages": [
+        "agent/memory"
+      ],
+      "expect_text": [
+        "Memory"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "agent/chat",
+          "title": "Memory"
+        },
+        {
+          "page": "marketing-promotions/promotions",
+          "title": "Promotions"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "Supply Planning Overview"
+        },
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Warehouses Overview"
+        },
+        {
+          "page": "demand-forecasting/model-assignment",
+          "title": "Model assignment"
+        }
+      ],
+      "top10_pages": [
+        "agent/chat",
+        "marketing-promotions/promotions",
+        "supply-planning/overview",
+        "inventory/warehouses/overview",
+        "demand-forecasting/model-assignment",
+        "supply-planning/recommendations",
+        "navigation",
+        "integrations/setup",
+        "marketing-promotions/drivers",
+        "supply-planning/transfers"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "permissions-mine",
+      "q": "what are my current permissions? What am I allowed to do?",
+      "kind": "how-to",
+      "expect_pages": [
+        "roles-permissions"
+      ],
+      "expect_text": [
+        "permission"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "roles-permissions",
+          "title": "Need More Access?"
+        },
+        {
+          "page": "administration/user-access",
+          "title": "User Access"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Page tabs"
+        },
+        {
+          "page": "inventory/adjustments",
+          "title": "My requests tab"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "From recommendation to order"
+        }
+      ],
+      "top10_pages": [
+        "roles-permissions",
+        "administration/user-access",
+        "inventory/dashboard",
+        "inventory/adjustments",
+        "supply-planning/recommendations",
+        "supply-planning/overview",
+        "inventory/coverage-and-runout",
+        "marketing-promotions/drivers",
+        "product-catalog/skus/filtering",
+        "demand-forecasting/edit-log"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "user-add",
+      "q": "i need to add a user",
+      "kind": "how-to",
+      "expect_pages": [
+        "administration/user-access",
+        "roles-permissions"
+      ],
+      "expect_text": [
+        "Invite User"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "administration/user-access",
+          "title": "Adding a New User"
+        },
+        {
+          "page": "quickstart",
+          "title": "Adding More Users"
+        },
+        {
+          "page": "roles-permissions",
+          "title": "Need More Access?"
+        },
+        {
+          "page": "demand-forecasting/edit-log",
+          "title": "By User"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Bulk Add"
+        }
+      ],
+      "top10_pages": [
+        "administration/user-access",
+        "quickstart",
+        "roles-permissions",
+        "demand-forecasting/edit-log",
+        "transactions/creating",
+        "inventory/suppliers",
+        "product-catalog/hierarchy",
+        "channels/hierarchy",
+        "product-catalog/collections/managing",
+        "principal-catalog/sku-groups"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "role-permissions-edit",
+      "q": "is there a place that I can modify the permissions on a role and also for individual users?",
+      "kind": "where-is",
+      "expect_pages": [
+        "roles-permissions",
+        "administration/user-access"
+      ],
+      "expect_text": [
+        "Edit roles",
+        "Members"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "roles-permissions",
+          "title": "Checking Your Access"
+        },
+        {
+          "page": "administration/user-access",
+          "title": "Changing User Role"
+        },
+        {
+          "page": "principal-catalog/overview",
+          "title": "Access and permissions"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Cannot edit a cell"
+        },
+        {
+          "page": "navigation",
+          "title": "Next Steps"
+        }
+      ],
+      "top10_pages": [
+        "roles-permissions",
+        "administration/user-access",
+        "principal-catalog/overview",
+        "demand-forecasting/editing",
+        "navigation",
+        "inventory/dashboard",
+        "supply-planning/recommendations",
+        "administration/periods",
+        "inventory/adjustments",
+        "demand-forecasting/edit-log"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "shipment-delete",
+      "q": "how do i delete a shipment",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/shipments"
+      ],
+      "expect_text": [
+        "Delete"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/adjustments",
+          "title": "How adjustments work"
+        },
+        {
+          "page": "inventory/suppliers",
+          "title": "When to Deactivate"
+        },
+        {
+          "page": "transactions/workflow",
+          "title": "Shipment Steps"
+        },
+        {
+          "page": "transactions/detail-view",
+          "title": "Receiving Partial Quantities"
+        },
+        {
+          "page": "channels/hierarchy",
+          "title": "Match Business Structure"
+        }
+      ],
+      "top10_pages": [
+        "inventory/adjustments",
+        "inventory/suppliers",
+        "transactions/workflow",
+        "transactions/detail-view",
+        "channels/hierarchy",
+        "supply-planning/purchases",
+        "demand-forecasting/editing",
+        "inventory/coverage-and-runout",
+        "supply-planning/transfers",
+        "product-catalog/skus/editing-skus"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "tracking-number",
+      "q": "how do I manually add a tracking number to an order that is unfulfilled?",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/shipments",
+        "sales/orders"
+      ],
+      "expect_text": [
+        "tracking"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Sending to your ERP"
+        },
+        {
+          "page": "principal-catalog/attributes",
+          "title": "Managing values"
+        },
+        {
+          "page": "product-catalog/collections/managing",
+          "title": "Adding SKUs Manually"
+        },
+        {
+          "page": "channels/managing",
+          "title": "Order Source Tracking"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Transfer Order"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "principal-catalog/attributes",
+        "product-catalog/collections/managing",
+        "channels/managing",
+        "transactions/creating",
+        "product-catalog/skus/editing-skus",
+        "marketing-promotions/promotions",
+        "inventory/warehouses/overview",
+        "supply-planning/purchases",
+        "principal-catalog/boms"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "po-split-deliveries",
+      "q": "How do I split a PO line into two deliveries?",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/shipments"
+      ],
+      "expect_text": [
+        "shipment"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/purchases",
+          "title": "Check the MOQ rollup before trimming lines"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Approval"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "Check the grain before escalating a disagreement"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Line Item Fields"
+        },
+        {
+          "page": "transactions/overview",
+          "title": "Line Items"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/purchases",
+        "supply-planning/recommendations",
+        "inventory/coverage-and-runout",
+        "transactions/creating",
+        "transactions/overview",
+        "transactions/types",
+        "supply-planning/transfers",
+        "supply-planning/mrp",
+        "demand-forecasting/editing",
+        "principal-catalog/boms"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "po-duplicate",
+      "q": "can i duplicate a PO",
+      "kind": "can-it",
+      "expect_pages": [
+        "transactions/detail-view"
+      ],
+      "expect_text": [
+        "Duplicate order"
+      ],
+      "rank": null,
+      "page_rank": 9,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "transactions/types",
+          "title": "Purchase Order Specifics"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "The suggested PO drawer"
+        },
+        {
+          "page": "product-catalog/dimensions",
+          "title": "Validation Rules"
+        },
+        {
+          "page": "principal-catalog/sku-groups",
+          "title": "Duplicating a group"
+        },
+        {
+          "page": "supply-planning/coverage",
+          "title": "Anchor on the measurement date"
+        }
+      ],
+      "top10_pages": [
+        "transactions/types",
+        "supply-planning/purchases",
+        "product-catalog/dimensions",
+        "principal-catalog/sku-groups",
+        "supply-planning/coverage",
+        "supply-planning/recommendations",
+        "demand-forecasting/admin",
+        "supply-planning/mrp",
+        "transactions/detail-view",
+        "agent/chat"
+      ],
+      "why_failed": "page at rank 9, below top 5"
+    },
+    {
+      "id": "po-pdf",
+      "q": "how can I print a pdf of a PO to send to the factory?",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/detail-view",
+        "administration/document-templates"
+      ],
+      "expect_text": [
+        "Documents"
+      ],
+      "rank": 8,
+      "page_rank": 8,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Approval"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "The suggested PO drawer"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Purchase Order Specifics"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Purchase Order"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "How the layers combine"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "supply-planning/purchases",
+        "transactions/types",
+        "transactions/creating",
+        "inventory/coverage-and-runout",
+        "principal-catalog/skus",
+        "product-catalog/hierarchy",
+        "transactions/detail-view",
+        "transactions/workflow",
+        "demand-forecasting/editing"
+      ],
+      "why_failed": "page at rank 8, below top 5"
+    },
+    {
+      "id": "po-template-default",
+      "q": "How do I make this the standard template for all Purchase Orders going forward?",
+      "kind": "how-to",
+      "expect_pages": [
+        "administration/document-templates"
+      ],
+      "expect_text": [
+        "default"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "When a cell carries no verdict"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Overview"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating Transactions"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Place the order"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/purchases",
+        "inventory/coverage-and-runout",
+        "principal-catalog/boms",
+        "transactions/creating",
+        "supply-planning/recommendations",
+        "transactions/types",
+        "inventory/warehouses/lead-times",
+        "product-catalog/dimensions",
+        "transactions/overview",
+        "transactions/detail-view"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "po-receive",
+      "q": "where do i receive a PO from a supplier",
+      "kind": "where-is",
+      "expect_pages": [
+        "transactions/receiving"
+      ],
+      "expect_text": [
+        "Receiving"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/suppliers",
+          "title": "What is a Supplier?"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "From plan to order"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Purchase Order Specifics"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Purchase Order"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Approval"
+        }
+      ],
+      "top10_pages": [
+        "inventory/suppliers",
+        "supply-planning/purchases",
+        "transactions/types",
+        "transactions/creating",
+        "supply-planning/recommendations",
+        "transactions/workflow",
+        "supply-planning/transfers",
+        "supply-planning/mrp",
+        "product-catalog/collections/managing",
+        "product-catalog/skus/editing-skus"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "sales-orders-open",
+      "q": "where do I see all the sales orders we have open in the system?",
+      "kind": "where-is",
+      "expect_pages": [
+        "sales/orders"
+      ],
+      "expect_text": [
+        "Sales → Orders"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/sales-history",
+          "title": "By Channel"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Production Order"
+        },
+        {
+          "page": "channels/managing",
+          "title": "Sales Orders Table"
+        },
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Viewing Warehouse Inventory"
+        },
+        {
+          "page": "supply-planning/production",
+          "title": "Shared controls"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/sales-history",
+        "transactions/creating",
+        "channels/managing",
+        "inventory/warehouses/overview",
+        "supply-planning/production",
+        "supply-planning/recommendations",
+        "roles-permissions",
+        "product-catalog/collections/managing",
+        "supply-planning/transfers",
+        "principal-catalog/skus"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "close-vs-complete",
+      "q": "what is the difference between closing out and marking something as complete",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/workflow",
+        "transactions/detail-view"
+      ],
+      "expect_text": [
+        "Close"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "transactions/workflow",
+          "title": "Complete Transactions"
+        },
+        {
+          "page": "inventory/adjustments",
+          "title": "Best practices"
+        },
+        {
+          "page": "transactions/overview",
+          "title": "Complete Promptly"
+        },
+        {
+          "page": "tips/bulk-operations",
+          "title": "Document Changes"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Best practices"
+        }
+      ],
+      "top10_pages": [
+        "transactions/workflow",
+        "inventory/adjustments",
+        "transactions/overview",
+        "tips/bulk-operations",
+        "principal-catalog/boms",
+        "inventory/dashboard",
+        "product-catalog/collections/managing",
+        "product-catalog/skus/editing-skus",
+        "demand-forecasting/comparison",
+        "transactions/detail-view"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "returns-record",
+      "q": "How do we record returns from a retailer?",
+      "kind": "how-to",
+      "expect_pages": [
+        "transactions/receiving",
+        "sales/orders"
+      ],
+      "expect_text": [
+        "Return"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "transactions/overview",
+          "title": "Document Everything"
+        },
+        {
+          "page": "inventory/history",
+          "title": "Next Steps"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "Best practices"
+        },
+        {
+          "page": "demand-forecasting/sales-history",
+          "title": "Data Doesn't Match Source"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Editing SKUs"
+        }
+      ],
+      "top10_pages": [
+        "transactions/overview",
+        "inventory/history",
+        "principal-catalog/skus",
+        "demand-forecasting/sales-history",
+        "product-catalog/skus/editing-skus",
+        "supply-planning/recommendations",
+        "channels/hierarchy",
+        "inventory/adjustments",
+        "transactions/detail-view",
+        "inventory/coverage-and-runout"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "shopify-cancel-3pl",
+      "q": "I just cancelled fulfillment in Shopify. Will that automatically reopen this order in Tether and send it to the 3PL?",
+      "kind": "how-to",
+      "expect_pages": [
+        "integrations/order-sending"
+      ],
+      "expect_text": [
+        "ShipStation",
+        "3PL"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Sending to your ERP"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Transfer Order Workflow"
+        },
+        {
+          "page": "integrations/troubleshooting",
+          "title": "Shopify"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Purchase Order"
+        },
+        {
+          "page": "channels/managing",
+          "title": "Sales Orders Table"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/recommendations",
+        "transactions/types",
+        "integrations/troubleshooting",
+        "transactions/creating",
+        "channels/managing",
+        "index",
+        "transactions/overview",
+        "transactions/workflow",
+        "integrations/setup",
+        "inventory/warehouses/lead-times"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "po-netsuite",
+      "q": "Did my purchase order reach NetSuite?",
+      "kind": "how-to",
+      "expect_pages": [
+        "integrations/netsuite",
+        "integrations/netsuite-write-back",
+        "transactions/detail-view"
+      ],
+      "expect_text": [
+        "Written to"
+      ],
+      "rank": null,
+      "page_rank": 4,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "supply-planning/purchases",
+          "title": "From plan to order"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Sending to your ERP"
+        },
+        {
+          "page": "inventory/history",
+          "title": "Change sources"
+        },
+        {
+          "page": "transactions/detail-view",
+          "title": "Artifact Types"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Purchase Order Workflow"
+        }
+      ],
+      "top10_pages": [
+        "supply-planning/purchases",
+        "supply-planning/recommendations",
+        "inventory/history",
+        "transactions/detail-view",
+        "transactions/types",
+        "transactions/workflow",
+        "transactions/creating",
+        "channels/managing",
+        "roles-permissions",
+        "transactions/overview"
+      ],
+      "why_failed": "page at rank 4 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "sync-retrigger",
+      "q": "Can I re-trigger the sync?",
+      "kind": "how-to",
+      "expect_pages": [
+        "integrations/sync-sessions",
+        "integrations/setup"
+      ],
+      "expect_text": [
+        "Sync Now"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "integrations/sync-sessions",
+          "title": "Manual Sync"
+        },
+        {
+          "page": "integrations/troubleshooting",
+          "title": "Reset Sync State"
+        },
+        {
+          "page": "integrations/setup",
+          "title": "Triggering a Manual Sync"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "Scheduled and automatic re-planning"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "After saving"
+        }
+      ],
+      "top10_pages": [
+        "integrations/sync-sessions",
+        "integrations/troubleshooting",
+        "integrations/setup",
+        "supply-planning/overview",
+        "demand-forecasting/editing",
+        "inventory/history",
+        "channels/managing",
+        "principal-catalog/sku-groups",
+        "principal-catalog/boms",
+        "quickstart"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "sync-when",
+      "q": "When does Shopify sync? Can I manually force the sync?",
+      "kind": "how-to",
+      "expect_pages": [
+        "integrations/sync-sessions",
+        "integrations/setup"
+      ],
+      "expect_text": [
+        "Sync Now"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "integrations/sync-sessions",
+          "title": "Reset When Needed"
+        },
+        {
+          "page": "integrations/setup",
+          "title": "Shopify Integration"
+        },
+        {
+          "page": "integrations/troubleshooting",
+          "title": "Shopify"
+        },
+        {
+          "page": "channels/managing",
+          "title": "Supported External Services"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "New revisions from a connected system"
+        }
+      ],
+      "top10_pages": [
+        "integrations/sync-sessions",
+        "integrations/setup",
+        "integrations/troubleshooting",
+        "channels/managing",
+        "principal-catalog/boms",
+        "quickstart",
+        "inventory/warehouses/overview",
+        "product-catalog/collections/managing",
+        "inventory/history",
+        "analytics/metrics"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "import-settings",
+      "q": "where do i check import settings",
+      "kind": "where-is",
+      "expect_pages": [
+        "integrations/setup"
+      ],
+      "expect_text": [
+        "Data Ingestion"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "administration/inventory-settings",
+          "title": "Accessing Inventory Settings"
+        },
+        {
+          "page": "demand-forecasting/edit-log",
+          "title": "Missing Edits in Log"
+        },
+        {
+          "page": "administration/terminology",
+          "title": "Next Steps"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "Importing SKUs from CSV"
+        },
+        {
+          "page": "navigation",
+          "title": "Settings navigation"
+        }
+      ],
+      "top10_pages": [
+        "administration/inventory-settings",
+        "demand-forecasting/edit-log",
+        "administration/terminology",
+        "principal-catalog/skus",
+        "navigation",
+        "inventory/history",
+        "administration/periods",
+        "integrations/troubleshooting",
+        "marketing-promotions/drivers",
+        "product-catalog/skus/filtering"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "unknown-sku-3pl",
+      "q": "Why can't I see the inventory of this pack at our 3PL? I can confirm the SKU exists",
+      "kind": "how-to",
+      "expect_pages": [
+        "integrations/unknown-codes"
+      ],
+      "expect_text": [
+        "Unknown codes"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "principal-catalog/skus",
+          "title": "SKU detail page"
+        },
+        {
+          "page": "principal-catalog/sku-groups",
+          "title": "Troubleshooting"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "What Happens When You Archive"
+        },
+        {
+          "page": "supply-planning/production",
+          "title": "Troubleshooting"
+        },
+        {
+          "page": "product-catalog/skus/overview",
+          "title": "SKU Status"
+        }
+      ],
+      "top10_pages": [
+        "principal-catalog/skus",
+        "principal-catalog/sku-groups",
+        "product-catalog/skus/editing-skus",
+        "supply-planning/production",
+        "product-catalog/skus/overview",
+        "principal-catalog/boms",
+        "demand-forecasting/model-assignment",
+        "supply-planning/purchases",
+        "principal-catalog/attributes",
+        "inventory/coverage-and-runout"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "custom-view-new",
+      "q": "how does new view work on the custom views page",
+      "kind": "how-to",
+      "expect_pages": [
+        "custom-views/overview"
+      ],
+      "expect_text": [
+        "Custom views"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "product-catalog/skus/filtering",
+          "title": "Create Views for Workflows"
+        },
+        {
+          "page": "transactions/detail-view",
+          "title": "Transaction Detail View"
+        },
+        {
+          "page": "demand-forecasting/filtering",
+          "title": "Managing Views"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "Custom Views"
+        },
+        {
+          "page": "supply-planning/transfers",
+          "title": "Save views per workflow"
+        }
+      ],
+      "top10_pages": [
+        "product-catalog/skus/filtering",
+        "transactions/detail-view",
+        "demand-forecasting/filtering",
+        "analytics/metrics",
+        "supply-planning/transfers",
+        "supply-planning/recommendations",
+        "navigation",
+        "demand-forecasting/dashboard",
+        "channels/managing",
+        "inventory/history"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "channel-rollup",
+      "q": "Is there a way to create a channel rollup so I can see all Shopify locations alongside Amazon?",
+      "kind": "how-to",
+      "expect_pages": [
+        "channels/hierarchy"
+      ],
+      "expect_text": [
+        "Channel Hierarchy"
+      ],
+      "rank": null,
+      "page_rank": 3,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "channels/overview",
+          "title": "Creating a Channel"
+        },
+        {
+          "page": "demand-forecasting/filtering",
+          "title": "Channel Hierarchy"
+        },
+        {
+          "page": "channels/hierarchy",
+          "title": "Combined Approach"
+        },
+        {
+          "page": "inventory/warehouses/overview",
+          "title": "Fulfillment Rules"
+        },
+        {
+          "page": "quickstart",
+          "title": "Setup Checklist"
+        }
+      ],
+      "top10_pages": [
+        "channels/overview",
+        "demand-forecasting/filtering",
+        "channels/hierarchy",
+        "inventory/warehouses/overview",
+        "quickstart",
+        "channels/managing",
+        "integrations/setup",
+        "index",
+        "roles-permissions",
+        "navigation"
+      ],
+      "why_failed": "page at rank 3 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "channel-type-add",
+      "q": "how can i add a new channel type",
+      "kind": "how-to",
+      "expect_pages": [
+        "channels/hierarchy",
+        "channels/managing"
+      ],
+      "expect_text": [
+        "channel type",
+        "Channel type"
+      ],
+      "rank": null,
+      "page_rank": 3,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "channels/overview",
+          "title": "Creating a Channel"
+        },
+        {
+          "page": "marketing-promotions/promotions",
+          "title": "Creating a promotion"
+        },
+        {
+          "page": "channels/managing",
+          "title": "Creating Manual Orders"
+        },
+        {
+          "page": "administration/user-access",
+          "title": "Adding a New User"
+        },
+        {
+          "page": "quickstart",
+          "title": "Setup Checklist"
+        }
+      ],
+      "top10_pages": [
+        "channels/overview",
+        "marketing-promotions/promotions",
+        "channels/managing",
+        "administration/user-access",
+        "quickstart",
+        "roles-permissions",
+        "transactions/creating",
+        "channels/hierarchy",
+        "product-catalog/skus/creating-skus",
+        "integrations/setup"
+      ],
+      "why_failed": "page at rank 3 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "exports-where",
+      "q": "where on the Tether platform can I see exports?",
+      "kind": "where-is",
+      "expect_pages": [
+        "tips/exports"
+      ],
+      "expect_text": [
+        "Export"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "tips/exports",
+          "title": "Data Exports"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "After placing"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "Supply Planning Overview"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Transfer Order"
+        },
+        {
+          "page": "index",
+          "title": "What is Tether?"
+        }
+      ],
+      "top10_pages": [
+        "tips/exports",
+        "supply-planning/recommendations",
+        "supply-planning/overview",
+        "transactions/creating",
+        "index",
+        "marketing-promotions/promotions",
+        "analytics/metrics",
+        "inventory/warehouses/overview",
+        "inventory/history",
+        "roles-permissions"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "supplier-create",
+      "q": "I want to create a supplier in the UI. Give me the path to the page.",
+      "kind": "where-is",
+      "expect_pages": [
+        "supply-chain/locations",
+        "inventory/suppliers"
+      ],
+      "expect_text": [
+        "+ Location",
+        "Supply Chain → Locations"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/suppliers",
+          "title": "Creating a Supplier"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Next Steps"
+        },
+        {
+          "page": "roles-permissions",
+          "title": "Feature Access by Role"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Purchases"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Next Steps"
+        }
+      ],
+      "top10_pages": [
+        "inventory/suppliers",
+        "transactions/creating",
+        "roles-permissions",
+        "supply-planning/purchases",
+        "transactions/types",
+        "product-catalog/collections/managing",
+        "tips/bulk-operations",
+        "navigation",
+        "product-catalog/skus/creating-skus",
+        "transactions/overview"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "absent-quickbooks",
+      "q": "Can Tether connect to QuickBooks?",
+      "kind": "absent",
+      "expect_pages": [
+        "integrations/supported-services"
+      ],
+      "expect_text": [
+        "QuickBooks"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "quickstart",
+          "title": "Prerequisites"
+        },
+        {
+          "page": "integrations/setup",
+          "title": "Integration Setup"
+        },
+        {
+          "page": "index",
+          "title": "Next Steps"
+        },
+        {
+          "page": "administration/user-access",
+          "title": "Understanding User Roles"
+        },
+        {
+          "page": "roles-permissions",
+          "title": "Need More Access?"
+        }
+      ],
+      "top10_pages": [
+        "quickstart",
+        "integrations/setup",
+        "index",
+        "administration/user-access",
+        "roles-permissions",
+        "integrations/troubleshooting",
+        "integrations/sync-sessions",
+        "supply-planning/recommendations",
+        "tips/command-palette",
+        "product-catalog/skus/creating-skus"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-chatgpt",
+      "q": "Can I use Tether from ChatGPT?",
+      "kind": "absent",
+      "expect_pages": [
+        "agent/connect-claude-or-grok"
+      ],
+      "expect_text": [
+        "ChatGPT"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "administration/user-access",
+          "title": "Invitation Process"
+        },
+        {
+          "page": "agent/chat",
+          "title": "AI agent chat"
+        },
+        {
+          "page": "roles-permissions",
+          "title": "Need More Access?"
+        },
+        {
+          "page": "index",
+          "title": "Who Uses Tether?"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "How your feedback is used"
+        }
+      ],
+      "top10_pages": [
+        "administration/user-access",
+        "agent/chat",
+        "roles-permissions",
+        "index",
+        "supply-planning/recommendations",
+        "tips/command-palette",
+        "channels/hierarchy",
+        "navigation",
+        "administration/terminology",
+        "tips/exports"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-agent-shipbob",
+      "q": "Can you set up our ShipBob integration for me?",
+      "kind": "can-it",
+      "expect_pages": [
+        "agent/what-the-agent-can-do",
+        "integrations/supported-services"
+      ],
+      "expect_text": [
+        "Data Ingestion"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "integrations/setup",
+          "title": "General Setup Flow"
+        },
+        {
+          "page": "channels/managing",
+          "title": "Setting Up Channel Integrations"
+        },
+        {
+          "page": "quickstart",
+          "title": "Setup Checklist"
+        },
+        {
+          "page": "principal-catalog/boms",
+          "title": "Match line item units to the component's conversions"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Common Confusions"
+        }
+      ],
+      "top10_pages": [
+        "integrations/setup",
+        "channels/managing",
+        "quickstart",
+        "principal-catalog/boms",
+        "product-catalog/skus/editing-skus",
+        "integrations/troubleshooting",
+        "roles-permissions",
+        "transactions/creating",
+        "product-catalog/skus/creating-skus",
+        "principal-catalog/skus"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-seller-central",
+      "q": "Can Tether pull sales and inventory straight from Amazon Seller Central?",
+      "kind": "absent",
+      "expect_pages": [
+        "integrations/supported-services"
+      ],
+      "expect_text": [
+        "Seller Central",
+        "Amazon"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "index",
+          "title": "Who Uses Tether?"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "What Tether Tracks"
+        },
+        {
+          "page": "administration/terminology",
+          "title": "Customizable Terms"
+        },
+        {
+          "page": "administration/user-access",
+          "title": "Understanding User Roles"
+        },
+        {
+          "page": "integrations/setup",
+          "title": "Supported External Services"
+        }
+      ],
+      "top10_pages": [
+        "index",
+        "analytics/metrics",
+        "administration/terminology",
+        "administration/user-access",
+        "integrations/setup",
+        "demand-forecasting/sales-history",
+        "inventory/history",
+        "administration/inventory-settings",
+        "channels/hierarchy",
+        "channels/overview"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-plan-events",
+      "q": "Can I add an event like a promotion to the demand plan myself?",
+      "kind": "absent",
+      "expect_pages": [
+        "demand-forecasting/demand-plan"
+      ],
+      "expect_text": [
+        "doesn't",
+        "read only",
+        "read-only"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "marketing-promotions/promotions",
+          "title": "Next Steps"
+        },
+        {
+          "page": "marketing-promotions/drivers",
+          "title": "Demand drivers"
+        },
+        {
+          "page": "supply-planning/overview",
+          "title": "The scenario strip"
+        },
+        {
+          "page": "supply-planning/production",
+          "title": "Why-no-production attribution"
+        },
+        {
+          "page": "roles-permissions",
+          "title": "Demand Planning"
+        }
+      ],
+      "top10_pages": [
+        "marketing-promotions/promotions",
+        "marketing-promotions/drivers",
+        "supply-planning/overview",
+        "supply-planning/production",
+        "roles-permissions",
+        "supply-planning/recommendations",
+        "supply-planning/execution-plan",
+        "inventory/coverage-and-runout",
+        "demand-forecasting/edit-log",
+        "demand-forecasting/sales-history"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-zero-safety",
+      "q": "Can I set safety days to 0 for a make-to-order SKU?",
+      "kind": "can-it",
+      "expect_pages": [
+        "supply-planning/policies",
+        "inventory/coverage-and-runout"
+      ],
+      "expect_text": [
+        "Built to order"
+      ],
+      "rank": null,
+      "page_rank": 7,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": true,
+      "top5": [
+        {
+          "page": "administration/inventory-settings",
+          "title": "Configuring Overstock Alerts"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "Changing SKU Type"
+        },
+        {
+          "page": "principal-catalog/skus",
+          "title": "Creating a SKU"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Editing a tail node"
+        }
+      ],
+      "top10_pages": [
+        "administration/inventory-settings",
+        "product-catalog/skus/editing-skus",
+        "principal-catalog/skus",
+        "supply-planning/purchases",
+        "demand-forecasting/editing",
+        "inventory/suppliers",
+        "inventory/coverage-and-runout",
+        "product-catalog/skus/creating-skus",
+        "product-catalog/skus/filtering",
+        "product-catalog/dimensions"
+      ],
+      "why_failed": "page at rank 7, below top 5"
+    },
+    {
+      "id": "absent-return-doc",
+      "q": "When I return goods to the supplier on receiving, does Tether create a return document?",
+      "kind": "absent",
+      "expect_pages": [
+        "transactions/receiving"
+      ],
+      "expect_text": [
+        "No return document",
+        "doesn't"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/suppliers",
+          "title": "Suppliers"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Sending to your ERP"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Purchase Order Workflow"
+        },
+        {
+          "page": "transactions/creating",
+          "title": "Creating a Purchase Order"
+        },
+        {
+          "page": "index",
+          "title": "Who Uses Tether?"
+        }
+      ],
+      "top10_pages": [
+        "inventory/suppliers",
+        "supply-planning/recommendations",
+        "transactions/types",
+        "transactions/creating",
+        "index",
+        "transactions/overview",
+        "inventory/history",
+        "integrations/troubleshooting",
+        "administration/user-access",
+        "inventory/warehouses/lead-times"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-rename-page",
+      "q": "Can we rename a page in the sidebar ourselves?",
+      "kind": "can-it",
+      "expect_pages": [
+        "navigation"
+      ],
+      "expect_text": [
+        "Settings → Navigation"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "navigation",
+          "title": "Sidebar navigation"
+        },
+        {
+          "page": "principal-catalog/overview",
+          "title": "Rename terms to match your vocabulary"
+        },
+        {
+          "page": "administration/terminology",
+          "title": "Where Changes Apply"
+        },
+        {
+          "page": "roles-permissions",
+          "title": "Admin Sidebar"
+        },
+        {
+          "page": "agent/chat",
+          "title": "The chat widget"
+        }
+      ],
+      "top10_pages": [
+        "navigation",
+        "principal-catalog/overview",
+        "administration/terminology",
+        "roles-permissions",
+        "agent/chat",
+        "channels/overview",
+        "tips/command-palette",
+        "channels/managing",
+        "product-catalog/skus/editing-skus",
+        "administration/user-access"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "absent-mapper",
+      "q": "Can I edit how incoming codes are mapped myself?",
+      "kind": "can-it",
+      "expect_pages": [
+        "integrations/data-mapping",
+        "integrations/unknown-codes"
+      ],
+      "expect_text": [
+        "Mapper",
+        "doesn't",
+        "Tether staff"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/edit-log",
+          "title": "Edit Log Settings"
+        },
+        {
+          "page": "demand-forecasting/editing",
+          "title": "Editing forecasts"
+        },
+        {
+          "page": "principal-catalog/attributes",
+          "title": "Managing values"
+        },
+        {
+          "page": "product-catalog/skus/editing-skus",
+          "title": "How to Inline Edit"
+        },
+        {
+          "page": "agent/chat",
+          "title": "Approvals: you stay in control"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/edit-log",
+        "demand-forecasting/editing",
+        "principal-catalog/attributes",
+        "product-catalog/skus/editing-skus",
+        "agent/chat",
+        "administration/terminology",
+        "inventory/warehouses/lead-times",
+        "administration/user-access",
+        "product-catalog/dimensions",
+        "tips/bulk-operations"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-inventory-turns",
+      "q": "Is there an inventory turns report?",
+      "kind": "absent",
+      "expect_pages": [
+        "analytics/metrics",
+        "inventory/dashboard"
+      ],
+      "expect_text": [
+        "doesn't",
+        "no inventory turns",
+        "no inventory-turns"
+      ],
+      "rank": null,
+      "page_rank": 1,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "analytics/metrics",
+          "title": "Inventory Turns"
+        },
+        {
+          "page": "inventory/adjustments",
+          "title": "Report the difference, not the count"
+        },
+        {
+          "page": "inventory/dashboard",
+          "title": "Page tabs"
+        },
+        {
+          "page": "inventory/history",
+          "title": "Inventory History"
+        },
+        {
+          "page": "product-catalog/collections/managing",
+          "title": "What's Shown"
+        }
+      ],
+      "top10_pages": [
+        "analytics/metrics",
+        "inventory/adjustments",
+        "inventory/dashboard",
+        "inventory/history",
+        "product-catalog/collections/managing",
+        "transactions/detail-view",
+        "inventory/warehouses/overview",
+        "product-catalog/collections/overview",
+        "tips/exports",
+        "transactions/overview"
+      ],
+      "why_failed": "page at rank 1 but its excerpt lacks the expected text"
+    },
+    {
+      "id": "absent-supplier-calendar",
+      "q": "Can I give a supplier its own working-days calendar?",
+      "kind": "absent",
+      "expect_pages": [
+        "administration/settings-reference",
+        "supply-chain/locations"
+      ],
+      "expect_text": [
+        "doesn't",
+        "no supplier"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "inventory/suppliers",
+          "title": "Setting Lead Times"
+        },
+        {
+          "page": "inventory/warehouses/lead-times",
+          "title": "Per-SKU Lead Times"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Best practices"
+        },
+        {
+          "page": "transactions/types",
+          "title": "Supplier Selection"
+        },
+        {
+          "page": "supply-planning/recommendations",
+          "title": "Reject a recommendation"
+        }
+      ],
+      "top10_pages": [
+        "inventory/suppliers",
+        "inventory/warehouses/lead-times",
+        "supply-planning/purchases",
+        "transactions/types",
+        "supply-planning/recommendations",
+        "inventory/history",
+        "principal-catalog/skus",
+        "inventory/coverage-and-runout",
+        "product-catalog/collections/managing",
+        "supply-planning/mrp"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-classic-undo",
+      "q": "Can I undo forecast edits I already saved on the dashboard?",
+      "kind": "can-it",
+      "expect_pages": [
+        "demand-forecasting/editing"
+      ],
+      "expect_text": [
+        "undone",
+        "Restore"
+      ],
+      "rank": 1,
+      "page_rank": 1,
+      "hit@1": true,
+      "hit@3": true,
+      "hit@5": true,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "demand-forecasting/editing",
+          "title": "After saving"
+        },
+        {
+          "page": "demand-forecasting/edit-log",
+          "title": "Next Steps"
+        },
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "View Edit Log"
+        },
+        {
+          "page": "tips/bulk-operations",
+          "title": "Undoing Bulk Operations"
+        },
+        {
+          "page": "demand-forecasting/model-assignment",
+          "title": "Next Steps"
+        }
+      ],
+      "top10_pages": [
+        "demand-forecasting/editing",
+        "demand-forecasting/edit-log",
+        "demand-forecasting/dashboard",
+        "tips/bulk-operations",
+        "demand-forecasting/model-assignment",
+        "demand-forecasting/algorithms",
+        "demand-forecasting/admin",
+        "demand-forecasting/comparison",
+        "product-catalog/skus/filtering",
+        "marketing-promotions/promotions"
+      ],
+      "why_failed": null
+    },
+    {
+      "id": "absent-hide-inbox",
+      "q": "Can I hide the Inbox from the sidebar?",
+      "kind": "absent",
+      "expect_pages": [
+        "inbox/overview"
+      ],
+      "expect_text": [
+        "can't be hidden",
+        "doesn't"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "navigation",
+          "title": "Sidebar navigation"
+        },
+        {
+          "page": "roles-permissions",
+          "title": "Admin Sidebar"
+        },
+        {
+          "page": "demand-forecasting/dashboard",
+          "title": "Accessing the Dashboard"
+        },
+        {
+          "page": "product-catalog/skus/filtering",
+          "title": "Column Visibility"
+        },
+        {
+          "page": "agent/chat",
+          "title": "The chat widget"
+        }
+      ],
+      "top10_pages": [
+        "navigation",
+        "roles-permissions",
+        "demand-forecasting/dashboard",
+        "product-catalog/skus/filtering",
+        "agent/chat",
+        "supply-planning/transfers",
+        "supply-planning/recommendations",
+        "demand-forecasting/filtering",
+        "demand-forecasting/editing",
+        "demand-forecasting/edit-log"
+      ],
+      "why_failed": "page missing from top 10"
+    },
+    {
+      "id": "absent-agent-slack-digest",
+      "q": "How do I set up a recurring Slack digest of my stockout risks?",
+      "kind": "absent",
+      "expect_pages": [
+        "agent/standing-reports",
+        "agent/slack"
+      ],
+      "expect_text": [
+        "doesn't",
+        "Standing reports"
+      ],
+      "rank": null,
+      "page_rank": null,
+      "hit@1": false,
+      "hit@3": false,
+      "hit@5": false,
+      "wrong_page@1": false,
+      "top5": [
+        {
+          "page": "index",
+          "title": "Intelligent Inventory Alerts"
+        },
+        {
+          "page": "supply-planning/purchases",
+          "title": "Worksheet settings"
+        },
+        {
+          "page": "inventory/coverage-and-runout",
+          "title": "A worked example"
+        },
+        {
+          "page": "quickstart",
+          "title": "Setup Checklist"
+        },
+        {
+          "page": "analytics/metrics",
+          "title": "Inventory Metrics"
+        }
+      ],
+      "top10_pages": [
+        "index",
+        "supply-planning/purchases",
+        "inventory/coverage-and-runout",
+        "quickstart",
+        "analytics/metrics",
+        "demand-forecasting/edit-log",
+        "supply-planning/data-issues",
+        "administration/inventory-settings",
+        "demand-forecasting/editing",
+        "inventory/history"
+      ],
+      "why_failed": "page missing from top 10"
+    }
+  ]
+}
