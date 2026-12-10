@@ -72,13 +72,6 @@
             ]
           },
           {
-            "group": "Marketing & Promotions",
-            "pages": [
-              "marketing-promotions/drivers",
-              "marketing-promotions/promotions"
-            ]
-          },
-          {
             "group": "Supply Planning",
             "pages": [
               "supply-planning/overview",
@@ -274,7 +267,7 @@
     },
     {
       "source": "/demand-forecasting/promotions",
-      "destination": "/marketing-promotions/promotions"
+      "destination": "/demand-forecasting/demand-plan"
     },
     {
       "source": "/inventory/suppliers",
@@ -287,6 +280,14 @@
     {
       "source": "/administration/inventory-settings",
       "destination": "/supply-planning/policies"
+    },
+    {
+      "source": "/marketing-promotions/promotions",
+      "destination": "/demand-forecasting/demand-plan"
+    },
+    {
+      "source": "/marketing-promotions/drivers",
+      "destination": "/demand-forecasting/demand-plan"
     }
   ],
   "logo": {

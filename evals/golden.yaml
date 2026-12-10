@@ -299,8 +299,8 @@
 - id: "promo-calendar"
   q: "Where is the promotional calendar?"
   kind: "where-is"
-  expect_pages: ["marketing-promotions/promotions"]
-  expect_text: ["Promotions"]
+  expect_pages: ["demand-forecasting/demand-plan"]
+  expect_text: ["plan events", "Promotions"]
   source: "CS ticket 2026-10"
 - id: "data-last-updated"
   q: "Where can we find when historical data has been updated?"

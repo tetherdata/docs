@@ -181,7 +181,6 @@ Use the term the app shows today. When a page replaces an older term, put the ol
 | Agent | `/agent/` | Agent: Chat Sessions, Standing reports, agent settings, Slack, connecting Claude or Grok |
 | Custom views | `/custom-views/` | Custom views and plugins: where they show, their settings, triggers, Plugin fuel |
 | Demand | `/demand-forecasting/` | Demand: Dashboard (the demand plan, if your organization has it), Classic Dashboard, Comparison, Edit Log, Admin |
-| Marketing & Promotions | `/marketing-promotions/` | Drivers, Promotions |
 | Inventory | `/inventory/` | Inventory: Dashboard, Lots, Custom views |
 | Orders | `/transactions/` | Transactions, Review lists, Shipments, Receiving, Report production |
 | Supply planning | `/supply-planning/` | Supply Chain: Policies, Connected Planning, Transfer, Production, Purchase, MRP, Supply Plan; Settings → Supply planning |

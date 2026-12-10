@@ -121,7 +121,6 @@ When you create a model, the **Algorithm** list offers 13 algorithms (names as t
 | **Holt-Winters Triple Smoothing** | Level, trend and seasonality with separate smoothing | Complex seasonal patterns with trends |
 | **SARIMA** | Seasonal ARIMA time-series model | Complex series with seasonal and trend parts |
 | **Blended Median** | 70% of the 7-day median plus 30% of the 30-day median, counting zero-sale days | Intermittent demand (items that don't sell every day) |
-| **Driver Regression** | Fits driver series such as ad spend to demand and projects from their forward values | Demand that follows marketing or other [drivers](/marketing-promotions/drivers) |
 | **Static Baseline** | Uses an uploaded baseline as-is | External forecasts and imports |
 
 ### Create a forecast model
@@ -136,7 +135,7 @@ When you create a model, the **Algorithm** list offers 13 algorithms (names as t
   </Step>
 
   <Step title="Configure the model">
-    Provide a name and description, then select an algorithm (see [Forecast Admin: available algorithms](#forecast-admin-available-algorithms)). A **Driver Regression** model also asks which driver series it consumes.
+    Provide a name and description, then select an algorithm (see [Forecast Admin: available algorithms](#forecast-admin-available-algorithms)).
   </Step>
 
   <Step title="Save">
