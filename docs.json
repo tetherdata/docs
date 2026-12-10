@@ -29,36 +29,15 @@
             ]
           },
           {
-            "group": "Product Catalog",
-            "pages": [
-              {
-                "group": "SKUs",
-                "pages": [
-                  "product-catalog/skus/overview",
-                  "product-catalog/skus/creating-skus",
-                  "product-catalog/skus/editing-skus",
-                  "product-catalog/skus/filtering"
-                ]
-              },
-              {
-                "group": "Collections",
-                "pages": [
-                  "product-catalog/collections/overview",
-                  "product-catalog/collections/managing"
-                ]
-              },
-              "product-catalog/dimensions",
-              "product-catalog/hierarchy"
-            ]
-          },
-          {
-            "group": "Principal Catalog",
+            "group": "Products",
             "pages": [
               "principal-catalog/overview",
-              "principal-catalog/attributes",
               "principal-catalog/skus",
+              "principal-catalog/cost-and-price",
               "principal-catalog/sku-groups",
-              "principal-catalog/boms"
+              "principal-catalog/boms",
+              "principal-catalog/attributes",
+              "principal-catalog/hierarchy"
             ]
           },
           {
@@ -68,27 +47,25 @@
               "inventory/coverage-and-runout",
               "inventory/history",
               "inventory/adjustments",
-              {
-                "group": "Warehouses",
-                "pages": [
-                  "inventory/warehouses/overview",
-                  "inventory/warehouses/lead-times"
-                ]
-              },
-              "inventory/suppliers"
+              "inventory/counts",
+              "inventory/lots",
+              "inventory/stock-owners",
+              "supply-chain/locations",
+              "inventory/warehouses/lead-times"
             ]
           },
           {
             "group": "Demand Forecasting",
             "pages": [
               "demand-forecasting/dashboard",
+              "demand-forecasting/demand-plan",
               "demand-forecasting/filtering",
               "demand-forecasting/editing",
               "demand-forecasting/model-assignment",
               "demand-forecasting/edit-log",
-              "demand-forecasting/sales-history",
               "demand-forecasting/comparison",
               "demand-forecasting/admin",
+              "demand-forecasting/forecast-import-templates",
               "demand-forecasting/algorithms"
             ]
           },
@@ -103,6 +80,7 @@
             "group": "Supply Planning",
             "pages": [
               "supply-planning/overview",
+              "supply-planning/connected-planning",
               "supply-planning/recommendations",
               "supply-planning/transfers",
               "supply-planning/production",
@@ -110,7 +88,12 @@
               "supply-planning/mrp",
               "supply-planning/execution-plan",
               "supply-planning/data-issues",
-              "supply-planning/coverage"
+              "supply-planning/coverage",
+              "supply-planning/why-no-recommendation",
+              "supply-planning/policies",
+              "supply-planning/engine-runs",
+              "supply-planning/settings",
+              "supply-planning/series-explorer"
             ]
           },
           {
@@ -120,8 +103,20 @@
               "transactions/types",
               "transactions/creating",
               "transactions/detail-view",
+              "transactions/payments",
+              "transactions/po-grouping",
+              "transactions/receiving",
+              "transactions/shipments",
+              "transactions/report-production",
               "transactions/workflow",
               "transactions/supplier-bills"
+            ]
+          },
+          {
+            "group": "Sales",
+            "pages": [
+              "sales/orders",
+              "demand-forecasting/sales-history"
             ]
           },
           {
@@ -135,15 +130,38 @@
           {
             "group": "AI Agent",
             "pages": [
-              "agent/chat"
+              "agent/chat",
+              "agent/what-the-agent-can-do",
+              "agent/standing-reports",
+              "agent/memory",
+              "agent/settings",
+              "agent/slack",
+              "agent/connect-claude-or-grok"
             ]
           },
           {
             "group": "Integrations",
             "pages": [
               "integrations/setup",
+              "integrations/supported-services",
+              "integrations/order-sending",
+              "integrations/netsuite-write-back",
+              "integrations/sap-write-back",
+              "integrations/amazon-inbound-plans",
+              "integrations/shipbob-receiving-orders",
               "integrations/sync-sessions",
-              "integrations/troubleshooting"
+              "integrations/unknown-codes",
+              "integrations/troubleshooting",
+              "integrations/data-mapping"
+            ]
+          },
+          {
+            "group": "Custom views",
+            "pages": [
+              "custom-views/overview",
+              "custom-views/settings",
+              "custom-views/triggers",
+              "custom-views/plugin-fuel"
             ]
           },
           {
@@ -160,8 +178,9 @@
               "administration/settings-reference",
               "administration/setup-health",
               "administration/terminology",
-              "administration/inventory-settings",
-              "administration/periods"
+              "administration/lot-tracking",
+              "administration/periods",
+              "administration/document-templates"
             ]
           },
           {
@@ -180,13 +199,49 @@
       "anchors": [
         {
           "anchor": "Support",
-          "href": "mailto:support@tether.so",
+          "href": "mailto:help@tetherdata.io",
           "icon": "envelope"
         }
       ]
     }
   },
   "redirects": [
+    {
+      "source": "/product-catalog/skus/overview",
+      "destination": "/principal-catalog/skus"
+    },
+    {
+      "source": "/product-catalog/skus/creating-skus",
+      "destination": "/principal-catalog/skus#create-a-sku"
+    },
+    {
+      "source": "/product-catalog/skus/editing-skus",
+      "destination": "/principal-catalog/skus#edit-a-skus-name-type-or-upc"
+    },
+    {
+      "source": "/product-catalog/skus/filtering",
+      "destination": "/principal-catalog/skus#find-skus-on-the-sku-list"
+    },
+    {
+      "source": "/product-catalog/collections/overview",
+      "destination": "/principal-catalog/sku-groups"
+    },
+    {
+      "source": "/product-catalog/collections/managing",
+      "destination": "/principal-catalog/sku-groups"
+    },
+    {
+      "source": "/product-catalog/dimensions",
+      "destination": "/principal-catalog/attributes"
+    },
+    {
+      "source": "/product-catalog/hierarchy",
+      "destination": "/principal-catalog/hierarchy"
+    },
+    {
+      "source": "/integrations",
+      "destination": "/integrations/supported-services"
+    },
     {
       "source": "/supply-simulation/running",
       "destination": "/supply-planning/overview"
@@ -212,8 +267,24 @@
       "destination": "/supply-planning/overview"
     },
     {
+      "source": "/demand-forecasting/import-templates",
+      "destination": "/demand-forecasting/forecast-import-templates"
+    },
+    {
       "source": "/demand-forecasting/promotions",
       "destination": "/marketing-promotions/promotions"
+    },
+    {
+      "source": "/inventory/suppliers",
+      "destination": "/supply-chain/locations"
+    },
+    {
+      "source": "/inventory/warehouses/overview",
+      "destination": "/supply-chain/locations"
+    },
+    {
+      "source": "/administration/inventory-settings",
+      "destination": "/supply-planning/policies"
     }
   ],
   "logo": {
@@ -224,18 +295,18 @@
     "links": [
       {
         "label": "Support",
-        "href": "mailto:support@tether.so"
+        "href": "mailto:help@tetherdata.io"
       }
     ],
     "primary": {
       "type": "button",
       "label": "Open Tether",
-      "href": "https://app.tether.so"
+      "href": "https://app.tetherdata.io"
     }
   },
   "footer": {
     "socials": {
-      "linkedin": "https://linkedin.com/company/tether"
+      "linkedin": "https://www.linkedin.com/company/tetherdata"
     }
   }
 }
