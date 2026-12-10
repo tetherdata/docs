@@ -2,6 +2,7 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "Tether Documentation",
+  "description": "Help for Tether, the supply chain planning app: where each screen is and how to use it for demand planning, inventory, supply planning (purchase, transfer and production recommendations), orders, integrations, the in-app agent and settings.",
   "colors": {
     "primary": "#6366F1",
     "light": "#818CF8",
@@ -308,5 +309,8 @@
     "socials": {
       "linkedin": "https://www.linkedin.com/company/tetherdata"
     }
+  },
+  "markdown": {
+    "instructions": "These pages document the Tether app's screens. Menu paths are written in bold as the app's literal labels joined by arrows, for example **Supply Chain → Transfer → List → By load**. Quote a path exactly as written; never build a path from labels found on different pages. Each section names the feature it covers; answer from the section about the feature the user asked about, and link the page you used. When a section says a feature is only there if the organization has it turned on, or names a permission, say so in the answer. Some pages document one variant of a screen that differs by feature flag; their first line names the variant. Organizations can rename pages, so the user may see another name for the page. Each page has a 'What ... doesn't do' section: if the user asks for something listed there, say the app doesn't do it and point to the alternative given. If no page covers what the user asked about, say the docs don't cover it rather than guessing. For help from a person, email help@tetherdata.io."
   }
 }
