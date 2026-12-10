@@ -1,119 +1,175 @@
 ---
 title: Transfers
-description: Plan stock movements between your locations with the Schedule, Worksheet, and List views
+description: "Supply Chain → Transfer: plan stock moves between your locations, build truckloads By load, accept or reject a load, make trucks, split a line across trucks or into lots, and show supplier receipts. Transfers has Schedule and List tabs; the Worksheet was retired."
+keywords: ["transfer by load", "by load", "plan transfers by truck", "truckload", "make trucks", "build over", "move stock between warehouses", "rebalance inventory", "transfer recommendations", "transfer worksheet", "split transfer line", "transfer lots", "forward look"]
+nav_path: "Supply Chain → Transfer"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
 # Transfers
 
-The Transfers page plans stock movements between your locations: which SKUs to move, from where, to where, and when. It shows in-flight transfers, your committed transfer plan, and the solver's suggested moves in one place, under the shared [scenario strip](/supply-planning/overview).
+The Transfers page plans stock moves between your locations: which SKUs to move, from where, to where, and when. It's at **Supply Chain → Transfer**, and opens on **List → By load**. Your organization may show this page under another name.
 
-Navigate to **Transfer** under the Supply Chain group in the sidebar. The page header shows the plan freshness indicator ("Plan as of…").
+## What you can do on Transfers
 
-## Tabs
+- [Plan transfers by load](#plan-transfers-by-load)
+- [Accept or reject a transfer load](#accept-or-reject-a-transfer-load)
+- [Make trucks from a transfer load](#make-trucks-from-a-transfer-load)
+- [Split a transfer line across two trucks](#split-a-transfer-line-across-two-trucks)
+- [Send a transfer line as several lots](#send-a-transfer-line-as-several-lots)
+- [See every transfer line on the Transfers Detailed list](#see-every-transfer-line-on-the-transfers-detailed-list)
+- [Show supplier receipts on Transfers](#show-supplier-receipts-on-transfers)
+- [Balance a location from the Transfers node drawer](#balance-a-location-from-the-transfers-node-drawer)
+- [Restore a rejected transfer](#restore-a-rejected-transfer)
+- [Export transfers to CSV](#export-transfers-to-csv)
 
-| Tab | Purpose |
+## Plan transfers by load
+
+**Supply Chain → Transfer → List → By load.** This is the view the page opens on.
+
+By load groups transfer lines into loads: one load per lane, carrying everything that ships on that lane from past due through today plus the **Build over** days.
+
+<Steps>
+  <Step title="Open By load">
+    Open **Supply Chain → Transfer**. It lands on **List → By load**.
+  </Step>
+  <Step title="Choose Build over">
+    Pick **Build over** **7d**, **14d**, **28d** or **84d**. The default is **7d**. Build over counts from today, so **14d** answers "what does each lane ship in the next 14 days".
+  </Step>
+  <Step title="Read each load">
+    Each load lists its SKUs. Each SKU ships once, on the load's date, even when its quantities come from later weeks in the Build over window.
+  </Step>
+  <Step title="Decide the load">
+    Accept or reject the load's recommended lines, then make trucks from it.
+  </Step>
+</Steps>
+
+By load ignores the page's date range, so the date picker is hidden in this view. Next week's loads sit under this week's as **Next week · forward look**, collapsed. You can accept them early.
+
+## Accept or reject a transfer load
+
+**Supply Chain → Transfer → List → By load → a load's header.**
+
+- **Accept load (N)** accepts every recommended line on the load.
+- **Reject load (N)** rejects them, with a reason. See [Reject a recommendation](/supply-planning/recommendations#reject-a-recommendation) for what each reason does.
+
+Accepted lines join your committed plan. If your organization requires approval for transfers, a **Review staged (N)** button opens the [Supply Plan](/supply-planning/execution-plan), where accepted transfers are approved.
+
+## Make trucks from a transfer load
+
+**Supply Chain → Transfer → List → By load → a load's header → Make trucks.** If your organization uses shipments.
+
+<Steps>
+  <Step title="Accept the lines">
+    Accept the lines you want to ship.
+  </Step>
+  <Step title="Make trucks">
+    Click **Make trucks** on the load. Tether fills trucks, in ship-date order, up to the lane's truck capacity and pallet size.
+  </Step>
+  <Step title="Adjust">
+    Move a line to another truck, or change the quantity on each truck.
+  </Step>
+  <Step title="Confirm">
+    The message reads "Built N trucks" (or containers, if that's the lane's equipment).
+  </Step>
+</Steps>
+
+Make trucks builds the trucks only. Each truck goes out as one transfer order when you approve it on the [Supply Plan](/supply-planning/execution-plan), which sends it to your ERP if one is connected.
+
+If **Make trucks** is unavailable, hover it for the reason: **Shipments off**, "No truck capacity for this lane", "No pallet size", **Needs an accepted line**, or **No permission**.
+
+## Split a transfer line across two trucks
+
+**Supply Chain → Transfer → List → By load → Make trucks → the line's split button.**
+
+In Make trucks, click the split button on a line ("Split this line, so part of it can ride another truck") and put the rest on another truck. Split lines are marked **(split)**.
+
+## Send a transfer line as several lots
+
+**Supply Chain → Supply Plan → a transfer line → Lots…**, or the transfer's order editor → **Lots…**. If your organization has lot tracking turned on.
+
+A transfer line bigger than any one lot at its source can be sent as several lots, each with its own quantity, adding up to the line. Click **Lots…** to open **Lots for** the SKU, pick the lots and their quantities, and save. Each lot becomes its own line on the transfer order, and on the order in your ERP, with its own lot number.
+
+Tether fills the lots by your organization's rule, **Oldest received first** (the default) or **Earliest expiry first**, set in **Settings → Lot Tracking**.
+
+## See every transfer line on the Transfers Detailed list
+
+**Supply Chain → Transfer → List → Detailed.**
+
+Detailed lists every transfer row: in progress, committed and recommended, sorted by date. Each row has a badge (**rec**, **committed**, **in progress** or **receipt**). Use the date range picker to set the window; it applies only in Detailed and on the Schedule tab. Sort by urgency for a triage pass, then open rows to act.
+
+## Show supplier receipts on Transfers
+
+**Supply Chain → Transfer → Table settings → Show supplier receipts.** Off by default.
+
+The plan treats a purchase as a move out of the supplier, so inbound receipts ride the same feed as real transfers. They're hidden by default, so the page shows only what you ship. Turn **Show supplier receipts** on to see them; receipt rows carry a muted **receipt** badge.
+
+## Balance a location from the Transfers node drawer
+
+**Supply Chain → Transfer → Schedule → a SKU and location cell.**
+
+The node drawer shows all incoming lanes (other locations to this one) and outgoing lanes (this location to others) for that SKU, with **Incoming**, **Outgoing** and **Net** totals in its header. A large outgoing total beside low coverage is worth a second look before you accept. Select a lane to see its recommendation: SKUs, coverage, need and incoming supply. From the drawer you can **Accept** a line or **Reject** it with a reason.
+
+Clicking an origin → destination lane opens the lane drawer: the per-SKU transfer lines on that lane. Clicking a location's in-transit figure opens the in-transit drawer: the inbound transfers landing there within the coverage window.
+
+## Restore a rejected transfer
+
+**Supply Chain → Transfer → List → Detailed → Queue | Dismissed → Dismissed.**
+
+Rejected transfer lines are listed under **Dismissed** until they ask again, each with **Restore**. A line rejected with **Never** isn't here; lift it from **Settings → Supply planning → Never list**. See [Recommendations](/supply-planning/recommendations#restore-a-rejected-recommendation).
+
+## Export transfers to CSV
+
+**Supply Chain → Transfer → Table settings → Export CSV.**
+
+Export CSV downloads the active tab's rows: exactly what the current filters, scenario and toggles show. Under **By load**, the export lists every SKU line with its load.
+
+## Transfers reference
+
+**Supply Chain → Transfer.**
+
+| Tab | What it's for |
 |-----|---------|
-| **Schedule** | The transfer workbench — a grid of moves across locations over the planning horizon |
-| **Worksheet** | The per-SKU inventory flow, bucketed by week or month |
-| **List** | A flat, sortable list of every transfer row — in progress, committed, and recommended — for triage |
+| **Schedule** | A grid of moves across locations over the planning horizon |
+| **List** | Every transfer row, **By load** (the default) or **Detailed** |
 
-The active tab is URL-driven, so deep links land on the right view.
+| Control | Where | Default | What it does |
+|---|---|---|---|
+| **Filter bar** | Page header | Location group pinned | Filter by location group, SKU, primary SKU group, SKU group and location |
+| **Date range** | Page header | The next 90 days | Sets the window for Schedule and List → Detailed; hidden in By load |
+| **Build over** | List → By load | **7d** | How many days from today each lane's load carries: **7d**, **14d**, **28d** or **84d** |
+| **Saved views** | Page header | | Save the current filters, grouping, sort and granularity as a named view |
+| **Show in progress** | Table settings | On | Open POs and in-flight transfers |
+| **Show recommendations** | Table settings | On | Uncommitted recommendations |
+| **Show supplier receipts** | Table settings | Off | Goods arriving from suppliers |
+| **Hide 0s** | Table settings | Off | Drop SKUs with no activity in range |
+| **Scenario** | Table settings → Advanced settings | | Which plan the page reads, for example **Tether's plan**, or **Engine run** if your organization takes transfers from an engine |
+| **Export CSV** | Table settings | | Download the active tab's rows |
 
-## Shared controls
+## What Transfers doesn't do
 
-The Worksheet and List tabs share one header:
+- Transfers has no Worksheet tab; it was retired. For a SKU's week-by-week flow at a location, use the Worksheet on [Purchases](/supply-planning/purchases) or [Production](/supply-planning/production), or **Supply Chain → Connected Planning**.
+- Transfers doesn't create purchase orders. Use **Supply Chain → Purchase**.
+- Make trucks doesn't place transfer orders. Approve the trucks on **Supply Chain → Supply Plan**.
+- By load doesn't use the date range. Use **Build over** instead.
+- The in-transit drawer doesn't itemize inbound purchase orders, so its transfers can total less than the location's in-transit figure.
 
-- **Filter bar** — filter by Location group (pinned), SKU, primary SKU group, SKU group, and Location. Group labels follow your organization's [terminology](/administration/terminology).
-- **Date range picker** — from/to dates with quick presets, defaulting to the next 90 days (matching the Schedule's horizon). The same popover sets **Weekly** or **Monthly** bucketing for the Worksheet.
-- **Saved views** — save the current filters, grouping, sort, and granularity as a named view and reload it in one click.
-- **Table settings** — grouping, sort, display mode (Qty/$), the show/hide toggles below, and **Export CSV**.
+## Troubleshoot Transfers
 
-### Show/hide toggles
-
-The **Table settings** popover carries four dataset toggles:
-
-| Toggle | Default | What it controls |
-|--------|---------|------------------|
-| **Show in progress** | On | Open POs and in-flight transfers |
-| **Show recommendations** | On | Uncommitted solver suggestions |
-| **Show supplier receipts** | On | Goods arriving from suppliers — inbound receipts, not moves you ship |
-| **Hide 0s** | Off | Drop SKUs with no activity in range |
-
-<Info>
-  The solver plans a purchase as a move out of the supplier node, so inbound receipts ride the same feed as real transfers. Receipt rows carry a muted **receipt** badge so you can tell shipments you perform from goods that simply arrive; turn **Show supplier receipts** off when you want the list to be only what you actually ship.
-</Info>
-
-## Drawers
-
-### Node drawer
-
-Clicking a (SKU, node) cell opens the node transfers drawer: all incoming lanes (other locations → this node) and outgoing lanes (this node → other locations) for that SKU, with **Incoming**, **Outgoing**, and **Net** totals in the header. Selecting a lane drills into that recommendation's full body — SKUs, coverage, need, and incoming supply — inline in the same drawer, with a back control to return to the lane list.
-
-### Lane drawer
-
-Clicking an origin → destination lane opens the lane drawer: the per-SKU transfer line items on that lane. A single-period lane opens straight into its recommendation body; a multi-period lane lists the periods first, each drilling into that period's recommendation.
-
-From either drawer you can **Accept** a line (committing it to the execution plan), **Dismiss** it (removed from the queue for 14 days), or **Restore** a dismissed line — the same gestures as the [recommendation lifecycle](/supply-planning/recommendations).
-
-### In-transit drawer
-
-Clicking a node's in-transit figure opens the in-transit drawer: the inbound transfer transactions landing at that node within the coverage window, with quantities and arrival dates.
-
-<Note>
-  The in-transit drawer lists transfer transactions only. Inbound POs attributed to the destination aren't itemized here, so the listed transfers may total less than the node's overall in-transit metric.
-</Note>
-
-## Editing and ordering
-
-Committed transfer rows open in the shared movement drawer for editing (quantity, dates), and the **Order** action converts a committed transfer into a real ship transaction between the lane's warehouses via a confirmation dialog. See [Execution plan](/supply-planning/execution-plan) for the full editing surface.
-
-## Exporting
-
-**Export CSV** in Table settings downloads the active tab's rows — exactly what the current filters, lens, and toggles show, no more.
-
-## Best practices
-
-<AccordionGroup>
-  <Accordion title="Start from the List for triage">
-    The List defaults to showing everything — in progress, committed, and recommended — sorted chronologically. Sort by urgency for a triage pass, then open rows to act.
-  </Accordion>
-
-  <Accordion title="Use the node drawer to balance a location">
-    The Incoming/Outgoing/Net header tells you at a glance whether a location is a net receiver or net shipper for a SKU. Large outgoing totals alongside a low coverage position are worth a second look before accepting.
-  </Accordion>
-
-  <Accordion title="Filter receipts out when planning your shipping week">
-    Supplier receipts inflate the transfer list on supplier-heavy networks. Turning **Show supplier receipts** off leaves only moves your team actually performs.
-  </Accordion>
-
-  <Accordion title="Save views per workflow">
-    A "West coast weekly" view (location group + weekly + 90 days) and a "Monthly planning" view (all locations + monthly + full horizon) round-trip filters, grouping, sort, and granularity in one click each.
-  </Accordion>
-</AccordionGroup>
-
-## Troubleshooting
-
-| Issue | Cause | Solution |
+| Symptom | Cause | Fix |
 |-------|-------|----------|
-| No recommendations in the List | The lens or toggles exclude them | Check the scenario strip is on **Tether's plan** and **Show recommendations** is on |
-| Rows labeled "receipt" you can't ship | These are inbound supplier arrivals, not transfers you perform | Turn off **Show supplier receipts** or simply leave them — they're informational |
-| In-transit drawer shows less than the in-transit metric | The drawer lists transfer transactions only; the metric also counts destination-attributed POs | Check open POs on [Transactions](/transactions/overview) for the remainder |
-| A dismissed transfer can't be found | Dismissals move to the Dismissed view | Flip the **Queue ⇄ Dismissed** switch in the List and use **Restore** |
-| Worksheet buckets look wrong | Granularity is set in the date range popover | Open the date range picker and switch Weekly/Monthly |
+| No recommendations in the List | The scenario or toggles leave them out | In **Table settings**, turn **Show recommendations** on, and under **Advanced settings** set **Scenario** to **Tether's plan** |
+| The date picker is missing | By load ignores the date range | Switch to **List → Detailed** or **Schedule**, or change **Build over** |
+| "Nothing ships before next week. Next week's loads are in the forward look below." | Every load is for next week | Open **Next week · forward look** |
+| **Make trucks** reads **Shipments off** | Your organization doesn't use shipments | Ask Tether to turn shipments on |
+| I don't see supplier receipts | **Show supplier receipts** is off by default | Turn it on in **Table settings** |
+| A rejected transfer can't be found | Rejected lines move to the Dismissed view | Switch **Queue / Dismissed** in List → Detailed and use **Restore** |
+| There's no Worksheet tab | The Transfers worksheet was retired | Use the Purchases or Production Worksheet, or Connected Planning |
 
-## Next Steps
+## Related to Transfers
 
-<CardGroup cols={2}>
-  <Card title="Recommendations" icon="list-check" href="/supply-planning/recommendations">
-    The accept / dismiss / restore lifecycle used in every drawer
-  </Card>
-  <Card title="Coverage" icon="chart-bar" href="/supply-planning/coverage">
-    How transfer drawers show source and destination impact
-  </Card>
-  <Card title="Warehouses" icon="warehouse" href="/inventory/warehouses/overview">
-    Configure the locations transfers move between
-  </Card>
-  <Card title="Lead times" icon="clock" href="/inventory/warehouses/lead-times">
-    The lane lead times behind transfer timing
-  </Card>
-</CardGroup>
+- [Recommendations](/supply-planning/recommendations): accept and reject with a reason.
+- [Supply Plan](/supply-planning/execution-plan): approve and send transfer orders.
+- [Connected Planning](/supply-planning/connected-planning): the network grid across demand and supply.
+- [Coverage](/supply-planning/coverage): source and destination impact.

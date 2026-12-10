@@ -1,102 +1,141 @@
 ---
-title: Execution Plan
-description: Every committed movement the solver respects, in one place
+title: Supply Plan
+description: "Supply Chain → Supply Plan (formerly Execution plan): approve, reject, remove and place accepted purchases, production runs and transfers; send approved POs to NetSuite or your ERP; Send now a held order; export the plan to CSV."
+keywords: ["execution plan", "supply plan", "approve PO", "approve purchase order", "place order", "send to NetSuite", "create and submit", "send now", "held order", "export plan CSV", "CSV per supplier", "placed by hand", "un-order", "pending review"]
+nav_path: "Supply Chain → Supply Plan"
+applies_to: "all"
+last_verified: 2026-12-10
 ---
 
-# Execution Plan
+# Supply Plan
 
-The Execution plan is the roll-up of everything you've committed: every purchase, production run, and transfer the solver must respect, grouped by kind and lifecycle status. It's the counterpart to the recommendation queue — the queue is what the solver suggests, this is what you've committed.
+The Supply Plan (formerly the **Execution plan**) is where accepted orders are reviewed, approved and placed. It's at **Supply Chain → Supply Plan**. Every purchase, production run and transfer someone accepted shows here until it's ordered, and the plan plans around everything on it. Your organization may show this page under another name.
 
-Navigate to **Execution plan** under the Supply Chain group in the sidebar.
+## What you can do on the Supply Plan
 
-## Page layout
+- [Review orders on the Supply Plan](#review-orders-on-the-supply-plan)
+- [Approve the orders your team accepted](#approve-the-orders-your-team-accepted)
+- [Place an approved order](#place-an-approved-order)
+- [Send approved POs to NetSuite or your ERP](#send-approved-pos-to-netsuite-or-your-erp)
+- [Send a held order now](#send-a-held-order-now)
+- [Export the Supply Plan to CSV](#export-the-supply-plan-to-csv)
+- [Remove an order from the Supply Plan](#remove-an-order-from-the-supply-plan)
+- [Find orders approved but not yet placed](#find-orders-approved-but-not-yet-placed)
+- [Create an order directly on the Supply Plan](#create-an-order-directly-on-the-supply-plan)
 
-The header shows total counts as badges — **N committed** and **N ordered** — plus a **New movement** button that creates a movement directly (a dropdown of **Purchase**, **Transfer**, and **Production**).
+## Review orders on the Supply Plan
 
-Below it, three collapsible sections:
+**Supply Chain → Supply Plan.**
 
-| Section | Contents |
-|---------|----------|
-| **Purchases** | Committed and ordered POs, grouped by supplier and period; for orgs with the approval flow, this is also the review surface for staged buys |
-| **Production** | Committed and ordered runs — node, line, SKU, order-by date, land date, units, cost |
-| **Transfers** | Committed and ordered transfers — from → to, SKU, ship date, land date, units, cost |
+The page has three tabs: **Purchases**, **Production** and **Transfers**. Each tab's number counts the orders awaiting a decision. A warning triangle beside it counts orders that are approved but not yet ordered.
 
-Each section repeats its own **N committed** / **N ordered** badges, and rows carry a status badge:
+Each row shows its status:
 
-- **Committed** — accepted but still editable.
-- **Ordered** — transaction-backed; a real ERP order exists. Ordered rows sort first and are no longer editable here.
+| Status | Meaning |
+|--------|---------|
+| **Pending review** | Accepted, waiting for an approver |
+| **Removal requested** | Someone asked to take it off the plan; an approver confirms |
+| **Approved, not ordered** | Approved, but no order exists yet |
+| **Ordered** | The order exists |
+| **Placed by hand** | Someone marked it placed outside Tether; it counts as staged until its order is in Tether |
+| **Held before …** / **Refused by …** | A placed order your ERP hasn't taken yet. See [Held and refused orders](/supply-planning/recommendations#held-and-refused-orders-in-your-erp) |
 
-If nothing is committed yet, the page says so: "Execution plan is empty — Stage a recommendation to commit it here; the solver will then respect it."
+A row waiting longer than your organization's review threshold shows **Stale · waiting N days**.
 
-## Row actions
+Click a row to open the order: its lines, what it covers, what it is for, its rules, and any past rejections. If a tab has nothing to review, it says so, for example "No purchase orders to review".
 
-Committed (not yet ordered) rows offer three actions:
+## Approve the orders your team accepted
 
-### Edit
+**Supply Chain → Supply Plan → Purchases, Production or Transfers → the row's Approve.** You need approval rights.
 
-Opens the movement drawer — the shared editing surface for purchase, transfer, and production movements. Change quantities and dates; the edit is version-guarded so concurrent changes can't silently clobber each other. Edits show on the planning grids immediately, and count toward the freshness strip's "N edits since" until the next solve.
+1. Open the tab and find the rows marked **Pending review**.
+2. Click **Approve** on a row, or tick several rows and click **Approve** in the selection bar. A transfer is approved as a whole with **Approve transfer (N lines)**.
+3. Confirm.
 
-### Order
+Where approving also creates the order, the button reads **Approve & create PO** (purchases) or **Approve & create order**, and the bulk confirm reads **Approve & create orders**.
 
-Opens the order confirmation dialog, which flips the accepted movement to ordered and mints the real transaction:
+What approval does is set per order type in **Settings → Supply planning → Plan approval**. It shows whether approval is required for each type and has an **Approval creates the order** switch. Leave the switch off if you enter orders in your ERP yourself, or every order would exist twice. Creating a production run from an approval is not available yet.
 
-- **Order this purchase** — mints the supplier transaction.
-- **Order this transfer** — mints the ship transaction between the lane's warehouses.
-- **Order this production run** — mints the production transaction at the run's node, reserving its BOM components.
+Without approval rights you can see the plan but not the **Approve** buttons.
 
-In every case the committed row stays the source of truth; ordering records the real order. The resulting transaction appears on [Transactions](/transactions/overview).
+## Place an approved order
 
-### Remove
+**Supply Chain → Supply Plan → a tab → rows marked Approved, not ordered → Place order.**
 
-Removes the row from the execution plan via a two-step inline confirm (**Remove** → **Confirm** / **Cancel**). When the row backs a live recommendation, removal is reversible — the recommendation reappears in the queue. For a directly-entered movement it's a real delete, which is why the confirm step exists.
+**Place order** creates the order in Tether. Open a row and use **Place order** in its details, or use **Place order** on an order-by group to place its rows together. Purchase orders are cut by each supplier's purchase order grouping, set on **Supply Chain → Locations → the supplier → Overview → Purchase order grouping**, so one placing can make several POs.
 
-## Creating movements directly
+Ordered purchase and transfer rows are no longer editable here. Ordered production runs stay editable where your organization allows it.
 
-**New movement** authors a movement that never passed through a recommendation — a purchase, transfer, or production run you know you need. It lands as a committed row like any accepted recommendation, and the solver respects it from the next solve.
+On **Supply Chain → Purchase → List → Approved**, the same approved buys are listed with **Place order**. See [Purchases](/supply-planning/purchases#turn-an-approved-purchase-into-a-po).
 
-## Best practices
+## Send approved POs to NetSuite or your ERP
 
-<AccordionGroup>
-  <Accordion title="Treat committed as a promise to the solver">
-    Everything here constrains the next solve — the solver plans around your commitments rather than second-guessing them. Keep the plan honest: remove commitments you no longer intend to execute.
-  </Accordion>
+**Supply Chain → Supply Plan → Purchases or Transfers → tick rows → Send to NetSuite** (the button names your connected system). If your organization has an ERP connection for that order type.
 
-  <Accordion title="Order from here, not from scratch">
-    Ordering a committed row carries its full context (quantities, dates, routing) into the minted transaction. Creating the transaction by hand on the Transactions page severs that link.
-  </Accordion>
+1. Tick the orders to send.
+2. Click **Send to &lt;your system&gt;** in the selection bar. Without a connected system, the button reads **Create & submit**.
+3. Confirm **Send N orders to &lt;your system&gt;?**
 
-  <Accordion title="Edit before ordering, not after">
-    Ordered rows are transaction-backed and no longer editable from this page. Make quantity and date changes while the row is still Committed.
-  </Accordion>
+A **Sending to &lt;your system&gt;** window lists each order as it goes, with **Submitted** and the reference number once it is written. If some fail, retry the failed ones from the same window.
 
-  <Accordion title="Use Remove deliberately">
-    Removal of a recommendation-backed row is safe (the rec returns to the queue), but a directly-entered movement is gone for good. The two-step confirm is there for a reason — read the row before confirming.
-  </Accordion>
-</AccordionGroup>
+Sending works for purchases and transfers. It needs an ERP connection for that order type; ask Tether to set one up if you don't see the button.
 
-## Troubleshooting
+## Send a held order now
 
-| Issue | Cause | Solution |
+**Supply Chain → Supply Plan → the order's row → Send now.** You need permission to send orders.
+
+A placed order goes to your ERP on the next send. **Send now** sends it straight away: an order not sent yet, or a held one whose hold you've fixed. A message says what happened, and the row's status updates within seconds. A refused order offers **Resend** instead. See [Held and refused orders](/supply-planning/recommendations#held-and-refused-orders-in-your-erp).
+
+## Export the Supply Plan to CSV
+
+**Supply Chain → Supply Plan → Table settings → Export plan CSV**, or **Export one CSV per supplier** on the Purchases tab.
+
+**Export plan CSV** downloads the active tab's rows. On Purchases, **Export one CSV per supplier** downloads a file for each supplier at once, for teams that send orders to suppliers themselves. One supplier's file is also on its orders' details.
+
+## Remove an order from the Supply Plan
+
+**Supply Chain → Supply Plan → the row's Reject, Remove or Request removal.**
+
+- An order still **Pending review** offers **Reject**. It asks for a reason, the same reasons as [rejecting a recommendation](/supply-planning/recommendations#reject-a-recommendation).
+- An **Approved, not ordered** order offers **Remove**, or **Request removal** where removals need an approver. Until the approver clicks **Approve removal**, the order stays in the plan.
+- **Just remove it** records no reason, so the plan may suggest it again.
+
+To remove several, tick them and use **Remove** or **Request removal** in the selection bar.
+
+## Find orders approved but not yet placed
+
+**Supply Chain → Supply Plan → the warning count on each tab**, or **Supply Chain → Purchase → List → Approved**.
+
+The warning triangle beside each tab counts orders approved but never placed. They are on the plan but supply nothing until they are ordered. A past-due order that was never placed is flagged "Past due, not in the plan: send it or re-date it".
+
+If placing an order stopped before your ERP returned it, a notice at the top reads "N orders are ordered but not linked to an order in your ERP". Click **Un-order** on each to take it back, then place it again.
+
+## Create an order directly on the Supply Plan
+
+**Supply Chain → Supply Plan → New movement → Purchase, Transfer or Production.**
+
+Use this for an order you know you need that Tether didn't suggest. It joins the plan like an accepted recommendation.
+
+## What the Supply Plan doesn't do
+
+- The Supply Plan doesn't send production runs to your ERP. Sending works for purchases and transfers.
+- Approval doesn't create a production run yet. Place runs with **Place order**.
+- The Supply Plan doesn't show recommendations nobody accepted. Those are on **Supply Chain → Purchase**, **Transfer** and **Production**.
+- Ordered purchase and transfer rows can't be edited here. Change the order itself; see [Transactions](/transactions/overview).
+
+## Troubleshoot the Supply Plan
+
+| Symptom | Cause | Fix |
 |-------|-------|----------|
-| No Edit/Order/Remove buttons on a row | The row is already Ordered | Manage the real order on [Transactions](/transactions/overview) |
-| A removed row's recommendation didn't return | The movement was directly entered, not recommendation-backed | Recreate it via **New movement**, or wait for the next solve to re-suggest it |
-| The planning grids don't reflect an edit | Grids show committed edits immediately, but recommendations refresh only at the next solve | Check the freshness strip; run a solve if needed |
-| Purchases section shows lines pending review | Your organization runs the approval flow | Review and approve staged lines here; the **Review staged (N)** button on other pages counts them |
-| Empty page despite accepted recommendations | You may be looking at a different organization or plan | Confirm acceptance succeeded on the source page's List (rows show the **committed** badge) |
+| No **Approve** buttons | You don't have approval rights, or the row is already approved | Ask someone who approves plans |
+| **Send to …** missing | No ERP connection for that order type, or no rows ticked | Tick rows; ask Tether to connect the order type |
+| Approved order still not in my ERP | **Approval creates the order** is off for that type | Use **Place order**, or turn the switch on in Settings → Supply planning → Plan approval |
+| An order shows **Ordered** but isn't in my ERP | Placing it stopped before the ERP returned it | Use **Un-order** in the notice at the top, then place it again |
+| Removed order came back as a recommendation | It was removed with **Just remove it**, which records no reason | Reject it with a reason instead |
 
-## Next Steps
+## Related to the Supply Plan
 
-<CardGroup cols={2}>
-  <Card title="Recommendations" icon="list-check" href="/supply-planning/recommendations">
-    How movements get committed in the first place
-  </Card>
-  <Card title="Transactions" icon="file-invoice" href="/transactions/overview">
-    The real orders minted when you order a committed row
-  </Card>
-  <Card title="Overview" icon="compass" href="/supply-planning/overview">
-    How committed edits interact with solves and freshness
-  </Card>
-  <Card title="MRP" icon="boxes-stacked" href="/supply-planning/mrp">
-    Material needs driven by your committed production
-  </Card>
-</CardGroup>
+- [Recommendations](/supply-planning/recommendations): accepting and rejecting with a reason, and where a placed order goes.
+- [Supply planning settings](/supply-planning/settings): what approval does.
+- [Purchases](/supply-planning/purchases): the Suggested / Pending review / Approved / Ordered / Rejected views.
+- [Transactions](/transactions/overview): the orders once placed.
