@@ -40,9 +40,9 @@ Forecast Admin, at **Demand → Admin**, is where a forecast admin configures ho
 
 ## Set which SKUs are sold on which channel
 
-**Settings → Inventory & Forecast → Channel Availability** tab.
+**Products → SKUs → a SKU → Sales**, or **Supply Chain → Locations → the sales location → Forecast.**
 
-Forecast Admin used to have an **Availability** tab. It is gone. SKU-channel availability now lives in **Settings** → **Inventory & Forecast** → **Channel Availability**. On organizations that use Locations for channels, the **Channel Availability** tab is gone too: open the channel under **Locations** and set availability on its **Forecast** tab. Admins can also switch forecasting on or off per pairing on **Demand → Admin → Assignments**.
+Forecast Admin used to have an **Availability** tab. It is gone. Set which channels sell a SKU on the SKU's **Sales** tab, where each channel row is **Allowed**, **Excluded** or **Denied**, or set it for one channel on that sales location's **Forecast** tab. Admins can also switch forecasting on or off per pairing on **Demand → Admin → Assignments**.
 
 ## Regenerate forecasts on Forecast Admin
 
@@ -294,7 +294,7 @@ Changing the forecast state writes a forecast rule, so it needs permission to ed
 - **Generate Forecasts** doesn't start an engine run or a new Supply Plan. Planning picks up the new forecast on its next run.
 - Forecast Admin doesn't configure the [demand plan](/demand-forecasting/demand-plan). Tether sets up the plan's controls and lines.
 - The **Upload** tab doesn't read your own workbook layout. Load your own spreadsheet through the agent with a [forecast import template](/demand-forecasting/forecast-import-templates).
-- Forecast Admin no longer sets channel availability. Use **Settings → Inventory & Forecast → Channel Availability**.
+- Forecast Admin no longer sets channel availability. Use the SKU's **Sales** tab on **Products → SKUs**, or the sales location's **Forecast** tab on **Supply Chain → Locations**.
 
 ## Forecast Admin reference: history each algorithm needs
 
