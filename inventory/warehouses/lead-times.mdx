@@ -1,7 +1,7 @@
 ---
 title: "Lead time configuration"
 sidebarTitle: "Lead times"
-description: "Set a supplier's lead (order to ship) and the transit days on a lane, see why a PO's arrival date is wrong, and fill arrival dates from lead times. Supply Chain → Locations → Purchasing or Connections; older Inventory → Suppliers and Warehouses pages."
+description: "Set a supplier's lead (order to ship) and the transit days on a lane, see why a PO's arrival date is wrong, and fill arrival dates from lead times. Supply Chain → Locations → Purchasing or Connections."
 keywords: ["supplier lead time", "change lead time", "transit time", "transit days between warehouses", "PO arrival date wrong", "expected arrival", "lead days", "staging lead", "procurement lead time", "order to ship"]
 nav_path: "Supply Chain → Locations → a location → Purchasing"
 applies_to: "all"
@@ -18,8 +18,6 @@ Tether uses lead times to decide when to order or transfer so stock arrives befo
 - [Set transit days between two locations](#set-transit-days-between-two-locations)
 - [Fill PO arrival dates from lead times](#fill-po-arrival-dates-from-lead-times)
 - [Fix a wrong arrival date on a purchase order](#fix-a-wrong-arrival-date-on-a-purchase-order)
-- [Set transit days on the older Warehouses page](#set-transit-days-on-the-older-warehouses-page)
-- [Set a supplier's lead time on the older Suppliers page](#set-a-suppliers-lead-time-on-the-older-suppliers-page)
 
 ## Set a supplier's lead on Locations
 
@@ -61,30 +59,6 @@ You can also ask the in-app agent to set lead times, or to show a lead-time matr
 3. Check the location's **Policies** tab for another lead-time policy that applies to this SKU or lane.
 4. After you correct the lead time, new recommendations use it. Orders already placed keep the date they were given; change it on the order itself.
 
-If your organization still has **Inventory → Suppliers**, check the supplier's **Overview** capabilities table instead of **Purchasing**.
-
-## Set transit days on the older Warehouses page
-
-**Inventory → Locations → a warehouse → Overview → Transit Lead Times to Other Warehouses**, if your organization still has the warehouse list under Inventory. The table lists every other warehouse with **Destination Warehouse** and **Lead Time (Days)**.
-
-<Steps>
-  <Step title="Find the destination warehouse">
-    Locate the destination warehouse in the table.
-  </Step>
-  <Step title="Enter the transit days">
-    Type the number of days in **Lead Time (Days)**.
-  </Step>
-  <Step title="Save the transit days">
-    Click **Update**, press **Enter**, or click away (**Cancel** reverts). The value is saved for both directions: setting NYC → LA also sets LA → NYC.
-  </Step>
-</Steps>
-
-## Set a supplier's lead time on the older Suppliers page
-
-**Inventory → Suppliers → a supplier → Overview → capabilities table → Lead Time (days)**, if your organization still has Inventory → Suppliers. Each SKU a supplier provides has its own lead time. Click the value, enter the days, and save. See [Suppliers](/inventory/suppliers).
-
-If the supplier holds stock for you in a linked warehouse, its **Lead Times** tab sets transit days from that warehouse to your others, using the same table as a warehouse's Overview.
-
 ## What lead time configuration doesn't do
 
 - A supplier's **Lead** doesn't include shipping time. Put transit on the lane, or it's counted twice.
@@ -104,5 +78,3 @@ If the supplier holds stock for you in a linked warehouse, its **Lead Times** ta
 
 - [Locations](/supply-chain/locations)
 - [Policies](/supply-planning/policies)
-- [Suppliers](/inventory/suppliers)
-- [Warehouses](/inventory/warehouses/overview)

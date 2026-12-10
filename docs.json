@@ -45,14 +45,7 @@
               "inventory/lots",
               "inventory/stock-owners",
               "supply-chain/locations",
-              {
-                "group": "Warehouses",
-                "pages": [
-                  "inventory/warehouses/overview",
-                  "inventory/warehouses/lead-times"
-                ]
-              },
-              "inventory/suppliers"
+              "inventory/warehouses/lead-times"
             ]
           },
           {
@@ -243,6 +236,14 @@
     {
       "source": "/demand-forecasting/promotions",
       "destination": "/marketing-promotions/promotions"
+    },
+    {
+      "source": "/inventory/suppliers",
+      "destination": "/supply-chain/locations"
+    },
+    {
+      "source": "/inventory/warehouses/overview",
+      "destination": "/supply-chain/locations"
     }
   ],
   "logo": {

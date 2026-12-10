@@ -1,61 +1,37 @@
 ---
 title: "Managing channels"
-description: "Create a manual wholesale order for a channel, archive a sales channel, read a channel's page and its sales orders, and connect channels to integrations. Sales → Sales History, Sales → Sales Channels or Supply Chain → Locations."
+description: "Create a manual wholesale order for a channel, archive a sales channel, see a channel's sales orders, connect channels to integrations and assign hierarchy values. Supply Chain → Locations → the sales location, or Sales → Orders."
 keywords: ["manual order", "wholesale order", "archive a channel", "deactivate a channel", "channel orders", "channel page", "order source manual integration"]
-nav_path: "Sales → Sales Channels → a channel"
-applies_to: "permission:channels:read"
+nav_path: "Supply Chain → Locations → the sales location"
+applies_to: "permission:network:access"
 last_verified: 2026-12-10
 ---
 
 # Managing channels
 
-This page covers what you do with an existing sales channel: create a manual order for it, archive it, and read its page. Depending on your organization's setup, a channel's page is under **Sales → Sales Channels** or **Supply Chain → Locations**.
+This page covers what you do with an existing sales channel: create a manual order for it, archive it, and see its orders. Each channel is a location with the **Sales** capability on **Supply Chain → Locations**.
 
 ## What you can do when managing channels
 
 - [Create a manual order for a channel](#create-a-manual-order-for-a-channel)
 - [Archive a sales channel](#archive-a-sales-channel)
-- [Read a channel's page](#channel-page-reference)
+- [See a channel's sales orders](#see-a-channels-sales-orders)
 - [Connect a channel to an integration](#connect-a-channel-to-an-integration)
 - [Assign a channel's hierarchy values](#assign-a-channels-hierarchy-values)
 
 ## Create a manual order for a channel
 
-**Sales → Sales History → New Manual Order**, or **Sales → Orders → Create Manual Order**. Either opens the manual sales order form. You can also start one already set to a channel:
-
-- **If your organization still has Sales → Sales Channels:** a channel's page → **Create Manual Order**, or **Create Manual Order** at the top of the Sales Channels list.
-- **If your organization manages channels on Locations:** **Supply Chain → Locations → the sales location → Orders → Create manual order**.
+**Sales → Sales History → New Manual Order**, or **Sales → Orders → Create Manual Order**. Either opens the manual sales order form. To start one already set to a channel, open **Supply Chain → Locations → the sales location → Orders → Create manual order**.
 
 Orders you create this way show the source **Manual**.
 
 ## Archive a sales channel
 
-**Supply Chain → Locations → the channel → Overview**, if your organization manages channels on Locations. A channel is a location with the **Sales** capability: remove its **Sales** capability to archive it as a channel. You can also ask the in-app agent to archive a channel; it shows what it will change and waits for your approval.
+**Supply Chain → Locations → the channel → Overview.** A channel is a location with the **Sales** capability: remove its **Sales** capability to archive it as a channel. You can also ask the in-app agent to archive a channel; it shows what it will change and waits for your approval.
 
-The older **Sales → Sales Channels** pages have no archive control.
+## See a channel's sales orders
 
-## Channel page reference
-
-**Sales → Sales Channels → a channel**, if your organization still has Sales Channels. On Locations, the same information is on the sales location's **Orders** tab.
-
-| Element | What it shows |
-|---------|---------------|
-| **Channel name** | Display name with a store icon |
-| **Type** badge | The channel type, for example Shopify |
-| **Currency** badge | The channel's currency, for example USD |
-| **Inactive** badge | Shown if the channel isn't active |
-| **Total Orders** | All orders for this channel |
-
-The channel's sales orders table has these columns:
-
-| Column | What it shows |
-|--------|---------------|
-| **Order #** | Order number or a short ID, linking to the order |
-| **Source** | **Manual** (created in Tether) or **Integration** (synced from another system) |
-| **Order Date** | When the order was placed |
-| **Warehouse** | The fulfillment warehouse, linking to it |
-| **External ID** | The other system's ID for the order, if any |
-| **Created** | When the order was created in Tether |
+**Supply Chain → Locations → the sales location → Orders.** The tab lists the channel's sales orders, each with its source: **Manual** (created in Tether) or **Integration** (synced from another system). To see every channel's orders together, use **Sales → Orders**.
 
 ## Connect a channel to an integration
 
@@ -63,11 +39,10 @@ The channel's sales orders table has these columns:
 
 ## Assign a channel's hierarchy values
 
-**Sales → Sales Channels** (each active hierarchy field is a column with a dropdown), or **Supply Chain → Locations → the sales location → Overview → Channel configuration → Hierarchy assignments**. See [Channel hierarchy](/channels/hierarchy).
+**Supply Chain → Locations → the sales location → Overview → Channel configuration → Hierarchy assignments.** See [Channel hierarchy](/channels/hierarchy).
 
 ## What managing channels doesn't do
 
-- The older Sales Channels pages can't archive or delete a channel. Use Locations, or ask the in-app agent.
 - A manual order can't create a channel. The channel has to exist before orders, forecasts or prices can use it.
 
 ## Troubleshoot managing channels
@@ -76,7 +51,6 @@ The channel's sales orders table has these columns:
 |---|---|---|
 | A channel doesn't show in forecasts | It's inactive, has no sales orders, or a forecast filter excludes it | Check its status and orders, and clear forecast filters |
 | Integration orders don't reach a channel | The integration is off, its credentials are wrong, or the store code isn't bound | Check the integration in **Settings → Data Ingestion**, then **Settings → Channel Bindings**; see [Integration troubleshooting](/integrations/troubleshooting) |
-| No archive control on a channel's page | Your organization still uses the older Sales Channels pages | Ask the in-app agent to archive it, or email help@tetherdata.io |
 
 ## Related to managing channels
 
