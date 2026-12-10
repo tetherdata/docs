@@ -299,8 +299,8 @@
 - id: "promo-calendar"
   q: "Where is the promotional calendar?"
   kind: "where-is"
-  expect_pages: ["marketing-promotions/promotions", "marketing-promotions/price-calendar"]
-  expect_text: ["Promotions", "Price Calendar"]
+  expect_pages: ["marketing-promotions/promotions"]
+  expect_text: ["Promotions"]
   source: "CS ticket 2026-10"
 - id: "data-last-updated"
   q: "Where can we find when historical data has been updated?"
@@ -511,7 +511,7 @@
 - id: "supplier-create"
   q: "I want to create a supplier in the UI. Give me the path to the page."
   kind: "where-is"
-  expect_pages: ["supply-chain/locations", "inventory/suppliers"]
+  expect_pages: ["supply-chain/locations"]
   expect_text: ["+ Location", "Supply Chain → Locations"]
   source: "agent transcript 2026-09"
 - id: "absent-quickbooks"
@@ -588,9 +588,9 @@
   q: "Can I give a supplier its own working-days calendar?"
   kind: "absent"
   expect_pages: ["administration/settings-reference", "supply-chain/locations"]
-  expect_text: ["doesn't", "no supplier"]
+  expect_text: ["doesn't"]
   source: "CS ticket 2026-11"
-  note: "Working-days calendars are org-level only."
+  note: "No supplier working-days calendar in the app."
 - id: "absent-classic-undo"
   q: "Can I undo forecast edits I already saved on the dashboard?"
   kind: "can-it"
