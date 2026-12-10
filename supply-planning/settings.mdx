@@ -1,0 +1,136 @@
+---
+title: Supply planning settings
+description: "Settings → Supply planning: make approving an order create it in NetSuite or your connected system, fill arrival dates from lead times, set how long rejected recommendations stay hidden, roll back to a previous plan, and see when the planner last ran."
+keywords: ["plan approval", "approval creates the order", "create and submit", "send PO to NetSuite", "ask again after", "current plan", "roll back plan", "solve history", "when did the planner run", "solve failed", "arrival dates from lead times", "automatic re-planning"]
+nav_path: "Settings → Supply planning"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Supply planning settings
+
+Supply planning settings control how planning runs and let you check on it. They're at **Settings → Supply planning**, which opens a tab bar. Your organization may show this page under another name.
+
+## What you can do in Supply planning settings
+
+- [Make approving an order create it in your connected system](#make-approving-an-order-create-it-in-your-connected-system)
+- [Fill arrival dates on new purchase orders from lead times](#fill-arrival-dates-on-new-purchase-orders-from-lead-times)
+- [Change how long rejected recommendations stay hidden](#change-how-long-rejected-recommendations-stay-hidden)
+- [Roll back to a previous plan](#roll-back-to-a-previous-plan)
+- [See when the planner last ran](#see-when-the-planner-last-ran)
+- [Run the plan again](#run-the-plan-again)
+- [Ask for automatic re-planning](#ask-for-automatic-re-planning)
+- [Look up past plans with the agent](#look-up-past-plans-with-the-agent)
+
+## Make approving an order create it in your connected system
+
+**Settings → Supply planning → Plan approval → Order types.** You need the `planning:configure` permission.
+
+For each order type, the page shows whether **Approval required** is on, and a switch: **Approval creates the order**.
+
+- **On**: approving a row on the [Supply Plan](/supply-planning/execution-plan) offers **Create & submit**. Tether creates the order and sends it to your connected system, such as NetSuite, when one is set up for that order type.
+- **Off**: approving only marks the row approved. Leave it off if you enter orders in your ERP yourself, or every order would exist twice.
+
+Creating a production run from an approval isn't available yet, so the production switch stays off. To change whether approval is required at all, ask Tether.
+
+## Fill arrival dates on new purchase orders from lead times
+
+**Settings → Supply planning → Plan approval → Arrival dates on new orders.** You need the `planning:configure` permission.
+
+Turn on **Fill arrival dates from lead times**. Each line of a new purchase order you type then arrives on the order date plus the supplier's lead time to where the line ships. The date follows the order date until someone types one. A typed date is never changed, and existing orders aren't re-dated. The setting is off by default.
+
+## Change how long rejected recommendations stay hidden
+
+**Settings → Supply planning → Plan approval → Rejected recommendations.** You need the `planning:configure` permission.
+
+Enter a whole number of days in **Ask again after (days)** and click **Save**. A recommendation rejected as **Not this time** or **Done another way** stays hidden for that many days before it can come back. It's the default the reject dialog opens with; planners can still pick another date when they reject. It doesn't affect **Never**, which hides a recommendation until someone lifts it from **Settings → Supply planning → Never list**. See [Reject a recommendation](/supply-planning/recommendations#reject-a-recommendation).
+
+## Roll back to a previous plan
+
+**Settings → Supply planning → Current plan.** You need the `planning:configure` permission.
+
+The current plan is the one every planning page, recommendation and report reads. By default it's **Latest successful solve**. If a solve produced a plan you don't trust, choose an earlier one from the list (**Solved** with its date and time). The page shows who chose it and when.
+
+The next successful solve takes over again automatically. To go back to the newest plan straight away, choose **Latest successful solve**.
+
+## See when the planner last ran
+
+**Settings → Supply planning → Solve history → Solves.** You need the `planning:access` permission.
+
+Solve history lists every solve your organization has run, newest first. Filter by **All time**, **Today**, **Yesterday** or **Last 7 days**. Click a row to open the solve's detail. The **Plans** tab lists the plans themselves, with their label, lens and vintage.
+
+Every planning page also shows when the plan was made: click **Plan status** (the info icon at the top of the page) to see "Plan as of …", edits since, and **next solve** when one is scheduled.
+
+## Run the plan again
+
+**Supply Chain → Connected Planning → Table settings → Run now.**
+
+**Run now** starts a new solve with your current data and policies. It can take several minutes; the page refreshes when it finishes. You can also ask the [agent](/agent/chat) to run the plan. Solves also run on your organization's schedule.
+
+## Ask for automatic re-planning
+
+**Tether staff set this up** for your organization; the setting isn't on your Settings menu.
+
+When automatic re-planning is on, every policy, network or catalog change starts a new solve. When it's off (the default), the planner runs only when someone starts it or on its schedule. Frequent edits with it on can queue many long solves. Ask Tether if you want it changed.
+
+## Look up past plans with the agent
+
+**Agent → Chat Sessions, or the chat panel.**
+
+Tether keeps a record of each plan your team committed to. The app has no page for these; ask the [agent](/agent/chat):
+
+- "What did the plan say for SKU100 on October 1?"
+- "What changed between last week's plan and this week's?"
+- "List the plan versions from this month."
+
+## Supply planning settings reference
+
+**Settings → Supply planning.** You see only the tabs you have access to.
+
+| Tab | What it's for | Who sees it |
+|---|---|---|
+| **Plan approval** | What approving a planned order does, arrival dates on new orders, and how long rejections hide a recommendation | `planning:configure` |
+| **Current plan** | Which solve every planning page reads | `planning:configure` |
+| **Solve history** | Every solve, when it ran and whether it worked | `planning:access` |
+| **Engine runs** | Runs from your recommendation engines. See [Engine runs](/supply-planning/engine-runs) | Shown if your organization uses engines |
+| **Recommendation comparison** | A week's engine recommendations side by side. See [Engine runs](/supply-planning/engine-runs#compare-a-weeks-recommendations-side-by-side) | Shown if your organization uses engines |
+| **Never list** | Recommendations rejected for good, and where to lift them. See [Recommendations](/supply-planning/recommendations) | Anyone with supply network and planning access |
+| **Data issues** | Findings from the planner's data audit. See [Data issues](/supply-planning/data-issues) | Anyone with supply network and planning access |
+| **Engine tuning** | Tuning engine rules | Tether staff |
+
+Solve history columns:
+
+| Column | What it shows |
+|---|---|
+| **Decided** | When the solve ran |
+| **Trigger** | Who or what started it (a person, the agent or a Tether service), with the job type and priority |
+| **Status** | completed, failed, running, or another state |
+| **Duration** | How long it took |
+| **Lens** | Which kind of plan it produced |
+| **Config stamp** | The planner settings it ran with |
+| **Result plan** | The plan it produced, if any |
+| **Checks** | The results of checks run on that plan |
+
+## What Supply planning settings don't do
+
+- Plan approval doesn't create production runs from an approval yet. Create them on **Supply Chain → Production**.
+- Plan approval doesn't let you turn approval itself on or off. Ask Tether.
+- Supply planning settings don't schedule solves. Tether sets your organization's solve schedule.
+- Supply planning settings don't re-run a recommendation engine. Ask Tether. See [Engine runs](/supply-planning/engine-runs).
+- The app has no page listing past plan versions. Ask the agent.
+
+## Troubleshoot Supply planning settings
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| No **Plan approval** or **Current plan** tab | You don't have `planning:configure` | Ask an admin for the permission |
+| The production switch under **Approval creates the order** is greyed out | Creating a production run from an approval isn't available yet | Create runs on **Supply Chain → Production** |
+| Every order exists twice in your ERP | **Approval creates the order** is on and your team also enters orders in the ERP | Turn the switch off for that order type |
+| Planning pages still show yesterday's plan | **Current plan** is set to an earlier solve, or the latest solve failed | Choose **Latest successful solve**; check **Solve history** for a failed run |
+
+## Related to Supply planning settings
+
+- [Engine runs](/supply-planning/engine-runs)
+- [Recommendations](/supply-planning/recommendations)
+- [Supply Plan](/supply-planning/execution-plan)
+- [Data issues](/supply-planning/data-issues)

@@ -1,0 +1,141 @@
+---
+title: Engine runs
+description: "Settings → Supply planning → Engine runs: see when your recommendation engine last ran, which run your recommendations come from, why it didn't run, why engine recommendations differ from Tether's plan, and compare a week's runs."
+keywords: ["recommendation engine", "engine run", "when did the engine run", "purchase engine", "transfer engine", "production engine", "current run", "recs not updated", "rec comparison", "why recommendations differ"]
+nav_path: "Settings → Supply planning → Engine runs"
+applies_to: "all"
+last_verified: 2026-12-10
+---
+
+# Engine runs
+
+Engine runs lists every run your organization's recommendation engines uploaded, and which one your recommendations come from. It's at **Settings → Supply planning → Engine runs**, shown if your organization uses engines. Your organization may show this page under another name.
+
+Most organizations get their purchase, transfer and production recommendations from Tether's solve (the planner). Some also have a **recommendation engine**: a set of ordering rules, run outside the solve, that sizes production, purchase or transfer orders the way your team does. An engine reads Tether's latest plan, works out its orders, and uploads them as an **engine run**. When Tether switches an order type to an engine, that type's recommendations come from the engine's **Current** run instead of from the solve. The solve still runs; it just doesn't supply those recommendations.
+
+## What you can do on Engine runs
+
+- [See when the engine last ran](#see-when-the-engine-last-ran)
+- [Find which engine run your recommendations come from](#find-which-engine-run-your-recommendations-come-from)
+- [Check whether your organization uses an engine](#check-whether-your-organization-uses-an-engine)
+- [Check when engine recommendations refresh](#check-when-engine-recommendations-refresh)
+- [Find out why the engine didn't run](#find-out-why-the-engine-didnt-run)
+- [Compare engine recommendations with Tether's plan](#compare-engine-recommendations-with-tethers-plan)
+- [Compare a week's recommendations side by side](#compare-a-weeks-recommendations-side-by-side)
+
+## See when the engine last ran
+
+**Settings → Supply planning → Engine runs.** Shown if your organization uses engines.
+
+The Engine runs list shows every run your engines uploaded, newest first. Check the **Uploaded** column for when each run arrived, and the **Current** badge for the run your recommendations come from. Search runs by engine, rules version, order type, kind or uploader. Click **Load older runs** to see further back.
+
+## Find which engine run your recommendations come from
+
+**Settings → Supply planning → Engine runs → the run with the Current badge.**
+
+Each engine has one current run. On **Supply Chain → Purchase**, **Supply Chain → Transfer** and **Supply Chain → Production**, the recommendations for an order type your organization takes from an engine come from that run. An engine plans every week of the horizon, but only the orders in its **decision day's** week, and any overdue ones, are the ones to act on. Later weeks show what the engine projects.
+
+## Check whether your organization uses an engine
+
+**Supply Chain → Purchase → Table settings → Advanced settings.**
+
+If your organization takes purchases from an engine, Purchase's **Table settings → Advanced settings** has a **Recommendations** section with **Engine run** and **Tether's plan**. On organizations without an engine, the section isn't there, and **Settings → Supply planning** has no **Engine runs** tab. Tether sets engines up per organization; ask Tether if you want one.
+
+## Check when engine recommendations refresh
+
+**Settings → Supply planning → Engine runs (Uploaded column), and any planning page → Plan status (the info icon at the top of the page).**
+
+Without an engine, recommendations refresh each time a solve finishes, on your organization's schedule or when someone clicks **Run now** on **Supply Chain → Connected Planning → Table settings**. With an engine, they refresh when the engine uploads a new run. Tether sets each engine's schedule. An engine can run:
+
+- at a set time each day, in a timezone Tether sets for the engine;
+- after every completed solve, so its orders follow the newest plan;
+- both, or only when Tether starts it.
+
+When you have more than one engine (for example a purchase engine and a transfer engine that builds on the purchases), they run as a chain, in order. Only one run happens at a time.
+
+## Find out why the engine didn't run
+
+**Any planning page → Plan status (the info icon at the top of the page).**
+
+When an engine's current run doesn't reflect the latest solve, the Plan status panel shows a warning such as **Purchase recs not updated since Oct 5, 2026**: the scheduled run didn't produce new recommendations for the latest solve, so you're seeing the older run's. A warning such as **Transfer recs built on an older Purchase engine run** names the upstream engine: it has re-run since the downstream engine last read it.
+
+Common reasons a scheduled engine run is missing:
+
+- **A run was already in progress.** A scheduled or after-solve run that arrives while another is running is skipped, not queued.
+- **An earlier step in the chain failed.** The steps after it are skipped.
+- **No new solve completed**, for an engine that runs after each solve. Check **Settings → Supply planning → Solve history** ([Supply planning settings](/supply-planning/settings#see-when-the-planner-last-ran)).
+
+The app has no button to re-run an engine. Ask Tether to run it, or to change its schedule.
+
+## Compare engine recommendations with Tether's plan
+
+**Supply Chain → Purchase → Table settings → Advanced settings → Recommendations; on other planning pages, Table settings → Advanced settings → Scenario.**
+
+On an organization that uses an engine, Purchase, Transfer or Production shows the engine's orders, while Tether's plan (the solve) may propose different quantities or dates. Switch between **Engine run** and **Tether's plan** to compare them. They differ because:
+
+- **The engine applies your team's ordering rules**, which may round, batch or time orders differently from the solve.
+- **The engine run may be older than the plan.** The Plan status panel shows an out-of-date warning.
+- **The plan the engine read was time-limited.** The Plan status panel and the Engine runs **Plan quality** column say so.
+
+When you accept an engine recommendation and a newer run proposes a different quantity for the same line, Tether asks which quantity to use. It also warns you when the current run no longer recommends the line.
+
+## Compare a week's recommendations side by side
+
+**Settings → Supply planning → Recommendation comparison.** Shown if your organization uses engines.
+
+Recommendation comparison puts a week's recommendations side by side, one row per line: what each engine run that decided that week recommended, beside your own sheet and what was decided. Every column says what it held constant.
+
+<Steps>
+  <Step title="Pick the order type">
+    Choose **Transfers** or **Purchases**.
+  </Step>
+  <Step title="Pick the week">
+    Use the arrows or the **Week of** date. **This week** jumps back to the current week.
+  </Step>
+  <Step title="Decide">
+    Accept or reject the current run's open orders straight from the list, as on the planning pages. You need permission to act on recommendations.
+  </Step>
+</Steps>
+
+If no engine run decided in that week, the page says so.
+
+## Engine runs reference
+
+**Settings → Supply planning → Engine runs.**
+
+| Column | What it shows |
+|---|---|
+| **Engine** | The engine's name. A **Current** badge marks the run your recommendations come from. |
+| **Orders of** | Which order type the run sizes: production, purchase or transfer. |
+| **Rules version** | The version of the engine's rules that produced the run. |
+| **Plan quality** | How good the Tether plan the run was sized on was, for example "optimal (gap 0.0%)". "time_limited" (in amber) means the solve stopped at its time limit before proving its plan was the best; the gap says how close it got. |
+| **Kind** | **live** (a run that can serve recommendations) or **comparison** (a run made only to compare against). |
+| **Decision day** | The day the run decided orders for. |
+| **Orders** | How many orders the run carries. |
+| **Uploaded** | When the run was uploaded. |
+| **By** | Who or what uploaded it. |
+
+Engine runs and Recommendation comparison need access to both the supply network and planning. **Engine tuning**, on the same Settings → Supply planning tab bar, is for Tether staff.
+
+## What Engine runs doesn't do
+
+- Engine runs doesn't start or re-run an engine. Ask Tether to run it or change its schedule. To re-run Tether's own plan, use **Supply Chain → Connected Planning → Table settings → Run now**.
+- Engine runs doesn't let you edit an engine's rules. Tether staff tune them.
+- Engine runs doesn't show Tether's solves. Those are in **Settings → Supply planning → Solve history**.
+- Recommendation comparison doesn't cover production runs. It offers **Transfers** and **Purchases** only.
+
+## Troubleshoot Engine runs
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| **Purchase recs not updated since …** in Plan status | The engine's scheduled run didn't produce a run for the latest solve | Check whether a run was in progress or an earlier chain step failed; ask Tether to re-run the engine |
+| **Transfer recs built on an older … run** | The upstream engine re-ran after the transfer engine read it | Wait for the transfer engine's next run, or ask Tether to run it |
+| No **Engine runs** tab under Settings → Supply planning | Your organization doesn't use an engine, or you lack supply network and planning access | All recommendations come from Tether's solve; see [Supply planning settings](/supply-planning/settings) |
+| The engine's quantity differs from Tether's plan | The engine applies your team's ordering rules | Compare with **Engine run** / **Tether's plan** in Table settings → Advanced settings |
+
+## Related to Engine runs
+
+- [Supply planning settings](/supply-planning/settings): Solve history, Current plan, Plan approval.
+- [Why didn't Tether recommend a purchase, transfer or production run?](/supply-planning/why-no-recommendation)
+- [Recommendations](/supply-planning/recommendations): accept, change or reject a recommendation.
+- [Policies](/supply-planning/policies): the rules Tether's plan follows.
