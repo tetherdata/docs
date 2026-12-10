@@ -31,7 +31,8 @@ This site is public, and it's the same for every customer. How Tether works for 
 - **Depends on a setting, a permission or a feature being on:** write each case here, and say in the section's own text how a reader can tell which one they have (see "Gated features" below).
 - **True for one customer only** (a screen or connection built for them, or their own process): leave it out. It goes in that customer's doc, which names the page here that it adds to.
 - **Names:** never name a customer, or use a customer's SKU codes, sites, suppliers or order numbers. Make up the examples (`SKU100`, Northside Foods). This also covers commit messages and pull request text, because this repository is public.
-- **No demo sections and no hidden pages.** Don't document an area that shows sample data or exists only for demos (for example the Finance demo). Don't document pages the app hides from its menus (reachable only by typing an address). Don't add pages with `hidden: true`, or pages missing from `docs.json`. A page is either in the navigation and true for customers, or it isn't on the site.
+- **No demo sections and no hidden pages.** Don't document an area that shows sample data or exists only for demos (for example the Finance demo), or a preview that saves nothing (it says "Preview" or "nothing is saved" on screen). Don't document a feature flag turned on for one customer: that's "true for one customer only". Don't document pages the app hides from its menus (reachable only by typing an address). Don't add pages with `hidden: true`, or pages missing from `docs.json`. A page is either in the navigation and true for customers, or it isn't on the site.
+- **Legacy screens:** don't document a screen kept only for organizations not yet moved to its replacement (for example Inventory → Locations and Inventory → Suppliers, replaced by **Supply Chain → Locations**). Document the replacement.
 - **Retired screens:** when a screen leaves the app, delete its page and add a redirect. Don't keep "Older accounts" sections for retired screens.
 - **Support address:** help@tetherdata.io.
 
@@ -179,9 +180,9 @@ Use the term the app shows today. When a page replaces an older term, put the ol
 | Inbox | `/inbox/` | Inbox: alerts and reports that need you |
 | Agent | `/agent/` | Agent: Chat Sessions, Standing reports, agent settings, Slack, connecting Claude or Grok |
 | Custom views | `/custom-views/` | Custom views and plugins: where they show, their settings, triggers, Plugin fuel |
-| Demand | `/demand-forecasting/` | Demand: Dashboard (the demand plan, if your organization has it), Classic Dashboard, Comparison, Season Plan, Hybrid Demand Plan, Edit Log, Admin |
-| Marketing & Promotions | `/marketing-promotions/` | Drivers, Promotions, Price Calendar |
-| Inventory | `/inventory/` | Inventory: Dashboard, Lots, Custom views; Locations and Suppliers on organizations not yet on Locations |
+| Demand | `/demand-forecasting/` | Demand: Dashboard (the demand plan, if your organization has it), Classic Dashboard, Comparison, Edit Log, Admin |
+| Marketing & Promotions | `/marketing-promotions/` | Drivers, Promotions |
+| Inventory | `/inventory/` | Inventory: Dashboard, Lots, Custom views |
 | Orders | `/transactions/` | Transactions, Review lists, Shipments, Receiving, Report production |
 | Supply planning | `/supply-planning/` | Supply Chain: Policies, Connected Planning, Transfer, Production, Purchase, MRP, Supply Plan; Settings → Supply planning |
 | Supply chain setup | `/supply-chain/` | Supply Chain → Locations, Location Groups |
